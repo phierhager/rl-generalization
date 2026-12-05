@@ -72,3 +72,19 @@ In branching, the joint model rule reached 8.71% unsupported mass with gain +0.4
 The joint-margin predictor improved the family-weighted Brier score to 0.3739, compared with 0.3842 for disagreement and 0.4369 for coverage. All three predicted zero frontier mass at the registered risk threshold and tied at 0.0129 mean absolute frontier error.
 
 The mechanism controls still found sizeable errors. Under the continuous dynamics shift, extending a fixed policy prefix from one to 16 steps increased mean return overestimation from +0.052 to +0.229. Under the paired branching dynamics shift, increasing search from one candidate to 32 added +0.596 optimism over the first candidate. The spacing result applies to the registered candidate family and search procedure. [Full report tables](https://github.com/phierhager/rl-generalization/actions/runs/47521994546/artifacts/15933951853)
+
+## Candidate-level error budget
+
+The paired error budget met the preregistered prediction criterion on fresh held-out draws. It forecast 10.41% unsupported mass for branching nominal search and 9.05% for the joint model rule. The observed point frontiers were 9.87% and 8.71%. The three legacy predictors and the coherent-only ablation forecast zero. [Protocol](CERTIFICATE_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47524824900)
+
+| Predictor | Family-weighted Brier | Absolute calibration bias | Frontier mean absolute error |
+| --- | ---: | ---: | ---: |
+| Coverage | 0.4180 | 0.3794 | 0.0160 |
+| Disagreement | 0.3724 | 0.2810 | 0.0160 |
+| Joint margin | 0.3554 | 0.2525 | 0.0160 |
+| Coherent budget | 0.2429 | 0.1999 | 0.0160 |
+| Paired error budget with audit | 0.1972 | 0.2135 | 0.0013 |
+
+Branching drove the improvement in harm calibration. The score predicted 64.4% harm there against 59.2% observed. It predicted 45.0% against 17.5% in controlled continuous dynamics and 64.4% against 33.0% on Minari. The continuous model candidates had a mean budget of 1.019 on normalized gains, compared with 0.077 mean absolute gain error. The audit greatly widened the budget in the approximate representations. The coherent-only ablation had lower calibration bias overall and still forecast zero displacement.
+
+The error-budget selector reached 5.4% mass in branching and zero in both continuous families. Thus the forecast improved while the tested selector fell short of the frontier-extension target. The two controlled models retain room for better planning, and the public result remains conditional on its fixed corpus and reset suite.
