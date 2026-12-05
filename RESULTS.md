@@ -1,4 +1,4 @@
-# Offline improvement frontier pilot
+# Offline improvement frontier results
 
 ## Improvement with zero target examples
 
@@ -42,4 +42,17 @@ All 32 alternatives in this control have the same true gain of −0.0223. Each r
 | 512 | 1 | 0.0000 | 30.5% | 0% |
 | 512 | 32 | +0.1015 | 100% | 0% |
 
-These are controlled results for one two-state dynamics template, known rewards and baseline dynamics, and simple plans. The reference transitions and structural shift bounds are supplied to the model. The confirmatory study in the protocol specifies how to test prediction across held-out environment families and algorithms. [Registered protocol](PROTOCOL.md)
+## Interactions set a limit on independent deviations
+
+The follow-up uses an eight-decision episode with four two-decision blocks. When the target parameters are within the assumed shift bound, independent deviations improve true return by +0.036 at rate 0.25 and reduce it by −0.059 at rate 0.40. The actual break-even rate is about 0.321. The source plug-in rule chose 0.325, causing harm on all 128 draws. The joint transfer bound excluded that rate.
+
+At the same confidence level and with the same zero target coverage, limiting deviations to one per block expanded the observed reliable frontier. Action mass and mean gain below include baseline fallbacks at the listed rate.
+
+| Policy using the joint bound | Reliable grid rate | Deployments at that rate | Unsupported action mass | Mean gain | Harmful deployments |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent deviations | 0.25 | 102 / 128 | 0.151 | +0.029 | 0 |
+| At most one deviation per block | 0.50 | 128 / 128 | 0.467 | +0.422 | 0 |
+
+Allowing the independent rule to select a different acceptable rate for each dataset raised its average absent-action mass to 0.186. The structured rule still reached 0.467. The improvement in the fixed-rate frontier ranged from 0.173 to 0.350 in absolute action mass across all nine block-size and block-count combinations at the primary sample size in this world. In the stress world outside the assumed shift bound, both bound-based rules deployed on all 128 primary draws and each deployment was harmful. [Follow-up protocol](BLOCK_PROTOCOL.md)
+
+Both studies use controlled synthetic MDPs with known rewards and baseline dynamics. They show how structural error and interactions govern safe improvement in those settings. The confirmatory protocol specifies tests across held-out environment families and algorithms. [Initial protocol](PROTOCOL.md)

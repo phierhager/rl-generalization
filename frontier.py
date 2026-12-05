@@ -331,17 +331,19 @@ def frontier_rows(frontiers, rates):
     for (condition, method), outcomes in sorted(frontiers.items()):
         unsupported = condition.target_trials == 0
         row = outcomes.row(unsupported)
-        reliable_rate = 0.0
-        reliable_mass = 0.0
-        for rate in reversed(RATES):
-            stats = rates[condition, method, rate]
-            deployed = stats.deployed_actions.total()
-            if deployed and stats.harm / deployed <= 0.05 and stats.gains.mean >= MIN_GAIN:
-                reliable_rate = rate
-                reliable_mass = stats.alternative_mass_sum / stats.gains.count
-                break
+        reliable_rate, reliable_mass = empirical_frontier(
+            (rate, rates[condition, method, rate]) for rate in reversed(RATES)
+        )
         yield dict(condition.row(), method=method, **row,
                    empirical_frontier_rate=reliable_rate, empirical_frontier_mass=reliable_mass)
+
+
+def empirical_frontier(descending_rates):
+    for rate, stats in descending_rates:
+        deployed = stats.deployed_actions.total()
+        if deployed and stats.harm / deployed <= 0.05 and stats.gains.mean >= MIN_GAIN:
+            return rate, stats.alternative_mass_sum / stats.gains.count
+    return 0.0, 0.0
 
 
 def rate_rows(rates):
