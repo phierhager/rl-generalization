@@ -48,17 +48,18 @@ def mean_interval(values, lower, upper, tail):
 
 
 def primary(rows):
-    methods = (*METHODS, "error_budget_selector")
+    methods = (*METHODS, "error_budget_selector", "identified_gain", "identified_frontier")
     return [row for row in rows if row["method"] in methods and row["condition"] == "primary"]
 
 
-def curve_table(rows):
+def curve_table(rows, alpha=ALPHA, mass_ceiling=None):
     grouped = defaultdict(list)
     for row in primary(rows):
         grouped[row["family"], row["method"], float(row["budget"])].append(row)
-    confirmatory_points = 2 * (len(METHODS) - 1) * (len(BUDGETS) - 1)
-    risk_tail = ALPHA / (4 * confirmatory_points)
-    mean_tail = ALPHA / (8 * confirmatory_points)
+    confirmatory_points = max(1, sum(family != "pendulum" and method != "behavior_cloning" and budget > 0
+                                    for family, method, budget in grouped))
+    risk_tail = alpha / (4 * confirmatory_points)
+    mean_tail = alpha / (8 * confirmatory_points)
     curves = []
     for (family, method, budget), group in sorted(grouped.items()):
         deployments = sum(yes(row["deployed"]) for row in group)
@@ -73,7 +74,8 @@ def curve_table(rows):
             masses = [float(item["mass"]) for item in group]
             risk_low, risk_high = risk_interval(harm, deployments, risk_tail)
             gain_low, gain_high = (0.0, 0.0) if known_reference else mean_interval(gains, -1.0, 1.0, mean_tail)
-            mass_low, mass_high = (0.0, 0.0) if known_reference else mean_interval(masses, 0.0, 1.0, mean_tail)
+            upper_mass = 1.0 if mass_ceiling is None else mass_ceiling(family, budget)
+            mass_low, mass_high = (0.0, 0.0) if known_reference else mean_interval(masses, 0.0, upper_mass, mean_tail)
             row.update(risk_low=risk_low, risk_high=risk_high, gain_low=gain_low, gain_high=gain_high,
                        mass_low=mass_low, mass_high=mass_high)
         curves.append(row)

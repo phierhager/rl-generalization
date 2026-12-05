@@ -9,7 +9,7 @@ on:
       profile:
         description: Confirmatory study profile
         type: choice
-        options: [smoke, full, certificate]
+        options: [smoke, full, certificate, structure]
         default: smoke
 
 permissions:
@@ -64,16 +64,19 @@ jobs:
         run: python -m confirmatory --profile smoke --output-dir results/confirmatory
       - name: Check the paired error budget on independent smoke draws
         run: python -m confirmatory --profile certificate-smoke --output-dir results/certificate
+      - name: Check identified planning and native interval evaluation
+        run: python -m confirmatory.structure_study --stage smoke --output-dir results/structure
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: offline-rl-confirmatory-smoke
           path: |
             results/confirmatory/report/
             results/certificate/report/
+            results/structure/report/
           if-no-files-found: error
 
   confirmatory-development:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'smoke'
+    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate')
     needs: confirmatory-smoke
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -96,7 +99,7 @@ jobs:
           if-no-files-found: error
 
   confirmatory-heldout:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'smoke'
+    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate')
     needs: confirmatory-development
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -144,7 +147,7 @@ jobs:
           if-no-files-found: error
 
   confirmatory-report:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'smoke'
+    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate')
     needs: confirmatory-heldout
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -169,5 +172,75 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: offline-rl-${{ inputs.profile == 'certificate' && 'certificate' || 'confirmatory-full' }}
+          path: results/report/
+          if-no-files-found: error
+
+  identified-heldout:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'structure'
+    needs: confirmatory-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        family: [branching, continuous]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Freeze structural planners and confidence bounds
+        id: structure-freeze
+        env:
+          STUDY_FAMILY: ${{ matrix.family }}
+          STUDY_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m confirmatory.structure_study --stage freeze --family "$STUDY_FAMILY" \
+            --shard "$STUDY_SHARD" --shards 8 --output-dir results/structure
+          digest=$(python -c 'from pathlib import Path; from confirmatory.study import file_hash; print(file_hash(Path("results/structure/freeze.json")))')
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Evaluate the frozen policies under primary and shifted dynamics
+        env:
+          STUDY_FREEZE_SHA: ${{ steps.structure-freeze.outputs.digest }}
+        run: python -m confirmatory.structure_study --stage evaluate --freeze-sha "$STUDY_FREEZE_SHA" --output-dir results/structure
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: identified-heldout-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/structure/
+          if-no-files-found: error
+
+  identified-report:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'structure'
+    needs: identified-heldout
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: identified-heldout-*
+          path: results/shards
+      - name: Calculate paired frontier extensions and publish results
+        run: |
+          python -m confirmatory.structure_study --stage report --input-dir results/shards --output-dir results/report
+          cat results/report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: offline-rl-identified
           path: results/report/
           if-no-files-found: error

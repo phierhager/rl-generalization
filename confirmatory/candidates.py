@@ -49,10 +49,11 @@ def score_bank(fit, bank, baseline, include_joint):
 
 
 class CandidateSet:
-    def __init__(self, case, fit, error_budget=None):
+    def __init__(self, case, fit, error_budget=None, include_spaced=True):
         self.case = case
         self.fit = fit
         self.error_budget = error_budget
+        self.include_spaced = include_spaced and error_budget is None
         self.baseline = np.broadcast_to(fit.behavior, (case.horizon, len(fit.behavior))).astype(np.uint8)
         self.tables = [self.baseline]
         self.index = {self.baseline.tobytes(): 0}
@@ -103,7 +104,7 @@ class CandidateSet:
             self.record("behavior_cloning", "reference", budget, self.baseline, zeros, 0)
             if budget == 0:
                 for method in METHODS[1:]:
-                    if method == "joint_spaced" and self.error_budget is not None:
+                    if method == "joint_spaced" and not self.include_spaced:
                         continue
                     self.record(method, method, budget, self.baseline, zeros, 0)
                 if self.error_budget is not None:
@@ -117,12 +118,12 @@ class CandidateSet:
                     self.record("nominal_search", generator, budget, bank[nominal_winner], values, nominal_winner)
                     joint_winner = int(values[1].argmax())
                     self.record("joint", generator, budget, bank[joint_winner], values, joint_winner)
-                    if self.error_budget is None:
+                    if self.include_spaced:
                         spaced = candidate_tables(proposal, advantage, fit.behavior, budget, case.seed, True)
                         spaced_values = self.score(spaced)
                         winner = int(spaced_values[1].argmax())
                         self.record("joint_spaced", generator, budget, spaced[winner], spaced_values, winner)
-                    else:
+                    elif self.error_budget is not None:
                         lower = values[0] - np.array([self.evidence[table.tobytes()]["error_budget"] for table in bank])
                         winner = int(lower.argmax())
                         self.record("error_budget_selector", generator, budget, bank[winner], values, winner)
