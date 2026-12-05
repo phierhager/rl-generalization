@@ -99,3 +99,15 @@ With 1,024 fresh held-out draws per controlled family, the identified planner me
 | Damped control | 0.1164 | 1.0000 | +0.0696 | 0 / 1,024 | +0.8276 |
 
 The simultaneous upper harm bound was 0.89% at each listed new point. Increasing displacement used some of the available gain. The identified gain maximizer reached +0.410 at 8.74% mass in branching and +0.092 at 11.64% mass in damped control. The outside-class stress test used the same frozen policies and logs. All 16 deployments in each family caused harm at the largest budget when the target dynamics violated the assumed class. [Full report tables](https://github.com/phierhager/rl-generalization/actions/runs/47526447088/artifacts/15935796210)
+
+## Signed audit replication
+
+Propagating signed audit discrepancies through the frozen policy pair improved family-weighted Brier score from 0.2052 to 0.1691 and absolute calibration bias from 0.2253 to 0.0684. Both error-budget forecasts retained 0.0015 mean absolute frontier error, compared with 0.0163 for the legacy predictors. The centered score forecast 10.51% mass for branching nominal search, against 9.95% observed. [Protocol](AUDIT_CENTER_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47527207268)
+
+| Held-out family | Harm observed | Centered harm forecast | Centered Brier | Best legacy Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Branching | 61.34% | 72.55% | 0.0650 | 0.5410 |
+| Damped control | 19.24% | 18.26% | 0.2020 | 0.2189 |
+| Minari Inverted Pendulum | 26.34% | 34.66% | 0.2402 | 0.2030 |
+
+The stricter family-by-family criterion fell short on Minari. The centered forecast reduced its absolute calibration bias compared with the disagreement predictor, while disagreement scored lower Brier error. The public benchmark's observed rare-action frontier was zero on the fixed corpus and reset suite.
