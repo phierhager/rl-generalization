@@ -4,6 +4,8 @@ When can a policy trained on offline trajectories improve by taking actions abse
 
 ## Decision rule
 
+The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
+
 Use the worst-case **gain over the reference policy** across a joint confidence set of models. The set should encode which consequences of a missing action can be inferred from related observations and how far that relationship may fail. At each displacement budget, choose the candidate with the highest lower bound on gain. Use the reference policy if that bound falls below the minimum gain. Joint model coverage gives the bound simultaneous validity even when the candidate was chosen by search.
 
 The claim is about **directional coverage**. An action can have zero count while its model features are well constrained by other decisions. For example, in a correctly specified linear model with known features, uncertainty in an unseen query depends on how its feature vector projects onto directions measured in the log. Unmeasured directions need explicit bounds. In the pilot, source actions inform target actions through a stated bound on their difference in transition probabilities. Identical offline logs with opposite signs of improvement illustrate the cost of a wrong transfer assumption.
