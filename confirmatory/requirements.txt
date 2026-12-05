@@ -1,0 +1,6 @@
+-r requirements-core.txt
+minari==0.5.3
+gymnasium==1.1.1
+mujoco==3.2.3
+h5py==3.13.0
+imageio==2.37.0

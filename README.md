@@ -36,3 +36,24 @@ python block_frontier.py --output-dir results
 ```
 
 The [GitHub Actions workflow](.github/workflows/frontier.yml) runs the tests and both registered seed sweeps. Download the `offline-rl-frontier` artifact from the [workflow runs](https://github.com/phierhager/rl-generalization/actions/workflows/frontier.yml) for the frontier tables, rate curves, fixed-policy errors, search-budget control, and run metadata.
+
+## Confirmatory study
+
+The confirmatory workflow tests branching, controlled continuous dynamics, and the Minari Inverted Pendulum benchmark. It evaluates model and search controls, compares calibration on held-out families and candidate generators, and tests whether spacing low-support actions expands the reliable frontier. [Registered protocol](CONFIRMATORY_PROTOCOL.md)
+
+Run the smoke study with the core dependencies on Python 3.12.
+
+```bash
+python -m pip install -r confirmatory/requirements-core.txt
+python -m unittest discover -s confirmatory/tests -v
+python -m confirmatory --profile smoke --output-dir results/confirmatory-smoke
+```
+
+Dispatch the `full` profile in Actions for the registered run. The workflow evaluates development policies before fitting the risk predictors, freezes the held-out policies and predictions, then evaluates the frozen files in CPU shards. The `offline-rl-confirmatory-full` artifact includes the report, frontier curves, calibration bins, mechanism results, and row-level observations. The development and held-out artifacts contain the candidate hashes and frozen manifests. [Workflow runs](https://github.com/phierhager/rl-generalization/actions/workflows/frontier.yml)
+
+To reproduce the full workflow on one machine, install the pinned benchmark dependencies and use a fresh output directory. The CLI downloads and verifies the public dataset on its first use.
+
+```bash
+python -m pip install -r confirmatory/requirements.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m confirmatory --profile full --output-dir results/confirmatory-full
+```
