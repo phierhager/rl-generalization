@@ -73,3 +73,5 @@ The structural study maximizes displacement subject to a positive lower bound on
 ## Signed audit correction
 
 The `audit-center` profile tests whether propagating signed audit discrepancies through both policies improves error-budget calibration in the approximate families. It uses the same candidate rules and fresh controlled draws and reset seeds. [Replication protocol](AUDIT_CENTER_PROTOCOL.md)
+
+The `native-center` profile adds an audit-validated native survival forecast to the same score. It checks whether retaining the termination coordinate improves calibration on the public corpus. [Native validation protocol](NATIVE_VALIDATION_PROTOCOL.md)

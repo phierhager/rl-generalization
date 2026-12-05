@@ -20,6 +20,7 @@ from .certificate import ErrorBudget, audit_rows, split_audit
 from .certificate_calibration import budget_predictor_factory
 from .dataset_pin import PUBLIC_FILES, PUBLIC_REVISION
 from .learner import Encoding, fit_offline
+from .native_validation import audited_native_model
 
 
 DEVELOPMENT_SEED = 41000
@@ -27,19 +28,24 @@ HELDOUT_SEED = 51000
 DEVELOPMENT_DRAWS = 64
 HELDOUT_DRAWS = 256
 DIAGNOSTIC_DRAWS = 16
-PROFILES = ("smoke", "full", "certificate-smoke", "certificate", "audit-center-smoke", "audit-center")
+PROFILES = ("smoke", "full", "certificate-smoke", "certificate", "audit-center-smoke", "audit-center",
+            "native-center-smoke", "native-center")
 
 
 def is_full(profile):
-    return profile in {"full", "certificate", "audit-center"}
+    return profile in {"full", "certificate", "audit-center", "native-center"}
 
 
 def is_certificate(profile):
-    return profile in {"certificate-smoke", "certificate", "audit-center-smoke", "audit-center"}
+    return profile in {"certificate-smoke", "certificate"} or is_centered(profile)
 
 
 def is_centered(profile):
-    return profile in {"audit-center-smoke", "audit-center"}
+    return profile in {"audit-center-smoke", "audit-center"} or is_native(profile)
+
+
+def is_native(profile):
+    return profile in {"native-center-smoke", "native-center"}
 
 
 def file_hash(path):
@@ -70,17 +76,22 @@ def read_csv(path):
 
 def cases(profile, split, families, shard=0, shards=1):
     development = split == "development"
-    experiment = "audit-center" if is_centered(profile) else "certificate" if is_certificate(profile) else "confirmatory"
-    make_case = partial(Case, experiment=experiment)
-    if is_centered(profile):
+    if is_native(profile):
+        experiment = "native-center"
+        start = 301000 if development else 311000
+    elif is_centered(profile):
+        experiment = "audit-center"
         start = 201000 if development else 211000
     elif is_certificate(profile):
+        experiment = "certificate"
         start = 81000 if development else 91000
     else:
+        experiment = "confirmatory"
         start = DEVELOPMENT_SEED if development else HELDOUT_SEED
+    make_case = partial(Case, experiment=experiment)
     count = DEVELOPMENT_DRAWS if development else HELDOUT_DRAWS
     if not is_full(profile):
-        offset = 4000 if is_centered(profile) else 2000 if is_certificate(profile) else 0
+        offset = {"confirmatory": 0, "certificate": 2000, "audit-center": 4000, "native-center": 6000}[experiment]
         start = (1100 if development else 2100) + offset
         count = 2 if development else 4
     for family in families:
@@ -123,7 +134,10 @@ def get_fit(case, profile, cache):
             fitting, auditing = split_audit(dataset.log, case.family, case.seed)
             fit = fit_offline(case.family, replace(dataset, log=fitting), case.seed)
             audit = None if case.family == "branching" else audit_rows(fit, auditing)
-            error_budget = ErrorBudget(fit, audit, center_audit=is_centered(profile))
+            native = None
+            if is_native(profile) and audit is not None:
+                native = audited_native_model(fitting, auditing, dataset.initial, max(abs(dataset.actions)))
+            error_budget = ErrorBudget(fit, audit, center_audit=is_centered(profile), native=native)
         else:
             fit = fit_offline(case.family, dataset, case.seed)
         cache[key] = fit, dataset.identity, error_budget
@@ -141,6 +155,13 @@ def freeze_case(root, case, fit, dataset_id, predict=None, error_budget=None):
     row_metadata = {**asdict(case), "case_id": case.key, "dataset_id": dataset_id,
                     "model_set_size": len(fit.joint)}
     rows = [dict(row_metadata, **row) for row in candidates.rows]
+    if case.experiment == "native-center":
+        native = error_budget.native
+        gains = native.gains(np.stack(candidates.tables), fit.encoding) if native else None
+        for row in rows:
+            center = row.get("audit_center_gain", row["point_gain"])
+            row["native_validated"] = native is not None
+            row["native_center_gain"] = center if gains is None else float((center + gains[row["slot"]]) / 2)
     data = case_dir / "policies.npz"
     np.savez_compressed(data, tables=np.stack(candidates.tables), nominal=fit.nominal.transitions,
                         **vars(fit.encoding))
@@ -238,7 +259,7 @@ def freeze_stage(root, profile, split, families=FAMILIES, shard=0, shards=1, dev
         manifest, development = checked_observations(development_dir, "development")
         if manifest["profile"] != profile or manifest["commit"] != commit:
             raise ValueError("Development and held-out profile and commit must match")
-        factory = (partial(budget_predictor_factory, centered=is_centered(profile))
+        factory = (partial(budget_predictor_factory, centered=is_centered(profile), native=is_native(profile))
                    if is_certificate(profile) else predictor_factory)
         predict = factory(development)
         development_hash = file_hash(development_dir / "manifest.json")

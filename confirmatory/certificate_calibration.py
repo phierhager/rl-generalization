@@ -10,6 +10,7 @@ from .calibration import predictor_factory
 
 SCORES = ("error_budget", "coherent_budget")
 CENTERED = "audit_center"
+NATIVE = "native_center"
 
 
 def empirical_errors(rows, field, point_field="point_gain"):
@@ -26,7 +27,7 @@ def empirical_errors(rows, field, point_field="point_gain"):
     return errors[order], weights[order], effective_draws
 
 
-def budget_predictor_factory(development, centered=False):
+def budget_predictor_factory(development, centered=False, native=False):
     previous = predictor_factory(development)
     audit = tuple(row for row in development if row["method"] == "audit")
 
@@ -41,6 +42,8 @@ def budget_predictor_factory(development, centered=False):
     specifications = [(name, name, "point_gain") for name in SCORES]
     if centered:
         specifications.append((CENTERED, "error_budget", "audit_center_gain"))
+    if native:
+        specifications.append((NATIVE, "error_budget", "native_center_gain"))
 
     def predict(rows, family):
         output = previous(rows, family)

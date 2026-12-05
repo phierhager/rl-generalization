@@ -6,6 +6,7 @@ import numpy as np
 
 from .benchmarks import random_stream
 from .learner import Fit, Model, expected_returns
+from .native_validation import NativeSurvival
 
 
 def split_audit(log, family, seed):
@@ -102,6 +103,7 @@ class ErrorBudget:
     fit: Fit
     audit: Audit | None
     center_audit: bool = False
+    native: NativeSurvival | None = None
 
     def score(self, tables, baseline):
         fit = self.fit

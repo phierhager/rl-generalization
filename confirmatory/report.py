@@ -3,15 +3,15 @@
 from collections import defaultdict
 
 import numpy as np
-from scipy.stats import beta
+from scipy.stats import beta, rankdata
 
 from frontier import ALPHA, MIN_GAIN
 from .benchmarks import FAMILIES, PUBLIC_COHORTS, PUBLIC_DEVELOPMENT
 from .calibration import FEATURES
-from .certificate_calibration import CENTERED, SCORES
+from .certificate_calibration import CENTERED, NATIVE, SCORES
 from .learner import BUDGETS, METHODS
 from .study import (HELDOUT_DRAWS, DIAGNOSTIC_DRAWS, checked_observations, file_hash, is_centered,
-                    is_certificate, is_full, write_csv, write_json)
+                    is_certificate, is_full, is_native, write_csv, write_json)
 
 
 RISK_LIMIT = 0.05
@@ -121,9 +121,16 @@ def predictor_tables(rows, frontiers, predictors=FEATURES):
                     continue
                 risks = np.array([float(row[f"{label}_risk"]) for row in subset])
                 truth = np.array([float(row["raw_gain"]) < 0 for row in subset])
+                harmful = int(truth.sum())
+                safe = len(truth) - harmful
+                auc = None
+                if harmful and safe:
+                    ranks = rankdata(risks)
+                    auc = float((ranks[truth].sum() - harmful * (harmful + 1) / 2) / (harmful * safe))
                 scores.append(dict(family=family, predictor=name, evaluated_generator=generator,
                                    candidates=len(subset), brier=float(np.mean((truth - risks) ** 2)),
-                                   observed_harm=float(np.mean(truth)), predicted_harm=float(np.mean(risks))))
+                                   observed_harm=float(np.mean(truth)), predicted_harm=float(np.mean(risks)),
+                                   harm_auc=auc))
                 for index in range(5):
                     mask = np.minimum((5 * risks).astype(int), 4) == index
                     if mask.any():
@@ -275,7 +282,8 @@ def results_markdown(profile, frontiers, aggregate, errors, scores):
                      f"{row['frontier_mae']:.4f} | {row['families']} |")
     by_name = {row["predictor"]: row for row in aggregate}
     predictor_win = False
-    selected = CENTERED if is_centered(profile) else "error_budget" if is_certificate(profile) else "joint_margin"
+    selected = (NATIVE if is_native(profile) else CENTERED if is_centered(profile)
+                else "error_budget" if is_certificate(profile) else "joint_margin")
     controls = tuple(name for name in FEATURES if name != selected)
     nonzero_families = sorted({row["family"] for row in errors if row["predictor"] == selected
                                and row["predicted_frontier"] > 0.0 and row["measured_frontier"] > 0.0})
@@ -292,16 +300,21 @@ def results_markdown(profile, frontiers, aggregate, errors, scores):
     if is_centered(profile):
         lookup = {(row["family"], row["predictor"]): row for row in scores if row["evaluated_generator"] == "all"}
         for family in FAMILIES:
-            data = {method: lookup.get((family, method)) for method in (*FEATURES, "error_budget", CENTERED)}
+            data = {method: lookup.get((family, method)) for method in (*FEATURES, "error_budget", selected)}
             passed = all(row is not None for row in data.values())
             if passed:
-                candidate = data[CENTERED]
+                candidate = data[selected]
                 passed = candidate["brier"] <= min(data[name]["brier"] for name in FEATURES)
                 if family != "branching":
                     old = data["error_budget"]
                     old_bias = abs(old["predicted_harm"] - old["observed_harm"])
                     new_bias = abs(candidate["predicted_harm"] - candidate["observed_harm"])
                     passed = passed and new_bias < old_bias and candidate["brier"] < old["brier"]
+                if is_native(profile) and family == "pendulum":
+                    centered = lookup.get((family, CENTERED))
+                    passed = (passed and centered is not None and candidate["brier"] <= centered["brier"]
+                              and centered["harm_auc"] is not None and candidate["harm_auc"] is not None
+                              and candidate["harm_auc"] >= centered["harm_auc"])
             family_checks[family] = passed
         predictor_win = predictor_win and all(family_checks.values())
     gate_status = "met" if algorithm_win else "not established"
@@ -334,6 +347,8 @@ def report(output, inputs, profile):
     names = (*FEATURES, *SCORES) if is_certificate(profile) else tuple(FEATURES)
     if is_centered(profile):
         names = (*names, CENTERED)
+    if is_native(profile):
+        names = (*names, NATIVE)
     scores, bins, errors = predictor_tables(rows, frontiers, names)
     aggregate = aggregate_predictors(scores, errors, names)
     document, claims = results_markdown(profile, frontiers, aggregate, errors, scores)
@@ -345,6 +360,13 @@ def report(output, inputs, profile):
     (output / "report.md").write_text(document, encoding="utf-8")
     if is_certificate(profile):
         write_csv(output / "error_budget_checks.csv", budget_checks(rows))
+    if is_native(profile):
+        eligible = []
+        for family in FAMILIES:
+            cases = {row["case_id"]: yes(row["native_validated"]) for row in rows
+                     if row["family"] == family and row["condition"] == "primary"}
+            eligible.append(dict(family=family, cases=len(cases), validated=sum(cases.values())))
+        write_csv(output / "native_validation.csv", eligible)
     outputs = {path.name: file_hash(path) for path in sorted(output.iterdir()) if path.is_file() and path.name != "manifest.json"}
     write_json(output / "manifest.json", dict(profile=profile, commit=commit, input_manifests=manifests,
                                               result=claims, outputs=outputs))
