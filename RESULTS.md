@@ -56,3 +56,19 @@ At the same confidence level and with the same zero target coverage, limiting de
 Allowing the independent rule to select a different acceptable rate for each dataset raised its average absent-action mass to 0.186. The structured rule still reached 0.467. The improvement in the fixed-rate frontier ranged from 0.173 to 0.350 in absolute action mass across all nine block-size and block-count combinations at the primary sample size in this world. In the stress world outside the assumed shift bound, both bound-based rules deployed on all 128 primary draws and each deployment was harmful. [Follow-up protocol](BLOCK_PROTOCOL.md)
 
 Both studies use controlled synthetic MDPs with known rewards and baseline dynamics. They show how structural error and interactions govern safe improvement in those settings. The confirmatory protocol specifies tests across held-out environment families and algorithms. [Initial protocol](PROTOCOL.md)
+
+## Held-out confirmatory study
+
+GitHub Actions evaluated 36,107 policy records across 256 held-out draws in each controlled family, 16 disjoint Minari cohorts, and 448 paired mechanism cases. The run used commit `126aff0edece7e9596e522f62bf02a0497ac0c14`. Both prespecified scientific criteria fell short. [Registered protocol](CONFIRMATORY_PROTOCOL.md) · [Workflow run and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47521994546)
+
+| Held-out family | Best observed point frontier | Mean gain at that frontier | Harmful deployments |
+| --- | ---: | ---: | ---: |
+| Branching, nominal model search | 9.94% unsupported action mass | +0.396 | 0 / 256 |
+| Continuous, pessimistic fitted Q | 0.75% unsupported action mass | +0.027 | 5 / 187 |
+| Minari Inverted Pendulum | 0% rare-action mass | 0.000 | 0 deployments |
+
+In branching, the joint model rule reached 8.71% unsupported mass with gain +0.410 and zero harmful deployments. Its spaced variant used the reference on every draw. In continuous control, the best point estimate passed the empirical harm limit, with a simultaneous upper harm bound of 9.47%. The spaced variant's point frontier was zero. The public result is conditional on the fixed corpus and reset suite.
+
+The joint-margin predictor improved the family-weighted Brier score to 0.3739, compared with 0.3842 for disagreement and 0.4369 for coverage. All three predicted zero frontier mass at the registered risk threshold and tied at 0.0129 mean absolute frontier error.
+
+The mechanism controls still found sizeable errors. Under the continuous dynamics shift, extending a fixed policy prefix from one to 16 steps increased mean return overestimation from +0.052 to +0.229. Under the paired branching dynamics shift, increasing search from one candidate to 32 added +0.596 optimism over the first candidate. The spacing result applies to the registered candidate family and search procedure. [Full report tables](https://github.com/phierhager/rl-generalization/actions/runs/47521994546/artifacts/15933951853)
