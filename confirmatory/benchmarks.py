@@ -181,6 +181,8 @@ def public_dataset(cohort):
     return Dataset(Log(*columns), np.linspace(-3.0, 3.0, 9), initial, identity)
 
 
-def reset_seeds(split):
+def reset_seeds(split, experiment="confirmatory"):
     start = 62000 if split == "development" else 72000
+    if experiment == "certificate":
+        start += 60000
     return range(start, start + PUBLIC_RESETS)

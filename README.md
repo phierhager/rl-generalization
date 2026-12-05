@@ -57,3 +57,9 @@ To reproduce the full workflow on one machine, install the pinned benchmark depe
 python -m pip install -r confirmatory/requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m confirmatory --profile full --output-dir results/confirmatory-full
 ```
+
+## Candidate-level error budgets
+
+The paired error-budget study projects each model discrepancy through the candidate and reference occupancies and continuation values. It measures the error budget in units of nominal gain and tests whether that normalized score transfers across families and generators. The finite branching model set gives a bound conditional on model-set coverage. The continuous audit tests empirical calibration on frozen candidate policies. [Study protocol](CERTIFICATE_PROTOCOL.md)
+
+Dispatch the `certificate` profile in Actions or run the same profile locally with the pinned confirmatory dependencies. The `offline-rl-certificate` artifact adds bound-coverage checks across horizons and search budgets. [Workflow runs](https://github.com/phierhager/rl-generalization/actions/workflows/frontier.yml)

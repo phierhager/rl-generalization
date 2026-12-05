@@ -18,10 +18,12 @@ class Case:
     condition: str = "primary"
     coverage: float = 0.0
     source_evidence: float = 0.5
+    experiment: str = "confirmatory"
 
     @property
     def key(self):
-        return f"{self.family}-{self.split}-{self.seed}-{self.condition}-{self.horizon}-{self.lookahead}"
+        key = f"{self.family}-{self.split}-{self.seed}-{self.condition}-{self.horizon}-{self.lookahead}"
+        return key if self.experiment == "confirmatory" else f"{self.experiment}-{key}"
 
 
 def score_bank(fit, bank, baseline, include_joint):
@@ -47,13 +49,24 @@ def score_bank(fit, bank, baseline, include_joint):
 
 
 class CandidateSet:
-    def __init__(self, case, fit):
+    def __init__(self, case, fit, error_budget=None):
         self.case = case
         self.fit = fit
+        self.error_budget = error_budget
         self.baseline = np.broadcast_to(fit.behavior, (case.horizon, len(fit.behavior))).astype(np.uint8)
         self.tables = [self.baseline]
         self.index = {self.baseline.tobytes(): 0}
         self.rows = []
+        self.evidence = {}
+
+    def score(self, bank, include_joint=True):
+        values = score_bank(self.fit, bank, self.baseline, include_joint)
+        if self.error_budget is not None:
+            unseen = {table.tobytes(): table for table in bank if table.tobytes() not in self.evidence}
+            if unseen:
+                evidence = self.error_budget.score(np.stack(list(unseen.values())), self.baseline)
+                self.evidence.update(zip(unseen, evidence, strict=True))
+        return values
 
     def record(self, method, generator, budget, table, values, index, **metadata):
         key = table.tobytes()
@@ -63,12 +76,18 @@ class CandidateSet:
         slot = self.index[key]
         point, lower, uncertainty, mass, coverage = (float(value[index]) for value in values)
         score = lower if method in {"joint", "joint_spaced"} else point
+        evidence = self.evidence.get(key, {})
+        if self.error_budget is not None and not evidence:
+            evidence = dict(error_budget=0.0, coherent_budget=0.0, projection_max=0.0,
+                            remainder_max=0.0, audit_bias=0.0, audit_unresolved=0.0, standardized_margin=0.0)
+        if method == "error_budget_selector":
+            score = point - evidence["error_budget"]
         row = dict(
             candidate_id=f"{self.case.key}:{len(self.rows)}", slot=slot, method=method, generator=generator,
             budget=budget, deployed=bool(method != "audit" and slot and score >= MIN_GAIN),
             point_gain=point, joint_margin=lower, model_uncertainty=uncertainty,
             policy_disagreement=self.fit.policy_disagreement, predicted_mass=mass, coverage_score=coverage,
-            **metadata,
+            **evidence, **metadata,
         )
         self.rows.append(row)
 
@@ -84,20 +103,29 @@ class CandidateSet:
             self.record("behavior_cloning", "reference", budget, self.baseline, zeros, 0)
             if budget == 0:
                 for method in METHODS[1:]:
+                    if method == "joint_spaced" and self.error_budget is not None:
+                        continue
                     self.record(method, method, budget, self.baseline, zeros, 0)
+                if self.error_budget is not None:
+                    self.record("error_budget_selector", "model", budget, self.baseline, zeros, 0)
                 continue
             for generator, (proposal, advantage) in proposals.items():
                 bank = candidate_tables(proposal, advantage, fit.behavior, budget, case.seed, False)
-                values = score_bank(fit, bank, self.baseline, include_joint=True)
+                values = self.score(bank)
                 nominal_winner = int(values[0].argmax())
                 if generator == "model":
                     self.record("nominal_search", generator, budget, bank[nominal_winner], values, nominal_winner)
                     joint_winner = int(values[1].argmax())
                     self.record("joint", generator, budget, bank[joint_winner], values, joint_winner)
-                    spaced = candidate_tables(proposal, advantage, fit.behavior, budget, case.seed, True)
-                    spaced_values = score_bank(fit, spaced, self.baseline, include_joint=True)
-                    winner = int(spaced_values[1].argmax())
-                    self.record("joint_spaced", generator, budget, spaced[winner], spaced_values, winner)
+                    if self.error_budget is None:
+                        spaced = candidate_tables(proposal, advantage, fit.behavior, budget, case.seed, True)
+                        spaced_values = self.score(spaced)
+                        winner = int(spaced_values[1].argmax())
+                        self.record("joint_spaced", generator, budget, spaced[winner], spaced_values, winner)
+                    else:
+                        lower = values[0] - np.array([self.evidence[table.tobytes()]["error_budget"] for table in bank])
+                        winner = int(lower.argmax())
+                        self.record("error_budget_selector", generator, budget, bank[winner], values, winner)
                 else:
                     self.record(generator, "value", budget, bank[nominal_winner], values, nominal_winner)
                 if generator in {"model", "pessimistic_fitted_q"}:
@@ -114,7 +142,7 @@ class CandidateSet:
         proposal, advantage = lookahead(fit.nominal, fit.behavior, fit.terminal, case.horizon, case.lookahead)
         bank = candidate_tables(proposal, advantage, fit.behavior, 0.5, case.seed, False)
         if search:
-            values = score_bank(fit, bank, self.baseline, include_joint=False)
+            values = self.score(bank, include_joint=self.error_budget is not None)
             for budget in SEARCH_BUDGETS:
                 winner = int(values[0][:budget].argmax())
                 self.record("search_control", "model", 0.5, bank[winner], values, winner,
@@ -122,7 +150,7 @@ class CandidateSet:
         if fixed:
             prefixes = tuple(depth for depth in (1, 2, 4, 8, 16, 32, 64) if depth <= case.horizon)
             hybrids = np.array([np.concatenate((bank[0, :depth], self.baseline[depth:])) for depth in prefixes])
-            hybrid_values = score_bank(fit, hybrids, self.baseline, include_joint=False)
+            hybrid_values = self.score(hybrids, include_joint=self.error_budget is not None)
             for index, depth in enumerate(prefixes):
                 self.record("fixed_control", "model", 0.5, hybrids[index], hybrid_values, index,
                             search_budget=1, prefix=depth)

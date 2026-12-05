@@ -9,7 +9,7 @@ on:
       profile:
         description: Confirmatory study profile
         type: choice
-        options: [smoke, full]
+        options: [smoke, full, certificate]
         default: smoke
 
 permissions:
@@ -19,6 +19,7 @@ env:
   OPENBLAS_NUM_THREADS: '1'
   OMP_NUM_THREADS: '1'
   MINARI_DATASETS_PATH: ${{ github.workspace }}/.minari-datasets
+  STUDY_PROFILE: ${{ inputs.profile || 'smoke' }}
 
 jobs:
   reproduce:
@@ -61,14 +62,18 @@ jobs:
         run: python -m unittest discover -s confirmatory/tests -v
       - name: Check the staged workflow on synthetic smoke draws
         run: python -m confirmatory --profile smoke --output-dir results/confirmatory
+      - name: Check the paired error budget on independent smoke draws
+        run: python -m confirmatory --profile certificate-smoke --output-dir results/certificate
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: offline-rl-confirmatory-smoke
-          path: results/confirmatory/report/
+          path: |
+            results/confirmatory/report/
+            results/certificate/report/
           if-no-files-found: error
 
   confirmatory-development:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'full'
+    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'smoke'
     needs: confirmatory-smoke
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -83,7 +88,7 @@ jobs:
           cache-dependency-path: 'confirmatory/requirements*.txt'
       - run: python -m pip install -r confirmatory/requirements.txt
       - name: Build and evaluate development candidates
-        run: python -m confirmatory --profile full --stage development --output-dir results/development
+        run: python -m confirmatory --profile "$STUDY_PROFILE" --stage development --output-dir results/development
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: confirmatory-development
@@ -91,7 +96,7 @@ jobs:
           if-no-files-found: error
 
   confirmatory-heldout:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'full'
+    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'smoke'
     needs: confirmatory-development
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -124,14 +129,14 @@ jobs:
           STUDY_FAMILY: ${{ matrix.family }}
           STUDY_SHARD: ${{ matrix.shard }}
         run: |
-          python -m confirmatory --profile full --stage freeze-heldout --family "$STUDY_FAMILY" \
+          python -m confirmatory --profile "$STUDY_PROFILE" --stage freeze-heldout --family "$STUDY_FAMILY" \
             --shard "$STUDY_SHARD" --shards 4 --development-dir results/development --output-dir results/heldout
           digest=$(python -c 'from pathlib import Path; from confirmatory.study import file_hash; print(file_hash(Path("results/heldout/freeze.json")))')
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Evaluate frozen candidates
         env:
           STUDY_FREEZE_SHA: ${{ steps.freeze.outputs.digest }}
-        run: python -m confirmatory --profile full --stage evaluate-heldout --freeze-sha "$STUDY_FREEZE_SHA" --output-dir results/heldout
+        run: python -m confirmatory --profile "$STUDY_PROFILE" --stage evaluate-heldout --freeze-sha "$STUDY_FREEZE_SHA" --output-dir results/heldout
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: confirmatory-heldout-${{ matrix.family }}-${{ matrix.shard }}
@@ -139,7 +144,7 @@ jobs:
           if-no-files-found: error
 
   confirmatory-report:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'full'
+    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'smoke'
     needs: confirmatory-heldout
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -159,10 +164,10 @@ jobs:
           path: results/shards
       - name: Aggregate and publish confirmatory results
         run: |
-          python -m confirmatory --profile full --stage report --input-dir results/shards --output-dir results/report
+          python -m confirmatory --profile "$STUDY_PROFILE" --stage report --input-dir results/shards --output-dir results/report
           cat results/report/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: offline-rl-confirmatory-full
+          name: offline-rl-${{ inputs.profile == 'certificate' && 'certificate' || 'confirmatory-full' }}
           path: results/report/
           if-no-files-found: error

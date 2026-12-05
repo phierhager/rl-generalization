@@ -5,12 +5,12 @@ from pathlib import Path
 
 from .benchmarks import FAMILIES, public_corpus
 from .report import report
-from .study import evaluate_stage, freeze_stage, run_stage
+from .study import PROFILES, evaluate_stage, freeze_stage, run_stage
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=("smoke", "full"), default="smoke")
+    parser.add_argument("--profile", choices=PROFILES, default="smoke")
     parser.add_argument("--stage", choices=("all", "development", "heldout", "freeze-heldout",
                                            "evaluate-heldout", "report", "public-data"), default="all")
     parser.add_argument("--output-dir", type=Path, default=Path("results/confirmatory"))

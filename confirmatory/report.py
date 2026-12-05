@@ -8,8 +8,10 @@ from scipy.stats import beta
 from frontier import ALPHA, MIN_GAIN
 from .benchmarks import FAMILIES, PUBLIC_COHORTS, PUBLIC_DEVELOPMENT
 from .calibration import FEATURES
+from .certificate_calibration import SCORES
 from .learner import BUDGETS, METHODS
-from .study import HELDOUT_DRAWS, DIAGNOSTIC_DRAWS, checked_observations, file_hash, write_csv, write_json
+from .study import (HELDOUT_DRAWS, DIAGNOSTIC_DRAWS, checked_observations, file_hash, is_certificate,
+                    is_full, write_csv, write_json)
 
 
 RISK_LIMIT = 0.05
@@ -46,7 +48,8 @@ def mean_interval(values, lower, upper, tail):
 
 
 def primary(rows):
-    return [row for row in rows if row["method"] in METHODS and row["condition"] == "primary"]
+    methods = (*METHODS, "error_budget_selector")
+    return [row for row in rows if row["method"] in methods and row["condition"] == "primary"]
 
 
 def curve_table(rows):
@@ -101,13 +104,13 @@ def frontier_table(curves):
     return frontiers
 
 
-def predictor_tables(rows, frontiers):
+def predictor_tables(rows, frontiers, predictors=FEATURES):
     audit = [row for row in rows if row["method"] == "audit"]
     scores = []
     bins = []
     for family in FAMILIES:
         candidates = [row for row in audit if row["family"] == family]
-        for name in FEATURES:
+        for name in predictors:
             for label, generator in ((name, "all"), (f"{name}_other_generator", "model"),
                                      (f"{name}_other_generator", "value")):
                 subset = [row for row in candidates if row.get(f"{label}_risk", "") != ""
@@ -131,9 +134,9 @@ def predictor_tables(rows, frontiers):
     errors = []
     for target in frontiers:
         family, method = target["family"], target["method"]
-        if method == "behavior_cloning":
+        if method in {"behavior_cloning", "error_budget_selector"}:
             continue
-        for name in FEATURES:
+        for name in predictors:
             predicted = []
             has_forecast = False
             for budget in BUDGETS:
@@ -193,24 +196,56 @@ def complete_full(rows):
     )
 
 
-def aggregate_predictors(scores, errors):
+def aggregate_predictors(scores, errors, predictors=FEATURES):
     aggregate = []
-    for name in FEATURES:
-        brier, absolute = [], []
+    for name in predictors:
+        brier, bias, absolute = [], [], []
         for family in FAMILIES:
-            brier.extend(row["brier"] for row in scores if row["family"] == family
-                         and row["predictor"] == name and row["evaluated_generator"] == "all")
+            for row in scores:
+                if row["family"] == family and row["predictor"] == name and row["evaluated_generator"] == "all":
+                    brier.append(row["brier"])
+                    bias.append(abs(row["predicted_harm"] - row["observed_harm"]))
             selected = [row["absolute_error"] for row in errors if row["family"] == family
                         and row["predictor"] == name]
             if selected:
                 absolute.append(float(np.mean(selected)))
         if brier and absolute:
-            aggregate.append(dict(predictor=name, brier=float(np.mean(brier)),
+            aggregate.append(dict(predictor=name, brier=float(np.mean(brier)), calibration_bias=float(np.mean(bias)),
                                   frontier_mae=float(np.mean(absolute)), families=len(absolute)))
     return aggregate
 
 
-def results_markdown(profile, frontiers, aggregate):
+def budget_checks(rows):
+    groups = defaultdict(list)
+    for row in rows:
+        if row.get("error_budget", "") == "" or row["method"] not in {"audit", "search_control", "fixed_control"}:
+            continue
+        key = tuple(row[name] for name in ("family", "condition", "method", "generator", "horizon", "lookahead"))
+        key += (row.get("search_budget", ""), row.get("prefix", ""))
+        groups[key].append(row)
+    columns = ("family", "condition", "method", "generator", "horizon", "lookahead", "search_budget", "prefix")
+    output = []
+    for key, group in sorted(groups.items()):
+        point = np.array([float(row["point_gain"]) for row in group])
+        truth = np.array([float(row["raw_gain"]) for row in group])
+        absolute_error = np.abs(point - truth)
+        for name in SCORES:
+            budget = np.array([float(row[name]) for row in group])
+            accepted = point - budget >= MIN_GAIN
+            forecast = [row for row in group if row.get(f"{name}_risk", "") != ""]
+            brier = None
+            if forecast:
+                brier = float(np.mean([(float(row[f"{name}_risk"]) - (float(row["raw_gain"]) < 0)) ** 2
+                                       for row in forecast]))
+            output.append(dict(zip(columns, key, strict=True), score=name, candidates=len(group),
+                               absolute_coverage=float(np.mean(absolute_error <= budget + 1e-10)),
+                               mean_absolute_error=float(absolute_error.mean()), mean_budget=float(budget.mean()),
+                               mean_nonlinear_remainder=average(group, "remainder_max"),
+                               accepted=int(accepted.sum()), harmful=int((accepted & (truth < 0)).sum()), brier=brier))
+    return output
+
+
+def results_markdown(profile, frontiers, aggregate, errors):
     lines = ["# Offline RL confirmatory results", "", f"Run profile `{profile}`.", "",
              "## Reliable displacement", "",
              "| Family | Method | Mass | Budget | Gain | Deployments | Simultaneous mass interval |",
@@ -221,34 +256,43 @@ def results_markdown(profile, frontiers, aggregate):
                      f"{row['frontier_budget']:.2f} | {row['frontier_gain']:+.3f} | "
                      f"{row['frontier_deployments']} | {interval} |")
     gates = {}
+    selector = "error_budget_selector" if is_certificate(profile) else "joint_spaced"
     for family in ("branching", "continuous"):
         by_method = {row["method"]: row for row in frontiers if row["family"] == family}
-        if "joint_spaced" in by_method:
-            baseline = max(row["frontier_high"] for name, row in by_method.items() if name != "joint_spaced")
-            gates[family] = by_method["joint_spaced"]["frontier_low"] - baseline
-    algorithm_win = profile == "full" and len(gates) == 2 and all(value >= MASS_WIN for value in gates.values())
+        if selector in by_method:
+            baseline = max(row["frontier_high"] for name, row in by_method.items() if name != selector)
+            gates[family] = by_method[selector]["frontier_low"] - baseline
+    algorithm_win = is_full(profile) and len(gates) == 2 and all(value >= MASS_WIN for value in gates.values())
     lines.extend(["", "The point frontier requires no more than 5% harm among deployments and at least +0.005 mean gain.",
                   "The public benchmark measures rare actions conditional on its fixed corpus and reset suite.",
                   "", "## Out-of-family prediction", "",
-                  "| Predictor | Brier score | Frontier absolute error | Families |",
-                  "| --- | ---: | ---: | ---: |"])
+                  "| Predictor | Brier score | Calibration bias | Frontier absolute error | Families |",
+                  "| --- | ---: | ---: | ---: | ---: |"])
     for row in aggregate:
-        lines.append(f"| {row['predictor']} | {row['brier']:.4f} | {row['frontier_mae']:.4f} | {row['families']} |")
+        lines.append(f"| {row['predictor']} | {row['brier']:.4f} | {row['calibration_bias']:.4f} | "
+                     f"{row['frontier_mae']:.4f} | {row['families']} |")
     by_name = {row["predictor"]: row for row in aggregate}
     predictor_win = False
-    if profile == "full" and len(by_name) == len(FEATURES) and all(row["families"] == 3 for row in aggregate):
-        joint = by_name["joint_margin"]
-        simpler = [by_name[name] for name in ("coverage", "disagreement")]
+    selected = "error_budget" if is_certificate(profile) else "joint_margin"
+    controls = tuple(name for name in FEATURES if name != selected)
+    nonzero_families = sorted({row["family"] for row in errors if row["predictor"] == selected
+                               and row["predicted_frontier"] > 0.0 and row["measured_frontier"] > 0.0})
+    if is_full(profile) and all(name in by_name and by_name[name]["families"] == 3 for name in (*controls, selected)):
+        joint = by_name[selected]
+        simpler = [by_name[name] for name in controls]
         best_error = min(row["frontier_mae"] for row in simpler)
         predictor_win = (best_error > 0.0 and joint["frontier_mae"] <= (1 - PREDICTOR_WIN) * best_error
                          and joint["brier"] <= min(row["brier"] for row in simpler))
+        if is_certificate(profile):
+            predictor_win = (predictor_win and bool(nonzero_families) and joint["calibration_bias"]
+                             <= (1 - PREDICTOR_WIN) * min(row["calibration_bias"] for row in simpler))
     gate_status = "met" if algorithm_win else "not established"
     predictor_status = "met" if predictor_win else "not established"
     lines.extend(["", "## Prespecified criteria", "", f"The frontier extension criterion was {gate_status}.",
                   f"The prediction criterion was {predictor_status}.", "",
                   "See the CSV tables for all budgets, the coverage and shift controls, and the breakdowns by generator."])
     return "\n".join(lines) + "\n", dict(algorithm_win=algorithm_win, predictor_win=predictor_win,
-                                        simultaneous_extension_lower=gates)
+                                        simultaneous_extension_lower=gates, nonzero_forecast_families=nonzero_families)
 
 
 def report(output, inputs, profile):
@@ -264,19 +308,22 @@ def report(output, inputs, profile):
         rows.extend(records)
     if not rows or len({row["candidate_id"] for row in rows}) != len(rows):
         raise ValueError("Report requires a nonempty collection of distinct held-out candidates")
-    if profile == "full" and not complete_full(rows):
+    if is_full(profile) and not complete_full(rows):
         raise ValueError("Full report requires every registered dataset and mechanism case")
     curves = curve_table(rows)
     frontiers = frontier_table(curves)
-    scores, bins, errors = predictor_tables(rows, frontiers)
-    aggregate = aggregate_predictors(scores, errors)
-    document, claims = results_markdown(profile, frontiers, aggregate)
+    names = (*FEATURES, *SCORES) if is_certificate(profile) else tuple(FEATURES)
+    scores, bins, errors = predictor_tables(rows, frontiers, names)
+    aggregate = aggregate_predictors(scores, errors, names)
+    document, claims = results_markdown(profile, frontiers, aggregate, errors)
     output.mkdir(parents=True, exist_ok=True)
     for name, table in (("observations", rows), ("frontier_curves", curves), ("frontiers", frontiers),
                         ("predictor_scores", scores), ("calibration", bins), ("predictor_frontiers", errors),
                         ("mechanisms", mechanisms(rows))):
         write_csv(output / f"{name}.csv", table)
     (output / "report.md").write_text(document, encoding="utf-8")
+    if is_certificate(profile):
+        write_csv(output / "error_budget_checks.csv", budget_checks(rows))
     outputs = {path.name: file_hash(path) for path in sorted(output.iterdir()) if path.is_file() and path.name != "manifest.json"}
     write_json(output / "manifest.json", dict(profile=profile, commit=commit, input_manifests=manifests,
                                               result=claims, outputs=outputs))

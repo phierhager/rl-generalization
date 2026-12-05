@@ -4,7 +4,8 @@ import csv
 import hashlib
 import json
 import os
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from functools import partial
 from importlib.metadata import PackageNotFoundError, version
 
 import numpy as np
@@ -15,6 +16,8 @@ from .benchmarks import (
 )
 from .calibration import predictor_factory
 from .candidates import CandidateSet, Case
+from .certificate import ErrorBudget, audit_rows, split_audit
+from .certificate_calibration import budget_predictor_factory
 from .dataset_pin import PUBLIC_FILES, PUBLIC_REVISION
 from .learner import Encoding, fit_offline
 
@@ -24,6 +27,15 @@ HELDOUT_SEED = 51000
 DEVELOPMENT_DRAWS = 64
 HELDOUT_DRAWS = 256
 DIAGNOSTIC_DRAWS = 16
+PROFILES = ("smoke", "full", "certificate-smoke", "certificate")
+
+
+def is_full(profile):
+    return profile in {"full", "certificate"}
+
+
+def is_certificate(profile):
+    return profile in {"certificate-smoke", "certificate"}
 
 
 def file_hash(path):
@@ -54,36 +66,41 @@ def read_csv(path):
 
 def cases(profile, split, families, shard=0, shards=1):
     development = split == "development"
-    start = DEVELOPMENT_SEED if development else HELDOUT_SEED
+    experiment = "certificate" if is_certificate(profile) else "confirmatory"
+    make_case = partial(Case, experiment=experiment)
+    if is_certificate(profile):
+        start = 81000 if development else 91000
+    else:
+        start = DEVELOPMENT_SEED if development else HELDOUT_SEED
     count = DEVELOPMENT_DRAWS if development else HELDOUT_DRAWS
-    if profile == "smoke":
-        start = 1100 if development else 2100
+    if not is_full(profile):
+        start = (1100 if development else 2100) + (2000 if is_certificate(profile) else 0)
         count = 2 if development else 4
     for family in families:
         if family == "pendulum":
-            if profile == "full":
+            if is_full(profile):
                 cohorts = range(PUBLIC_DEVELOPMENT) if development else range(PUBLIC_DEVELOPMENT, PUBLIC_COHORTS)
                 for index, cohort in enumerate(cohorts):
                     if index % shards == shard:
-                        yield Case(family, split, cohort, 256)
+                        yield make_case(family, split, cohort, 256)
             continue
         for index in range(shard, count, shards):
             seed = start + index
-            yield Case(family, split, seed, 32)
+            yield make_case(family, split, seed, 32)
             if development or index >= DIAGNOSTIC_DRAWS:
                 continue
-            if profile == "smoke":
+            if not is_full(profile):
                 if index == 0:
-                    yield Case(family, split, seed, 32, condition="dynamics_shift")
+                    yield make_case(family, split, seed, 32, condition="dynamics_shift")
                 continue
-            yield Case(family, split, seed, 32, condition="dynamics_shift")
-            yield Case(family, split, seed, 32, condition="start_shift")
-            yield Case(family, split, seed, 32, condition="source_low", source_evidence=0.1)
-            yield Case(family, split, seed, 32, condition="coverage_rare", coverage=0.02)
-            yield Case(family, split, seed, 32, condition="coverage_supported", coverage=0.20)
+            yield make_case(family, split, seed, 32, condition="dynamics_shift")
+            yield make_case(family, split, seed, 32, condition="start_shift")
+            yield make_case(family, split, seed, 32, condition="source_low", source_evidence=0.1)
+            yield make_case(family, split, seed, 32, condition="coverage_rare", coverage=0.02)
+            yield make_case(family, split, seed, 32, condition="coverage_supported", coverage=0.20)
             for horizon in (16, 32, 64):
                 for lookahead in (2, 8, 16):
-                    yield Case(family, split, seed, horizon, lookahead, condition="horizon_lookahead")
+                    yield make_case(family, split, seed, horizon, lookahead, condition="horizon_lookahead")
 
 
 def get_fit(case, profile, cache):
@@ -92,14 +109,22 @@ def get_fit(case, profile, cache):
         if case.family == "pendulum":
             dataset = public_dataset(case.seed)
         else:
-            steps = 256 if profile == "smoke" else LOG_STEPS
+            steps = LOG_STEPS if is_full(profile) else 256
             dataset = controlled(case.family, case.seed, case.coverage, case.source_evidence, steps)
-        cache[key] = fit_offline(case.family, dataset, case.seed), dataset.identity
+        error_budget = None
+        if is_certificate(profile):
+            fitting, auditing = split_audit(dataset.log, case.family, case.seed)
+            fit = fit_offline(case.family, replace(dataset, log=fitting), case.seed)
+            audit = None if case.family == "branching" else audit_rows(fit, auditing)
+            error_budget = ErrorBudget(fit, audit)
+        else:
+            fit = fit_offline(case.family, dataset, case.seed)
+        cache[key] = fit, dataset.identity, error_budget
     return cache[key]
 
 
-def freeze_case(root, case, fit, dataset_id, predict=None):
-    candidates = CandidateSet(case, fit)
+def freeze_case(root, case, fit, dataset_id, predict=None, error_budget=None):
+    candidates = CandidateSet(case, fit, error_budget)
     if case.condition == "primary":
         candidates.primary()
     else:
@@ -157,7 +182,7 @@ def evaluate_case(root, case_id, hashes, split):
     elif first["family"] == "continuous":
         values = evaluation.continuous(tables, encoding, seed, world, coverage, nominal)
     else:
-        values = evaluation.pendulum(tables, encoding, split, nominal)
+        values = evaluation.pendulum(tables, encoding, split, nominal, first.get("experiment", "confirmatory"))
     returns, exposure, state_shift, first_step_error = values
     output = []
     for row in rows:
@@ -206,7 +231,8 @@ def freeze_stage(root, profile, split, families=FAMILIES, shard=0, shards=1, dev
         manifest, development = checked_observations(development_dir, "development")
         if manifest["profile"] != profile or manifest["commit"] != commit:
             raise ValueError("Development and held-out profile and commit must match")
-        predict = predictor_factory(development)
+        factory = budget_predictor_factory if is_certificate(profile) else predictor_factory
+        predict = factory(development)
         development_hash = file_hash(development_dir / "manifest.json")
     candidates_root = root / "frozen"
     hashes = {}
@@ -218,8 +244,8 @@ def freeze_stage(root, profile, split, families=FAMILIES, shard=0, shards=1, dev
         if prior_draw != current_draw:
             cache.clear()
             prior_draw = current_draw
-        fit, dataset_id = get_fit(case, profile, cache)
-        hashes.update(freeze_case(candidates_root, case, fit, dataset_id, predict))
+        fit, dataset_id, error_budget = get_fit(case, profile, cache)
+        hashes.update(freeze_case(candidates_root, case, fit, dataset_id, predict, error_budget))
         case_ids.append(case.key)
     if not case_ids:
         raise ValueError("This stage has no cases")

@@ -62,7 +62,7 @@ def continuous(tables, encoding, seed, world, coverage, nominal):
     return returns / horizon, exposure / horizon, shift / horizon, first_step_error
 
 
-def pendulum(tables, encoding, split, nominal):
+def pendulum(tables, encoding, split, nominal, experiment="confirmatory"):
     dataset, _, _ = public_corpus()
     env = dataset.recover_environment(eval_env=True)
     horizon = tables.shape[1]
@@ -71,7 +71,7 @@ def pendulum(tables, encoding, split, nominal):
     errors = np.zeros(len(tables))
     # Track inactive time in the final bin, exactly as for the controlled families.
     occupancy = np.zeros((len(tables), horizon, len(encoding.centers)), dtype=np.int16)
-    seeds = reset_seeds(split)
+    seeds = reset_seeds(split, experiment)
     try:
         for policy, table in enumerate(tables):
             for seed in seeds:
