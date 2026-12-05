@@ -111,3 +111,9 @@ Propagating signed audit discrepancies through the frozen policy pair improved f
 | Minari Inverted Pendulum | 26.34% | 34.66% | 0.2402 | 0.2030 |
 
 The stricter family-by-family criterion fell short on Minari. The centered forecast reduced its absolute calibration bias compared with the disagreement predictor, while disagreement scored lower Brier error. The public benchmark's observed rare-action frontier was zero on the fixed corpus and reset suite.
+
+## Native-coordinate validation
+
+The audit approved the native survival model in 15 of 16 held-out Minari cohorts. The native blend improved Minari Brier score from 0.2240 to 0.1503 and harm AUROC from 0.4948 to 0.6513 compared with audit centering alone. Disagreement retained the lowest public Brier score at 0.1415. An exploratory decomposition found that the 37 candidates with exactly zero observed gain accounted for about 93% of that Brier gap. [Protocol](NATIVE_VALIDATION_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47528574021)
+
+Across all three families the native blend reached 0.1616 Brier, 0.0871 absolute calibration bias, and 0.0014 mean absolute frontier error, compared with 0.3194, 0.2053, and 0.0160 for the joint-margin classifier on the same candidates. It forecast 10.22% mass for branching nominal search, against 9.70% observed. The stronger per-family Brier criterion fell short in damped control and Minari. The evidence supports the preregistered aggregate prediction and controlled frontier-extension targets, with different calibration quality across model classes. [Research principle](PRINCIPLE.md)
