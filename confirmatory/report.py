@@ -8,10 +8,10 @@ from scipy.stats import beta
 from frontier import ALPHA, MIN_GAIN
 from .benchmarks import FAMILIES, PUBLIC_COHORTS, PUBLIC_DEVELOPMENT
 from .calibration import FEATURES
-from .certificate_calibration import SCORES
+from .certificate_calibration import CENTERED, SCORES
 from .learner import BUDGETS, METHODS
-from .study import (HELDOUT_DRAWS, DIAGNOSTIC_DRAWS, checked_observations, file_hash, is_certificate,
-                    is_full, write_csv, write_json)
+from .study import (HELDOUT_DRAWS, DIAGNOSTIC_DRAWS, checked_observations, file_hash, is_centered,
+                    is_certificate, is_full, write_csv, write_json)
 
 
 RISK_LIMIT = 0.05
@@ -247,7 +247,7 @@ def budget_checks(rows):
     return output
 
 
-def results_markdown(profile, frontiers, aggregate, errors):
+def results_markdown(profile, frontiers, aggregate, errors, scores):
     lines = ["# Offline RL confirmatory results", "", f"Run profile `{profile}`.", "",
              "## Reliable displacement", "",
              "| Family | Method | Mass | Budget | Gain | Deployments | Simultaneous mass interval |",
@@ -275,7 +275,7 @@ def results_markdown(profile, frontiers, aggregate, errors):
                      f"{row['frontier_mae']:.4f} | {row['families']} |")
     by_name = {row["predictor"]: row for row in aggregate}
     predictor_win = False
-    selected = "error_budget" if is_certificate(profile) else "joint_margin"
+    selected = CENTERED if is_centered(profile) else "error_budget" if is_certificate(profile) else "joint_margin"
     controls = tuple(name for name in FEATURES if name != selected)
     nonzero_families = sorted({row["family"] for row in errors if row["predictor"] == selected
                                and row["predicted_frontier"] > 0.0 and row["measured_frontier"] > 0.0})
@@ -288,13 +288,30 @@ def results_markdown(profile, frontiers, aggregate, errors):
         if is_certificate(profile):
             predictor_win = (predictor_win and bool(nonzero_families) and joint["calibration_bias"]
                              <= (1 - PREDICTOR_WIN) * min(row["calibration_bias"] for row in simpler))
+    family_checks = {}
+    if is_centered(profile):
+        lookup = {(row["family"], row["predictor"]): row for row in scores if row["evaluated_generator"] == "all"}
+        for family in FAMILIES:
+            data = {method: lookup.get((family, method)) for method in (*FEATURES, "error_budget", CENTERED)}
+            passed = all(row is not None for row in data.values())
+            if passed:
+                candidate = data[CENTERED]
+                passed = candidate["brier"] <= min(data[name]["brier"] for name in FEATURES)
+                if family != "branching":
+                    old = data["error_budget"]
+                    old_bias = abs(old["predicted_harm"] - old["observed_harm"])
+                    new_bias = abs(candidate["predicted_harm"] - candidate["observed_harm"])
+                    passed = passed and new_bias < old_bias and candidate["brier"] < old["brier"]
+            family_checks[family] = passed
+        predictor_win = predictor_win and all(family_checks.values())
     gate_status = "met" if algorithm_win else "not established"
     predictor_status = "met" if predictor_win else "not established"
     lines.extend(["", "## Prespecified criteria", "", f"The frontier extension criterion was {gate_status}.",
                   f"The prediction criterion was {predictor_status}.", "",
                   "See the CSV tables for all budgets, the coverage and shift controls, and the breakdowns by generator."])
     return "\n".join(lines) + "\n", dict(algorithm_win=algorithm_win, predictor_win=predictor_win,
-                                        simultaneous_extension_lower=gates, nonzero_forecast_families=nonzero_families)
+                                        simultaneous_extension_lower=gates, nonzero_forecast_families=nonzero_families,
+                                        family_checks=family_checks)
 
 
 def report(output, inputs, profile):
@@ -315,9 +332,11 @@ def report(output, inputs, profile):
     curves = curve_table(rows)
     frontiers = frontier_table(curves)
     names = (*FEATURES, *SCORES) if is_certificate(profile) else tuple(FEATURES)
+    if is_centered(profile):
+        names = (*names, CENTERED)
     scores, bins, errors = predictor_tables(rows, frontiers, names)
     aggregate = aggregate_predictors(scores, errors, names)
-    document, claims = results_markdown(profile, frontiers, aggregate, errors)
+    document, claims = results_markdown(profile, frontiers, aggregate, errors, scores)
     output.mkdir(parents=True, exist_ok=True)
     for name, table in (("observations", rows), ("frontier_curves", curves), ("frontiers", frontiers),
                         ("predictor_scores", scores), ("calibration", bins), ("predictor_frontiers", errors),

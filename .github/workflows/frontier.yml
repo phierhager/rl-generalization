@@ -9,7 +9,7 @@ on:
       profile:
         description: Confirmatory study profile
         type: choice
-        options: [smoke, full, certificate, structure]
+        options: [smoke, full, certificate, structure, audit-center]
         default: smoke
 
 permissions:
@@ -66,6 +66,8 @@ jobs:
         run: python -m confirmatory --profile certificate-smoke --output-dir results/certificate
       - name: Check identified planning and native interval evaluation
         run: python -m confirmatory.structure_study --stage smoke --output-dir results/structure
+      - name: Check the centered error-budget transfer workflow
+        run: python -m confirmatory --profile audit-center-smoke --output-dir results/audit-center
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: offline-rl-confirmatory-smoke
@@ -73,10 +75,11 @@ jobs:
             results/confirmatory/report/
             results/certificate/report/
             results/structure/report/
+            results/audit-center/report/
           if-no-files-found: error
 
   confirmatory-development:
-    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate')
+    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate' || inputs.profile == 'audit-center')
     needs: confirmatory-smoke
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -99,7 +102,7 @@ jobs:
           if-no-files-found: error
 
   confirmatory-heldout:
-    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate')
+    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate' || inputs.profile == 'audit-center')
     needs: confirmatory-development
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -147,7 +150,7 @@ jobs:
           if-no-files-found: error
 
   confirmatory-report:
-    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate')
+    if: github.event_name == 'workflow_dispatch' && (inputs.profile == 'full' || inputs.profile == 'certificate' || inputs.profile == 'audit-center')
     needs: confirmatory-heldout
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -171,7 +174,7 @@ jobs:
           cat results/report/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: offline-rl-${{ inputs.profile == 'certificate' && 'certificate' || 'confirmatory-full' }}
+          name: offline-rl-${{ inputs.profile == 'full' && 'confirmatory-full' || inputs.profile }}
           path: results/report/
           if-no-files-found: error
 

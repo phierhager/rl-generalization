@@ -166,8 +166,12 @@ def public_corpus():
     return dataset, episodes, public_cohorts(episodes)
 
 
-def public_dataset(cohort):
+def public_dataset(cohort, experiment="confirmatory"):
     _, episodes, cohorts = public_corpus()
+    if experiment == "audit-center" and cohort >= PUBLIC_DEVELOPMENT:
+        test = np.concatenate(cohorts[PUBLIC_DEVELOPMENT:])
+        ids = random_stream(DATASET, "audit-center-cohorts").permutation(test)
+        cohorts = cohorts[:PUBLIC_DEVELOPMENT] + np.array_split(ids, PUBLIC_COHORTS - PUBLIC_DEVELOPMENT)
     records = []
     for episode_id in cohorts[cohort]:
         episode = episodes[episode_id]
@@ -185,4 +189,6 @@ def reset_seeds(split, experiment="confirmatory"):
     start = 62000 if split == "development" else 72000
     if experiment == "certificate":
         start += 60000
+    elif experiment == "audit-center":
+        start += 120000
     return range(start, start + PUBLIC_RESETS)

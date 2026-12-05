@@ -5,7 +5,7 @@ import numpy as np
 
 from confirmatory.benchmarks import controlled, reset_seeds
 from confirmatory.calibration import FEATURES
-from confirmatory.certificate import ErrorBudget, paired_derivatives, projection, split_audit
+from confirmatory.certificate import Audit, ErrorBudget, paired_derivatives, projection, split_audit
 from confirmatory.certificate_calibration import budget_predictor_factory
 from confirmatory.learner import Model, expected_returns
 from confirmatory.study import cases
@@ -61,6 +61,23 @@ class CertificateTests(unittest.TestCase):
         new = {case.seed for case in cases("certificate", "heldout", ("branching",))}
         self.assertFalse(old & new)
         self.assertFalse(set(reset_seeds("heldout")) & set(reset_seeds("heldout", "certificate")))
+        centered = {case.seed for case in cases("audit-center", "heldout", ("branching",))}
+        self.assertFalse(centered & (old | new))
+        self.assertFalse(set(reset_seeds("heldout", "certificate")) & set(reset_seeds("heldout", "audit-center")))
+
+    def test_center_uses_paired_nonlinear_audit_gain(self):
+        delta = np.zeros_like(self.nominal.transitions)
+        delta[0, 0] = [-0.15, 0.15]
+        audit = Audit(np.zeros_like(self.nominal.rewards), delta, np.zeros_like(self.nominal.rewards),
+                      np.zeros_like(self.nominal.rewards))
+        fit = SimpleNamespace(nominal=self.nominal, joint=(self.nominal,), initial=self.initial,
+                              terminal=self.terminal)
+        audited = Model(self.nominal.transitions + delta, self.nominal.rewards)
+        tables = np.stack((self.baseline, self.candidate))
+        values = expected_returns((self.nominal, audited), tables, fit.terminal, fit.initial)
+        score = ErrorBudget(fit, audit, center_audit=True).score(tables[1:], self.baseline)[0]
+        self.assertAlmostEqual(score["audit_center_gain"], np.mean(values[:, 1] - values[:, 0]))
+        self.assertEqual(score["error_budget"], ErrorBudget(fit, audit).score(tables[1:], self.baseline)[0]["error_budget"])
 
     def test_ratio_predictor_orders_by_gain_and_omits_target_family(self):
         features = {name: 0.2 for names in FEATURES.values() for name in names}

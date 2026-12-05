@@ -67,3 +67,7 @@ Dispatch the `certificate` profile in Actions or run the same profile locally wi
 ## Planning with identified dynamics
 
 The structural study maximizes displacement subject to a positive lower bound on gain. It estimates shared primitive success rates with time-uniform intervals and verifies the continuous planner in native coordinates with interval propagation. The `structure` profile evaluates both controlled families on fresh logs and reports paired lower bounds on the frontier extension. [Study protocol](IDENTIFIED_PROTOCOL.md)
+
+## Signed audit correction
+
+The `audit-center` profile tests whether propagating signed audit discrepancies through both policies improves error-budget calibration in the approximate families. It uses the same candidate rules and fresh controlled draws and reset seeds. [Replication protocol](AUDIT_CENTER_PROTOCOL.md)

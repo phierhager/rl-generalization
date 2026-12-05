@@ -101,6 +101,7 @@ def projection(reward_weights, transition_weights, reward_shift, transition_shif
 class ErrorBudget:
     fit: Fit
     audit: Audit | None
+    center_audit: bool = False
 
     def score(self, tables, baseline):
         fit = self.fit
@@ -112,15 +113,19 @@ class ErrorBudget:
         first_order = np.zeros(len(tables))
         remainder = np.zeros(len(tables))
         finite_set_bound = cap.copy()
+        center = point.copy()
         if fit.joint:
             model_returns = expected_returns(fit.joint, policies, fit.terminal, fit.initial)
-            errors = model_returns[:, 1:] - model_returns[:, :1] - point
+            model_gains = model_returns[:, 1:] - model_returns[:, :1]
+            errors = model_gains - point
             shifts = np.array([projection(reward_weights, transition_weights,
                                          model.rewards - fit.nominal.rewards,
                                          model.transitions - fit.nominal.transitions) for model in fit.joint])
             first_order = np.abs(shifts).max(axis=0)
             remainder = np.abs(errors - shifts).max(axis=0)
             finite_set_bound = np.minimum(cap, np.max(np.abs(shifts) + np.abs(errors - shifts), axis=0))
+            if self.center_audit and self.audit is None:
+                center = (model_gains.min(axis=0) + model_gains.max(axis=0)) / 2
         audit_bias = np.zeros(len(tables))
         unresolved = np.zeros(len(tables))
         if self.audit is not None:
@@ -129,10 +134,19 @@ class ErrorBudget:
             unresolved = np.einsum("bsa,sa->b", np.abs(reward_weights), audit.reward_radius) + np.einsum(
                 "bsa,sa->b", np.ptp(transition_weights, axis=-1), audit.transition_radius
             )
+            if self.center_audit:
+                model = Model(fit.nominal.transitions + audit.transition_shift,
+                              fit.nominal.rewards + audit.reward_shift)
+                values = expected_returns((model,), policies, fit.terminal, fit.initial)[0]
+                center = (point + values[1:] - values[0]) / 2
         combined = np.minimum(cap, np.maximum(finite_set_bound, np.abs(audit_bias) + unresolved))
-        return [dict(error_budget=float(bound), coherent_budget=float(coherent),
-                     projection_max=float(linear), remainder_max=float(nonlinear), audit_bias=float(bias),
-                     audit_unresolved=float(unknown), standardized_margin=float(gain / max(bound, 1e-6)))
-                for gain, bound, coherent, linear, nonlinear, bias, unknown in zip(
-                    point, combined, finite_set_bound, first_order, remainder, audit_bias, unresolved, strict=True
-                )]
+        scores = [dict(error_budget=float(bound), coherent_budget=float(coherent), projection_max=float(linear),
+                       remainder_max=float(nonlinear), audit_bias=float(bias), audit_unresolved=float(unknown),
+                       standardized_margin=float(gain / max(bound, 1e-6)))
+                  for gain, bound, coherent, linear, nonlinear, bias, unknown in zip(
+                      point, combined, finite_set_bound, first_order, remainder, audit_bias, unresolved, strict=True
+                  )]
+        if self.center_audit:
+            for score, adjusted in zip(scores, center, strict=True):
+                score["audit_center_gain"] = float(adjusted)
+        return scores

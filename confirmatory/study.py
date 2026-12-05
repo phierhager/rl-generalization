@@ -27,15 +27,19 @@ HELDOUT_SEED = 51000
 DEVELOPMENT_DRAWS = 64
 HELDOUT_DRAWS = 256
 DIAGNOSTIC_DRAWS = 16
-PROFILES = ("smoke", "full", "certificate-smoke", "certificate")
+PROFILES = ("smoke", "full", "certificate-smoke", "certificate", "audit-center-smoke", "audit-center")
 
 
 def is_full(profile):
-    return profile in {"full", "certificate"}
+    return profile in {"full", "certificate", "audit-center"}
 
 
 def is_certificate(profile):
-    return profile in {"certificate-smoke", "certificate"}
+    return profile in {"certificate-smoke", "certificate", "audit-center-smoke", "audit-center"}
+
+
+def is_centered(profile):
+    return profile in {"audit-center-smoke", "audit-center"}
 
 
 def file_hash(path):
@@ -66,15 +70,18 @@ def read_csv(path):
 
 def cases(profile, split, families, shard=0, shards=1):
     development = split == "development"
-    experiment = "certificate" if is_certificate(profile) else "confirmatory"
+    experiment = "audit-center" if is_centered(profile) else "certificate" if is_certificate(profile) else "confirmatory"
     make_case = partial(Case, experiment=experiment)
-    if is_certificate(profile):
+    if is_centered(profile):
+        start = 201000 if development else 211000
+    elif is_certificate(profile):
         start = 81000 if development else 91000
     else:
         start = DEVELOPMENT_SEED if development else HELDOUT_SEED
     count = DEVELOPMENT_DRAWS if development else HELDOUT_DRAWS
     if not is_full(profile):
-        start = (1100 if development else 2100) + (2000 if is_certificate(profile) else 0)
+        offset = 4000 if is_centered(profile) else 2000 if is_certificate(profile) else 0
+        start = (1100 if development else 2100) + offset
         count = 2 if development else 4
     for family in families:
         if family == "pendulum":
@@ -107,7 +114,7 @@ def get_fit(case, profile, cache):
     key = case.family, case.seed, case.coverage, case.source_evidence
     if key not in cache:
         if case.family == "pendulum":
-            dataset = public_dataset(case.seed)
+            dataset = public_dataset(case.seed, case.experiment)
         else:
             steps = LOG_STEPS if is_full(profile) else 256
             dataset = controlled(case.family, case.seed, case.coverage, case.source_evidence, steps)
@@ -116,7 +123,7 @@ def get_fit(case, profile, cache):
             fitting, auditing = split_audit(dataset.log, case.family, case.seed)
             fit = fit_offline(case.family, replace(dataset, log=fitting), case.seed)
             audit = None if case.family == "branching" else audit_rows(fit, auditing)
-            error_budget = ErrorBudget(fit, audit)
+            error_budget = ErrorBudget(fit, audit, center_audit=is_centered(profile))
         else:
             fit = fit_offline(case.family, dataset, case.seed)
         cache[key] = fit, dataset.identity, error_budget
@@ -231,7 +238,8 @@ def freeze_stage(root, profile, split, families=FAMILIES, shard=0, shards=1, dev
         manifest, development = checked_observations(development_dir, "development")
         if manifest["profile"] != profile or manifest["commit"] != commit:
             raise ValueError("Development and held-out profile and commit must match")
-        factory = budget_predictor_factory if is_certificate(profile) else predictor_factory
+        factory = (partial(budget_predictor_factory, centered=is_centered(profile))
+                   if is_certificate(profile) else predictor_factory)
         predict = factory(development)
         development_hash = file_hash(development_dir / "manifest.json")
     candidates_root = root / "frozen"
