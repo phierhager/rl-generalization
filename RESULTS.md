@@ -87,4 +87,15 @@ The paired error budget met the preregistered prediction criterion on fresh held
 
 Branching drove the improvement in harm calibration. The score predicted 64.4% harm there against 59.2% observed. It predicted 45.0% against 17.5% in controlled continuous dynamics and 64.4% against 33.0% on Minari. The continuous model candidates had a mean budget of 1.019 on normalized gains, compared with 0.077 mean absolute gain error. The audit greatly widened the budget in the approximate representations. The coherent-only ablation had lower calibration bias overall and still forecast zero displacement.
 
-The error-budget selector reached 5.4% mass in branching and zero in both continuous families. Thus the forecast improved while the tested selector fell short of the frontier-extension target. The two controlled models retain room for better planning, and the public result remains conditional on its fixed corpus and reset suite.
+The error-budget selector reached 5.4% mass in branching and zero in both continuous families. It fell short of the frontier-extension target. The public result remains conditional on its fixed corpus and reset suite.
+
+## Frontier planning under identified structural models
+
+With 1,024 fresh held-out draws per controlled family, the identified planner met the prespecified 0.10 frontier-extension criterion in both tasks. It used the logs to fit the structural models and maximized displacement among candidates whose lower gain bound was positive. The experiment compared it with gain maximization in the same model class and with the original unspaced comparators. [Protocol](IDENTIFIED_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47526447088)
+
+| Held-out family | Strongest comparator point mass | Identified planner point mass | Mean gain | Harmful deployments | Simultaneous lower extension |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Branching | 0.0991 | 0.2566 | +0.0893 | 0 / 1,024 | +0.1316 |
+| Damped control | 0.1164 | 1.0000 | +0.0696 | 0 / 1,024 | +0.8276 |
+
+The simultaneous upper harm bound was 0.89% at each listed new point. Increasing displacement used some of the available gain. The identified gain maximizer reached +0.410 at 8.74% mass in branching and +0.092 at 11.64% mass in damped control. The outside-class stress test used the same frozen policies and logs. All 16 deployments in each family caused harm at the largest budget when the target dynamics violated the assumed class. [Full report tables](https://github.com/phierhager/rl-generalization/actions/runs/47526447088/artifacts/15935796210)
