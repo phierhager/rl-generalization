@@ -1,0 +1,99 @@
+name: Online targeted edits after a guard failure
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'online_timed_edits.py'
+      - 'online_timed_edits_study.py'
+      - 'online_timed_edits_tests/**'
+      - 'ONLINE_TIMED_EDITS_PROTOCOL.md'
+      - '.github/workflows/timed-edits.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m unittest discover -s online_timed_edits_tests -v
+      - run: python -m online_timed_edits_study --stage smoke --output-dir results/timed-edits-smoke
+
+  held-out:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        family: [gated, delayed]
+        horizon: [128]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Freeze and score repairs after a guard failure
+        env:
+          TIMED_EDITS_FAMILY: ${{ matrix.family }}
+          TIMED_EDITS_HORIZON: ${{ matrix.horizon }}
+          TIMED_EDITS_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m online_timed_edits_study --stage shard --output-dir results/timed-edits-shard \
+            --family "$TIMED_EDITS_FAMILY" --horizon "$TIMED_EDITS_HORIZON" --shard "$TIMED_EDITS_SHARD" --shards 8
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: timed-edits-shard-${{ matrix.family }}-${{ matrix.horizon }}-${{ matrix.shard }}
+          path: results/timed-edits-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: timed-edits-shard-*
+          path: results/timed-edits-shards
+      - name: Publish the held-out timed edit results
+        run: |
+          python -m online_timed_edits_study --stage report --input-dir results/timed-edits-shards --output-dir results/timed-edits-report
+          cat results/timed-edits-report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: guard-failure-edit-study
+          path: results/timed-edits-report/
+          if-no-files-found: error

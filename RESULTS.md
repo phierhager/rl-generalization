@@ -284,3 +284,18 @@ The registered study completed 16,384 horizon-128 arms. On identical fitted evid
 | Delayed actuator | Response reversal | 51.9% | 61.0% | 92.1% | 92.7% | 85.4% |
 
 The refinement arm made 3,766 approvals with zero observed harm and zero envelope violations. Its simultaneous upper conditional harm bounds were at most 1.95%. It reached the 80% recovery lower bound in three of four cells. Gated routing under a goal change remained below the target, with only 76.3% of oracle gain in the best frozen proposals. [Interaction-time repair protocol](ONLINE_WARM_REPAIR_PROTOCOL.md)
+
+## Repair after an unannounced interaction-time change
+
+The registered study completed 27,648 arms with the change at 2,048 charged interactions and a further 1,024 available for recovery. Direct repair reached 84.8%–90.6% certified oracle gain in the 12 changed cells. Five simultaneous lower bounds exceeded 80%. All 12 point estimates exceeded 80%. [Protocol](ONLINE_WARM_REPAIR_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47655282380)
+
+| Family | Horizon | Response reversal | Response lower bound | Goal change | Goal lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 86.9% | 79.3% | 86.0% | 77.8% |
+| Gated routing | 64 | 85.0% | 77.3% | 85.8% | 78.0% |
+| Gated routing | 128 | 84.8% | 76.3% | 87.3% | 79.2% |
+| Delayed actuator | 16 | 88.8% | 81.2% | 86.4% | 78.5% |
+| Delayed actuator | 64 | 90.6% | 83.4% | 88.5% | 80.8% |
+| Delayed actuator | 128 | 90.4% | 83.1% | 88.6% | 81.0% |
+
+Direct repair passed both audit phases' harm gate, with zero observed harmful approvals and zero envelope violations. Scheduled expiry put fallback in effect at the shift. Exact evaluation found 145 prior gated routing certificates that would have been harmful if retained after the goal changed. The study also recorded guard alarms separately, including 374 alarms in stationary direct-repair draws. The narrower within-episode study tests how the location of a contradiction guides the search for a repair. [Guard failure protocol](ONLINE_TIMED_EDITS_PROTOCOL.md)
