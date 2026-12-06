@@ -16,6 +16,7 @@ from wide_transfer.typed_portfolio import restore
 
 
 DRAWS = range(typed_study.DRAW_BASE + 16, typed_study.DRAW_BASE + 40)
+TOLERANCE_DRAWS = range(typed_study.DRAW_BASE + 40, typed_study.DRAW_BASE + 64)
 DOSES = (8, 24, 64)
 INCUMBENT_ALLOWANCE = 1024
 ARMS = ("retain", "remap", "staged", "incumbent_first")
@@ -31,7 +32,18 @@ def confirmed_map(old_fit, old_check, current_fit, current_check):
     return mapping if repair <= max(0.0025, 2 * noise) and repair < 0.90 * identity else None
 
 
-def sequential_proposal(family, regime, seed, used_actions, allowance):
+def tolerant_map(old_fit, old_check, current_fit, current_check):
+    mapping = match(old_fit, current_fit)
+    optimum = match(old_check, current_check)
+    noise = mean(distance(old_fit[a], old_check[a]) for a in mapping)
+    tolerance = max(0.0025, 2 * noise)
+    repair = mean(distance(old_check[a], current_check[b]) for a, b in mapping.items())
+    best = mean(distance(old_check[a], current_check[b]) for a, b in optimum.items())
+    identity = mean(distance(old_check[a], current_check[a]) for a in mapping)
+    return mapping if repair <= tolerance and repair - best <= noise and repair < 0.90 * identity else None
+
+
+def sequential_proposal(family, regime, seed, used_actions, allowance, validate=confirmed_map):
     horizon = FAMILIES[family].horizon
     with ExitStack() as stack:
         worlds = []
@@ -51,13 +63,13 @@ def sequential_proposal(family, regime, seed, used_actions, allowance):
             for experiment in experiments:
                 experiment.add(limit - dose)
             dose = limit
-            mapping = confirmed_map(*(experiment.profiles() for experiment in experiments))
+            mapping = validate(*(experiment.profiles() for experiment in experiments))
             if mapping is not None:
                 break
         return mapping, dose, sum(world.spent for world in worlds[2:]), sum(world.spent for world in worlds[:2])
 
 
-def staged_case(family, regime, draw, record, incumbent_first):
+def staged_case(family, regime, draw, record, incumbent_first, validate=confirmed_map):
     seed = f"action-remap:{family}:{draw}"
     policy = restore(record, FAMILIES[family].horizon)
     approved, spent, old_cost, dose, mapping, attempt = False, 0, 0, 0, None, 1
@@ -66,7 +78,7 @@ def staged_case(family, regime, draw, record, incumbent_first):
         attempt = 2
     if not approved:
         mapping, dose, cost, old_cost = sequential_proposal(family, regime, seed, sorted(action_support(record)),
-                                                           BUDGET - spent)
+                                                           BUDGET - spent, validate)
         spent += cost
         if mapping is not None:
             policy = RemappedPolicy(policy, mapping)
@@ -81,10 +93,11 @@ def staged_case(family, regime, draw, record, incumbent_first):
                 protected_interactions=spent, old_probe_interactions=old_cost, trials_per_action=dose)
 
 
-def report(family, directory, output):
+def report(family, directory, output, tolerance):
     rows = []
+    draws = TOLERANCE_DRAWS if tolerance else DRAWS
     for item in verified_cases(typed_study, directory, (family,)):
-        if item["regime"] != "stationary" or item["draw"] not in DRAWS or item["learner"]["initial"] is None:
+        if item["regime"] != "stationary" or item["draw"] not in draws or item["learner"]["initial"] is None:
             continue
         saved = item["learner"]
         record = saved["records"][saved["initial"]]
@@ -96,11 +109,14 @@ def report(family, directory, output):
                              trials_per_action=TRIALS if row["arm"] == "remap" else 0)
                         for row in case(family, regime, item["draw"], record))
             rows.extend(staged_case(family, regime, item["draw"], record, first) for first in (False, True))
+            if tolerance:
+                rows.append(dict(staged_case(family, regime, item["draw"], record, False, tolerant_map),
+                                 arm="effect_tolerance"))
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "draws.csv", rows)
     summary = []
     for regime in MODES:
-        for arm in ARMS:
+        for arm in (*ARMS, "effect_tolerance") if tolerance else ARMS:
             group = [row for row in rows if row["regime"] == regime and row["arm"] == arm]
             summary.append(dict(family=family, regime=regime, arm=arm, draws=len(group),
                                 remapped=sum(row["changed"] for row in group), approved=sum(row["approved"] for row in group),
@@ -116,5 +132,6 @@ if __name__ == "__main__":
     parser.add_argument("--family", choices=FAMILY_NAMES, required=True)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--tolerance", action="store_true")
     args = parser.parse_args()
-    report(args.family, args.input, args.output)
+    report(args.family, args.input, args.output, args.tolerance)

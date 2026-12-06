@@ -43,16 +43,16 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47673637310
           path: results/typed-source-shards
-      - name: Compare fixed and staged probing with independent recertification
+      - name: Compare exact action identity and effect agreement with independent recertification
         env:
           WIDE_REPAIR_FAMILY: ${{ matrix.family }}
         run: |
           python -m wide_transfer.staged_action_repair --family "$WIDE_REPAIR_FAMILY" \
-            --input results/typed-source-shards --output results/wide-action-repair
+            --input results/typed-source-shards --output results/wide-action-repair --tolerance
           cat results/wide-action-repair/staged.csv
           cat results/wide-action-repair/staged.csv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: wide-action-repair-${{ matrix.family }}-staged
+          name: wide-action-repair-${{ matrix.family }}-effect-tolerance
           path: results/wide-action-repair/
           if-no-files-found: error
