@@ -243,3 +243,16 @@ The registered study completed 12,288 arms. Replaying a verified prefix and lear
 | Delayed actuator | 128 | 1.6% | 23.2% | 47.0% | 52.9% | 268 |
 
 The edited-suffix arm made 1,330 approvals under changed goals, with zero observed harm and zero envelope violations. Three event-timing cells had simultaneous upper conditional harm bounds above 5%, with a maximum of 7.1%. The edit arm detected a boundary in 2,040 of 2,048 goal-change draws and in zero stationary draws. The gap between selected and certified gain was largest in horizon-128 gated routing, where a full controller rollout can cost much more than a fallback trial. [Separate return audit protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md)
+
+## Certifying frozen controllers with separate return samples
+
+The registered study completed 12,288 arms. In horizon-128 gated routing after a goal change, separate sampling increased certified gain from 30.0% to 61.0% of oracle gain. The simultaneous lower bound on the lift was +15.8 percentage points, above the registered +10-point threshold. Both audits used the same selected controllers. The separate audit used a mean of 742 interactions in this cell, compared with 899 for paired sampling. [Protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47652560982)
+
+| Family | Horizon | Regime | Paired certified gain | Separate certified gain | Separate approvals |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Gated routing | 128 | Goal change | 30.0% | 61.0% | 404 |
+| Gated routing | 128 | Response reversal | 46.6% | 81.4% | 475 |
+| Delayed actuator | 128 | Goal change | 40.4% | 47.5% | 284 |
+| Delayed actuator | 128 | Response reversal | 40.5% | 47.9% | 286 |
+
+Across all cells, separate sampling made 5,283 approvals with zero observed harm and zero envelope violations. Its harm gate fell short. After a change at the third delivery in horizon-128 actuator control, the simultaneous upper conditional harm bounds were 5.24% for the goal change and 5.17% for the response reversal. Most residual actuator regret preceded the audit. The mean selected gains at horizon 128 were 46.8% after the goal change and 47.4% after the reversal. The next controlled study tests whether composing observed transitions can improve candidate quality within the same experience budget. [Route composition protocol](ONLINE_COMPOSITION_PROTOCOL.md)
