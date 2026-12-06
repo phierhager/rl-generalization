@@ -11,3 +11,9 @@ Post-delivery probes produced a slightly stronger candidate bank in the changed 
 ## Outcomes
 
 Require a simultaneous one-sided lower bound of at least 0.05 for reduction in oracle-normalized selection regret in every changed-regime cell. Compare certified gain including fallback with the control that devotes its full allowance to confirmation. Report the gain lost at proposal, selection, and certification, conditional and unconditional harm bounds, screening and confirmation costs, and the rate at which usable improvements are found. Score the frozen bank with an exact oracle and compute the primary comparisons over all draws. Freeze source code and evaluation settings before collecting registered outcomes.
+
+## Frozen implementation
+
+- Fit the bank from the original directed probe rule with its uninformative prior. Normalize identical executable phase schedules before removing duplicates. Use the existing model forecasts and their order of ordinary, pooled, and phased proposals to resolve ties.
+- Reserve enough interactions to finish a horizon-length candidate rollout, a fallback action, and both resets before starting a pair. This reservation applies even when the candidate usually terminates early. Apply the same rule to the screen and confirmation. Use separate reset streams for fitting, screening, and confirmation. Match confirmation streams across comparison arms within a draw.
+- Report paired empirical Bernstein lower bounds across the four primary changed-regime cells. Apply one-sided exact binomial bounds to harm across all 24 family, horizon, regime, and method cells, allocating for both unconditional and conditional bounds. The scorer sees the frozen bank and returns after interaction. [Workflow](.github/workflows/screening.yml)
