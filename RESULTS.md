@@ -332,3 +332,13 @@ In eight fresh engineering draws per map and slip setting, adding observed rewar
 ## Screening stochastic policies on shared FrozenLake probes
 
 On 16 fresh engineering draws per slippery example map, screening a bank with support-penalized models raised mean certified gain above fallback from 0.032 to 0.320 on 4×4. The selected policies averaged 0.599 return against an oracle return of 0.765. The shared fitted evidence produced a bank ceiling of 0.606. On 8×8, the bank ceiling was 0.267 against an oracle return of 0.930, and the screen produced one approval. That gap motivates a separate test of exploration that first plans to a distant observed state. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658687020)
+
+## Carrying forward productive routes during recovery
+
+On 36,864 registered arms, carrying forward productive checks and probing uncovered cues improved the horizon-128 gated reversal cell from 82.9% to 85.0% certified gain. Its simultaneous lower bound rose from 79.1% to 81.2%. The same rule's horizon-128 gated goal-change lower bound was 79.6%. The other ten lower bounds ranged from 82.1% to 88.1%. [Protocol](ONLINE_WARM_COVERAGE_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658450035)
+
+The new repair made 17,984 post-change approvals with zero observed harm. Its largest simultaneous upper conditional harm bound after a change was 0.54%. Both audit phases and scheduled fallback met their gates.
+
+## Reaching distant observed states on slippery FrozenLake
+
+On 16 fresh engineering draws of slippery 8×8 with the default native slip rate, targeting a distant observed state raised selected return from 0.132 to 0.189. It averaged 0.625 goal encounters during fitting, compared with 1.625 under reward-guided exploration. Both rules yielded zero approvals. These results establish a reward-discovery bottleneck at the highest slip setting of the study. The next engineering comparison uses intermediate native success rates on generated maps. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658934896)

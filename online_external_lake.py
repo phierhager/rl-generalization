@@ -22,6 +22,7 @@ class Spec:
     slippery: bool
     seed: int
     generated: bool = True
+    success_rate: float = 1 / 3
 
     @property
     def horizon(self):
@@ -50,7 +51,7 @@ class Spec:
             raise RuntimeError(f"external study requires Gymnasium {GYMNASIUM_VERSION}")
         layout = generate_random_map(self.size, seed=self.seed) if self.generated else None
         return gym.make("FrozenLake-v1", map_name=f"{self.size}x{self.size}", desc=layout,
-                        is_slippery=self.slippery, max_episode_steps=self.horizon)
+                        is_slippery=self.slippery, success_rate=self.success_rate, max_episode_steps=self.horizon)
 
 
 class LakeEpisodes:
