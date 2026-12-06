@@ -1,0 +1,13 @@
+shard,approved,arm,draws,family,gain,goal_models,states,value
+0,0,goal_and_neighborhood,8,doorkey,0.0,0,0,0.25
+0,0,relative_goal,8,doorkey,0.0,0,0,0.25
+0,0,typed,8,babyai,0.0,8,3500.25,0.25
+0,3,typed,8,doorkey,0.02734375,0,590.375,0.2705078125
+0,6,goal_and_neighborhood,8,babyai,0.0078125,8,2450,0.2646484375
+0,8,relative_goal,8,babyai,0.51953125,8,112,0.6396484375
+1,0,goal_and_neighborhood,8,doorkey,0.0,0,0,0.25
+1,0,relative_goal,8,doorkey,0.0,0,0,0.25
+1,0,typed,8,babyai,0.0,8,3524.75,0.25
+1,2,typed,8,doorkey,0.03125,0,594,0.2734375
+1,6,goal_and_neighborhood,8,babyai,0.01171875,8,2482.375,0.2587890625
+1,7,relative_goal,8,babyai,0.46875,8,112,0.6455078125
