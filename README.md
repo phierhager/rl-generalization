@@ -14,6 +14,8 @@ python -m online_study --stage smoke --output-dir results/online-smoke
 
 The `online` GitHub Actions profile freezes the development prior, evaluates the registered seed shards, and publishes the gate report and frozen data. [Workflow runs](https://github.com/phierhager/rl-generalization/actions/workflows/frontier.yml)
 
+Follow-up workflows test certificate renewal, repeated subplans, and interventions on productive action sequences. Their registered results and artifacts are linked in the research record. [Online research results](RESULTS.md#certificate-renewal-under-unannounced-change) · [Next protocol](ONLINE_EVENT_PROTOCOL.md)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.

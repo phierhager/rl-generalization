@@ -163,3 +163,16 @@ The registered workflow scored 4,096 matched arms on fresh draws with 2,048 shar
 | Delayed actuator | 128 | +0.079 | 21.8% | 31.9% |
 
 The augmented rule made 594 stationary approvals with no measured harm. The simultaneous upper conditional harm bounds in those cells were at most 4.3%. Reversing the action response after the first delivery made the selected augmented controller harmful in 674 of 1,024 draws. Fresh audits approved 10 of the 1,024 selected controllers. Each had positive gain. The low approval counts left the combined conditional harm gate unresolved. [Action-deletion study](ONLINE_INTERVENTION_PROTOCOL.md)
+
+## Action-deletion interventions
+
+The registered study compared action deletion with continued directed probing on 1,024 held-out draws. Both methods started with identical protected trajectories and had the same interaction and confirmation budgets. The learner tested 21,922 deletions across 786 draws and found 1,125 shorter productive sequences. [Protocol](ONLINE_INTERVENTION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47645514352)
+
+| Family | Horizon | Mean candidate lift | Simultaneous lower bound | Control certified gain | Deletion certified gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | +0.119 | −0.053 | 30.1% | 41.6% |
+| Gated routing | 128 | +0.094 | −0.078 | 32.4% | 40.6% |
+| Delayed actuator | 64 | +0.028 | −0.124 | 29.0% | 32.6% |
+| Delayed actuator | 128 | +0.014 | −0.130 | 29.1% | 31.5% |
+
+Mean certified stationary gain increased from 30.1% to 36.6% of oracle gain. With 686 stationary approvals and zero observed harm, the deletion arm had a simultaneous upper conditional harm bound of at most 3.5% in every stationary cell. In the repeat-shift arm it approved 38 beneficial controllers, all in gated routing. The stationarity candidate lift fell short of the registered confidence threshold in every cell. Probing after a productive event will test whether the learner can discover a changed response and revise its controller before repeating the harmful segment. [Next protocol](ONLINE_EVENT_PROTOCOL.md)

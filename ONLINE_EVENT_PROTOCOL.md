@@ -1,0 +1,14 @@
+# Prospective study of experiments after a productive event
+
+The repeated-subplan and action-deletion studies increased certified stationary gain. Their controllers often stopped improving when a productive segment changed after its first execution. Test whether directing some protected experiments to the histories after a productive event helps the learner adapt its subsequent decisions within the same interaction budget. [Prior results](RESULTS.md)
+
+## Design
+
+- Use gated routing and delayed actuator control at horizons 64 and 128, seeds 101000–101255 per family and horizon. Include a stationary regime and a repeat-response change after the first or third successful delivery, selected by an independent balanced seed assignment. The changed response remains fixed for the rest of the episode. The learner observes rewards and action outcomes. It receives the protected envelope and fallback.
+- Collect 1,024 shared protected interactions in the assigned regime. Give each method a further 1,024 protected interactions. The control continues the original directed probe rule. The intervention rule replays a protected productive prefix and tests less-sampled continuations after an observed delivery. Select among reachable prefixes using empirical return gain and interaction cost. Charge all replay steps and failed replays. Fall back to the control probe rule when no productive prefix is available.
+- Fit the same candidate bank for both methods. It includes a policy using ordinary history features and a policy whose productive segments may vary with the observed count of deliveries. Estimate phase-specific effects from the gathered data. Include a return-to-reference rule on a missing or contradicted branch. Select candidates with frozen forecasts and charge both methods the same independent paired audit allowance of at most 2,048 additional interactions.
+- Include a matched control where the protected experiments end before an otherwise identical deployment-only branch whose reward gain can have either sign. Freeze the protected interface and the outcomes of both twins before scoring. A positive certificate requires evidence for the proposed branch or a bound valid in both worlds.
+
+## Acceptance
+
+Score the exact expected return of each frozen controller under the same observations and envelope as the oracle. Require a simultaneous lower bound of at least 0.10 for the lift in mean certified oracle-normalized gain in the changed regimes and an upper bound of 0.05 for the loss in stationary gain. Report exact harm bounds across draws and conditional on approval, with a 5% target, and require abstention in both twins. Track time to first productive segment, evidence collected after the change, and the gain lost at proposal, selection, and audit. Freeze the precise generator, intervention ranking, and score manifest before the registered run.
