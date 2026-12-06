@@ -130,6 +130,8 @@ Consider a true outcome floor and a false declaration that agrees with it until 
 
 When a false approval can cause harm, attaining 80% approvals in the true world and at most 5% false approvals requires $n\geq\lceil\log(0.05/0.80)/\log(1-\epsilon)\rceil$. A breach observable on 5% of probes requires at least 55 probes. At 1% it requires at least 276. When the evidence can expire before deployment, the count only applies to probes that still describe the current law. [Outcome-envelope protocol](WIDE_TRANSFER_ENVELOPE_PANEL.md) · [Evidence horizon](#a-gain-certificate-has-an-evidence-horizon)
 
+For a fixed payout $b$, expected gain equals the expected positive excess $\mathbb E[(R-b)_+]$ minus expected shortfall. If a violation costs at most $c$ and its probability is at most $u$, the shortfall is at most $cu$. A positive lower bound on excess minus $cu$ certifies mean improvement under the law that supplied those bounds. A small potential gain demands correspondingly strong evidence about even rare losses. The stable-breach diagnostic makes this trade-off exact and repeats it when the breach begins after the evidence expires. [Rare-breach diagnostic](RESULTS.md#stress-test-with-rare-failures-of-a-declared-floor)
+
 ## A local continuation bound can protect a nonterminal decision
 
 Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies
