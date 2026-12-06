@@ -500,6 +500,17 @@ MiniGrid Memory rose from four to seven approvals and from 6.7% to 13.2% point o
 
 Privileged evaluators used 32 disjoint native resets in each qualifying cell. A full-layout DoorKey planner reached the goal in all 160 trials across five regimes, including stochastic movements and action remapping. Ball in Cup shooting used simulator lookahead to propose action sequences and replayed those sequences against native rewards. It caught the ball in 30 of 32 stationary, objective-change, and sensor-change trials, 31 after the action change, and 22 after the dynamics change. These achieved returns give a feasible comparison alongside the registered unit-return upper oracle. The learner did not receive these planners or their simulator access. [All ten evaluator cells](wide_transfer/envelope-witness.csv) · [Native evaluator workflow](https://github.com/phierhager/rl-generalization/actions/runs/47680233860)
 
+## Completed outcome-envelope panel
+
+The fourth holdout verified 3,072 draws. Both refusal controls passed. Zero of ten qualifying cells passed the gain target or both harm bounds. Two stationary cells showed the registered certification mechanism. The five regimes of each qualifying family had zero observed potential harm and a 2.70% simultaneous unconditional upper bound. Sparse exposures left the conditional upper bounds between 20.82% and 75.36%. Both Blackjack controls withheld deployment on all 256 draws. The learner observed a breach in all 256 misdeclared draws. [Registered protocol](WIDE_TRANSFER_ENVELOPE_PANEL.md) · [All 12 cells](wide_transfer/envelope-v4-cells.csv) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/47677787193/artifacts/16001997185)
+
+| Stationary held-out family | Reward discovered | Independent bank return | Selected return | Certified at 16,384 | Point oracle gain | Simultaneous gain lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ball in Cup | 256 / 256 | 0.355 | 0.352 | 24 / 256 | 3.03% | 1.16% |
+| DoorKey | 182 / 256 | 0.273 | 0.269 | 5 / 256 | 0.34% | −0.68% |
+
+The return of the independent bank was close to the selected return in both families. The privileged stationary witnesses achieved 0.953 in Ball in Cup and 1.0 in DoorKey. The larger gap occurred in the proposals the learner could construct from its exploration. In the changed cells, the learner had a recovery-checkpoint certificate on one Ball in Cup sensor draw and two DoorKey objective draws. None of those cells met the preregistered changed-regime renewal or repair condition. The outcome floor protected qualified releases while preserving a demanding test of discovery and composition.
+
 ## Online action-response recovery in development
 
 The paired development replay assigned an unannounced switch on the interaction clock in Pendulum. Both learners had the same 28,672-interaction cap and outcome floor. The response learner charged its old-law probe archive against that cap. At failed renewal it audited the incumbent first, checked effects on new protected probes if required, and independently audited any proposed replacement. The stationary, dynamics, and sensor cells retained full checkpoint gain in all eight draws for both learners. [All 96 development arms](wide_transfer/online-transport-dev.csv) · [Verified workflow artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47681769715)
