@@ -462,6 +462,8 @@ The third-cycle report verified all 3,840 draws. One of 15 cells cleared the sim
 
 Tiger's changed objective was audible after another listen. The learner detected and recertified by recovery on 127 draws, with 61.4% point oracle gain and confirmed harm on 45 draws. The observation change produced 153 recertifications after an alarm, with 63.9% point gain and nine confirmed harmful draws. The 8.85% upper harm bound in the observation cell remained above 5%. An audible change can arrive after the final listen and before the committed door action.
 
+Matched attribution found that all 45 objective harms and all nine observation harms in Tiger occurred in episodes already in progress at the switch. Fresh resets in either shifted law produced zero confirmed harms. Door-action remapping had a different profile. All 150 harmed draws included a controller with expected harm under the new reset law. A cue gives evidence about the effect it measures up to the point when that evidence can expire. [Tiger harm attribution](https://github.com/phierhager/rl-generalization/actions/runs/47678110229/artifacts/15999309618)
+
 Goofspiel retained both harm bounds under the opponent and observation changes, with 33.9% and 17.7% recovered point gain. The silent objective reversal resulted in 135 confirmed harmful draws and the action change produced 127. Results across the panel support numerical feedback for stationary improvement in Pendulum and show that cue-based repair can transfer to new decision problems. Safe and timely recovery remains the limiting criterion.
 
 ## Outcome floors and renewal availability in development
