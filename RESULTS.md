@@ -744,3 +744,21 @@ A simpler reversal also altered response frequencies in all 16 draws. The stale 
 ## Direct temporal effects in continuous control
 
 On identical protected trajectories, a duration-specific effect fit reduced held-out eight-step error in the learned goal directions from 5.88 to 3.98 in Ball in Cup and from 4.88 to 4.15 in Reacher. The two fits certified five draws in each family under either composition rule. Released returns ranged from 0.255 to 0.266, below the repeated-action bank at 0.344 and 0.349. Only five of 12 Ball in Cup draws and nine of 12 Reacher draws supplied enough reward evidence to identify a checked goal projection. Lower forecast error alone produced little additional return under this search and exploration budget. [All 72 development arms](wide_transfer/temporal-effects-dev.csv) · [Temporal-effect workflow](https://github.com/phierhager/rl-generalization/actions/runs/47708106915)
+
+## Providing independent successful endpoints in continuous control
+
+Hold the protected transition data fixed and add 16 public terminal observations from independently executed successful native controllers. The learner receives neither their actions nor their transition trajectories. In Ball in Cup this raised the number of identified goal projections from 10 to 12 of 12, fresh approvals from seven to nine, and released return from 0.279 to 0.292. In Reacher it raised identified projections from seven to 12 and reduced approvals from three to zero, with return at retreat after abstention. The transition and proposal bottleneck remained even with additional goal evidence. [All 48 development arms](wide_transfer/goal-evidence-dev.csv) · [Goal-evidence workflow](https://github.com/phierhager/rl-generalization/actions/runs/47710605708)
+
+## Ninth-panel sliding-tile checkpoint
+
+All 1,280 registered draws and 768 matched comparisons passed source and draw verification in the previously uninspected sliding-tile family. Stationary, goal-change, and action-remapping results passed the 80% gain and 5% harm gates. Stationary and action remapping cleared the 90% gain gate. The simultaneous conditional and unconditional harm upper bounds were 2.70% in all five regimes. [Verified checkpoint](https://github.com/phierhager/rl-generalization/actions/runs/47711962725/artifacts/16013172733) · [All five cells](wide_transfer/spatial-v9-sliding-cells.csv)
+
+| Regime | Certified gain | Simultaneous gain lower bound | Live certificates | Spatial policies at checkpoint |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 99.73% | 95.96% | 256/256 | 1 |
+| Stochastic dynamics | 15.34% | 10.06% | 88/256 | 0 |
+| Goal change | 92.26% | 85.85% | 252/256 | 234 |
+| Sensor mask | 16.66% | 12.84% | 153/256 | 0 |
+| Action remapping | 97.77% | 92.97% | 254/256 | 12 |
+
+After the goal edit, the categorical learner exceeded the eighth learner by 80.92 percentage points of reward-ceiling improvement, with a simultaneous lower difference of 72.86 points. All three matched cells passed preservation. The stationary matched lower difference was −3.85 points, so the joint preregistered comparative threshold requiring a positive stationary gain difference did not pass. All 256 draws alarmed within 1,024 interactions in every edited regime. The independent witness bounds the learner below 31.7% of full-information oracle gain in the stochastic dynamics and sensor cells. [Stage counts](wide_transfer/spatial-v9-sliding-attribution.csv) · [Oracle gap](wide_transfer/spatial-v9-sliding-oracle-gap.csv)

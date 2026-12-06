@@ -1,0 +1,6 @@
+below_target,family,learner_gain,learner_gain_upper,oracle_fraction_upper,regime,witness_gain,witness_gain_lower
+False,sliding_tiles,0.9776611328125,1.0,1.0,actions,1.0,0.8474084936048392
+True,sliding_tiles,0.1534423828125,0.2551688597324206,0.30111671249239347,dynamics,1.0,0.8474084936048392
+False,sliding_tiles,0.922607421875,1.0,1.0,objective,1.0,0.8474084936048392
+True,sliding_tiles,0.1666259765625,0.2683524534824206,0.3166742551055405,observation,1.0,0.8474084936048392
+False,sliding_tiles,0.997314453125,1.0,1.0,stationary,1.0,0.8474084936048392
