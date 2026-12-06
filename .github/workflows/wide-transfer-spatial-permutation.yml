@@ -36,8 +36,13 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: wide_transfer/envelope-requirements.txt
+          cache-dependency-path: |
+            wide_transfer/envelope-requirements.txt
+            wide_transfer/repeated-action-requirements.txt
       - run: python -m pip install -r wide_transfer/envelope-requirements.txt -r wide_transfer/structured-requirements.txt
+        if: matrix.family != 'cube'
+      - run: python -m pip install -r wide_transfer/repeated-action-requirements.txt
+        if: matrix.family == 'cube'
       - name: Audit policies composed from independently checked action effects
         env:
           WIDE_TRANSFORM_FAMILY: ${{ matrix.family }}
