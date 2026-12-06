@@ -1,6 +1,7 @@
 import unittest
 
 from online_study.learning import Controller, Representation
+from online_study.worlds import Outcome
 from test_core import Handedness
 from test_evidence_budget import FIXTURE
 from wide_transfer.typed_learner import run
@@ -9,6 +10,15 @@ from wide_transfer.typed_portfolio import ContextController, Feedback, Numerical
 
 class TypedHandedness(Handedness):
     interface = TypedInterface(4, 0, (0, 1, 2), (0, 1, 2))
+
+
+class FullBudgetProof(Handedness):
+    interface = TypedInterface(1, 0, (0, 1, 2), (0, 1, 2))
+
+    def step(self, action):
+        self.spent += 1
+        reward = 0.25 if action == 0 else float(action == 1)
+        return action, Outcome(0, reward, 0, True)
 
 
 class TypedPortfolioTests(unittest.TestCase):
@@ -36,6 +46,13 @@ class TypedPortfolioTests(unittest.TestCase):
         alarm = next(alarm for alarm in result["alarms"] if alarm["time"] >= 995)
         self.assertTrue(any(ticket["start"] > alarm["time"] and min(ticket["returns"], default=0) > 0.25
                             for ticket in result["tickets"]))
+
+    def test_proof_at_interaction_cap_ends_without_charging_another_reset(self):
+        budget = 1292
+        result = run(FullBudgetProof(), "boundary", budget, FIXTURE)
+        self.assertEqual(result["spent"], budget)
+        self.assertEqual(result["cycles"][-1]["finish"], budget)
+        self.assertGreater(result["cycles"][-1]["proof"]["bound"], 0)
 
 
 if __name__ == "__main__":

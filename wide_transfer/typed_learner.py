@@ -134,7 +134,7 @@ def run(environment, seed, budget, schedule=BUDGET):
             alarms.append(alarm)
             retained = tuple(model.trials) if alarm["reward_only"] and model else ()
             model = active = None
-        if environment.spent == start:
+        if environment.spent == start and environment.spent < budget:
             episode(environment, budget, reference)
             active = None
 
