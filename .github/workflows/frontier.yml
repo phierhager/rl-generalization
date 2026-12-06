@@ -9,7 +9,7 @@ on:
       profile:
         description: Confirmatory study profile
         type: choice
-        options: [smoke, full, certificate, structure, audit-center, native-center]
+        options: [smoke, full, certificate, structure, audit-center, native-center, online]
         default: smoke
 
 permissions:
@@ -102,6 +102,125 @@ jobs:
         with:
           name: confirmatory-development
           path: results/development/
+          if-no-files-found: error
+
+  online-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m unittest discover -s online_study/tests -v
+      - run: python -m online_study --stage smoke --output-dir results/online-smoke
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: online-smoke
+          path: results/online-smoke/report/
+          if-no-files-found: error
+
+  online-development:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'online'
+    needs: online-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m online_study --stage development --output-dir results/online-development
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: online-development
+          path: results/online-development/
+          if-no-files-found: error
+
+  online-heldout:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'online'
+    needs: online-development
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        family: [gated, delayed]
+        horizon: [16, 64, 128]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: online-development
+          path: results/online-development
+      - name: Learn from protected interaction and freeze controllers
+        id: online-freeze
+        env:
+          ONLINE_FAMILY: ${{ matrix.family }}
+          ONLINE_HORIZON: ${{ matrix.horizon }}
+          ONLINE_SHARD: ${{ matrix.shard }}
+        run: |
+          digest=$(python -m online_study --stage learn --family "$ONLINE_FAMILY" --horizon "$ONLINE_HORIZON" \
+            --shard "$ONLINE_SHARD" --shards 8 --development-dir results/online-development \
+            --output-dir results/online-heldout)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Evaluate frozen controllers with exact oracles
+        env:
+          ONLINE_FREEZE_SHA: ${{ steps.online-freeze.outputs.digest }}
+        run: python -m online_study --stage evaluate --freeze-sha "$ONLINE_FREEZE_SHA" --output-dir results/online-heldout
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: online-heldout-${{ matrix.family }}-${{ matrix.horizon }}-${{ matrix.shard }}
+          path: results/online-heldout/
+          if-no-files-found: error
+
+  online-report:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'online'
+    needs: online-heldout
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: online-heldout-*
+          path: results/online-shards
+      - name: Score the registered gates and publish the report
+        run: |
+          python -m online_study --stage report --input-dir results/online-shards --output-dir results/online-report
+          cat results/online-report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: online-generalization
+          path: results/online-report/
           if-no-files-found: error
 
   confirmatory-heldout:

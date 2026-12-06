@@ -2,6 +2,18 @@
 
 When can a policy trained on offline trajectories improve by taking actions absent from the log? This project measures the frontier between policy displacement and reliable gain over a reference policy. The first experiment varies action coverage, source-to-target transfer, plan duration, and search budget. The second tests whether planning around interactions between deviations can move the frontier outward. [Initial protocol](PROTOCOL.md) · [Follow-up protocol](BLOCK_PROTOCOL.md) · [Results](RESULTS.md)
 
+## Online generalization study
+
+The online study tests whether a learner can use protected probes to resolve uncertainty about the decisions that matter. It learns predictive states from interaction, validates frozen controllers against a fallback, and compares their returns with an exact oracle in held-out tasks. [Protocol and acceptance criteria](ONLINE_PROTOCOL.md)
+
+```bash
+python -m pip install -r confirmatory/requirements-core.txt
+python -m unittest discover -s online_study/tests -v
+python -m online_study --stage smoke --output-dir results/online-smoke
+```
+
+The `online` GitHub Actions profile freezes the development prior, evaluates the registered seed shards, and publishes the gate report and frozen data. [Workflow runs](https://github.com/phierhager/rl-generalization/actions/workflows/frontier.yml)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
