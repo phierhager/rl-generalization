@@ -103,7 +103,7 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
         cycles.append(dict(row, **(extra or {})))
         return key
 
-    def prepare(start, end, first):
+    def prepare(start, end, first, challenger=False):
         nonlocal model
         used = len(model.trials) if model is not None else 0
         if model is None:
@@ -113,12 +113,21 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
         fit_end = max(environment.spent, end - reserve)
         def proposals():
             bank = build_bank(model)
-            if incumbent is not None:
+            if incumbent is not None and not challenger:
                 bank["incumbent"] = incumbent
                 del bank["partial_pool"]
             return bank
 
-        model.advance(checked, min(fit_end, environment.spent + allocation), effort=allocation)
+        training_end = min(fit_end, environment.spent + allocation)
+        if challenger and learn_incumbent and incumbent is not None:
+            cap = horizon + 1
+            while environment.spent + 2 * cap <= training_end:
+                trial = episode(checked, training_end, incumbent)
+                if trial.alarm:
+                    break
+                learn_trial(model, trial, interface.fallback)
+                model.advance(checked, min(training_end, environment.spent + cap), effort=cap)
+        model.advance(checked, training_end, effort=allocation)
         bank = proposals()
         while environment.spent < fit_end and not any(
                 policy.action(policy.representation.start(obs), horizon) != policy.fallback
@@ -127,6 +136,25 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
             bank = proposals()
         choice, scores = screen(checked, bank, end - horizon - 9, schedule)
         return used, bank, choice, scores
+
+    def try_upgrade(start, end):
+        nonlocal attempt, incumbent, active, responses
+        if end - start < 4 * (horizon + 1) + 32:
+            return
+        used, bank, choice, scores = prepare(start, end, False, challenger=True)
+        candidate = bank[choice]
+        proof = empty_proof("no_paired_improvement")
+        bound = 0.0
+        if save(candidate) != save(incumbent):
+            attempt += 1
+            bound = paired_improvement(checked, candidate, incumbent, end - horizon - 9, attempt)
+            if bound > 0:
+                proof = certify(candidate, end)
+            if proof["bound"] > 0:
+                cache_end = min(end, environment.spent + schedule.renew)
+                responses = archive(environment, candidate, cache_end)
+                incumbent, active = candidate, proof
+        finish(start, choice, candidate, proof, bank, scores, used, dict(upgrade=True, paired_bound=bound))
 
     while environment.spent < budget:
         if not contract_ok or budget - environment.spent < horizon + 3:
@@ -176,18 +204,7 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
                                 learn_trial(model, trial, interface.fallback)
                 leases += 1
             elif active is not None:
-                used, bank, choice, scores = prepare(start, end, False)
-                candidate = bank[choice]
-                proof = empty_proof("no_paired_improvement")
-                if candidate is not incumbent:
-                    attempt += 1
-                    bound = paired_improvement(checked, candidate, incumbent, end - horizon - 9, attempt)
-                    if bound > 0:
-                        proof = certify(candidate, end)
-                    if proof["bound"] > 0:
-                        responses = archive(environment, candidate, min(end, environment.spent + schedule.renew))
-                        incumbent, active = candidate, proof
-                    finish(start, choice, candidate, proof, bank, scores, used, dict(upgrade=True, paired_bound=bound))
+                try_upgrade(start, min(end, start + schedule.renew))
                 leases = 0
             else:
                 candidate, proof, choice = None, empty_proof("no_candidate"), "compact"
@@ -211,11 +228,13 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
                     proof = certify(candidate, end)
                 if proof["bound"] > 0 and candidate is not incumbent:
                     responses = archive(environment, candidate, min(end, environment.spent + schedule.renew))
-                key = finish(start, choice, candidate, proof, bank, scores, used)
+                finish(start, choice, candidate, proof, bank, scores, used)
                 if proof["bound"] > 0:
                     incumbent, active, leases = candidate, proof, 0
                 if first:
-                    initial = key if active is not None else None
+                    if active is not None:
+                        try_upgrade(environment.spent, end)
+                        initial = save(incumbent)
                     while environment.spent < min(budget, schedule.initial):
                         episode(environment, min(budget, schedule.initial), reference)
         except EnvelopeBreach:

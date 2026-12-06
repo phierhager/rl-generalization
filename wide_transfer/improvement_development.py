@@ -12,7 +12,7 @@ from wide_transfer.transport_panel import TransportEpisodes, regimes
 
 FAMILIES = ("finger", "taxi", "cliff")
 ARMS = ("transport", "protected_upgrades", "incumbent_upgrades")
-DRAWS = range(810000, 810008)
+DRAWS = range(810008, 810016)
 SHARDS = 4
 
 
