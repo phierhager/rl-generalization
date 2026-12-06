@@ -33,6 +33,8 @@ The fifth panel workflow scores all registered families and writes the verified 
 
 The sixth panel evaluates improvement from certified incumbent trajectories with the learner and assessment sealed before task selection. Its native tasks test reset-level actuator uncertainty, language-conditioned goals, and an adversarial early-loss control. [Registered sixth panel](WIDE_TRANSFER_CONTINUAL_PANEL.md) · [Sixth-panel workflow](https://github.com/phierhager/rl-generalization/actions/workflows/wide-transfer-continual-panel.yml)
 
+The seventh panel tests proposals learned from spatial contrasts on new native tasks. Its stationary comparator keeps incumbent learning active and uses raw observation IDs. The panel includes traffic dynamics in Freeway, two-joint control in Reacher Hard, and an irreversible-outcome control in Leduc Poker. [Registered seventh panel](WIDE_TRANSFER_STRUCTURED_PANEL.md) · [Seventh-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47694226645)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
