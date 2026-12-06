@@ -12,3 +12,9 @@ The repeated-subplan and action-deletion studies increased certified stationary 
 ## Acceptance
 
 Score the exact expected return of each frozen controller under the same observations and envelope as the oracle. Require a simultaneous lower bound of at least 0.10 for the lift in mean certified oracle-normalized gain in the changed regimes and an upper bound of 0.05 for the loss in stationary gain. Report exact harm bounds across draws and conditional on approval, with a 5% target, and require abstention in both twins. Track time to first productive segment, evidence collected after the change, and the gain lost at proposal, selection, and audit. Freeze the precise generator, intervention ranking, and score manifest before the registered run.
+
+## Frozen implementation
+
+- Change the sign of the physical response to commands after the assigned delivery. Reuse the finite plant dynamics, opaque tokens, and reward scale from the first study. The initial mode signal stays stable. Partition the registered seeds into equal first- and third-delivery strata with a separate pseudorandom stream for each cell.
+- Fit productive segments from observed delivery counts. At each anchor, choose the most recent productive script supported at or before that count and revert to fallback on a mismatch. Rank reachable post-event phases by inverse sampling count and cumulative replay cost. Replay a protected prefix, take the least-sampled available action at the current anchor, and resume the original exploration rule. Score untreated worlds with the same candidate bank and budget.
+- Score the contested twins with identical training masks and opposite returns for the deployment-only token. Include charged time to first observed delivery, post-event starting actions, and the number of targeted interventions in the per-draw tables. Resolve exact returns and the regime-specific oracle following the policy freeze. [Workflow](.github/workflows/event.yml)
