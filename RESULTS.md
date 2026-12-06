@@ -586,3 +586,18 @@ In a two-outcome diagnostic, a protected action normally pays 0.251 against retr
 ## Using the initial budget to test a successor policy
 
 The next integrated development run uses unused initial interactions for one protected improvement cycle after a first certificate. Its candidate screen compares proposed policies. A separate paired audit compares the selected proposal against the incumbent, which remains the reference for promotion. Post-checkpoint improvement attempts have their own bounded interaction window. Compare protected-only and incumbent-mixed evidence on draw IDs disjoint from the first integrated run. [Implementation](wide_transfer/improvement_learner.py) · [First integrated development run](https://github.com/phierhager/rl-generalization/actions/runs/47688235126)
+
+In the first native integrated comparison, both normalized variants certified all eight stationary draws in both families. The original transport learner certified five Taxi draws and two Finger draws. Taxi's integrated arms averaged 0.722 at the initial checkpoint, compared with 0.552 for transport. At recovery the transport learner retained all eight releases with mean return 0.763. Each integrated arm retained only two, with mean return 0.350. Both integrated arms produced zero paired promotions in the full replay. The disjoint follow-up tests challengers directly against the incumbent and gives the promotion stage its own bounded window. [All 288 development arms](wide_transfer/online-improvement-dev.csv) · [Disjoint follow-up](https://github.com/phierhager/rl-generalization/actions/runs/47688959451)
+
+## Comparing bottlenecks on matched stationary draws
+
+Scale the independently ranked bank, the policy chosen by screening, and the certified checkpoint return by the same oracle improvement above retreat. The resulting gaps distinguish limited proposals, limited screening, and limited release. These four stationary comparisons align all three measurements over the same 256 registered draws. Recovery-stage comparisons need to account for the draws whose refits completed by the cutoff. [Fourth-panel cells](wide_transfer/envelope-v4-cells.csv) · [Fifth-panel cells](wide_transfer/transport-v5-cells.csv)
+
+| Held-out family | Independent bank gain | Screened policy gain | Certified checkpoint gain |
+| --- | ---: | ---: | ---: |
+| Ball in Cup | 14.04% | 13.55% | 3.03% |
+| DoorKey | 3.10% | 2.56% | 0.34% |
+| Finger | 20.78% | 19.68% | 8.65% |
+| Taxi | 62.11% | 45.53% | 45.63% |
+
+The certified checkpoint statistic uses separate evaluation trials, so sampling variation can make it slightly exceed the screened estimate. The largest estimated gap is already present in the candidate bank in all four families. Taxi also shows a 16.58-point screening gap. Finger and Ball in Cup lose roughly eleven further points between screening and certified release. These differences motivate reallocating the interaction budget based on which stage is limiting rather than applying a uniform increase.

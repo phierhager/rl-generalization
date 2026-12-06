@@ -16,7 +16,20 @@ The `online` GitHub Actions profile freezes the development prior, evaluates the
 
 Follow-up workflows test certificate renewal, repeated subplans, and interventions on productive action sequences. The registered results cover controlled stationary learning and recovery, transfer to generated FrozenLake maps, and recovery after relocating the goal. [Controlled results](RESULTS.md#learning-by-composing-observed-transitions) · [External results](RESULTS.md#transfer-to-generated-gymnasium-frozenlake-maps)
 
-The wide-transfer study seals each learner and its recovery rules before testing unfamiliar simulator families. Its panels test predictive-state planning, evidence allocation, typed observation portfolios, and outcome floors under arbitrary-time changes. [First panel results](RESULTS.md#external-transfer-under-arbitrary-time-change) · [Second registered panel](WIDE_TRANSFER_EVIDENCE_PANEL.md) · [Third registered panel](WIDE_TRANSFER_TYPED_PANEL.md) · [Fourth registered panel](WIDE_TRANSFER_ENVELOPE_PANEL.md)
+The wide-transfer study seals each learner and its recovery rules before testing unfamiliar simulator families. Its panels test predictive-state planning, evidence allocation, typed observation portfolios, outcome floors, and repair under action remapping. [First panel](WIDE_TRANSFER_PANEL.md) · [Second panel](WIDE_TRANSFER_EVIDENCE_PANEL.md) · [Third panel](WIDE_TRANSFER_TYPED_PANEL.md) · [Fourth panel](WIDE_TRANSFER_ENVELOPE_PANEL.md) · [Fifth panel](WIDE_TRANSFER_TRANSPORT_PANEL.md)
+
+Five completed panels cover 18,944 registered draws and 512 matched comparator arms. Stationary Pendulum is the only qualifying cell that has cleared both the 80% oracle-gain and 5% harm bounds. The fifth panel found a transferable action-repair effect in Taxi, with a simultaneous lower bound of 15.68 percentage points over envelope renewal alone. The verified tables include discovery, proposal quality, approval, observed harm, and recovery. [Complete results](RESULTS.md) · [Decision and safety principles](PRINCIPLE.md)
+
+Reproduce the fifth panel's source checks and run one disjoint native smoke draw with the pinned dependencies.
+
+```bash
+python -m pip install -r wide_transfer/envelope-requirements.txt
+python -m wide_transfer.verify_transport
+python -m unittest discover -s wide_transfer/tests -q
+MUJOCO_GL=disable python -m wide_transfer.transport_study smoke --family taxi --output results/transport-smoke
+```
+
+The fifth panel workflow scores all registered families and writes the verified CSV and each run's source manifest. [Fifth-panel workflow](https://github.com/phierhager/rl-generalization/actions/workflows/wide-transfer-transport-panel.yml)
 
 ## Decision rule
 
