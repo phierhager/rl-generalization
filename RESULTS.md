@@ -540,3 +540,19 @@ In Ball in Cup, a library of randomly combined feedback rules raised the average
 ## Attainable return in the fifth panel
 
 The finite-horizon full-state Taxi calculation reaches a return of 1.0 to reported precision in every pure regime, including the native rainy dynamics. It gives the masked-observation cell a privileged upper comparison. Finger simulator shooting found physically executable sequences on 21 of 32 stationary draws, 19 in dynamics, 15 in objective, 21 in observation, and 23 in action semantics. The resulting achieved returns range from 0.602 to 0.789 under the guarded scoring rule. The fifth-cycle primary gain gate still uses the registered unit-return upper oracle. [All ten evaluator cells](wide_transfer/transport-witness.csv) · [Evaluator workflow](https://github.com/phierhager/rl-generalization/actions/runs/47685414149)
+
+## Completed action-response panel
+
+The fifth holdout verified 3,072 registered draws and 512 matched comparator arms. Zero of ten qualifying cells passed the gain target. Five passed both harm bounds and five met the mechanism condition. The comparative action-repair threshold passed in Taxi. Both CliffWalking refusal controls passed with zero releases. The learner recorded an observed breach on all 256 misdeclared draws. [Registered fifth protocol](WIDE_TRANSFER_TRANSPORT_PANEL.md) · [All 12 cells](wide_transfer/transport-v5-cells.csv) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/47683261000/artifacts/16002892372)
+
+| Held-out regime | Live checkpoint certificates | Point oracle gain | Simultaneous gain lower bound | Conditional harm upper bound |
+| --- | ---: | ---: | ---: | ---: |
+| Finger stationary | 103 / 256 | 8.65% | 6.16% | 5.28% |
+| Taxi stationary | 179 / 256 | 45.63% | 37.57% | 2.76% |
+| Taxi rainy dynamics | 37 / 256 | 9.28% | 4.76% | 3.16% |
+| Taxi goal change | 242 / 256 | 66.58% | 60.65% | 2.84% |
+| Taxi action change | 87 / 256 | 22.50% | 15.18% | 3.42% |
+
+Taxi action remapping beat the original floor-guarded learner by 22.31 percentage points of oracle improvement. Its simultaneous paired lower bound was 15.68 points, above the registered 10-point comparative threshold. Eighty-six draws had a fresh transported-controller certificate by recovery. Finger's comparative lower bound was −3.33 points and it produced zero transport certificates. The mechanism transferred to a new discrete family and remained unvalidated in the new continuous family.
+
+Stationary Taxi's independent bank averaged 0.716 return and the screened choice averaged 0.591 on the split evaluation. Finger's corresponding returns were 0.406 and 0.398. The Taxi sensor change left zero recovery certificates despite reward discovery in 155 draws with a completed fresh fit. No exposed qualifying draw in either family showed a potential harm event. Taxi had enough deployment experience for all five conditional bounds to clear 5%. Finger's lower exposure left every conditional upper bound above 5%.
