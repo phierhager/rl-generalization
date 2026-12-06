@@ -12,3 +12,9 @@ Short protected episodes improved stationary discovery. Changing the actuator re
 ## Acceptance
 
 In the two horizon-128 response-reversal cells, require a simultaneous lower bound of at least 0.10 for the certified oracle-normalized gain lift of the expanded bank with the shorter screen over the original bank. Use the full-return screen on the expanded bank to measure the cost of selecting from a larger set. Report proposal ceilings, selection regret, certified gains, harm bounds, and interactions spent reaching and testing each observed event. Report stationary and goal-change outcomes as secondary comparisons. Freeze the simulator generators, ranking implementation, and artifact schema before collecting registered results.
+
+## Frozen implementation
+
+- Use separate randomized balanced allocations for each family and horizon. Under a response reversal, the environment flips the physical response to commands at the allocated delivery count. Under a goal change, routing moves the goal to the other terminal bay and actuator control reflects the target across zero. The change persists until the reset.
+- Reserve enough remaining interactions to finish a horizon-length candidate trial, a fallback action, and both resets before starting a pair. This reservation applies to full and progress screens. Charge the actual interactions used. Ranking uses mean paired return and frozen list order, with the original candidates preceding the swaps. Match each stage's reset stream across methods within a draw and use independent streams across fitting, screening, and confirmation.
+- Compute the primary certified gain contrast within each delivery-timing stratum. Average the two simultaneous empirical Bernstein lower bounds with equal weight. Report one-sided exact binomial harm bounds with multiplicity adjustment across all method and regime cells. [Workflow](.github/workflows/repair.yml)
