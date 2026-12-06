@@ -1,0 +1,110 @@
+name: Persistent action external panel
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-repeated-panel.yml'
+      - 'wide_transfer/repeated-action-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [cube, fetch_slide, asterix]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/repeated-action-requirements.txt
+      - run: python -m pip install -r wide_transfer/repeated-action-requirements.txt
+      - run: python -m unittest discover -s wide_transfer/tests -q
+      - name: Verify native adapters on an unregistered draw
+        env:
+          WIDE_REPEATED_FAMILY: ${{ matrix.family }}
+        run: python -m wide_transfer.repeated_action_study smoke --family "$WIDE_REPEATED_FAMILY" --output results/repeated-action-smoke
+
+  held-out:
+    needs: adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        family: [cube, fetch_slide, asterix]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/repeated-action-requirements.txt
+      - run: python -m pip install -r wide_transfer/repeated-action-requirements.txt
+      - name: Run registered persistent-action draws
+        env:
+          WIDE_REPEATED_FAMILY: ${{ matrix.family }}
+          WIDE_REPEATED_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.repeated_action_study generate --family "$WIDE_REPEATED_FAMILY" \
+            --shard "$WIDE_REPEATED_SHARD" --output results/repeated-action-panel-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: repeated-action-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/repeated-action-panel-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: repeated-action-panel-shard-*
+          path: results/repeated-action-panel-shards
+      - name: Verify the registered panel and matched controls
+        run: |
+          python -m wide_transfer.repeated_action_study summarize --input results/repeated-action-panel-shards \
+            --output results/repeated-action-panel
+          cat results/repeated-action-panel/cells.csv
+          cat results/repeated-action-panel/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: repeated-action-registered-report
+          path: |
+            results/repeated-action-panel/
+            wide_transfer/repeated-action-panel-lock.json
+          if-no-files-found: error
