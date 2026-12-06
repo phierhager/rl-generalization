@@ -95,7 +95,7 @@ Rich exploration and compact policies can complement each other when a full hist
 
 ## Spend probes on disagreements about gain
 
-For a fixed controller and a finite model set, compare each pair of models that disagree on whether its gain is positive. Let $P_q^M$ be the observation law for protected probe $q$ in world $M$. For independent resets, the Hellinger affinities of separate probe outcomes multiply. If a sequence contains $n_q$ probes of each kind, the chance under $M$ that the pairwise likelihood comparison favors $M'$ is bounded by
+For a fixed controller and a finite model set, compare each pair of models that disagree on whether its gain is positive. Let $P_q^M$ be the observation law for protected probe $q$ in world $M$. For a fixed sequence of independent reset probes, the Hellinger affinities of separate outcomes multiply. If that sequence contains $n_q$ probes of each kind, the chance under $M$ that the pairwise likelihood comparison favors $M'$ is bounded by
 
 $$
 \prod_q \left(1-H^2(P_q^M,P_q^{M'})\right)^{n_q}
@@ -105,3 +105,7 @@ $$
 Allocating interaction time to maximize the minimum accumulated separation across opposite-gain pairs is a linear program with fixed probe costs. Every such pair must be distinguishable by some protected probe for the minimum to be positive. Multiple models can remain compatible after all surviving models agree on the decision. A fresh return audit can then test the resulting policy using stability of the current return law as its assumption.
 
 On frozen Kuhn controllers, the maximin design reduced the median cost of correctly detecting a reversal from 19 to 18 interactions. It matched the two-model probe in this experiment. Under the unmodeled reward law, it inferred positive gain in 111 of 256 draws. The independent return audit produced one harmful approval under its 2.5% test. The two stages address different failure modes and both contribute to the recorded error. [Probe-design development artifact](https://github.com/phierhager/rl-generalization/actions/runs/47672696255/artifacts/15997237371)
+
+For a finite set of stable worlds, this gives a necessary and sufficient identification condition for the sign of a fixed controller's gain. Group worlds by whether all allowed protected probes have the same outcome laws. A uniform decision rule can identify whether the gain is positive with arbitrarily small error exactly when that answer is constant within each group.
+
+For necessity, a pair in the same group produces identical probe histories, including when a learner chooses probes adaptively. Opposite gain signs then require different answers from the same evidence. For sufficiency, choose one protected probe and event with different probabilities for each opposite-sign pair. There are finitely many such events and their minimum probability gap $\delta$ is positive. Repeat each probe $n$ times. With probability at least $1-2L\exp(-2n\delta^2/9)$, all $L$ event frequencies are within $\delta/3$ of the true model. Keep every model whose probabilities are within $\delta/3$ of the measured frequencies. All surviving models then agree on the gain sign. The result quantifies when accurate decisions are possible under a finite, current set of counterfactual alternatives. Choice of probes and representation can reduce the interaction cost of reaching that decision.
