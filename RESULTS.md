@@ -312,3 +312,7 @@ The registered study completed 18,432 horizon-128 arms. In gated routing after t
 | Delayed actuator | Response reversal | 92.2% | 89.3% | 92.6% | 87.2% |
 
 The guard-directed rule passed the 80% recovery threshold in all four within-episode cells. It made 5,841 approvals with zero observed harm and zero envelope violations. All simultaneous upper conditional harm bounds were below 1.0%. The original interaction-time criterion is evaluated separately in the replication of the direct repair rule. [Interaction-time replication protocol](ONLINE_WARM_REPLICATION_PROTOCOL.md)
+
+## Engineering the FrozenLake interface
+
+Gymnasium 1.2.3 ran the protected interface on its published 4×4 and 8×8 example maps. The wrapper permutes the observation and action tokens, preserves the native transition and reward dynamics, and adds a terminal fallback with return 0.25. Only the evaluator reads the simulator's transition table. Across four draws per map and slip setting, uniform probing made four approvals on deterministic 4×4 and directed probing made two. Neither rule certified an improvement on the two slippery maps or deterministic 8×8. These engineering maps are separate from the held-out external cohort. [Gymnasium source](https://github.com/Farama-Foundation/Gymnasium/blob/v1.2.3/gymnasium/envs/toy_text/frozen_lake.py) · [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47656923126)
