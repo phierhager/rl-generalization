@@ -230,3 +230,16 @@ The registered study completed 9,216 arms. Swapping action tokens in productive 
 | Delayed actuator | 128 | 0.5% | 52.9% | 52.9% | 0.5% |
 
 All gain fractions include fallback. The expanded bank with the progress screen made 751 response-reversal approvals with zero observed harm. Its simultaneous upper conditional harm bounds were at most 4.6% in the response-reversal cells. The shorter screen fit more trials within the interaction budget and produced similar certified gains to the full screen. The expanded proposals preserved their original stationary ceiling and slightly reduced realized stationary gain. Moving the goal yielded little additional certified gain because swapping action tokens could preserve a route to the earlier goal without reaching the new one. [Goal-repair protocol](ONLINE_GOAL_REPAIR_PROTOCOL.md)
+
+## Learning replacement segments after a goal change
+
+The registered study completed 12,288 arms. Replaying a verified prefix and learning new suffix guards raised certified gain under the changed goal at all four family and horizon combinations. At horizon 128, the simultaneous lower bounds for the lift over the original bank were +19.1 percentage points in delayed actuator control and +6.9 points in gated routing. The lower bounds against length-matched random suffixes were −2.5 and −6.2 points. The combined gate fell short. [Protocol](ONLINE_GOAL_REPAIR_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47651628649)
+
+| Family | Horizon | Original bank | Random suffix | Edited suffix | Edited suffix selected gain | Edited suffix approvals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | 24.0% | 46.0% | 73.7% | 74.0% | 503 |
+| Gated routing | 128 | 0.2% | 12.0% | 32.6% | 69.2% | 200 |
+| Delayed actuator | 64 | 20.5% | 37.8% | 53.7% | 56.7% | 359 |
+| Delayed actuator | 128 | 1.6% | 23.2% | 47.0% | 52.9% | 268 |
+
+The edited-suffix arm made 1,330 approvals under changed goals, with zero observed harm and zero envelope violations. Three event-timing cells had simultaneous upper conditional harm bounds above 5%, with a maximum of 7.1%. The edit arm detected a boundary in 2,040 of 2,048 goal-change draws and in zero stationary draws. The gap between selected and certified gain was largest in horizon-128 gated routing, where a full controller rollout can cost much more than a fallback trial. [Separate return audit protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md)
