@@ -8,8 +8,8 @@ import numpy as np
 
 from online_study.learning import PairedAudit
 from wide_transfer.core import episode
-from wide_transfer.directional_monitor_development import SequentialRanks
 from wide_transfer.envelope_learner import DeadlineController
+from wide_transfer.sequential_ranks import SequentialRanks
 from wide_transfer.spatial_fit import ContextPulse
 from wide_transfer.spatial_search import StructuredSearch, view
 from wide_transfer.stochastic_controller import ResponsePolicy

@@ -1,8 +1,6 @@
 """Compare change alarms driven by continuation error, novelty, and return."""
 
 import argparse
-from bisect import bisect_right, insort
-from math import sqrt
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -17,6 +15,7 @@ from wide_transfer.envelope_learner import DeadlineController, EnvelopeInterface
 from wide_transfer.envelope_panel import EnvelopeEpisodes
 from wide_transfer.evidence_budget import BUDGET
 from wide_transfer.panel import FALLBACK, REGIMES
+from wide_transfer.sequential_ranks import SequentialRanks
 from wide_transfer.transport_panel import TransportEpisodes
 from wide_transfer.typed_panel import FAMILIES as TYPED_FAMILIES, Pendulum
 from wide_transfer.typed_portfolio import PortfolioFit
@@ -44,23 +43,6 @@ class PendulumEpisodes(EnvelopeEpisodes):
 
 def environment(family, regime, switch, seed):
     return TransportEpisodes("taxi", regime, switch, seed) if family == "taxi" else PendulumEpisodes(regime, switch, seed)
-
-
-class SequentialRanks:
-    def __init__(self, seed, calibration):
-        self.rng = Random(seed)
-        self.sorted = sorted((value, self.rng.random()) for value in calibration)
-        self.looks, self.active = 0, 0.0
-
-    def observe(self, value):
-        entry = value, self.rng.random()
-        higher = len(self.sorted) - bisect_right(self.sorted, entry)
-        insort(self.sorted, entry)
-        upper_tail = (higher + self.rng.random()) / len(self.sorted)
-        self.looks += 1
-        weight = 1 / (self.looks * (self.looks + 1))
-        self.active = (self.active + weight) / (2 * sqrt(max(1e-12, upper_tail)))
-        return self.active + 1 / (self.looks + 1)
 
 
 class DirectionalScores:
