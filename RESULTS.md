@@ -346,3 +346,22 @@ On 16 fresh engineering draws of slippery 8×8 with the default native slip rate
 ## Testing intermediate slip rates on generated maps
 
 The support-penalized screen certified improvement on generated maps at native intended-move probabilities of 0.65 and 0.85. At 0.85, it approved 12 of 12 small-map and 10 of 12 large-map engineering draws. Mean certified gain above fallback was 0.653 and 0.374, respectively. At 0.65, the corresponding means were 0.552 and 0.105. These draws inform a prospective test on fresh generated maps. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47659447018)
+
+## Sharing action effects across states on slippery FrozenLake
+
+On 12 fresh small-map engineering draws at the default slip rate, adding a shared action-mixture model to the screened bank raised the best candidate's mean true return from 0.585 to 0.656 and raised certified gain above fallback from 0.268 to 0.376. Approval increased from 8 to 11 draws. The same addition produced zero approvals on the large map. The largest-map bottleneck remains the combination of sparse rewards and weak candidates under the default noise. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47660405491)
+
+## Adapting the repair search to the guard failure
+
+The registered study completed 49,152 arms. The same adaptive rule passed all 12 interaction-time recovery cells within 1,024 charged interactions after the switch. Certified gains ranged from 84.0% to 91.6% of shifted oracle gain, with simultaneous lower bounds of 80.8% to 89.2%. The direct-repair control remained below the threshold after the horizon-128 gated response reversal. [Protocol](ONLINE_WARM_ADAPTIVE_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47659838388)
+
+| Family | Horizon | Response reversal | Response lower bound | Goal change | Goal lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 90.7% | 88.3% | 88.7% | 85.9% |
+| Gated routing | 64 | 87.9% | 85.3% | 86.1% | 83.4% |
+| Gated routing | 128 | 84.0% | 80.8% | 84.7% | 81.6% |
+| Delayed actuator | 16 | 91.2% | 88.8% | 88.0% | 85.3% |
+| Delayed actuator | 64 | 91.6% | 89.2% | 88.6% | 85.9% |
+| Delayed actuator | 128 | 91.3% | 88.8% | 88.3% | 85.5% |
+
+The adaptive rule had zero harmful approvals before and after the shift. Across 22,744 prior and 24,065 renewed approvals, the largest simultaneous upper conditional harm bounds were 0.60% and 0.41%, respectively. Scheduled expiry put fallback in effect at the shift. The external study tests whether protected screening and independent certification transfer to new maps from a separately specified simulator. [External transfer protocol](ONLINE_EXTERNAL_PROTOCOL.md)
