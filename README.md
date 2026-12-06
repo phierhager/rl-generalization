@@ -16,7 +16,7 @@ The `online` GitHub Actions profile freezes the development prior, evaluates the
 
 Follow-up workflows test certificate renewal, repeated subplans, and interventions on productive action sequences. The registered results cover controlled stationary learning and recovery, transfer to generated FrozenLake maps, and recovery after relocating the goal. [Controlled results](RESULTS.md#learning-by-composing-observed-transitions) · [External results](RESULTS.md#transfer-to-generated-gymnasium-frozenlake-maps)
 
-The wide-transfer study seals one learner and its recovery rules before testing unfamiliar simulator families. The first panel covers continuous control, partial observations, chance outcomes, and arbitrary-time changes. [Learner freeze](WIDE_TRANSFER_FREEZE.md) · [Registered external panel](WIDE_TRANSFER_PANEL.md)
+The wide-transfer study seals each learner and its recovery rules before testing unfamiliar simulator families. The first panel covers continuous control, partial observations, chance outcomes, and arbitrary-time changes. The second tests a new evidence allocation rule on different simulator families. [First panel and results](RESULTS.md#external-transfer-under-arbitrary-time-change) · [Second learner freeze](WIDE_TRANSFER_EVIDENCE_FREEZE.md) · [Second registered panel](WIDE_TRANSFER_EVIDENCE_PANEL.md)
 
 ## Decision rule
 
