@@ -246,7 +246,7 @@ The edited-suffix arm made 1,330 approvals under changed goals, with zero observ
 
 ## Certifying frozen controllers with separate return samples
 
-The registered study completed 12,288 arms. In horizon-128 gated routing after a goal change, separate sampling increased certified gain from 30.0% to 61.0% of oracle gain. The simultaneous lower bound on the lift was +15.8 percentage points, above the registered +10-point threshold. Both audits used the same selected controllers. The separate audit used a mean of 742 interactions in this cell, compared with 899 for paired sampling. [Protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47652560982)
+The registered study completed 12,288 arms. In horizon-128 gated routing after a goal change, separate sampling increased certified gain from 30.0% to 61.0% of oracle gain. The simultaneous lower bound on the lift was +15.8 percentage points, above the registered +10-point threshold. Both audits used the same selected controllers. The separate audit used a mean of 742 interactions in this cell, compared with 899 for paired sampling. The bounded-mean bets follow Waudby-Smith and Ramdas. [Protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47652560982) · [Estimating means by betting](https://doi.org/10.1093/jrsssb/qkad009)
 
 | Family | Horizon | Regime | Paired certified gain | Separate certified gain | Separate approvals |
 | --- | ---: | --- | ---: | ---: | ---: |
@@ -256,3 +256,18 @@ The registered study completed 12,288 arms. In horizon-128 gated routing after a
 | Delayed actuator | 128 | Response reversal | 40.5% | 47.9% | 286 |
 
 Across all cells, separate sampling made 5,283 approvals with zero observed harm and zero envelope violations. Its harm gate fell short. After a change at the third delivery in horizon-128 actuator control, the simultaneous upper conditional harm bounds were 5.24% for the goal change and 5.17% for the response reversal. Most residual actuator regret preceded the audit. The mean selected gains at horizon 128 were 46.8% after the goal change and 47.4% after the reversal. The next controlled study tests whether composing observed transitions can improve candidate quality within the same experience budget. [Route composition protocol](ONLINE_COMPOSITION_PROTOCOL.md)
+
+## Learning by composing observed transitions
+
+The registered study completed 18,432 arms. The learner that refined exploration contexts and composed shorter routes cleared the stationary near-oracle target at all six family and horizon combinations within 4,096 charged interactions. It made 6,132 approvals with zero observed harm and zero envelope violations. Every simultaneous upper conditional harm bound was below 0.65%. [Protocol](ONLINE_COMPOSITION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47653289309)
+
+| Family | Horizon | Original bank | Composed bank | Refined exploration and composition | Refined simultaneous lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 93.7% | 93.9% | 95.0% | 91.8% |
+| Gated routing | 64 | 90.5% | 91.9% | 93.8% | 90.7% |
+| Gated routing | 128 | 90.8% | 91.8% | 93.6% | 90.3% |
+| Delayed actuator | 16 | 81.7% | 96.4% | 97.2% | 94.4% |
+| Delayed actuator | 64 | 79.1% | 96.2% | 96.4% | 93.4% |
+| Delayed actuator | 128 | 77.9% | 95.2% | 95.3% | 91.9% |
+
+With identical fitting observations, composing a route from observed transitions raised certified actuator gain by 14.7 to 17.3 points. The simultaneous lower bounds ranged from +8.5 to +10.7 points and all exceeded the registered +5-point threshold. The next controlled comparison tests whether checking composed prefixes before editing them improves adaptation. [Repair source protocol](ONLINE_SOURCE_SCREEN_PROTOCOL.md)
