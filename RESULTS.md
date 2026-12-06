@@ -204,3 +204,16 @@ The registered study completed 6,144 arms. Each comparison started with the same
 | Response change | Return screen | 0.15 pp | 5.9% | 168 | 0 |
 
 Mean changed-regime selection lifts ranged from +2.1 to +4.0 percentage points of oracle gain. The simultaneous lower bounds fell short of the registered +5-point target. The best controller in each frozen bank averaged just 5.9% of oracle gain under changed dynamics. Return screening recovered most of the available gain at the point estimates. Sparse approvals in some cells left their conditional harm bounds above 5%. The next study targets the proposal ceiling by improving discovery of productive paths. [Replay protocol](ONLINE_REPLAY_PROTOCOL.md)
+
+## Exploration by replaying observed prefixes
+
+The registered study completed 6,144 arms. At horizon 128, prefix replay improved best-candidate oracle gain by 54.4 percentage points in stationary gated routing and 44.2 points in stationary actuator control relative to directed probing. The simultaneous lower bounds were +39.1 and +27.7 points, above the registered +10-point gate. The short-episode control used the same learned opening and least-sampled action rule. It achieved similar or higher point estimates across the stationary cells. [Protocol](ONLINE_REPLAY_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47649046369)
+
+| Family | Horizon | Stationary directed gain | Stationary replay gain | Stationary short-episode gain | Changed-regime short-episode gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | 33.8% | 91.8% | 91.3% | 43.9% |
+| Gated routing | 128 | 28.5% | 88.9% | 90.8% | 24.4% |
+| Delayed actuator | 64 | 30.0% | 78.3% | 81.2% | 21.0% |
+| Delayed actuator | 128 | 26.4% | 73.1% | 76.7% | 3.3% |
+
+These gain fractions include fallback. The short-episode rule made 1,000 stationary approvals with zero harmful approvals. The simultaneous upper conditional harm bounds were at most 2.9% in its stationary cells. The attained point estimates crossed 90% in stationary gated routing. The simultaneous lower confidence bounds were 81.8% at horizon 64 and 80.7% at horizon 128 under the original near-oracle criterion. At horizon 128, the short-episode rule found its first delivery after a mean of 221 charged interactions in gated routing and 151 in actuator control, compared with 489 and 1,018 under directed probing. Response reversals still left substantial oracle regret. [Next protocol](ONLINE_REPAIR_PROTOCOL.md)
