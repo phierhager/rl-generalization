@@ -102,7 +102,7 @@ def environment(family, seed):
         return TypedEpisodes(family, "stationary", 0, seed)
     world = ExternalEpisodes(family, "stationary", 0, seed)
     interface = world.interface
-    world.interface = TypedInterface(interface.horizon, interface.fallback, interface.actions, interface.protected)
+    world.interface = TypedInterface(interface.horizon, interface.fallback, interface.protected, interface.deployment)
     return world
 
 

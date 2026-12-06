@@ -480,3 +480,10 @@ Development replays held previously certified controllers fixed and tested wheth
 | Goofspiel | 0 / 13 | 11 / 13 | 66.8% |
 
 No approved replay had independently estimated gain below retreat. The Goofspiel repair found no new gain after an objective reversal or an observation change. In the Pendulum dynamics and observation controls, probing cost roughly 2,400 extra interactions and each control yielded one fewer approval than direct recertification. A follow-up on disjoint source controllers compares fixed probes, staged validation, and an incumbent-first audit under the same current-law cap. [Staged comparison](wide_transfer/staged_action_repair.py)
+
+| Disjoint action-change draws | Fixed probes approved | Staged probes approved | Incumbent-first approved | Staged interactions versus fixed |
+| --- | ---: | ---: | ---: | ---: |
+| Goofspiel, 23 | 17 | 20 | 20 | 346 vs 1,482 |
+| Pendulum, 24 | 9 | 0 | 0 | 4,042 vs 3,579 |
+
+Staged probing required two independent estimates to select exactly the same injected action IDs. It proposed a remapping in every Goofspiel action-change draw and in only one Pendulum action-change draw. The incumbent-first audit retained all 24 Pendulum controllers in each observation and dynamics control with no response probes. These comparisons separate the benefit of trying a still-useful controller early from the cost of insisting on exact action identification when several actions may have similar effects. [All 32 staged development cells](wide_transfer/staged-repair-dev.csv) · [Pendulum artifact](https://github.com/phierhager/rl-generalization/actions/runs/47679434046/artifacts/16000177556) · [Goofspiel artifact](https://github.com/phierhager/rl-generalization/actions/runs/47679434046/artifacts/16000366541)

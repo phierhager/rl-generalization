@@ -115,3 +115,11 @@ For necessity, a pair in the same group produces identical probe histories, incl
 Let $m$ map an old action to its new ID. Suppose the old and new environments have the same reset observation law, and at every history reachable by a controller, action $a$ and its image $m(a)$ have the same conditional law for the next observation, reward and termination. Translating every issued action through $m$ and writing its old ID into the controller's history then preserves the trajectory return law. This follows by induction on the history. The claim only needs this agreement along the executed controller.
 
 Protected one-step responses can identify a candidate assignment. Those responses measure reset histories and can agree even if the consequences diverge later. Independent return audits test the transported controller as a whole in the current law. In the Pendulum and Goofspiel replays the same assignment procedure recovered approvals after action meanings changed. In several controls, fixed probe samples delayed or displaced a successful audit of the incumbent. [Action response repair development](RESULTS.md#repairing-action-meanings-with-protected-response-probes)
+
+For approximate agreement, let $e_t(h)$ bound the total variation between the two next-outcome laws at history $h$ under the old action and its proposed image. Let $e_0$ bound the reset discrepancy and let $e_b$ bound the change in the reference return. For unit-bounded return, the transported gain is at least
+
+$$
+G_{\rm old} - e_b - e_0 - \sum_t \mathbb E_{h\sim P^\pi_{\rm old,t}}[e_t(h)].
+$$
+
+Couple the reset observations and next outcomes whenever the histories still agree. The probability of a disagreement before termination is at most the sum of the expected discrepancies along the old controller. A disagreement can cost at most one unit of return. This shows how two plausible assignments can both preserve gain within tolerance even when the data leave their exact IDs unresolved. It also exposes a missing assumption when probes cover only reset histories. The staged Goofspiel assignments agreed on 23 of 23 action-change draws and recovered 20 controllers. In Pendulum, requiring exact agreement reduced recovery from nine to zero on 24 disjoint draws. [Staged repair comparison](RESULTS.md#repairing-action-meanings-with-protected-response-probes)
