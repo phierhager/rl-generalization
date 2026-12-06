@@ -23,9 +23,10 @@ from wide_transfer.typed_portfolio import PortfolioFit
 
 
 FAMILIES = ("taxi", "pendulum")
-ARMS = ("return", "novelty", "absolute_error", "value_shortfall")
-DRAWS = range(883000, 883016)
+ARMS = ("return", "novelty", "absolute_error", "value_shortfall", "value_or_return")
+DRAWS = range(886000, 886016)
 CALIBRATION = 32
+ALARM_LEVEL = 0.05
 
 
 class PendulumEpisodes(EnvelopeEpisodes):
@@ -111,9 +112,12 @@ def challenge(family, regime, seed, switch, policy, scores, calibration):
             trial = sample(world, policy)
             if trial.start >= switch:
                 after.append(trial.returned)
-            for i, (watch, value) in enumerate(zip(watches, scores.score(trial), strict=True)):
-                if first[i] is None and watch.observe(value) >= 20:
+            evidence = [watch.observe(value) for watch, value in zip(watches, scores.score(trial), strict=True)]
+            for i, wealth in enumerate(evidence):
+                if first[i] is None and wealth >= 1 / ALARM_LEVEL:
                     first[i] = world.spent
+            if first[-1] is None and max(evidence[0], evidence[3]) >= 2 / ALARM_LEVEL:
+                first[-1] = world.spent
     finally:
         world.close()
     return first, mean(after) if after else world.interface.fixed_retreat
