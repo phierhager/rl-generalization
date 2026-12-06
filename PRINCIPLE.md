@@ -123,3 +123,19 @@ G_{\rm old} - e_b - e_0 - \sum_t \mathbb E_{h\sim P^\pi_{\rm old,t}}[e_t(h)].
 $$
 
 Couple the reset observations and next outcomes whenever the histories still agree. The probability of a disagreement before termination is at most the sum of the expected discrepancies along the old controller. A disagreement can cost at most one unit of return. This shows how two plausible assignments can both preserve gain within tolerance even when the data leave their exact IDs unresolved. It also exposes a missing assumption when probes cover only reset histories. The staged Goofspiel assignments agreed on 23 of 23 action-change draws and recovered 20 controllers. In Pendulum, requiring exact agreement reduced recovery from nine to zero on 24 disjoint draws. [Staged repair comparison](RESULTS.md#repairing-action-meanings-with-protected-response-probes)
+
+## The rate of observable breaches limits self-validation
+
+Consider a true outcome floor and a false declaration that agrees with it until a protected probe reveals a breach. Suppose each such probe independently reveals the breach with probability $\epsilon$ under the false declaration, and the learner can make at most $n$ probes before approval. If the approval probability under the true floor is $p$, the false declaration produces the same approval history with probability at least $p(1-\epsilon)^n$. Couple both worlds on the common observations and require every probe used on a benign approval history to avoid the breach. This argument covers adaptive allocation of the $n$ probes.
+
+When a false approval can cause harm, attaining 80% approvals in the true world and at most 5% false approvals requires $n\geq\lceil\log(0.05/0.80)/\log(1-\epsilon)\rceil$. A breach observable on 5% of probes requires at least 55 probes. At 1% it requires at least 276. When the evidence can expire before deployment, the count only applies to probes that still describe the current law. [Outcome-envelope protocol](WIDE_TRANSFER_ENVELOPE_PANEL.md) · [Evidence horizon](#a-gain-certificate-has-an-evidence-horizon)
+
+## A local continuation bound can protect a nonterminal decision
+
+Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies
+
+$$
+\mathbb E[r_t+B_{t+1}(H_{t+1})\mid H_t=h,A_t=a]\ \geq\ B_t(h).
+$$
+
+Summing the conditional inequalities gives $J(\pi)\geq B_0$. If the inequality holds for each possible outcome, it also gives a trajectory-wise lower bound. The deadline guard is the special case with $B_t$ equal to the fixed retreat payout at every live decision. An environment with nonterminal rewards can preserve the same guarantee using a continuation bound that depends on what the policy did and observed. A continuation bound that remains valid under the allowed changes can protect without identifying each new transition law. Its conditions still need to cover the histories on which the released policy acts. [Guarded learner](WIDE_TRANSFER_ENVELOPE_FREEZE.md)
