@@ -72,3 +72,15 @@ The adaptive chain rule writes the history divergence as the expected sum of the
 This bound motivates measuring information per charged interaction about whether gain can change sign. Generalization can reduce the cost of collecting that information when several actions or histories share the same identifiable structure. Long episodes can increase the cost even when the candidate already succeeds. In the first external panel, the frozen split audit needs five all-success trials at a 0.25 fallback and nine at a 0.50 fallback on the first attempt, after 64 reference returns. Those are best-case episode counts. The held-out study records completion of reward discovery, proposal value, and actual audit sample counts separately so the evidence budget can be distinguished from an inability to find a candidate. [External panel protocol](WIDE_TRANSFER_PANEL.md)
 
 The planning objective can also suppress useful delayed decisions even when the model is correct. In an exact chain with a unit reward only on step $h$, the frozen planning discount assigns it value $0.995^{h-1}$. A 0.25 immediate fallback wins the discounted comparison from step 278 onward despite losing the undiscounted comparison. Repeated support shrinkage compounds this effect by attenuating credit at each visited transition. Stage-wise evaluation of candidate returns can expose a planning shortfall separately from evidence scarcity or unobserved change.
+
+## Silent reversals impose an exposure floor
+
+Suppose a change reverses the gain of every frozen improving controller, and the histories in the changed and stationary worlds coincide until the first consequential action. For each possible switch time, check whether a positive stationary certificate is being exercised at that time. The two worlds take the same pre-consequence decision, so this event implies exposure of a harmful policy under the reversed objective. For a clock uniform on a window $W$, the resulting lower bound under the panel's expected-return harm definition is
+
+$$
+\Pr(\text{harmful exposure})\;\ge\;
+\mathbb E\!\left[\frac{1}{|W|}\sum_{t\in W}
+\mathbf{1}\{\text{a positive stationary certificate is active at }t\}\right].
+$$
+
+A detector triggered by terminal feedback can reduce future exposure. To protect the first affected decision while retaining deployments, the learner needs gain that survives both objectives or evidence that separates them before their consequences. The matched Kuhn schedules occupied 63.45% of the registered switch window with positive stationary certificates. The 158 sampled switches strictly inside those leases all had confirmed harm. All 160 harmful draws traced to proofs issued before the switch. [Matched objective-reversal replay](https://github.com/phierhager/rl-generalization/actions/runs/47669433429/artifacts/15996555744)
