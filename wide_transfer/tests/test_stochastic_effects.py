@@ -5,8 +5,10 @@ import unittest
 import numpy as np
 
 from wide_transfer.spatial_goal import SpatialToken
-from wide_transfer.stochastic_composition_development import ResponseSignature
+from wide_transfer.stochastic_controller import ResponsePolicy, ResponseSignature, restore
 from wide_transfer.stochastic_effects import checked_responses
+from wide_transfer.stochastic_landmarks import checked_conditional_responses
+from wide_transfer.spatial_search import StructuredSearch
 
 
 class StochasticEffectsTests(unittest.TestCase):
@@ -46,6 +48,34 @@ class StochasticEffectsTests(unittest.TestCase):
         self.assertEqual(expect[0], goal)
         self.assertNotEqual(expect, (other, 0, 0))
         self.assertNotEqual(expect[0], other)
+
+    def test_slips_among_state_conditional_effects_are_identified(self):
+        rng = Random(23)
+        folds = [defaultdict(list) for _ in range(3)]
+        for fold in folds:
+            for action in (0, 1):
+                for _ in range(360):
+                    before = np.array(rng.sample(range(9), 9), dtype=np.uint64)
+                    realized = action if rng.random() > .15 else 1 - action
+                    blank = int(np.flatnonzero(before == 0)[0])
+                    x, y = divmod(blank, 3)
+                    destination = blank + (1 if realized == 0 else 3)
+                    after = before.copy()
+                    if (y if realized == 0 else x) < 2:
+                        after[blank], after[destination] = before[destination], before[blank]
+                    fold[action].append((before, after))
+        self.assertEqual(checked_responses(*folds, (0, 1)), {})
+        calibrated = checked_conditional_responses(*folds, (0, 1), (3, 3))
+        self.assertEqual(set(calibrated), {0, 1})
+        board = np.array((2, 1, 3, 4, 0, 5, 6, 8, 7), dtype=np.uint64)
+        result, identified = calibrated[0].predict(board)
+        self.assertTrue(identified)
+        np.testing.assert_array_equal(result, (2, 1, 3, 4, 5, 0, 6, 8, 7))
+        self.assertEqual(len(calibrated[0].successors(board)), 2)
+        controller = ResponsePolicy(StructuredSearch(calibrated, (3, 3), [result]), 6, 127, 0.25)
+        restored = restore(controller.record(), 6)
+        self.assertEqual(controller.record(), restored.record())
+        np.testing.assert_array_equal(restored.search.models[0].predict(board)[0], result)
 
 
 if __name__ == "__main__":

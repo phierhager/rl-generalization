@@ -6,18 +6,17 @@ from pathlib import Path
 from random import Random
 from statistics import mean
 
-import numpy as np
-
 from confirmatory.study import write_csv
 from online_study.learning import Controller, Representation
 from wide_transfer.core import episode
 from wide_transfer.envelope_audit_development import normalized_audit
 from wide_transfer.envelope_learner import DeadlineController
 from wide_transfer.repeated_action_panel import RepeatedActionEpisodes
-from wide_transfer.spatial_controller import ExpectedBoard, SpatialController, UnusedCost
+from wide_transfer.spatial_controller import SpatialController
 from wide_transfer.spatial_fit import ContextPulse, observed_goals
 from wide_transfer.spatial_hypotheses import fit_action
 from wide_transfer.spatial_search import StructuredSearch, view
+from wide_transfer.stochastic_controller import ResponsePolicy
 from wide_transfer.stochastic_effects import checked_responses
 from wide_transfer.structured_panel import StructuredEpisodes
 
@@ -26,47 +25,6 @@ MODES = {"cube": ("stationary", "dynamics", "observation"), "freeway": ("station
 ARMS = ("exact", "modal", "response_set")
 DRAWS = range(897000, 897012)
 FIT_BUDGET = 8192
-
-
-class ExpectedResponses:
-    def __init__(self, boards, shape):
-        self.boards = tuple(ExpectedBoard(board, shape) for board in boards)
-
-    def __eq__(self, observation):
-        return any(board == observation for board in self.boards)
-
-
-class ResponseSignature:
-    def __init__(self, boards, shape, goals, floor):
-        self.possible = ExpectedResponses(boards, shape)
-        self.goals = ExpectedResponses(goals, shape)
-        self.floor = floor
-
-    def __eq__(self, signature):
-        observation, reward, _ = signature
-        return self.possible == observation and (self.goals != observation or reward > self.floor)
-
-    def __getitem__(self, column):
-        return (self.possible, None, UnusedCost())[column]
-
-
-class ResponsePolicy(SpatialController):
-    def __init__(self, search, horizon, fallback, floor):
-        super().__init__(search, horizon, fallback, floor)
-        self.nominal, self.replanned = None, 0
-
-    def action(self, context, remaining, abort=False):
-        if remaining == self.horizon:
-            self.nominal, self.replanned = None, 0
-        if self.nominal is not None and not abort and self.nominal != context[0]:
-            self.replanned += 1
-            self.route = ()
-        action = super().action(context, remaining, abort)
-        if action != self.fallback:
-            self.nominal = self.guards[context, action][0]
-            outcomes = self.search.models[action].successors(view(context[0]).ravel())
-            self.guards[context, action] = ResponseSignature(outcomes, self.search.shape, self.search.goals, self.floor)
-        return action
 
 
 def known(family, regime, seed):
