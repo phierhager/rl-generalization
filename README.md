@@ -18,7 +18,7 @@ Follow-up workflows test certificate renewal, repeated subplans, and interventio
 
 The wide-transfer study seals each learner and its recovery rules before testing unfamiliar simulator families. Its panels test predictive-state planning, evidence allocation, typed observation portfolios, outcome floors, and repair under action remapping. [First panel](WIDE_TRANSFER_PANEL.md) · [Second panel](WIDE_TRANSFER_EVIDENCE_PANEL.md) · [Third panel](WIDE_TRANSFER_TYPED_PANEL.md) · [Fourth panel](WIDE_TRANSFER_ENVELOPE_PANEL.md) · [Fifth panel](WIDE_TRANSFER_TRANSPORT_PANEL.md)
 
-Five completed panels cover 18,944 registered draws and 512 matched comparator arms. Stationary Pendulum is the only qualifying cell that has cleared both the 80% oracle-gain and 5% harm bounds. The fifth panel found a transferable action-repair effect in Taxi, with a simultaneous lower bound of 15.68 percentage points over envelope renewal alone. The verified tables include discovery, proposal quality, approval, observed harm, and recovery. [Complete results](RESULTS.md) · [Decision and safety principles](PRINCIPLE.md)
+Seven completed panels cover 25,088 registered draws and 1,536 matched comparator arms. Stationary Pendulum is the only one of 90 qualifying cells to clear both the 80% oracle-gain and 5% harm bounds. The fifth panel found a transferable action-repair effect in Taxi, with a simultaneous lower bound of 15.68 percentage points over envelope renewal alone. Across the two latest panels, which added four qualifying families, the learner cleared both harm bounds in six of 20 cells and the gain bound in zero. The verified tables include discovery, proposal quality, approval, observed harm, and recovery. [Complete results](RESULTS.md) · [Decision and safety principles](PRINCIPLE.md)
 
 Reproduce the fifth panel's source checks and run one disjoint native smoke draw with the pinned dependencies.
 
@@ -33,7 +33,7 @@ The fifth panel workflow scores all registered families and writes the verified 
 
 The sixth panel evaluates improvement from certified incumbent trajectories with the learner and assessment sealed before task selection. Its native tasks test reset-level actuator uncertainty, language-conditioned goals, and an adversarial early-loss control. [Registered sixth panel](WIDE_TRANSFER_CONTINUAL_PANEL.md) · [Sixth-panel workflow](https://github.com/phierhager/rl-generalization/actions/workflows/wide-transfer-continual-panel.yml)
 
-The seventh panel tests proposals learned from spatial contrasts on new native tasks. Its stationary comparator keeps incumbent learning active and uses raw observation IDs. The panel includes traffic dynamics in Freeway, two-joint control in Reacher Hard, and an irreversible-outcome control in Leduc Poker. [Registered seventh panel](WIDE_TRANSFER_STRUCTURED_PANEL.md) · [Seventh-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47694226645)
+The seventh panel tests proposals learned from spatial contrasts on new native tasks. Its stationary comparator keeps incumbent learning active and uses raw observation IDs. The panel includes traffic dynamics in Freeway, two-joint control in Reacher Hard, and an irreversible-outcome control in Leduc Poker. [Registered seventh panel](WIDE_TRANSFER_STRUCTURED_PANEL.md) · [Seventh-panel report](https://github.com/phierhager/rl-generalization/actions/runs/47694226645/artifacts/16008692697)
 
 ## Decision rule
 
