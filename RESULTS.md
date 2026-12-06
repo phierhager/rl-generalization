@@ -769,6 +769,16 @@ After the goal edit, the categorical learner exceeded the eighth learner by 80.9
 
 On four disclosed Cube dynamics-change draws, the spatial learner and the stochastic proposal bank both returned retreat at the recovery cutoff. The complete renewal rule rechecked and reused the old action effects, audited four replacements, and averaged 0.988 recovery return. It reached return 1.000 after action remapping and retained 1.000 stationary. Goal-change return was 0.613 for the complete renewal rule and the spatial learner, with two live policies each. These comparisons motivated testing the new runtime on task families unseen by either learner. [All 48 development arms](wide_transfer/stochastic-cycle-dev.csv) · [Complete cycle workflow](https://github.com/phierhager/rl-generalization/actions/runs/47710939511)
 
+## Native-state comparisons for the tenth panel
+
+The independent Maze controller reached its target in all 32 draws per regime. The native-state Swimmer6 shooting policy reached the target in four of 32 draws in each regime and averaged 0.344 return after fallback. The Maze results establish a strong attainable benchmark. The Swimmer6 results leave the scale of attainable gain unresolved. [All ten native-state comparisons](wide_transfer/stochastic-v10-witness.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901464)
+
+## Inferring hidden observations from checked evidence
+
+On 12 disclosed Cube draws, none of the 32 independent resets per draw determined the hidden faces from the initial readout and conserved counts alone. Checked revealing moves reconstructed the board in a mean of 30.8 of 32 episodes and used a mean of 1.99 moves. All 12 policies passed a fresh gain audit and averaged return 1.000. The unmodified controller and the zero-probe completion arm issued zero releases. [All 72 development arms](wide_transfer/latent-observation-dev.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901489)
+
+On 12 disclosed sliding-tile draws, the inventory determined the hidden tile on all 32 resets per draw. The reconstruction policy certified on every draw and averaged return 0.994, compared with 0.420 for the same checked action effects applied without reconstruction. Neither puzzle produced any guard alarms on independently scored reconstructed trajectories. These trials reuse within-family dynamics learned before masking. [Latent controller](wide_transfer/latent_board.py) · [Development results](wide_transfer/latent-observation-dev.csv)
+
 ## Feasible controls for the eleventh panel
 
 The independent comparison uses draw IDs `972000` through `972031` per qualifying regime. Its Boxoban policy plans with the native board, keeps track of reachable pushing positions, and replans after stochastic action substitutions. Its Cheetah policy evaluates torque sequences with the native simulator and replans after short blocks under altered dynamics. Both execute commands from the registered action catalogue. A simultaneous lower confidence bound on each feasible policy's gain can establish a gap to the full-information optimum. [Comparison source](wide_transfer/archived_witness.py) · [Comparison workflow](.github/workflows/wide-transfer-archive-witness.yml)
