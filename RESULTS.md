@@ -426,3 +426,26 @@ Development draws separated action duration from planning objective. Multiscale 
 At 16,384 interactions, outcome-aligned planning with reward-guided exploration certified 15 of 16 MountainCar development draws, reaching 80.5% point oracle gain. Memory reached 10.9% in its best arm. No exploration arm found an Acrobot reward at either budget. Adding the archived-experience proposal increased certificates in some cells and reduced them in others. [Experience and budget development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47667228466)
 
 Using numerical observation channels for state-feedback experiments recovered the Acrobot discovery shortfall on 24 development draws. At the same 16,384 total interactions, the matched model bank discovered one Acrobot success and certified zero draws. The feedback bank found reward and certified on all 24, reaching 96.6% point improvement against the bounded oracle. MountainCar increased from 84.0% to 100.0% with both methods certifying all 24 draws. The third panel freezes numerical feedback and contextual backoff before selecting new tasks. [Numerical feedback workflow](https://github.com/phierhager/rl-generalization/actions/runs/47670658508) · [Typed learner freeze](WIDE_TRANSFER_TYPED_FREEZE.md)
+
+## Verified checkpoints for three complete external families
+
+The family checkpoint verified all 256 registered draws per regime for Tic-Tac-Toe and Memory Chain from the second cycle and Pendulum from the third. The same simultaneous thresholds apply to these cells. The complete panels include additional families and determine the joint verdicts. [All 15 checkpoint cells](wide_transfer/verified-family-checkpoint.csv) · [Verified checkpoint artifact](https://github.com/phierhager/rl-generalization/actions/runs/47675567478/artifacts/15998996642)
+
+| Stationary family | Certificates at 16,384 | Oracle gain fraction | Simultaneous gain lower bound | Upper harm among exposed draws |
+| --- | ---: | ---: | ---: | ---: |
+| PettingZoo Tic-Tac-Toe | 256 / 256 | 36.4% | 34.0% | 2.82% |
+| bsuite Memory Chain | 255 / 256 | 33.2% | 31.1% | 2.83% |
+| Gymnasium Pendulum | 255 / 256 | 99.6% | 95.3% | 2.82% |
+
+All 255 stationary Pendulum certificates used numerical feedback. The first proofs took a median of 8,846 charged interactions on approved stationary draws. The budget-matched evidence allocation learner averaged return 0.451, compared with 0.997 for the typed learner. Both used the same typed observation tokens, action envelope, and protected interaction cap.
+
+| Pendulum change | Recovery gain fraction | Simultaneous gain lower bound | Confirmed harmful draws | Upper harm among exposed draws |
+| --- | ---: | ---: | ---: | ---: |
+| Dynamics | 60.9% | 48.3% | 0 / 256 | 4.49% |
+| Objective | 1.6% | 0.0% | 38 / 256 | 76.91% |
+| Observation | 61.7% | 49.1% | 0 / 256 | 4.49% |
+| Action semantics | 11.7% | 5.4% | 154 / 256 | 78.30% |
+
+Pure-regime scoring gave successful Pendulum feedback controllers high returns where they remained certified. Certificate availability averaged 61.7% of the post-clock window in the stationary and observation cells and 56.9% after the dynamics change. The objective and action changes exposed a different failure mode. Native trials that miss the target can run until a zero-reward timeout. A development experiment tests retreat before that timeout and renewal evidence collected during deployment. Its run budget is identical for every switch time. [Deadline and renewal workflow](https://github.com/phierhager/rl-generalization/actions/runs/47676050644)
+
+Tic-Tac-Toe preserved the harm gate under dynamics and observation changes and recertified after an observation alarm on 133 draws. Its objective and action changes caused confirmed harm on 173 and 166 draws, respectively. All Memory Chain cells passed the harm bounds. The selected policies returned about 0.50 in the initial cell against an exact oracle of 1, and certified controllers were active for only 12.3% of the stationary post-clock window. The results locate different bottlenecks in policy quality, revalidation time, and stale exposure.
