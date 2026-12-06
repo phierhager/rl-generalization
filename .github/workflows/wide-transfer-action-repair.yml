@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/wide-transfer-action-repair.yml'
       - 'wide_transfer/action_repair.py'
+      - 'wide_transfer/staged_action_repair.py'
   workflow_dispatch:
 
 permissions:
@@ -42,16 +43,16 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47673637310
           path: results/typed-source-shards
-      - name: Test matched response probes and independent recertification
+      - name: Compare fixed and staged probing with independent recertification
         env:
           WIDE_REPAIR_FAMILY: ${{ matrix.family }}
         run: |
-          python -m wide_transfer.action_repair --family "$WIDE_REPAIR_FAMILY" \
+          python -m wide_transfer.staged_action_repair --family "$WIDE_REPAIR_FAMILY" \
             --input results/typed-source-shards --output results/wide-action-repair
-          cat results/wide-action-repair/remap.csv
-          cat results/wide-action-repair/remap.csv >> "$GITHUB_STEP_SUMMARY"
+          cat results/wide-action-repair/staged.csv
+          cat results/wide-action-repair/staged.csv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: wide-action-repair-${{ matrix.family }}
+          name: wide-action-repair-${{ matrix.family }}-staged
           path: results/wide-action-repair/
           if-no-files-found: error

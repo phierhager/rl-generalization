@@ -65,36 +65,48 @@ def action_support(record):
     return actions
 
 
-def probe(family, regime, seed, actions):
-    environment = TypedEpisodes(family, regime, 0, seed)
-    signatures = {action: Counter() for action in actions}
-    try:
-        features = environment.interface.features // 2
-        for action in actions:
-            for _ in range(TRIALS):
-                initial = environment.reset()
-                _, result = environment.step(action)
-                environment.truncate()
-                if features:
-                    for index in range(features):
+class ResponseProbe:
+    def __init__(self, environment, actions):
+        self.environment = environment
+        self.signatures = {action: Counter() for action in actions}
+        self.features = environment.interface.features // 2
+
+    def add(self, trials):
+        for action, counts in self.signatures.items():
+            for _ in range(trials):
+                initial = self.environment.reset()
+                _, result = self.environment.step(action)
+                self.environment.truncate()
+                if self.features:
+                    for index in range(self.features):
                         view = int(bool(initial & (1 << index)))
-                        direction = int(bool(result.observation & (1 << (features + index))))
-                        signatures[action][index, view, direction] += 1
+                        direction = int(bool(result.observation & (1 << (self.features + index))))
+                        counts[index, view, direction] += 1
                 else:
-                    signatures[action][initial, result.observation] += 1
+                    counts[initial, result.observation] += 1
+
+    def profiles(self):
         values = {}
-        for action, counts in signatures.items():
-            if not features:
+        for action, counts in self.signatures.items():
+            if not self.features:
                 total = sum(counts.values())
                 values[action] = {key: count / total for key, count in counts.items()}
             else:
                 profiles = []
-                for index in range(features):
+                for index in range(self.features):
                     for view in (0, 1):
                         up, down = counts[index, view, 1], counts[index, view, 0]
                         profiles.append((up + 0.5) / (up + down + 1))
                 values[action] = tuple(profiles)
-        return values, environment.spent
+        return values
+
+
+def probe(family, regime, seed, actions):
+    environment = TypedEpisodes(family, regime, 0, seed)
+    try:
+        experiment = ResponseProbe(environment, actions)
+        experiment.add(TRIALS)
+        return experiment.profiles(), environment.spent
     finally:
         environment.close()
 
@@ -112,11 +124,11 @@ def match(before, after):
     return {old[i]: new[j] for i, j in zip(rows, cols, strict=True)}
 
 
-def audit_value(family, regime, seed, candidate, allowance):
+def audit_value(family, regime, seed, candidate, allowance, attempt=1):
     world = TypedEpisodes(family, regime, 0, f"repair-audit:{seed}")
     try:
         reference = Controller(Representation(), world.interface.fallback)
-        proof = audit(world, candidate, reference, allowance, 64, 1)
+        proof = audit(world, candidate, reference, allowance, 64, attempt)
         return proof["bound"] > 0, world.spent
     finally:
         world.close()

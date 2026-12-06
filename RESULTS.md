@@ -469,3 +469,14 @@ Goofspiel retained both harm bounds under the opponent and observation changes, 
 ## Outcome floors and renewal availability in development
 
 The fixed-policy Pendulum replay isolated renewal from policy discovery. Separate renewal kept stationary and observation-change certificates live for 61.3% of the window and dynamics-change certificates live for 54.9%. Rolling renewal kept all 24 development policies active through the full window in those three regimes. After action meanings changed, 24 unguarded rolling deployments had independently estimated value below retreat, compared with zero when the policy reserved the final action for retreat. Pendulum's outcome structure makes the guard pathwise safe. A native trial pays either a successful terminal return or reaches the reserved retreat. The old fixed policies still had zero checkpoint gain after the action change. The fourth learner adds fresh policy search after alarms or failed renewals. [Deadline and renewal replay](https://github.com/phierhager/rl-generalization/actions/runs/47676050644) · [Outcome envelope learner freeze](WIDE_TRANSFER_ENVELOPE_FREEZE.md)
+
+## Repairing action meanings with protected response probes
+
+Development replays held previously certified controllers fixed and tested whether a change could be repaired by renaming action IDs. The repair estimated a one-to-one assignment from observed responses to single actions and checked it on separate protected trials. It translated executed actions back to the old IDs when advancing the controller's history. A fresh return audit followed the repair. The 4,096-interaction repair cap includes current-law probes and audits. The old-law response samples were collected separately before the simulated change. The Goofspiel comparison contains the 13 of 16 source draws with an initial controller. [All 16 development cells](wide_transfer/action-repair-dev.csv) · [Pendulum artifact](https://github.com/phierhager/rl-generalization/actions/runs/47678605804/artifacts/15999498531) · [Goofspiel artifact](https://github.com/phierhager/rl-generalization/actions/runs/47678605804/artifacts/16000231655)
+
+| Action semantics change | Retained controller approvals | Response repair approvals | Response repair oracle gain fraction |
+| --- | ---: | ---: | ---: |
+| Pendulum | 0 / 16 | 5 / 16 | 30.7% |
+| Goofspiel | 0 / 13 | 11 / 13 | 66.8% |
+
+No approved replay had independently estimated gain below retreat. The Goofspiel repair found no new gain after an objective reversal or an observation change. In the Pendulum dynamics and observation controls, probing cost roughly 2,400 extra interactions and each control yielded one fewer approval than direct recertification. A follow-up on disjoint source controllers compares fixed probes, staged validation, and an incumbent-first audit under the same current-law cap. [Staged comparison](wide_transfer/staged_action_repair.py)
