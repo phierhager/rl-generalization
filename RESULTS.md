@@ -699,3 +699,16 @@ The permutation hypothesis was contradicted for all three candidate actions in e
 Use balanced first-action probes on independent resets, then audit the same regularity-based controller at each budget. With a 384-interaction fit cap, fresh Cube development draws averaged 0.960 return and 94.7% of reward-ceiling improvement. All 16 passed an independent positive-gain audit using a mean of about 12 additional interactions. About 99.6% of nonretreat actions per draw used raw observation-action pairs absent from the probe data. Results at 768 and 1,536 interactions had the same return. The 192-interaction cap supplied too few observations per action to run the two-fold check. [All 16 probe-budget cells](wide_transfer/transform-budget-dev.csv) · [Independent budget workflow](https://github.com/phierhager/rl-generalization/actions/runs/47703731014)
 
 In Freeway, every first-action probe was compatible with unchanged visible cells. All 16 draws retained ambiguous transforms and produced zero gain at every budget. The trajectory-based test had rejected the same structural class on transitions later in the episode. Probes must reach contexts where the action effects relevant to the candidate become observable. [Trajectory-based comparison](wide_transfer/spatial-permutation-dev.csv)
+
+## Repairing checked action and goal structure
+
+Sixteen paired Cube development draws tested a hidden change at an arbitrary interaction. Every initial policy certified, and each action or goal edit produced an alarm within 1,024 interactions in both arms. Action-response alarms detected remapped commands. Goal alarms detected an expected goal board that stopped paying. Each released repair passed a fresh gain audit.
+
+| Change | Repair | Recertified draws | Mean repair interactions | Mean return |
+| --- | --- | ---: | ---: | ---: |
+| Action semantics | Recheck and reuse transforms | 8/16 | 151 | 0.625 |
+| Action semantics | Refit transforms | 16/16 | 584 | 1.000 |
+| Goal | Recheck and reuse transforms | 12/16 | 366 | 0.791 |
+| Goal | Refit transforms | 13/16 | 756 | 0.836 |
+
+These interaction counts include fresh audits when attempted and include unrepaired draws. Return includes retreat at 0.25 when no new release certified. Reuse was cheaper and left action meanings unresolved on half the action-change draws. The goal search tested successors of previously rewarded boards and is evidence for nearby goal changes on this disclosed task. [Shard summaries](wide_transfer/spatial-repair-dev.csv) · [Development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47704226637)
