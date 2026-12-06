@@ -1,6 +1,8 @@
 """Compare compositional proposals trained on the same protected episodes."""
 
 import argparse
+from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
 
@@ -20,6 +22,18 @@ from wide_transfer.typed_portfolio import PortfolioFit
 FAMILIES = ("ball_in_cup", "doorkey")
 ARMS = ("typed", "whole_observation", "factored")
 DRAWS = range(760000, 760016)
+BACKUP_DRAWS = range(760016, 760032)
+BACKUPS = {"one_backup": 1, "eight_backups": 8}
+
+
+@dataclass(frozen=True)
+class Example:
+    observation: tuple
+    action: int
+    returned: float
+    weight: float
+    successor: tuple | None
+    reward: float
 
 
 class Readouts(EnvelopeEpisodes):
@@ -54,10 +68,12 @@ def examples(trials, world):
         if not trial.trace or not trial.trace[-1][2].done:
             continue
         weight = len(trial.trace) ** -0.5
-        aligned = world.logs[trial.start][:len(trial.trace)]
-        for (remaining, action, _), (token, values) in zip(trial.trace, aligned, strict=True):
+        readouts = world.logs[trial.start]
+        aligned = readouts[:len(trial.trace)]
+        for index, ((remaining, action, outcome), (token, values)) in enumerate(zip(trial.trace, aligned, strict=True)):
             if action != world.interface.fallback:
-                result.append((token, values, remaining, action, trial.returned, weight))
+                successor = (*readouts[index + 1], remaining - 1) if not outcome.done and remaining > 1 else None
+                result.append(Example((token, values, remaining), action, trial.returned, weight, successor, outcome.reward))
     return result
 
 
@@ -66,7 +82,7 @@ class ObservationBasis:
         self.factored = factored
         self.horizon = horizon
         self.indices = {}
-        self.edges = np.quantile([row[1] for row in data], (0.2, 0.4, 0.6, 0.8), axis=0) if factored and numeric else None
+        self.edges = np.quantile([row.observation[1] for row in data], (0.2, 0.4, 0.6, 0.8), axis=0) if factored and numeric else None
 
     def features(self, token, values, remaining):
         yield ("offset",)
@@ -80,32 +96,56 @@ class ObservationBasis:
         for position, (left, right) in enumerate(zip(factors, factors[1:])):
             yield "adjacent", position, int(left), int(right)
 
-    def fit_matrix(self, data):
+    def matrix(self, observations, fit=False):
         rows, columns = [], []
-        for index, row in enumerate(data):
-            for key in self.features(*row[:3]):
-                rows.append(index)
-                columns.append(self.indices.setdefault(key, len(self.indices)))
-        return csr_matrix((np.ones(len(rows)), (rows, columns)), shape=(len(data), len(self.indices)))
+        for index, observation in enumerate(observations):
+            if fit:
+                for key in self.features(*observation):
+                    self.indices.setdefault(key, len(self.indices))
+            active = self.active(*observation)
+            rows.extend([index] * len(active))
+            columns.extend(active)
+        return csr_matrix((np.ones(len(rows)), (rows, columns)), shape=(len(observations), len(self.indices)))
 
     def active(self, token, values, remaining):
         return [self.indices[key] for key in self.features(token, values, remaining) if key in self.indices]
 
 
-def fit_value(data, interface, factored):
+def fit_value(data, interface, factored, backups=0):
     basis = ObservationBasis(factored, bool(interface.features), interface.horizon, data)
-    matrix = basis.fit_matrix(data)
-    executed = np.asarray([row[3] for row in data])
-    targets = np.asarray([row[4] - interface.fixed_retreat for row in data])
-    weights = np.asarray([row[5] for row in data])
+    matrix = basis.matrix([row.observation for row in data], fit=True)
+    executed = np.asarray([row.action for row in data])
+    returns = np.asarray([row.returned for row in data])
+    weights = np.asarray([row.weight for row in data])
     actions = tuple(sorted(set(executed)))
-    coefficients = []
+    reference = interface.fixed_retreat
+    by_action = []
     for action in actions:
         selected = np.flatnonzero(executed == action)
-        weighted = matrix[selected].multiply(weights[selected, None])
-        fit = lsqr(weighted, targets[selected] * weights[selected], damp=0.5, iter_lim=80)
-        coefficients.append(fit[0])
-    return basis, actions, np.asarray(coefficients).T
+        by_action.append((selected, matrix[selected].multiply(weights[selected, None])))
+
+    def fit(targets):
+        slopes = [lsqr(design, (targets[indices] - reference) * weights[indices], damp=0.5, iter_lim=80)[0]
+                  for indices, design in by_action]
+        return np.asarray(slopes).T
+
+    coefficients = fit(returns)
+    if backups:
+        support = defaultdict(set)
+        for row in data:
+            support[row.observation[0]].add(row.action)
+        continuing = [index for index, row in enumerate(data) if row.successor is not None]
+        next_observations = [data[index].successor for index in continuing]
+        next_matrix = basis.matrix(next_observations)
+        allowed = np.asarray([[action in support[row[0]] for action in actions] for row in next_observations], dtype=bool)
+        rewards = np.asarray([row.reward for row in data], dtype=float)
+        for _ in range(backups):
+            target = rewards.copy()
+            if continuing:
+                estimate = np.where(allowed, next_matrix @ coefficients + reference, reference)
+                target[continuing] = np.clip(rewards[continuing] + np.maximum(reference, estimate.max(axis=1)), 0, 1)
+            coefficients = fit((returns + target) / 2)
+    return basis, actions, coefficients
 
 
 class ReturnPolicy:
@@ -125,7 +165,7 @@ class ReturnPolicy:
         return self.actions[int(self.coefficients[active].sum(axis=0).argmax())]
 
 
-def case(family, draw):
+def case(family, draw, backups):
     seed = f"factored:{family}:{draw}"
     training = Readouts(family, f"training:{seed}", capture=True)
     reference = Controller(Representation(), training.interface.fallback)
@@ -134,15 +174,16 @@ def case(family, draw):
         model = PortfolioFit(training.interface, seed, baseline)
         model.advance(training, BUDGET.fit, effort=BUDGET.fit - training.spent)
         data = examples(model.trials, training)
-        usable = bool(data)
-        values = {arm: fit_value(data, training.interface, arm == "factored") for arm in ARMS[1:]} if usable else {}
+        arms = (*ARMS, *BACKUPS) if backups else ARMS
+        values = {arm: fit_value(data, training.interface, arm != "whole_observation", BACKUPS.get(arm, 0))
+                  for arm in arms[1:]} if data else {}
         typed = {name: DeadlineController(policy) for name, policy in model.bank().items()}
         successes = sum(trial.returned > baseline for trial in model.trials)
         training_cost = training.spent
     finally:
         training.close()
 
-    for arm in ARMS:
+    for arm in arms:
         checking = Readouts(family, f"checking:{seed}")
         try:
             key, certified = None, False
@@ -167,12 +208,13 @@ def case(family, draw):
                    value=value, gain=(value - baseline) / (1 - baseline) if certified else 0.0)
 
 
-def develop(family, shard, output):
-    rows = [row for draw in DRAWS[shard::2] for row in case(family, draw)]
+def develop(family, shard, output, backups):
+    draws = BACKUP_DRAWS if backups else DRAWS
+    rows = [row for draw in draws[shard::2] for row in case(family, draw, backups)]
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "draws.csv", rows)
     summary = []
-    for arm in ARMS:
+    for arm in (*ARMS, *BACKUPS) if backups else ARMS:
         group = [row for row in rows if row["arm"] == arm]
         summary.append(dict(family=family, arm=arm, draws=len(group), discovery=sum(r["training_successes"] > 0 for r in group),
                             approved=sum(r["certified"] for r in group), value=mean(r["value"] for r in group),
@@ -185,5 +227,6 @@ if __name__ == "__main__":
     parser.add_argument("--family", choices=FAMILIES, required=True)
     parser.add_argument("--shard", type=int, choices=range(2), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--backups", action="store_true")
     args = parser.parse_args()
-    develop(args.family, args.shard, args.output)
+    develop(args.family, args.shard, args.output, args.backups)

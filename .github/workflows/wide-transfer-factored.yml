@@ -37,13 +37,13 @@ jobs:
           cache: pip
           cache-dependency-path: wide_transfer/envelope-requirements.txt
       - run: python -m pip install -r wide_transfer/envelope-requirements.txt
-      - name: Compare controllers trained on identical protected trajectories
+      - name: Compare short and repeated backups on identical protected trajectories
         env:
           WIDE_FACTORED_FAMILY: ${{ matrix.family }}
           WIDE_FACTORED_SHARD: ${{ matrix.shard }}
         run: |
           python -m wide_transfer.factored_development --family "$WIDE_FACTORED_FAMILY" \
-            --shard "$WIDE_FACTORED_SHARD" --output results/wide-factored
+            --shard "$WIDE_FACTORED_SHARD" --output results/wide-factored --backups
           cat results/wide-factored/factored.csv
           cat results/wide-factored/factored.csv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

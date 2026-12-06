@@ -139,3 +139,20 @@ $$
 $$
 
 Summing the conditional inequalities gives $J(\pi)\geq B_0$. If the inequality holds for each possible outcome, it also gives a trajectory-wise lower bound. The deadline guard is the special case with $B_t$ equal to the fixed retreat payout at every live decision. An environment with nonterminal rewards can preserve the same guarantee using a continuation bound that depends on what the policy did and observed. A continuation bound that remains valid under the allowed changes can protect without identifying each new transition law. Its conditions still need to cover the histories on which the released policy acts. [Guarded learner](WIDE_TRANSFER_ENVELOPE_FREEZE.md)
+
+## The attainable gain depends on common decisions across indistinguishable worlds
+
+For a finite bank of controllers, let $G_M(\pi)$ denote gain over retreat and $G_M^*>0$ denote oracle gain. Consider a class of current worlds that give the same distribution for every protected experiment. The learner has to use the same release distribution $q$ over controllers in every world in that class. Its best guaranteed oracle fraction at harm limit $\alpha$ is the optimum of
+
+$$
+\begin{aligned}
+\max_{q,f}\quad&f \\
+\text{subject to}\quad&\sum_\pi q_\pi G_M(\pi) \ge fG_M^* &&\text{for every }M,\\
+&\sum_{\pi:G_M(\pi)<0}q_\pi \le \alpha &&\text{for every }M,\\
+&q_\pi\ge0,\qquad\sum_\pi q_\pi=1.&&
+\end{aligned}
+$$
+
+For a conditional harm limit, use $\alpha(1-q_b)$ on the right, where $q_b$ is the probability of taking the reference. The constraints still form a linear program. An identifiable world class can reach its optimum once the learner knows the class. Finite protected probes can approach that result with a classification error budget when current-world classes are stable and statistically separable. The certificate needs to account for that error budget before deployment.
+
+Agreement about the sign of improvement can leave a low oracle frontier. Suppose three indistinguishable worlds each have two optimal controllers and give zero gain to the third. The excluded controller differs in every world. Every pair of worlds shares an optimal controller, and every controller is safe. Since the learner must choose one distribution for all three worlds, one world places at least a third of its mass on a zero-gain controller. The best common distribution is uniform and achieves only two thirds of oracle gain. This is a separate barrier from detecting harmful extrapolation.
