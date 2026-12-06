@@ -189,3 +189,18 @@ The registered study completed 8,192 arms over four matched regimes. The phase-d
 | Response change | Post-delivery probing | 10.73 | 9.2% | 3.9% | 5.0% | 143 |
 
 Post-delivery probing increased evidence after a response change. The resulting proposal improvement was small and did not improve selected or certified gain. Both methods observed zero harmful approvals in these arms. Sparse approvals in individual cells left the simultaneous 5% harm gate unresolved. Both methods respected the protected envelope and withheld the contested action in the exact twins. The registered changed-regime gain and stationary retention gates fell short. [Next protocol](ONLINE_SCREENING_PROTOCOL.md)
+
+## Screening frozen controllers
+
+The registered study completed 6,144 arms. Each comparison started with the same frozen candidates and a 2,048-interaction post-fit budget. The return screen used about 694 interactions per changed-regime draw before independent confirmation. [Protocol](ONLINE_SCREENING_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47648291995)
+
+| Regime | Method | Mean selection regret | Mean certified oracle gain | Approvals | Harmed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Stationary | Forecast with full audit | 4.44 pp | 28.0% | 545 | 0 |
+| Stationary | Forecast with matched audit | 4.44 pp | 26.4% | 509 | 0 |
+| Stationary | Return screen | 0.85 pp | 28.6% | 547 | 0 |
+| Response change | Forecast with full audit | 3.34 pp | 4.2% | 136 | 0 |
+| Response change | Forecast with matched audit | 3.34 pp | 3.9% | 125 | 0 |
+| Response change | Return screen | 0.15 pp | 5.9% | 168 | 0 |
+
+Mean changed-regime selection lifts ranged from +2.1 to +4.0 percentage points of oracle gain. The simultaneous lower bounds fell short of the registered +5-point target. The best controller in each frozen bank averaged just 5.9% of oracle gain under changed dynamics. Return screening recovered most of the available gain at the point estimates. Sparse approvals in some cells left their conditional harm bounds above 5%. The next study targets the proposal ceiling by improving discovery of productive paths. [Replay protocol](ONLINE_REPLAY_PROTOCOL.md)
