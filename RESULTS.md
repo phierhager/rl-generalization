@@ -176,3 +176,16 @@ The registered study compared action deletion with continued directed probing on
 | Delayed actuator | 128 | +0.014 | −0.130 | 29.1% | 31.5% |
 
 Mean certified stationary gain increased from 30.1% to 36.6% of oracle gain. With 686 stationary approvals and zero observed harm, the deletion arm had a simultaneous upper conditional harm bound of at most 3.5% in every stationary cell. In the repeat-shift arm it approved 38 beneficial controllers, all in gated routing. The stationarity candidate lift fell short of the registered confidence threshold in every cell. Probing after a productive event will test whether the learner can discover a changed response and revise its controller before repeating the harmful segment. [Next protocol](ONLINE_EVENT_PROTOCOL.md)
+
+## Exploration after a productive event
+
+The registered study completed 8,192 arms over four matched regimes. The phase-dependent controller could use different observed sequences before and after a delivery. Both learners had the same first 1,024 probe interactions and the same confirmation allowance. [Protocol](ONLINE_EVENT_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47646783914)
+
+| Regime | Method | Mean sampled post-event starts | Best candidate fraction of oracle gain | Selected fraction | Certified fraction | Approvals |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | Continued probing | 8.24 | 28.9% | 23.6% | 22.5% | 444 |
+| Stationary | Post-delivery probing | 15.57 | 29.0% | 22.6% | 21.5% | 422 |
+| Response change | Continued probing | 4.98 | 8.1% | 4.1% | 5.2% | 151 |
+| Response change | Post-delivery probing | 10.73 | 9.2% | 3.9% | 5.0% | 143 |
+
+Post-delivery probing increased evidence after a response change. The resulting proposal improvement was small and did not improve selected or certified gain. Both methods observed zero harmful approvals in these arms. Sparse approvals in individual cells left the simultaneous 5% harm gate unresolved. Both methods respected the protected envelope and withheld the contested action in the exact twins. The registered changed-regime gain and stationary retention gates fell short. [Next protocol](ONLINE_SCREENING_PROTOCOL.md)
