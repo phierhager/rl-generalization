@@ -39,7 +39,7 @@ class Constant:
 def outcome_law(controller, mode):
     """Enumerate rewards of one fixed protected trial under the stated law."""
     law = Counter()
-    flipped = mode == "objective"
+    active = mode in ("objective", "dynamics")
 
     def add(reward, duration, weight):
         law[reward, duration] += weight
@@ -49,20 +49,20 @@ def outcome_law(controller, mode):
         if action == FALLBACK:
             add(BASELINE, step + 1, mass)
             return
-        for probability, successor in kuhn_after(state, action, mode, flipped):
+        for probability, successor in kuhn_after(state, action, mode, active):
             weight = mass * probability
             if successor.is_terminal():
-                win = 0.45 if mode == "unmodeled" else kuhn_terminal(successor, mode, flipped)
+                win = 0.45 if mode == "unmodeled" else kuhn_terminal(successor, mode, active)
                 add(0.0, step + 1, weight * (1 - win))
                 add(1.0, step + 1, weight * win)
             else:
-                observation = kuhn_info(successor, mode, flipped)
+                observation = kuhn_info(successor, mode, active)
                 failed = alarm or controller.contradiction(context, action, Outcome(observation, 0.0, 0, False))
                 following = controller.representation.advance(context, action, observation)
                 visit(successor, following, step + 1, weight, failed)
 
     for mass, state in kuhn_initials():
-        visit(state, controller.representation.start(kuhn_info(state, mode, flipped)), 1, mass)
+        visit(state, controller.representation.start(kuhn_info(state, mode, active)), 1, mass)
     if abs(sum(law.values()) - 1) > 1e-12:
         raise ValueError("the protected trial probabilities must sum to one")
     return {outcome: probability for outcome, probability in law.items() if probability > 0}
