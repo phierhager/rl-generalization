@@ -35,6 +35,8 @@ The sixth panel evaluates improvement from certified incumbent trajectories with
 
 The seventh panel tests proposals learned from spatial contrasts on new native tasks. Its stationary comparator keeps incumbent learning active and uses raw observation IDs. The panel includes traffic dynamics in Freeway, two-joint control in Reacher Hard, and an irreversible-outcome control in Leduc Poker. [Registered seventh panel](WIDE_TRANSFER_STRUCTURED_PANEL.md) · [Seventh-panel report](https://github.com/phierhager/rl-generalization/actions/runs/47694226645/artifacts/16008692697)
 
+The eighth panel adds protected repeated-action probes to the same decision and repair machinery. It tests a native symbolic puzzle, robotic puck manipulation, and an early-loss control, with matched stationary and post-inversion comparisons. [Registered eighth panel](WIDE_TRANSFER_REPEATED_PANEL.md) · [Eighth-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47701350817)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
