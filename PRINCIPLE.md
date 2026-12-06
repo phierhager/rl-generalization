@@ -92,3 +92,16 @@ In this paired class, attaining 80% of oracle improvement averaged over the same
 Consider a delayed binary choice where every successful approach uses the same actions and the right answer depends on a cue at reset. At the final choice the current observation and previous actions are identical across the two cues. A policy that forgets the cue can achieve at most half the terminal reward. Keeping the cue makes the right action expressible. Learning both conditional effects also requires protected trials that vary the final action within the cue groups. With the same compact exploration data, carrying the cue only in planning raised return from 0.493 to 0.696. Carrying it in both exploration and planning reached 1.0 in the diagnostic fixture. [Matched history development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47670115903)
 
 Rich exploration and compact policies can complement each other when a full history is too sparse for reliable planning. In native MiniGrid Memory, using the initial observation to direct experiments increased the compact planner's independent return from 0.377 to 0.431 and yielded seven certificates instead of five. Keeping that entire observation in the policy table yielded zero certificates. The third panel uses a compact controller as backoff where the anchored policy lacks observations of its chosen action. Fresh return audits test the resulting complete policies. [Third learner freeze](WIDE_TRANSFER_TYPED_FREEZE.md)
+
+## Spend probes on disagreements about gain
+
+For a fixed controller and a finite model set, compare each pair of models that disagree on whether its gain is positive. Let $P_q^M$ be the observation law for protected probe $q$ in world $M$. For independent resets, the Hellinger affinities of separate probe outcomes multiply. If a sequence contains $n_q$ probes of each kind, the chance under $M$ that the pairwise likelihood comparison favors $M'$ is bounded by
+
+$$
+\prod_q \left(1-H^2(P_q^M,P_q^{M'})\right)^{n_q}
+\;\le\; \exp\!\left(-\sum_q n_q H^2(P_q^M,P_q^{M'})\right).
+$$
+
+Allocating interaction time to maximize the minimum accumulated separation across opposite-gain pairs is a linear program with fixed probe costs. Every such pair must be distinguishable by some protected probe for the minimum to be positive. Multiple models can remain compatible after all surviving models agree on the decision. A fresh return audit can then test the resulting policy using stability of the current return law as its assumption.
+
+On frozen Kuhn controllers, the maximin design reduced the median cost of correctly detecting a reversal from 19 to 18 interactions. It matched the two-model probe in this experiment. Under the unmodeled reward law, it inferred positive gain in 111 of 256 draws. The independent return audit produced one harmful approval under its 2.5% test. The two stages address different failure modes and both contribute to the recorded error. [Probe-design development artifact](https://github.com/phierhager/rl-generalization/actions/runs/47672696255/artifacts/15997237371)
