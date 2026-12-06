@@ -217,3 +217,16 @@ The registered study completed 6,144 arms. At horizon 128, prefix replay improve
 | Delayed actuator | 128 | 26.4% | 73.1% | 76.7% | 3.3% |
 
 These gain fractions include fallback. The short-episode rule made 1,000 stationary approvals with zero harmful approvals. The simultaneous upper conditional harm bounds were at most 2.9% in its stationary cells. The attained point estimates crossed 90% in stationary gated routing. The simultaneous lower confidence bounds were 81.8% at horizon 64 and 80.7% at horizon 128 under the original near-oracle criterion. At horizon 128, the short-episode rule found its first delivery after a mean of 221 charged interactions in gated routing and 151 in actuator control, compared with 489 and 1,018 under directed probing. Response reversals still left substantial oracle regret. [Next protocol](ONLINE_REPAIR_PROTOCOL.md)
+
+## Repairing productive subplans
+
+The registered study completed 9,216 arms. Swapping action tokens in productive subplans raised certified gain under a response reversal in every family and horizon. At horizon 128, the gain lift for the progress screen had a simultaneous lower bound of +14.5 percentage points in delayed actuator control and −14.3 points in gated routing. Only the actuator cell cleared the registered +10-point lower-bound threshold. [Protocol](ONLINE_REPAIR_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47650335438)
+
+| Family | Horizon | Original bank under response reversal | Expanded bank with full screen | Expanded bank with progress screen | Progress screen under goal change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | 42.8% | 57.1% | 57.1% | 24.6% |
+| Gated routing | 128 | 23.6% | 46.1% | 45.5% | 0.2% |
+| Delayed actuator | 64 | 19.2% | 55.7% | 55.7% | 19.1% |
+| Delayed actuator | 128 | 0.5% | 52.9% | 52.9% | 0.5% |
+
+All gain fractions include fallback. The expanded bank with the progress screen made 751 response-reversal approvals with zero observed harm. Its simultaneous upper conditional harm bounds were at most 4.6% in the response-reversal cells. The shorter screen fit more trials within the interaction budget and produced similar certified gains to the full screen. The expanded proposals preserved their original stationary ceiling and slightly reduced realized stationary gain. Moving the goal yielded little additional certified gain because swapping action tokens could preserve a route to the earlier goal without reaching the new one. [Goal-repair protocol](ONLINE_GOAL_REPAIR_PROTOCOL.md)
