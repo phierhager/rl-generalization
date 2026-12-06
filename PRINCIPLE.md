@@ -55,3 +55,20 @@ Fresh, independently reset paired audits provide a positive gain bound within a 
 The same reasoning applies to repeated subplans. A productive short sequence supplies a candidate for composition. Later repetitions can visit hidden states absent from the first observed segment. The relevant evidence is whether the effect persists at the proposed repeat count. When that persistence is unresolved, an independently audited full controller can still establish improvement in the audited regime. [Repeated-subplan protocol](ONLINE_MOTIF_PROTOCOL.md)
 
 A response change tied to a delivery can be part of a stable law for complete episodes. In that case, fresh complete policy audits still test the executed controller, including every phase change and fallback. An unannounced change to the law across resets can invalidate evidence collected earlier. The release claim depends on stability of the audited distribution of policy returns over its stated period of use. [Post-delivery probing study](RESULTS.md#exploration-after-a-productive-event)
+
+## Protected interaction has to separate opposite gain signs
+
+Consider two worlds with the same fallback and a single alternative that improves on fallback in one world and causes harm in the other. In the improving world, attaining 80% of oracle gain requires using the alternative with probability at least 0.80. In the harmful world, a 5% per-draw harm budget limits its use to probability at most 0.05. Before acting, the learner therefore needs history distributions whose total variation distance is at least 0.75. An exact tie in those distributions persists through every observation-based decision, regardless of how the learner represents or plans in the environment.
+
+The same test gives a bound in units of information. Applying data processing to the binary release decision gives
+
+$$
+D_{\mathrm{KL}}(P_+(H_t)\Vert P_-(H_t))
+\;\ge\;\operatorname{kl}(0.80,0.05)\;\approx\;1.91.
+$$
+
+The adaptive chain rule writes the history divergence as the expected sum of the divergences of the conditional outcomes of the actions actually chosen. History-dependent actions contribute through their outcomes because the learner applies the same selection rule to the same history in both worlds. If only protected probes distinguish the worlds and each contributes at most $\kappa$ nats, the improving world needs at least $1.91/\kappa$ such probes in expectation by release. An arbitrary-time shift can restore indistinguishability by giving two worlds identical histories up to the point when consequences diverge.
+
+This bound motivates measuring information per charged interaction about whether gain can change sign. Generalization can reduce the cost of collecting that information when several actions or histories share the same identifiable structure. Long episodes can increase the cost even when the candidate already succeeds. In the first external panel, the frozen split audit needs five all-success trials at a 0.25 fallback and nine at a 0.50 fallback on the first attempt, after 64 reference returns. Those are best-case episode counts. The held-out study records completion of reward discovery, proposal value, and actual audit sample counts separately so the evidence budget can be distinguished from an inability to find a candidate. [External panel protocol](WIDE_TRANSFER_PANEL.md)
+
+The planning objective can also suppress useful delayed decisions even when the model is correct. In an exact chain with a unit reward only on step $h$, the frozen planning discount assigns it value $0.995^{h-1}$. A 0.25 immediate fallback wins the discounted comparison from step 278 onward despite losing the undiscounted comparison. Repeated support shrinkage compounds this effect by attenuating credit at each visited transition. Stage-wise evaluation of candidate returns can expose a planning shortfall separately from evidence scarcity or unobserved change.
