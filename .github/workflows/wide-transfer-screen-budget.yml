@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/wide-transfer-screen-budget.yml'
       - 'wide_transfer/screen_budget_development.py'
+      - 'wide_transfer/guarded_screen.py'
   workflow_dispatch:
 
 permissions:
@@ -44,13 +45,13 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47683261000
           path: results/transport-source-shards
-      - name: Compare four allocations on matched frozen candidate banks
+      - name: Compare adaptive and fixed allocations on disjoint frozen banks
         env:
           WIDE_SCREEN_FAMILY: ${{ matrix.family }}
           WIDE_SCREEN_SHARD: ${{ matrix.shard }}
         run: |
           python -m wide_transfer.screen_budget_development --family "$WIDE_SCREEN_FAMILY" \
-            --shard "$WIDE_SCREEN_SHARD" --input results/transport-source-shards --output results/wide-screen-budget
+            --shard "$WIDE_SCREEN_SHARD" --input results/transport-source-shards --output results/wide-screen-budget --adaptive
           cat results/wide-screen-budget/screen-budget.csv
           cat results/wide-screen-budget/screen-budget.csv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
