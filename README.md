@@ -31,6 +31,8 @@ MUJOCO_GL=disable python -m wide_transfer.transport_study smoke --family taxi --
 
 The fifth panel workflow scores all registered families and writes the verified CSV and each run's source manifest. [Fifth-panel workflow](https://github.com/phierhager/rl-generalization/actions/workflows/wide-transfer-transport-panel.yml)
 
+The sixth panel evaluates improvement from certified incumbent trajectories with the learner and assessment sealed before task selection. Its native tasks test reset-level actuator uncertainty, language-conditioned goals, and an adversarial early-loss control. [Registered sixth panel](WIDE_TRANSFER_CONTINUAL_PANEL.md) · [Sixth-panel workflow](https://github.com/phierhager/rl-generalization/actions/workflows/wide-transfer-continual-panel.yml)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
