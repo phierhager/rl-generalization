@@ -382,3 +382,16 @@ The registered study completed 16,384 arms and passed the deterministic near-ora
 | 8×8 | 1/3 | 0.0% | 4.3% | 40 |
 
 The screened learner had zero observed harmful approvals among 6,163 approvals and zero envelope violations. The largest simultaneous upper conditional harm bound in the primary deterministic and moderate-slip cells was 0.70%. At default slip on 8×8, sparse approvals left the upper harm bound at 14.9%. An external changed-goal comparison tests whether reusing observed dynamics also helps adaptation. [External goal-shift protocol](ONLINE_EXTERNAL_GOAL_PROTOCOL.md)
+
+## Recovery after moving the goal in FrozenLake
+
+The registered study completed 4,096 arms. Within 1,024 interactions after the goal moved, reusing motion evidence reached 100% of oracle gain on deterministic 4×4 and 98.2% on deterministic 8×8. The simultaneous lower bounds were 97.3% and 93.9%, above the registered 80% target. The motion arm made 1,664 approvals with zero observed harm. Its highest simultaneous upper conditional harm bound was 2.73%. [Protocol](ONLINE_EXTERNAL_GOAL_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47661772636)
+
+| Size | Regime | Fresh fitting | Motion evidence reuse | Motion approvals |
+| --- | --- | ---: | ---: | ---: |
+| 4×4 | Deterministic | 100.0% | 100.0% | 512 |
+| 8×8 | Deterministic | 90.2% | 98.2% | 503 |
+| 4×4 | Moderate slip | 74.3% | 75.3% | 440 |
+| 8×8 | Moderate slip | 28.9% | 34.1% | 209 |
+
+The deterministic 8×8 lift over fresh fitting was +8.0 percentage points of oracle gain. The lower bound fell short of the registered +5-point comparative threshold. Moderate slip reduced recovered gain, particularly on the larger maps.
