@@ -299,3 +299,16 @@ The registered study completed 27,648 arms with the change at 2,048 charged inte
 | Delayed actuator | 128 | 90.4% | 83.1% | 88.6% | 81.0% |
 
 Direct repair passed both audit phases' harm gate, with zero observed harmful approvals and zero envelope violations. Scheduled expiry put fallback in effect at the shift. Exact evaluation found 145 prior gated routing certificates that would have been harmful if retained after the goal changed. The study also recorded guard alarms separately, including 374 alarms in stationary direct-repair draws. The narrower within-episode study tests how the location of a contradiction guides the search for a repair. [Guard failure protocol](ONLINE_TIMED_EDITS_PROTOCOL.md)
+
+## Prioritizing edits by guard failure
+
+The registered study completed 18,432 horizon-128 arms. In gated routing after the goal changed, the guard-directed edit rule raised certified gain from 68.7% to 91.8% of oracle gain. The simultaneous lower bound on the lift was +15.6 percentage points, above the registered +10-point threshold. The fixed local-first rule also reached 92.7% in this cell. After a response reversal in gated routing, the guard-directed rule retained 88.7% of oracle gain, compared with 79.0% for fixed local-first ordering. [Protocol](ONLINE_TIMED_EDITS_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47655969589)
+
+| Family | Change | Original edits | Fixed local-first edits | Guard-directed edits | Guard-directed lower bound |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Gated routing | Goal change | 68.7% | 92.7% | 91.8% | 86.9% |
+| Gated routing | Response reversal | 91.5% | 79.0% | 88.7% | 83.5% |
+| Delayed actuator | Goal change | 92.4% | 89.2% | 89.2% | 83.5% |
+| Delayed actuator | Response reversal | 92.2% | 89.3% | 92.6% | 87.2% |
+
+The guard-directed rule passed the 80% recovery threshold in all four within-episode cells. It made 5,841 approvals with zero observed harm and zero envelope violations. All simultaneous upper conditional harm bounds were below 1.0%. The original interaction-time criterion is evaluated separately in the replication of the direct repair rule. [Interaction-time replication protocol](ONLINE_WARM_REPLICATION_PROTOCOL.md)
