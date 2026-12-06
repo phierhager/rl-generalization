@@ -450,6 +450,12 @@ Pure-regime scoring gave successful Pendulum feedback controllers high returns w
 
 Tic-Tac-Toe preserved the harm gate under dynamics and observation changes and recertified after an observation alarm on 133 draws. Its objective and action changes caused confirmed harm on 173 and 166 draws, respectively. All Memory Chain cells passed the harm bounds. The selected policies returned about 0.50 in the initial cell against an exact oracle of 1, and certified controllers were active for only 12.3% of the stationary post-clock window. The results locate different bottlenecks in policy quality, revalidation time, and stale exposure.
 
+## Completed evidence-allocation panel
+
+The second-cycle report verified all 3,840 registered draws. Zero of 15 cells cleared the simultaneous gain threshold. Eight cleared both harm bounds and eight met the mechanism condition. The Cartpole learner discovered reward on 59 of 256 initial stationary draws. The independently evaluated bank and selected controller both averaged the 0.25 retreat value. No Cartpole draw obtained a certificate in any regime. It averaged 1,117 observed stationary states, while the independent proposals supplied no measured gain. [Second protocol](WIDE_TRANSFER_EVIDENCE_PANEL.md) · [All 15 cells](wide_transfer/evidence-v2-cells.csv) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/47675282724/artifacts/16001718177)
+
+Eleven original Cartpole jobs hit the runner timeout. The recovery repartitioned only their registered draws into 33 shorter jobs and verified the merged draw manifest against the frozen panel. It reused successful shards from the original run. [Original run](https://github.com/phierhager/rl-generalization/actions/runs/47669354867) · [Completed recovery](https://github.com/phierhager/rl-generalization/actions/runs/47675282724)
+
 ## Completed typed observation panel
 
 The third-cycle report verified all 3,840 draws. One of 15 cells cleared the simultaneous gain threshold, seven cleared both harm bounds, and twelve met the registered mechanism condition. The joint gate fell short. The recovery workflow reused 34 verified shards and reran two shards after correcting an extra reset beyond the interaction cap. [Third registered protocol and amendment](WIDE_TRANSFER_TYPED_PANEL.md) · [All 15 typed panel cells](wide_transfer/typed-v3-cells.csv) · [Verified report and provenance](https://github.com/phierhager/rl-generalization/actions/runs/47673637310/artifacts/15998423468)
