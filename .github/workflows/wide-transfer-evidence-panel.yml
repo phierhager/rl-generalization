@@ -16,7 +16,7 @@ env:
   OMP_NUM_THREADS: '1'
   PYTHONHASHSEED: '0'
   SDL_VIDEODRIVER: dummy
-  MUJOCO_GL: egl
+  MUJOCO_GL: disable
 
 jobs:
   adapter:
