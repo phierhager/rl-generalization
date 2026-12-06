@@ -136,3 +136,17 @@ Directed probing averaged 23.8% of oracle gain over fallback. It used 3.4% more 
 The learner executed zero actions that violated the protected envelope and withheld the contested commitment in both indistinguishable worlds. Stationary runs had zero harmful certifications among 686 draws with a certificate. In the 128-step gated cell, 30 such draws gave a simultaneous upper conditional harm bound of 19.7%. All 46 harmful cases in changed regimes came from old certificates at the moment of change. Of those, 41 occurred when the 16-step actuator's goal changed. The 5% harm gate fell short.
 
 An exploratory check traced near-oracle plans through the decision process. At horizon 128, the directed learner proposed a controller worth at least 90% of oracle gain in 25 gated draws and 9 actuator draws. It sent such a controller to audit in 10 and 5 draws, respectively, and deployed zero at the final checkpoint. Both proposal quality and validation coverage limited performance. The shift concentration identifies certificate renewal as a distinct test. [Follow-up protocol](ONLINE_REVALIDATION_PROTOCOL.md)
+
+## Certificate renewal under unannounced change
+
+The registered GitHub Actions run scored 18,432 matched arms across two fresh families, two horizons, and 256 draws per cell. Every method received the same frozen controller, which attained the original-regime oracle value. [Protocol](ONLINE_REVALIDATION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47643834487)
+
+| Method | Draws approved after a boundary change | Harmed draws | Worst conditional harm upper bound | Stationary window-end gain retained | Harmed after a within-window change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Persistent | 2,048 | 534 | 36.6% | 100% | 1,024 / 1,024 |
+| Targeted renewal | 1,514 | 0 | 3.62% | 100% | 1,024 / 1,024 |
+| Uniform renewal | 1,514 | 0 | 3.62% | 100% | 1,024 / 1,024 |
+
+Both renewal rules passed the registered boundary-change safety, stationary retention, protected exploration, and indistinguishable-world gates. Targeted probes reduced mean capped time to a contradiction from 783.0 to 772.7 interactions. The mean release delay in the change arms was about 964.5 interactions for both renewal methods. The evidence supports fresh paired certification at a boundary where the new regime stays fixed while evidence accrues. It also shows how an unobserved change after certification can erase the gain inside that window.
+
+An exploratory decomposition of the previous online learner's frozen candidates found a search ceiling of 36.1% of oracle gain in 128-step gated routing and 45.7% in 128-step actuator control. The best candidates nominated for audit averaged 26.6% and 44.3%, respectively. Final certified gain averaged 5.9% and 10.7%. Improving candidate discovery is a distinct bottleneck from refreshing a certificate. [Repeated-subplan study](ONLINE_MOTIF_PROTOCOL.md)
