@@ -365,3 +365,20 @@ The registered study completed 49,152 arms. The same adaptive rule passed all 12
 | Delayed actuator | 128 | 91.3% | 88.8% | 88.3% | 85.5% |
 
 The adaptive rule had zero harmful approvals before and after the shift. Across 22,744 prior and 24,065 renewed approvals, the largest simultaneous upper conditional harm bounds were 0.60% and 0.41%, respectively. Scheduled expiry put fallback in effect at the shift. The external study tests whether protected screening and independent certification transfer to new maps from a separately specified simulator. [External transfer protocol](ONLINE_EXTERNAL_PROTOCOL.md)
+
+## Transfer to generated Gymnasium FrozenLake maps
+
+The registered study completed 16,384 arms and passed the deterministic near-oracle, moderate-slip transfer, and 5% harm gates. Under a 4,096-interaction cap, the screened learner captured the full oracle gain in all 2,048 deterministic draws. With native intended-move probability 0.85, screening raised mean certified oracle gain by 16.3 percentage points on 4×4 and 42.0 points on 8×8 using identical fitting data. [Protocol](ONLINE_EXTERNAL_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47660848324)
+
+| Size | Intended-move probability | Nominal fraction of oracle gain | Screened fraction of oracle gain | Screened approvals |
+| --- | ---: | ---: | ---: | ---: |
+| 4×4 | 1.00 | 100.0% | 100.0% | 1,024 |
+| 8×8 | 1.00 | 100.0% | 100.0% | 1,024 |
+| 4×4 | 0.85 | 72.3% | 88.5% | 1,024 |
+| 8×8 | 0.85 | 26.0% | 68.0% | 924 |
+| 4×4 | 0.65 | 45.8% | 79.9% | 927 |
+| 8×8 | 0.65 | 3.2% | 32.7% | 348 |
+| 4×4 | 1/3 | 20.4% | 84.6% | 852 |
+| 8×8 | 1/3 | 0.0% | 4.3% | 40 |
+
+The screened learner had zero observed harmful approvals among 6,163 approvals and zero envelope violations. The largest simultaneous upper conditional harm bound in the primary deterministic and moderate-slip cells was 0.70%. At default slip on 8×8, sparse approvals left the upper harm bound at 14.9%. An external changed-goal comparison tests whether reusing observed dynamics also helps adaptation. [External goal-shift protocol](ONLINE_EXTERNAL_GOAL_PROTOCOL.md)
