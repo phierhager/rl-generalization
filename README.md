@@ -41,7 +41,7 @@ The ninth panel tests independently checked categorical action effects on a new 
 
 The tenth panel tests checked stochastic responses and fresh repair on procedural Maze and continuous Swimmer6, with a Snake collision control. Both the tenth learner and its ninth-learner comparator were sealed before selecting these tasks. [Registered tenth panel](WIDE_TRANSFER_STOCHASTIC_PANEL.md)
 
-The eleventh learner stores checked categorical effects and uses them to infer hidden state after an observation change. Its release still requires an independent gain audit. The held-out panel tests Boxoban, Cheetah Run, and a Tetris refusal control. [Learner and assessment freeze](WIDE_TRANSFER_ARCHIVE_FREEZE.md) · [Registered eleventh panel](WIDE_TRANSFER_ARCHIVE_PANEL.md)
+The eleventh learner stores checked categorical effects and uses them to infer hidden state after an observation change. Its release still requires an independent gain audit. The held-out panel tests Boxoban, Cheetah Run, and a Tetris refusal control. The TopSpin companion tests the archive on a new graph inside the representation's eligibility limits. [Learner and assessment freeze](WIDE_TRANSFER_ARCHIVE_FREEZE.md) · [Registered eleventh panel](WIDE_TRANSFER_ARCHIVE_PANEL.md) · [TopSpin companion](WIDE_TRANSFER_ARCHIVE_COMPANION.md)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 

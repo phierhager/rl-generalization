@@ -16,5 +16,6 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Ninth wide panel | Sliding Tile Puzzle, Minesweeper | [Native registry](WIDE_TRANSFER_SPATIAL_PANEL.md) |
 | Tenth wide panel and ninth companion | Maze, Swimmer6, Snake | [Tenth registry](WIDE_TRANSFER_STOCHASTIC_PANEL.md) · [Ninth companion](WIDE_TRANSFER_SPATIAL_COMPANION.md) |
 | Eleventh wide panel | Boxoban, Cheetah Run, Tetris | [Eleventh registry](WIDE_TRANSFER_ARCHIVE_PANEL.md) |
+| Eleventh companion | CayleyPy TopSpin | [TopSpin registry](WIDE_TRANSFER_ARCHIVE_COMPANION.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
