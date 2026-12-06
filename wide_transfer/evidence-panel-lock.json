@@ -1,0 +1,10 @@
+{
+  "learner_commit": "53367f49549c52eb1b260ea6ec04590f30d4f119",
+  "sources": {
+    "WIDE_TRANSFER_EVIDENCE_PANEL.md": "58b965ca334181c09ce10eb8493176e9b81b3635e77488d213cf97561e8770d3",
+    "wide_transfer/evidence-requirements.txt": "35ac847ff5dfcef2e59ada8d893ad7f6dc618d280b78cf393cb0ef6eb0660a2a",
+    "wide_transfer/evidence_adapter_check.py": "d466fc9f78e1ff8da0b070cd87a09295326302a5dc63d8e32d81c53a338076f3",
+    "wide_transfer/evidence_panel.py": "7d58c8e5bf5619e14610fb448d3bba966dd99834cc17287387ac1536e20e586e",
+    "wide_transfer/evidence_study.py": "d3743ec25449bed41ce5498ac97a78ebfa4bf4d3cd9cb5d3b03b7435ed245e9f"
+  }
+}

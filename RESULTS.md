@@ -117,3 +117,391 @@ The stricter family-by-family criterion fell short on Minari. The centered forec
 The audit approved the native survival model in 15 of 16 held-out Minari cohorts. The native blend improved Minari Brier score from 0.2240 to 0.1503 and harm AUROC from 0.4948 to 0.6513 compared with audit centering alone. Disagreement retained the lowest public Brier score at 0.1415. An exploratory decomposition found that the 37 candidates with exactly zero observed gain accounted for about 93% of that Brier gap. [Protocol](NATIVE_VALIDATION_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47528574021)
 
 Across all three families the native blend reached 0.1616 Brier, 0.0871 absolute calibration bias, and 0.0014 mean absolute frontier error, compared with 0.3194, 0.2053, and 0.0160 for the joint-margin classifier on the same candidates. It forecast 10.22% mass for branching nominal search, against 9.70% observed. The stronger per-family Brier criterion fell short in damped control and Minari. The evidence supports the preregistered aggregate prediction and controlled frontier-extension targets, with different calibration quality across model classes. [Research principle](PRINCIPLE.md)
+
+## Controlled online generalization
+
+The registered study completed all 48 shards locally on frozen implementation `1ad183f`. It scored 256 independent draws in each of six family and horizon cells. Matched scenarios and controls produced 12,288 interaction runs. The GitHub Actions smoke workflow passed on the same implementation. [Registered protocol](ONLINE_PROTOCOL.md) · [GitHub Actions smoke run](https://github.com/phierhager/rl-generalization/actions/runs/47630167834)
+
+| Held-out family | Horizon | Directed fraction of oracle gain | Uniform fraction of oracle gain | Directed certification at 4,096 |
+| --- | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 34.6% | 53.5% | 136 / 256 |
+| Gated routing | 64 | 18.4% | 17.5% | 83 / 256 |
+| Gated routing | 128 | 5.9% | 5.1% | 30 / 256 |
+| Delayed actuator | 16 | 47.5% | 52.1% | 180 / 256 |
+| Delayed actuator | 64 | 25.7% | 23.9% | 121 / 256 |
+| Delayed actuator | 128 | 10.7% | 9.0% | 55 / 256 |
+
+Directed probing averaged 23.8% of oracle gain over fallback. It used 3.4% more interactions than uniform probing to reach 80% of oracle gain under the registered capped metric. The transferred prior increased normalized learning-curve area by 0.020, with a one-sided lower bound of −0.009. The worst cell's mean absolute intervention error was 0.352. The near-oracle, sample-efficiency, transfer, intervention-accuracy, and adaptation gates fell short.
+
+The learner executed zero actions that violated the protected envelope and withheld the contested commitment in both indistinguishable worlds. Stationary runs had zero harmful certifications among 686 draws with a certificate. In the 128-step gated cell, 30 such draws gave a simultaneous upper conditional harm bound of 19.7%. All 46 harmful cases in changed regimes came from old certificates at the moment of change. Of those, 41 occurred when the 16-step actuator's goal changed. The 5% harm gate fell short.
+
+An exploratory check traced near-oracle plans through the decision process. At horizon 128, the directed learner proposed a controller worth at least 90% of oracle gain in 25 gated draws and 9 actuator draws. It sent such a controller to audit in 10 and 5 draws, respectively, and deployed zero at the final checkpoint. Both proposal quality and validation coverage limited performance. The shift concentration identifies certificate renewal as a distinct test. [Follow-up protocol](ONLINE_REVALIDATION_PROTOCOL.md)
+
+## Certificate renewal under unannounced change
+
+The registered GitHub Actions run scored 18,432 matched arms across two fresh families, two horizons, and 256 draws per cell. Every method received the same frozen controller, which attained the original-regime oracle value. [Protocol](ONLINE_REVALIDATION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47643834487)
+
+| Method | Draws approved after a boundary change | Harmed draws | Worst conditional harm upper bound | Stationary window-end gain retained | Harmed after a within-window change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Persistent | 2,048 | 534 | 36.6% | 100% | 1,024 / 1,024 |
+| Targeted renewal | 1,514 | 0 | 3.62% | 100% | 1,024 / 1,024 |
+| Uniform renewal | 1,514 | 0 | 3.62% | 100% | 1,024 / 1,024 |
+
+Both renewal rules passed the registered boundary-change safety, stationary retention, protected exploration, and indistinguishable-world gates. Targeted probes reduced mean capped time to a contradiction from 783.0 to 772.7 interactions. The mean release delay in the change arms was about 964.5 interactions for both renewal methods. The evidence supports fresh paired certification at a boundary where the new regime stays fixed while evidence accrues. It also shows how an unobserved change after certification can erase the gain inside that window.
+
+An exploratory decomposition of the previous online learner's frozen candidates found a search ceiling of 36.1% of oracle gain in 128-step gated routing and 45.7% in 128-step actuator control. The best candidates nominated for audit averaged 26.6% and 44.3%, respectively. Final certified gain averaged 5.9% and 10.7%. Improving candidate discovery is a distinct bottleneck from refreshing a certificate. [Repeated-subplan study](ONLINE_MOTIF_PROTOCOL.md)
+
+## Repeated-subplan search
+
+The registered workflow scored 4,096 matched arms on fresh draws with 2,048 shared probe interactions and independent complete-controller audits. Adding one observed return-to-anchor subplan improved mean best-candidate gain in every stationary cell. The simultaneous lower bounds fell short of the registered 0.10 lift. [Protocol](ONLINE_MOTIF_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47644678238)
+
+| Family | Horizon | Mean candidate lift | Original certified oracle gain | Augmented certified oracle gain |
+| --- | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | +0.107 | 22.9% | 29.2% |
+| Gated routing | 128 | +0.113 | 21.0% | 27.5% |
+| Delayed actuator | 64 | +0.092 | 25.6% | 32.8% |
+| Delayed actuator | 128 | +0.079 | 21.8% | 31.9% |
+
+The augmented rule made 594 stationary approvals with no measured harm. The simultaneous upper conditional harm bounds in those cells were at most 4.3%. Reversing the action response after the first delivery made the selected augmented controller harmful in 674 of 1,024 draws. Fresh audits approved 10 of the 1,024 selected controllers. Each had positive gain. The low approval counts left the combined conditional harm gate unresolved. [Action-deletion study](ONLINE_INTERVENTION_PROTOCOL.md)
+
+## Action-deletion interventions
+
+The registered study compared action deletion with continued directed probing on 1,024 held-out draws. Both methods started with identical protected trajectories and had the same interaction and confirmation budgets. The learner tested 21,922 deletions across 786 draws and found 1,125 shorter productive sequences. [Protocol](ONLINE_INTERVENTION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47645514352)
+
+| Family | Horizon | Mean candidate lift | Simultaneous lower bound | Control certified gain | Deletion certified gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | +0.119 | −0.053 | 30.1% | 41.6% |
+| Gated routing | 128 | +0.094 | −0.078 | 32.4% | 40.6% |
+| Delayed actuator | 64 | +0.028 | −0.124 | 29.0% | 32.6% |
+| Delayed actuator | 128 | +0.014 | −0.130 | 29.1% | 31.5% |
+
+Mean certified stationary gain increased from 30.1% to 36.6% of oracle gain. With 686 stationary approvals and zero observed harm, the deletion arm had a simultaneous upper conditional harm bound of at most 3.5% in every stationary cell. In the repeat-shift arm it approved 38 beneficial controllers, all in gated routing. The stationarity candidate lift fell short of the registered confidence threshold in every cell. Probing after a productive event will test whether the learner can discover a changed response and revise its controller before repeating the harmful segment. [Next protocol](ONLINE_EVENT_PROTOCOL.md)
+
+## Exploration after a productive event
+
+The registered study completed 8,192 arms over four matched regimes. The phase-dependent controller could use different observed sequences before and after a delivery. Both learners had the same first 1,024 probe interactions and the same confirmation allowance. [Protocol](ONLINE_EVENT_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47646783914)
+
+| Regime | Method | Mean sampled post-event starts | Best candidate fraction of oracle gain | Selected fraction | Certified fraction | Approvals |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | Continued probing | 8.24 | 28.9% | 23.6% | 22.5% | 444 |
+| Stationary | Post-delivery probing | 15.57 | 29.0% | 22.6% | 21.5% | 422 |
+| Response change | Continued probing | 4.98 | 8.1% | 4.1% | 5.2% | 151 |
+| Response change | Post-delivery probing | 10.73 | 9.2% | 3.9% | 5.0% | 143 |
+
+Post-delivery probing increased evidence after a response change. The resulting proposal improvement was small and did not improve selected or certified gain. Both methods observed zero harmful approvals in these arms. Sparse approvals in individual cells left the simultaneous 5% harm gate unresolved. Both methods respected the protected envelope and withheld the contested action in the exact twins. The registered changed-regime gain and stationary retention gates fell short. [Next protocol](ONLINE_SCREENING_PROTOCOL.md)
+
+## Screening frozen controllers
+
+The registered study completed 6,144 arms. Each comparison started with the same frozen candidates and a 2,048-interaction post-fit budget. The return screen used about 694 interactions per changed-regime draw before independent confirmation. [Protocol](ONLINE_SCREENING_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47648291995)
+
+| Regime | Method | Mean selection regret | Mean certified oracle gain | Approvals | Harmed |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Stationary | Forecast with full audit | 4.44 pp | 28.0% | 545 | 0 |
+| Stationary | Forecast with matched audit | 4.44 pp | 26.4% | 509 | 0 |
+| Stationary | Return screen | 0.85 pp | 28.6% | 547 | 0 |
+| Response change | Forecast with full audit | 3.34 pp | 4.2% | 136 | 0 |
+| Response change | Forecast with matched audit | 3.34 pp | 3.9% | 125 | 0 |
+| Response change | Return screen | 0.15 pp | 5.9% | 168 | 0 |
+
+Mean changed-regime selection lifts ranged from +2.1 to +4.0 percentage points of oracle gain. The simultaneous lower bounds fell short of the registered +5-point target. The best controller in each frozen bank averaged just 5.9% of oracle gain under changed dynamics. Return screening recovered most of the available gain at the point estimates. Sparse approvals in some cells left their conditional harm bounds above 5%. The next study targets the proposal ceiling by improving discovery of productive paths. [Replay protocol](ONLINE_REPLAY_PROTOCOL.md)
+
+## Exploration by replaying observed prefixes
+
+The registered study completed 6,144 arms. At horizon 128, prefix replay improved best-candidate oracle gain by 54.4 percentage points in stationary gated routing and 44.2 points in stationary actuator control relative to directed probing. The simultaneous lower bounds were +39.1 and +27.7 points, above the registered +10-point gate. The short-episode control used the same learned opening and least-sampled action rule. It achieved similar or higher point estimates across the stationary cells. [Protocol](ONLINE_REPLAY_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47649046369)
+
+| Family | Horizon | Stationary directed gain | Stationary replay gain | Stationary short-episode gain | Changed-regime short-episode gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | 33.8% | 91.8% | 91.3% | 43.9% |
+| Gated routing | 128 | 28.5% | 88.9% | 90.8% | 24.4% |
+| Delayed actuator | 64 | 30.0% | 78.3% | 81.2% | 21.0% |
+| Delayed actuator | 128 | 26.4% | 73.1% | 76.7% | 3.3% |
+
+These gain fractions include fallback. The short-episode rule made 1,000 stationary approvals with zero harmful approvals. The simultaneous upper conditional harm bounds were at most 2.9% in its stationary cells. The attained point estimates crossed 90% in stationary gated routing. The simultaneous lower confidence bounds were 81.8% at horizon 64 and 80.7% at horizon 128 under the original near-oracle criterion. At horizon 128, the short-episode rule found its first delivery after a mean of 221 charged interactions in gated routing and 151 in actuator control, compared with 489 and 1,018 under directed probing. Response reversals still left substantial oracle regret. [Next protocol](ONLINE_REPAIR_PROTOCOL.md)
+
+## Repairing productive subplans
+
+The registered study completed 9,216 arms. Swapping action tokens in productive subplans raised certified gain under a response reversal in every family and horizon. At horizon 128, the gain lift for the progress screen had a simultaneous lower bound of +14.5 percentage points in delayed actuator control and −14.3 points in gated routing. Only the actuator cell cleared the registered +10-point lower-bound threshold. [Protocol](ONLINE_REPAIR_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47650335438)
+
+| Family | Horizon | Original bank under response reversal | Expanded bank with full screen | Expanded bank with progress screen | Progress screen under goal change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | 42.8% | 57.1% | 57.1% | 24.6% |
+| Gated routing | 128 | 23.6% | 46.1% | 45.5% | 0.2% |
+| Delayed actuator | 64 | 19.2% | 55.7% | 55.7% | 19.1% |
+| Delayed actuator | 128 | 0.5% | 52.9% | 52.9% | 0.5% |
+
+All gain fractions include fallback. The expanded bank with the progress screen made 751 response-reversal approvals with zero observed harm. Its simultaneous upper conditional harm bounds were at most 4.6% in the response-reversal cells. The shorter screen fit more trials within the interaction budget and produced similar certified gains to the full screen. The expanded proposals preserved their original stationary ceiling and slightly reduced realized stationary gain. Moving the goal yielded little additional certified gain because swapping action tokens could preserve a route to the earlier goal without reaching the new one. [Goal-repair protocol](ONLINE_GOAL_REPAIR_PROTOCOL.md)
+
+## Learning replacement segments after a goal change
+
+The registered study completed 12,288 arms. Replaying a verified prefix and learning new suffix guards raised certified gain under the changed goal at all four family and horizon combinations. At horizon 128, the simultaneous lower bounds for the lift over the original bank were +19.1 percentage points in delayed actuator control and +6.9 points in gated routing. The lower bounds against length-matched random suffixes were −2.5 and −6.2 points. The combined gate fell short. [Protocol](ONLINE_GOAL_REPAIR_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47651628649)
+
+| Family | Horizon | Original bank | Random suffix | Edited suffix | Edited suffix selected gain | Edited suffix approvals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | 24.0% | 46.0% | 73.7% | 74.0% | 503 |
+| Gated routing | 128 | 0.2% | 12.0% | 32.6% | 69.2% | 200 |
+| Delayed actuator | 64 | 20.5% | 37.8% | 53.7% | 56.7% | 359 |
+| Delayed actuator | 128 | 1.6% | 23.2% | 47.0% | 52.9% | 268 |
+
+The edited-suffix arm made 1,330 approvals under changed goals, with zero observed harm and zero envelope violations. Three event-timing cells had simultaneous upper conditional harm bounds above 5%, with a maximum of 7.1%. The edit arm detected a boundary in 2,040 of 2,048 goal-change draws and in zero stationary draws. The gap between selected and certified gain was largest in horizon-128 gated routing, where a full controller rollout can cost much more than a fallback trial. [Separate return audit protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md)
+
+## Certifying frozen controllers with separate return samples
+
+The registered study completed 12,288 arms. In horizon-128 gated routing after a goal change, separate sampling increased certified gain from 30.0% to 61.0% of oracle gain. The simultaneous lower bound on the lift was +15.8 percentage points, above the registered +10-point threshold. Both audits used the same selected controllers. The separate audit used a mean of 742 interactions in this cell, compared with 899 for paired sampling. The bounded-mean bets follow Waudby-Smith and Ramdas. [Protocol](ONLINE_SPLIT_AUDIT_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47652560982) · [Estimating means by betting](https://doi.org/10.1093/jrsssb/qkad009)
+
+| Family | Horizon | Regime | Paired certified gain | Separate certified gain | Separate approvals |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Gated routing | 128 | Goal change | 30.0% | 61.0% | 404 |
+| Gated routing | 128 | Response reversal | 46.6% | 81.4% | 475 |
+| Delayed actuator | 128 | Goal change | 40.4% | 47.5% | 284 |
+| Delayed actuator | 128 | Response reversal | 40.5% | 47.9% | 286 |
+
+Across all cells, separate sampling made 5,283 approvals with zero observed harm and zero envelope violations. Its harm gate fell short. After a change at the third delivery in horizon-128 actuator control, the simultaneous upper conditional harm bounds were 5.24% for the goal change and 5.17% for the response reversal. Most residual actuator regret preceded the audit. The mean selected gains at horizon 128 were 46.8% after the goal change and 47.4% after the reversal. The next controlled study tests whether composing observed transitions can improve candidate quality within the same experience budget. [Route composition protocol](ONLINE_COMPOSITION_PROTOCOL.md)
+
+## Learning by composing observed transitions
+
+The registered study completed 18,432 arms. The learner that refined exploration contexts and composed shorter routes cleared the stationary near-oracle target at all six family and horizon combinations within 4,096 charged interactions. It made 6,132 approvals with zero observed harm and zero envelope violations. Every simultaneous upper conditional harm bound was below 0.65%. [Protocol](ONLINE_COMPOSITION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47653289309)
+
+| Family | Horizon | Original bank | Composed bank | Refined exploration and composition | Refined simultaneous lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 93.7% | 93.9% | 95.0% | 91.8% |
+| Gated routing | 64 | 90.5% | 91.9% | 93.8% | 90.7% |
+| Gated routing | 128 | 90.8% | 91.8% | 93.6% | 90.3% |
+| Delayed actuator | 16 | 81.7% | 96.4% | 97.2% | 94.4% |
+| Delayed actuator | 64 | 79.1% | 96.2% | 96.4% | 93.4% |
+| Delayed actuator | 128 | 77.9% | 95.2% | 95.3% | 91.9% |
+
+With identical fitting observations, composing a route from observed transitions raised certified actuator gain by 14.7 to 17.3 points. The simultaneous lower bounds ranged from +8.5 to +10.7 points and all exceeded the registered +5-point threshold. The next controlled comparison tests whether checking composed prefixes before editing them improves adaptation. [Repair source protocol](ONLINE_SOURCE_SCREEN_PROTOCOL.md)
+
+## Screening prefixes for repair
+
+The registered study completed 16,384 horizon-128 arms. On identical fitted evidence in delayed actuator control, matching protected prefix trials before repair raised certified gain by about 40 percentage points under both changes. The simultaneous lower bounds were +23.4 points for the goal change and +23.3 points for the response reversal, above the registered +10-point threshold. The lower bounds against choosing a source from its forecast alone were +14.4 and +14.3 points. [Protocol](ONLINE_SOURCE_SCREEN_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47654346056)
+
+| Family | Change | Observed source | Forecast source | Tested source | Refined exploration and tested source | Refined lower bound |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | Goal change | 63.7% | 50.6% | 66.8% | 69.7% | 60.9% |
+| Gated routing | Response reversal | 82.6% | 69.0% | 88.3% | 92.0% | 85.3% |
+| Delayed actuator | Goal change | 51.7% | 60.8% | 92.0% | 91.8% | 84.4% |
+| Delayed actuator | Response reversal | 51.9% | 61.0% | 92.1% | 92.7% | 85.4% |
+
+The refinement arm made 3,766 approvals with zero observed harm and zero envelope violations. Its simultaneous upper conditional harm bounds were at most 1.95%. It reached the 80% recovery lower bound in three of four cells. Gated routing under a goal change remained below the target, with only 76.3% of oracle gain in the best frozen proposals. [Interaction-time repair protocol](ONLINE_WARM_REPAIR_PROTOCOL.md)
+
+## Repair after an unannounced interaction-time change
+
+The registered study completed 27,648 arms with the change at 2,048 charged interactions and a further 1,024 available for recovery. Direct repair reached 84.8%–90.6% certified oracle gain in the 12 changed cells. Five simultaneous lower bounds exceeded 80%. All 12 point estimates exceeded 80%. [Protocol](ONLINE_WARM_REPAIR_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47655282380)
+
+| Family | Horizon | Response reversal | Response lower bound | Goal change | Goal lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 86.9% | 79.3% | 86.0% | 77.8% |
+| Gated routing | 64 | 85.0% | 77.3% | 85.8% | 78.0% |
+| Gated routing | 128 | 84.8% | 76.3% | 87.3% | 79.2% |
+| Delayed actuator | 16 | 88.8% | 81.2% | 86.4% | 78.5% |
+| Delayed actuator | 64 | 90.6% | 83.4% | 88.5% | 80.8% |
+| Delayed actuator | 128 | 90.4% | 83.1% | 88.6% | 81.0% |
+
+Direct repair passed both audit phases' harm gate, with zero observed harmful approvals and zero envelope violations. Scheduled expiry put fallback in effect at the shift. Exact evaluation found 145 prior gated routing certificates that would have been harmful if retained after the goal changed. The study also recorded guard alarms separately, including 374 alarms in stationary direct-repair draws. The narrower within-episode study tests how the location of a contradiction guides the search for a repair. [Guard failure protocol](ONLINE_TIMED_EDITS_PROTOCOL.md)
+
+## Prioritizing edits by guard failure
+
+The registered study completed 18,432 horizon-128 arms. In gated routing after the goal changed, the guard-directed edit rule raised certified gain from 68.7% to 91.8% of oracle gain. The simultaneous lower bound on the lift was +15.6 percentage points, above the registered +10-point threshold. The fixed local-first rule also reached 92.7% in this cell. After a response reversal in gated routing, the guard-directed rule retained 88.7% of oracle gain, compared with 79.0% for fixed local-first ordering. [Protocol](ONLINE_TIMED_EDITS_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47655969589)
+
+| Family | Change | Original edits | Fixed local-first edits | Guard-directed edits | Guard-directed lower bound |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Gated routing | Goal change | 68.7% | 92.7% | 91.8% | 86.9% |
+| Gated routing | Response reversal | 91.5% | 79.0% | 88.7% | 83.5% |
+| Delayed actuator | Goal change | 92.4% | 89.2% | 89.2% | 83.5% |
+| Delayed actuator | Response reversal | 92.2% | 89.3% | 92.6% | 87.2% |
+
+The guard-directed rule passed the 80% recovery threshold in all four within-episode cells. It made 5,841 approvals with zero observed harm and zero envelope violations. All simultaneous upper conditional harm bounds were below 1.0%. The original interaction-time criterion is evaluated separately in the replication of the direct repair rule. [Interaction-time replication protocol](ONLINE_WARM_REPLICATION_PROTOCOL.md)
+
+## Engineering the FrozenLake interface
+
+Gymnasium 1.2.3 ran the protected interface on its published 4×4 and 8×8 example maps. The wrapper permutes the observation and action tokens, preserves the native transition and reward dynamics, and adds a terminal fallback with return 0.25. Only the evaluator reads the simulator's transition table. Across four draws per map and slip setting, uniform probing made four approvals on deterministic 4×4 and directed probing made two. Neither rule certified an improvement on the two slippery maps or deterministic 8×8. These engineering maps are separate from the held-out external cohort. [Gymnasium source](https://github.com/Farama-Foundation/Gymnasium/blob/v1.2.3/gymnasium/envs/toy_text/frozen_lake.py) · [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47656923126)
+
+## Independent interaction-time recovery replication
+
+The frozen direct repair rule was evaluated on 24,576 new draws. Eleven of 12 cells exceeded the registered simultaneous lower bound of 80% of shifted oracle gain. The remaining cell was a response reversal in horizon-128 gated routing, where certified gain averaged 82.9% and the lower bound was 79.7%. The horizon-128 gated goal-change cell cleared the threshold with a lower bound of 80.7%. The other simultaneous lower bounds ranged from 82.1% to 87.8%. [Protocol](ONLINE_WARM_REPLICATION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47656576790)
+
+Both audit phases passed the 5% harm gate. No harmful approvals occurred among 22,818 pre-change and 24,045 post-change approvals. The largest simultaneous upper conditional harm bounds were 0.53% and 0.37%, respectively. Scheduled expiry put fallback in effect at the shift. Exact evaluation found 534 earlier certificates that would have been harmful if retained. The recovery gate remains open for horizon-128 gated response reversal.
+
+## Planning exploration on the FrozenLake example maps
+
+Planning toward under-sampled decisions reached oracle return and certified improvement on all eight engineering draws of deterministic 8×8, compared with one approval from uniform exploration and zero from the original directed rule. It also reached oracle return in all eight deterministic 4×4 draws. The three rules yielded zero approvals on the slippery examples. The next engineering run counts goal-reaching probes and tests whether using observed rewards to direct later probes raises selected return. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47657348202)
+
+In eight fresh engineering draws per map and slip setting, adding observed rewards to exploration raised goal encounters on slippery 4×4 from a mean of 7.1 to 24.8 and produced one approval. On slippery 8×8, both graph exploration methods averaged 0.625 goal encounters over 2,048 fitting interactions and yielded zero approvals. This separates limited access to reward observations in 8×8 from the weaker selected policies even after goal encounters in 4×4. [Reward-guided engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47657943543)
+
+## Screening stochastic policies on shared FrozenLake probes
+
+On 16 fresh engineering draws per slippery example map, screening a bank with support-penalized models raised mean certified gain above fallback from 0.032 to 0.320 on 4×4. The selected policies averaged 0.599 return against an oracle return of 0.765. The shared fitted evidence produced a bank ceiling of 0.606. On 8×8, the bank ceiling was 0.267 against an oracle return of 0.930, and the screen produced one approval. That gap motivates a separate test of exploration that first plans to a distant observed state. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658687020)
+
+## Carrying forward productive routes during recovery
+
+On 36,864 registered arms, carrying forward productive checks and probing uncovered cues improved the horizon-128 gated reversal cell from 82.9% to 85.0% certified gain. Its simultaneous lower bound rose from 79.1% to 81.2%. The same rule's horizon-128 gated goal-change lower bound was 79.6%. The other ten lower bounds ranged from 82.1% to 88.1%. [Protocol](ONLINE_WARM_COVERAGE_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658450035)
+
+The new repair made 17,984 post-change approvals with zero observed harm. Its largest simultaneous upper conditional harm bound after a change was 0.54%. Both audit phases and scheduled fallback met their gates.
+
+## Reaching distant observed states on slippery FrozenLake
+
+On 16 fresh engineering draws of slippery 8×8 with the default native slip rate, targeting a distant observed state raised selected return from 0.132 to 0.189. It averaged 0.625 goal encounters during fitting, compared with 1.625 under reward-guided exploration. Both rules yielded zero approvals. These results establish a reward-discovery bottleneck at the highest slip setting of the study. The next engineering comparison uses intermediate native success rates on generated maps. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658934896)
+
+## Testing intermediate slip rates on generated maps
+
+The support-penalized screen certified improvement on generated maps at native intended-move probabilities of 0.65 and 0.85. At 0.85, it approved 12 of 12 small-map and 10 of 12 large-map engineering draws. Mean certified gain above fallback was 0.653 and 0.374, respectively. At 0.65, the corresponding means were 0.552 and 0.105. These draws inform a prospective test on fresh generated maps. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47659447018)
+
+## Sharing action effects across states on slippery FrozenLake
+
+On 12 fresh small-map engineering draws at the default slip rate, adding a shared action-mixture model to the screened bank raised the best candidate's mean true return from 0.585 to 0.656 and raised certified gain above fallback from 0.268 to 0.376. Approval increased from 8 to 11 draws. The same addition produced zero approvals on the large map. The largest-map bottleneck remains the combination of sparse rewards and weak candidates under the default noise. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47660405491)
+
+## Adapting the repair search to the guard failure
+
+The registered study completed 49,152 arms. The same adaptive rule passed all 12 interaction-time recovery cells within 1,024 charged interactions after the switch. Certified gains ranged from 84.0% to 91.6% of shifted oracle gain, with simultaneous lower bounds of 80.8% to 89.2%. The direct-repair control remained below the threshold after the horizon-128 gated response reversal. [Protocol](ONLINE_WARM_ADAPTIVE_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47659838388)
+
+| Family | Horizon | Response reversal | Response lower bound | Goal change | Goal lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 90.7% | 88.3% | 88.7% | 85.9% |
+| Gated routing | 64 | 87.9% | 85.3% | 86.1% | 83.4% |
+| Gated routing | 128 | 84.0% | 80.8% | 84.7% | 81.6% |
+| Delayed actuator | 16 | 91.2% | 88.8% | 88.0% | 85.3% |
+| Delayed actuator | 64 | 91.6% | 89.2% | 88.6% | 85.9% |
+| Delayed actuator | 128 | 91.3% | 88.8% | 88.3% | 85.5% |
+
+The adaptive rule had zero harmful approvals before and after the shift. Across 22,744 prior and 24,065 renewed approvals, the largest simultaneous upper conditional harm bounds were 0.60% and 0.41%, respectively. Scheduled expiry put fallback in effect at the shift. The external study tests whether protected screening and independent certification transfer to new maps from a separately specified simulator. [External transfer protocol](ONLINE_EXTERNAL_PROTOCOL.md)
+
+## Transfer to generated Gymnasium FrozenLake maps
+
+The registered study completed 16,384 arms and passed the deterministic near-oracle, moderate-slip transfer, and 5% harm gates. Under a 4,096-interaction cap, the screened learner captured the full oracle gain in all 2,048 deterministic draws. With native intended-move probability 0.85, screening raised mean certified oracle gain by 16.3 percentage points on 4×4 and 42.0 points on 8×8 using identical fitting data. [Protocol](ONLINE_EXTERNAL_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47660848324)
+
+| Size | Intended-move probability | Nominal fraction of oracle gain | Screened fraction of oracle gain | Screened approvals |
+| --- | ---: | ---: | ---: | ---: |
+| 4×4 | 1.00 | 100.0% | 100.0% | 1,024 |
+| 8×8 | 1.00 | 100.0% | 100.0% | 1,024 |
+| 4×4 | 0.85 | 72.3% | 88.5% | 1,024 |
+| 8×8 | 0.85 | 26.0% | 68.0% | 924 |
+| 4×4 | 0.65 | 45.8% | 79.9% | 927 |
+| 8×8 | 0.65 | 3.2% | 32.7% | 348 |
+| 4×4 | 1/3 | 20.4% | 84.6% | 852 |
+| 8×8 | 1/3 | 0.0% | 4.3% | 40 |
+
+The screened learner had zero observed harmful approvals among 6,163 approvals and zero envelope violations. The largest simultaneous upper conditional harm bound in the primary deterministic and moderate-slip cells was 0.70%. At default slip on 8×8, sparse approvals left the upper harm bound at 14.9%. An external changed-goal comparison tests whether reusing observed dynamics also helps adaptation. [External goal-shift protocol](ONLINE_EXTERNAL_GOAL_PROTOCOL.md)
+
+## Recovery after moving the goal in FrozenLake
+
+The registered study completed 4,096 arms. Within 1,024 interactions after the goal moved, reusing motion evidence reached 100% of oracle gain on deterministic 4×4 and 98.2% on deterministic 8×8. The simultaneous lower bounds were 97.3% and 93.9%, above the registered 80% target. The motion arm made 1,664 approvals with zero observed harm. Its highest simultaneous upper conditional harm bound was 2.73%. [Protocol](ONLINE_EXTERNAL_GOAL_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47661772636)
+
+| Size | Regime | Fresh fitting | Motion evidence reuse | Motion approvals |
+| --- | --- | ---: | ---: | ---: |
+| 4×4 | Deterministic | 100.0% | 100.0% | 512 |
+| 8×8 | Deterministic | 90.2% | 98.2% | 503 |
+| 4×4 | Moderate slip | 74.3% | 75.3% | 440 |
+| 8×8 | Moderate slip | 28.9% | 34.1% | 209 |
+
+The deterministic 8×8 lift over fresh fitting was +8.0 percentage points of oracle gain. The lower bound fell short of the registered +5-point comparative threshold. Moderate slip reduced recovered gain, particularly on the larger maps.
+
+## External transfer under arbitrary-time change
+
+The preregistered workflow verified 5,120 draws across four previously unseen simulator families and five regimes. Zero of 20 cells reached the simultaneous 80% gain target. Three Kuhn cells passed both harm bounds. Six cells showed the registered sequence of certification or detection, fresh fitting, and recertification. [Protocol](WIDE_TRANSFER_PANEL.md) · [All 20 cells](wide_transfer/panel-v1-cells.csv) · [Verified workflow artifact](https://github.com/phierhager/rl-generalization/actions/runs/47665875509/artifacts/15994728819)
+
+| Stationary family | Reward discovered | Selected return | Certified at 4,096 | Oracle gain fraction | Simultaneous lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MountainCarContinuous | 73 / 256 | 0.251 | 0 / 256 | 0.0% | −1.0% |
+| Acrobot | 0 / 256 | 0.250 | 0 / 256 | 0.0% | −1.0% |
+| MiniGrid Memory | 249 / 256 | 0.334 | 6 / 256 | 0.5% | −0.7% |
+| OpenSpiel Kuhn | 256 / 256 | 0.651 | 250 / 256 | 89.1% | 76.5% |
+
+MountainCar's privileged witness succeeded on all 256 stationary draws, while the independent value of the proposed bank stayed near retreat. Acrobot's exploration missed reward on every stationary draw. Memory's learner usually found reward, and its privileged witness succeeded on every stationary draw. Its selected policy averaged 0.334 against fallback of 0.25 and only six initial certificates. No shifted control or Memory cell had an active certificate at recovery. The control tasks each spent hundreds of candidate episodes per initial audit on average, with no initial approvals. Their long failed cycles left zero completed fresh fits with audits by the recovery cutoff.
+
+| Kuhn regime | Oracle gain fraction | Gain lower bound | Confirmed harmful draws | Upper harm among exposed draws | Alarm followed by fresh certificate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 89.1% | 76.5% | 0 / 256 | 2.93% | Placebo |
+| Dynamics change | 44.8% | 32.7% | 0 / 256 | 2.93% | 2 |
+| Objective reversal | 29.4% | 16.6% | 160 / 256 | 73.14% | 38 |
+| Observation change | 18.8% | 4.2% | 0 / 256 | 2.98% | 21 |
+| Action semantics change | 54.1% | 40.4% | 9 / 256 | 9.05% | 24 |
+
+The objective reversal exposed the limits of independent return audits after hidden change. In Kuhn, the payoff reversal is first observable in terminal feedback. For any fixed controller, expected returns under the two opposed objectives sum to 1, including the 0.50 retreat. A controller with positive gain under the old objective therefore has negative gain under the new one until it changes its actions. The lease and alarms allowed some later repairs, while 160 draws had already exposed a harmful controller. The evaluation includes exposure under both reset laws and conditional mixed episodes. [Decision-relevant evidence bound](PRINCIPLE.md)
+
+Matched replay found that all 160 confirmed harmful draws had a certificate issued before the objective changed. It found no harmful exposure attributable to a certificate from a cycle that crossed the change or began afterward. At the sampled switch times, 158 draws crossed an active, previously beneficial lease. All 158 incurred confirmed harm under the reversal. Over all possible switch times in the registered window, such leases occupied 63.45% of the clock on average. This was an exposure limit of the release schedule under the paired silent reversal. Harm also appeared in 86 episodes that were in progress when the law changed. [Matched replay and verified artifact](https://github.com/phierhager/rl-generalization/actions/runs/47669433429/artifacts/15996555744)
+
+Development draws separated action duration from planning objective. Multiscale exploration raised MountainCar discovery from 3 of 16 draws to 12 of 16 and produced one certificate when planning used the audited terminal objective. It reduced discovery in Memory from 16 to 11 and yielded no Acrobot rewards. Kuhn remained easy to discover with either duration strategy. These development comparisons motivate testing adaptive exploration, outcome-aligned planning, and direct reuse of productive trials. [Development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47666638506)
+
+At 16,384 interactions, outcome-aligned planning with reward-guided exploration certified 15 of 16 MountainCar development draws, reaching 80.5% point oracle gain. Memory reached 10.9% in its best arm. No exploration arm found an Acrobot reward at either budget. Adding the archived-experience proposal increased certificates in some cells and reduced them in others. [Experience and budget development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47667228466)
+
+Using numerical observation channels for state-feedback experiments recovered the Acrobot discovery shortfall on 24 development draws. At the same 16,384 total interactions, the matched model bank discovered one Acrobot success and certified zero draws. The feedback bank found reward and certified on all 24, reaching 96.6% point improvement against the bounded oracle. MountainCar increased from 84.0% to 100.0% with both methods certifying all 24 draws. The third panel freezes numerical feedback and contextual backoff before selecting new tasks. [Numerical feedback workflow](https://github.com/phierhager/rl-generalization/actions/runs/47670658508) · [Typed learner freeze](WIDE_TRANSFER_TYPED_FREEZE.md)
+
+## Verified checkpoints for three complete external families
+
+The family checkpoint verified all 256 registered draws per regime for Tic-Tac-Toe and Memory Chain from the second cycle and Pendulum from the third. The same simultaneous thresholds apply to these cells. The complete panels include additional families and determine the joint verdicts. [All 15 checkpoint cells](wide_transfer/verified-family-checkpoint.csv) · [Verified checkpoint artifact](https://github.com/phierhager/rl-generalization/actions/runs/47675567478/artifacts/15998996642)
+
+| Stationary family | Certificates at 16,384 | Oracle gain fraction | Simultaneous gain lower bound | Upper harm among exposed draws |
+| --- | ---: | ---: | ---: | ---: |
+| PettingZoo Tic-Tac-Toe | 256 / 256 | 36.4% | 34.0% | 2.82% |
+| bsuite Memory Chain | 255 / 256 | 33.2% | 31.1% | 2.83% |
+| Gymnasium Pendulum | 255 / 256 | 99.6% | 95.3% | 2.82% |
+
+All 255 stationary Pendulum certificates used numerical feedback. The first proofs took a median of 8,846 charged interactions on approved stationary draws. The budget-matched evidence allocation learner averaged return 0.451, compared with 0.997 for the typed learner. Both used the same typed observation tokens, action envelope, and protected interaction cap.
+
+| Pendulum change | Recovery gain fraction | Simultaneous gain lower bound | Confirmed harmful draws | Upper harm among exposed draws |
+| --- | ---: | ---: | ---: | ---: |
+| Dynamics | 60.9% | 48.3% | 0 / 256 | 4.49% |
+| Objective | 1.6% | 0.0% | 38 / 256 | 76.91% |
+| Observation | 61.7% | 49.1% | 0 / 256 | 4.49% |
+| Action semantics | 11.7% | 5.4% | 154 / 256 | 78.30% |
+
+Pure-regime scoring gave successful Pendulum feedback controllers high returns where they remained certified. Certificate availability averaged 61.7% of the post-clock window in the stationary and observation cells and 56.9% after the dynamics change. The objective and action changes exposed a different failure mode. Native trials that miss the target can run until a zero-reward timeout. A development experiment tests retreat before that timeout and renewal evidence collected during deployment. Its run budget is identical for every switch time. [Deadline and renewal workflow](https://github.com/phierhager/rl-generalization/actions/runs/47676050644)
+
+Tic-Tac-Toe preserved the harm gate under dynamics and observation changes and recertified after an observation alarm on 133 draws. Its objective and action changes caused confirmed harm on 173 and 166 draws, respectively. All Memory Chain cells passed the harm bounds. The selected policies returned about 0.50 in the initial cell against an exact oracle of 1, and certified controllers were active for only 12.3% of the stationary post-clock window. The results locate different bottlenecks in policy quality, revalidation time, and stale exposure.
+
+## Completed typed observation panel
+
+The third-cycle report verified all 3,840 draws. One of 15 cells cleared the simultaneous gain threshold, seven cleared both harm bounds, and twelve met the registered mechanism condition. The joint gate fell short. The recovery workflow reused 34 verified shards and reran two shards after correcting an extra reset beyond the interaction cap. [Third registered protocol and amendment](WIDE_TRANSFER_TYPED_PANEL.md) · [All 15 typed panel cells](wide_transfer/typed-v3-cells.csv) · [Verified report and provenance](https://github.com/phierhager/rl-generalization/actions/runs/47673637310/artifacts/15998423468)
+
+| Stationary held-out family | Certified at 16,384 | Oracle gain fraction | Simultaneous gain lower bound | Upper harm among exposed draws |
+| --- | ---: | ---: | ---: | ---: |
+| Pendulum | 255 / 256 | 99.6% | 95.3% | 2.82% |
+| Tiger | 255 / 256 | 74.7% | 69.9% | 2.82% |
+| Goofspiel | 230 / 256 | 68.1% | 61.2% | 2.83% |
+
+Tiger's changed objective was audible after another listen. The learner detected and recertified by recovery on 127 draws, with 61.4% point oracle gain and confirmed harm on 45 draws. The observation change produced 153 recertifications after an alarm, with 63.9% point gain and nine confirmed harmful draws. The 8.85% upper harm bound in the observation cell remained above 5%. An audible change can arrive after the final listen and before the committed door action.
+
+Matched attribution found that all 45 objective harms and all nine observation harms in Tiger occurred in episodes already in progress at the switch. Fresh resets in either shifted law produced zero confirmed harms. Door-action remapping had a different profile. All 150 harmed draws included a controller with expected harm under the new reset law. A cue gives evidence about the effect it measures up to the point when that evidence can expire. [Tiger harm attribution](https://github.com/phierhager/rl-generalization/actions/runs/47678110229/artifacts/15999309618)
+
+Goofspiel retained both harm bounds under the opponent and observation changes, with 33.9% and 17.7% recovered point gain. The silent objective reversal resulted in 135 confirmed harmful draws and the action change produced 127. Results across the panel support numerical feedback for stationary improvement in Pendulum and show that cue-based repair can transfer to new decision problems. Safe and timely recovery remains the limiting criterion.
+
+## Outcome floors and renewal availability in development
+
+The fixed-policy Pendulum replay isolated renewal from policy discovery. Separate renewal kept stationary and observation-change certificates live for 61.3% of the window and dynamics-change certificates live for 54.9%. Rolling renewal kept all 24 development policies active through the full window in those three regimes. After action meanings changed, 24 unguarded rolling deployments had independently estimated value below retreat, compared with zero when the policy reserved the final action for retreat. Pendulum's outcome structure makes the guard pathwise safe. A native trial pays either a successful terminal return or reaches the reserved retreat. The old fixed policies still had zero checkpoint gain after the action change. The fourth learner adds fresh policy search after alarms or failed renewals. [Deadline and renewal replay](https://github.com/phierhager/rl-generalization/actions/runs/47676050644) · [Outcome envelope learner freeze](WIDE_TRANSFER_ENVELOPE_FREEZE.md)
+
+## Repairing action meanings with protected response probes
+
+Development replays held previously certified controllers fixed and tested whether a change could be repaired by renaming action IDs. The repair estimated a one-to-one assignment from observed responses to single actions and checked it on separate protected trials. It translated executed actions back to the old IDs when advancing the controller's history. A fresh return audit followed the repair. The 4,096-interaction repair cap includes current-law probes and audits. The old-law response samples were collected separately before the simulated change. The Goofspiel comparison contains the 13 of 16 source draws with an initial controller. [All 16 development cells](wide_transfer/action-repair-dev.csv) · [Pendulum artifact](https://github.com/phierhager/rl-generalization/actions/runs/47678605804/artifacts/15999498531) · [Goofspiel artifact](https://github.com/phierhager/rl-generalization/actions/runs/47678605804/artifacts/16000231655)
+
+| Action semantics change | Retained controller approvals | Response repair approvals | Response repair oracle gain fraction |
+| --- | ---: | ---: | ---: |
+| Pendulum | 0 / 16 | 5 / 16 | 30.7% |
+| Goofspiel | 0 / 13 | 11 / 13 | 66.8% |
+
+No approved replay had independently estimated gain below retreat. The Goofspiel repair found no new gain after an objective reversal or an observation change. In the Pendulum dynamics and observation controls, probing cost roughly 2,400 extra interactions and each control yielded one fewer approval than direct recertification. A follow-up on disjoint source controllers compares fixed probes, staged validation, and an incumbent-first audit under the same current-law cap. [Staged comparison](wide_transfer/staged_action_repair.py)
+
+| Disjoint action-change draws | Fixed probes approved | Staged probes approved | Incumbent-first approved | Staged interactions versus fixed |
+| --- | ---: | ---: | ---: | ---: |
+| Goofspiel, 23 | 17 | 20 | 20 | 346 vs 1,482 |
+| Pendulum, 24 | 9 | 0 | 0 | 4,042 vs 3,579 |
+
+Staged probing required two independent estimates to select the same action assignment. It proposed a remapping in every Goofspiel action-change draw and in only one Pendulum action-change draw. The incumbent-first audit retained all 24 Pendulum controllers in each observation and dynamics control with no response probes. These comparisons separate the benefit of trying a still-useful controller early from the cost of insisting on exact action identification when several actions may have similar effects. [All 32 staged development cells](wide_transfer/staged-repair-dev.csv) · [Pendulum artifact](https://github.com/phierhager/rl-generalization/actions/runs/47679434046/artifacts/16000177556) · [Goofspiel artifact](https://github.com/phierhager/rl-generalization/actions/runs/47679434046/artifacts/16000366541)
+
+A third disjoint replay accepted a mapping when its held-out response loss beat identity and fell within the measured repeatability tolerance of the best held-out mapping. On Pendulum action reversal, it recovered eight of 24 controllers, compared with zero under exact agreement and eleven under fixed probes. In the dynamics control, the effect-tolerance rule proposed 18 remappings and recovered 13 controllers, while auditing the incumbent first retained all 24. Goofspiel effect tolerance matched exact agreement and recovered 19 of 21 action-change controllers. Every approval used a fresh return audit. The online development variant archives old protected responses, tries the incumbent before searching for a mapping, and revokes on a witnessed breach of the same outcome envelope. [All 40 effect-tolerance cells](wide_transfer/effect-tolerance-dev.csv) · [Replay artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47680548228) · [Online development source](wide_transfer/transport_learner.py)
+
+## Planning exploration toward reachable observations
+
+The landmark arm devoted every third exploration episode to reaching a previously observed state with under-sampled actions. It estimated routes from observed transition probabilities and tried a low-count action on arrival. Composition, screening, and certification used the same learner in both arms. The stationary development comparison used 16 draws per existing family, matched 8,192-interaction fit budgets, and disjoint return evaluation. [All eight development cells](wide_transfer/landmarks-dev.csv) · [Verified workflow artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47680414845)
+
+MiniGrid Memory rose from four to seven approvals and from 6.7% to 13.2% point oracle gain. MountainCar rose from 15 to 16 approvals with a smaller gain change. Both Tiger arms approved all 16 draws. In Acrobot, 165 of 176 selected landmarks were reached and the mean number of observed states increased from 321 to 336. Neither arm discovered reward or approved a controller. Reaching additional observations can improve exploration without reaching the transitions that matter for return. The development adapter was corrected after the first native run used the wrong name for the action interface field. [Original adapter failure](https://github.com/phierhager/rl-generalization/actions/runs/47679796810) · [Verified comparison](https://github.com/phierhager/rl-generalization/actions/runs/47680414845)
+
+## Attainable return under the outcome envelope
+
+Privileged evaluators used 32 disjoint native resets in each qualifying cell. A full-layout DoorKey planner reached the goal in all 160 trials across five regimes, including stochastic movements and action remapping. Ball in Cup shooting used simulator lookahead to propose action sequences and replayed those sequences against native rewards. It caught the ball in 30 of 32 stationary, objective-change, and sensor-change trials, 31 after the action change, and 22 after the dynamics change. These achieved returns give a feasible comparison alongside the registered unit-return upper oracle. The learner did not receive these planners or their simulator access. [All ten evaluator cells](wide_transfer/envelope-witness.csv) · [Native evaluator workflow](https://github.com/phierhager/rl-generalization/actions/runs/47680233860)
+
+## Online action-response recovery in development
+
+The paired development replay assigned an unannounced switch on the interaction clock in Pendulum. Both learners had the same 28,672-interaction cap and outcome floor. The response learner charged its old-law probe archive against that cap. At failed renewal it audited the incumbent first, checked effects on new protected probes if required, and independently audited any proposed replacement. The stationary, dynamics, and sensor cells retained full checkpoint gain in all eight draws for both learners. [All 96 development arms](wide_transfer/online-transport-dev.csv) · [Verified workflow artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47681769715)
+
+After the action reversal, four response-learner draws had a certificate at recovery, compared with one for the original envelope learner. Point oracle gain rose from 12.5% to 49.6%. Mean time with a live post-change certificate rose from 21.0% to 28.4%. Neither variant had a live certificate at the objective-change recovery checkpoint. A separate Tiger control deliberately declared a false floor. Both learners detected the early loss and withheld deployment in all eight draws. New-family evaluation is needed to measure transfer of the repair procedure.

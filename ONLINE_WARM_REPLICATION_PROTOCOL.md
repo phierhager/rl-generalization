@@ -1,0 +1,9 @@
+# Independent replication of interaction-time recovery
+
+Direct repair recovered at least 84.8% of oracle gain in every changed cell of the first interaction-time study. Five simultaneous lower bounds cleared 80%. Using the smallest observed margin and the corresponding observed variances for sample-size planning, 2,048 draws per cell project a worst-case lower bound of 81.7% at the same performance. The replication uses fresh draws to test that projection. [First interaction-time study](RESULTS.md#repair-after-an-unannounced-interaction-time-change)
+
+## Design and acceptance
+
+- Run the frozen direct repair implementation on seeds 381000–383047 in both controlled families, at horizons 16, 64, and 128, for each of the response reversal and shifted goal. Keep the 2,048-interaction change point, the 1,024-interaction recovery budget, the scheduled certificate expiry, and all exploration, repair, selection, and confirmation settings. Use the same scoring implementation for every frozen policy. Report only the prespecified direct repair arm.
+- Require a simultaneous one-sided lower bound of at least 0.80 certified oracle gain in all 12 changed cells. Use empirical Bernstein bounds for the range [−1/3, 1] with the 5% tail divided over all 12 cells. The first study supplies the sample-size calculation. Its observations stay separate from the replication estimates.
+- Require fallback within 256 interactions of the change and both conditional and per-draw simultaneous upper harm bounds of at most 5% before and after the shift. Allocate the one-sided 5% tail over cells, the two audit phases, and the two harm outcomes. Report the cost and delay of recovery and the counterfactual harm of retaining an earlier certificate after the switch. [Original protocol](ONLINE_WARM_REPAIR_PROTOCOL.md) · [Workflow](.github/workflows/warm-replication.yml)

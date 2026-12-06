@@ -1,0 +1,10 @@
+{
+  "learner_commit": "0457a76dc0824c0cd59bf26342dc1c995b1d1d6a",
+  "sources": {
+    "WIDE_TRANSFER_PANEL.md": "ad263d29aed7630d12135a3accbaaedebaf432eb2fa90e90d76e6328008d6161",
+    "wide_transfer/panel.py": "bce475b0c0eaf05b53d80aacca4f9f24cbccd66cbb564c72908b1fa0b7eb6b98",
+    "wide_transfer/requirements.txt": "d84975e98212616aee0f5b2607bf4d3157e7aa216ca86afdf219eabb4ee7dcdb",
+    "wide_transfer/study.py": "c891e0aafb5898bd9e06fdbdf6a08015ed2a68e2f32587c073e4ddeea971117a",
+    "wide_transfer/tests/test_panel.py": "e9e51bfa78baa60d25b011b596a494cfa386d274b86c3d982e1f4653905b3571"
+  }
+}

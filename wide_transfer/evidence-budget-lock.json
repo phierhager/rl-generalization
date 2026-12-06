@@ -1,0 +1,13 @@
+{
+  "prior_results_commit": "c44029058fb5de830a9ba05ceb48a257f7f9e5f2",
+  "sources": {
+    "WIDE_TRANSFER_EVIDENCE_FREEZE.md": "4eec2d613fdb9ad86c4d8bd301c8fb1934e92b5ec8b9496cd5ce1d2d99d40872",
+    "wide_transfer/develop.py": "38cc0e046ce54e23b857de55f3876bda3e2ad01cc0ba77dbd5ddf4d02cbe35e8",
+    "wide_transfer/evidence_budget.py": "4aa45f6e5c0618b17e9ad1c9c5105044685e23d812382326c57630f9b9f9e71a",
+    "wide_transfer/panel.py": "bce475b0c0eaf05b53d80aacca4f9f24cbccd66cbb564c72908b1fa0b7eb6b98",
+    "wide_transfer/portfolio.py": "b9310a644b200ec2531f79e713e873e2442518ca8072d7c49a2be67ca2985e60",
+    "wide_transfer/study.py": "c891e0aafb5898bd9e06fdbdf6a08015ed2a68e2f32587c073e4ddeea971117a",
+    "wide_transfer/tests/test_evidence_budget.py": "ad30cb9f05c1ea2a106bc705cf1540eb1a94572abcbcfc74346ccc197ce0af69",
+    "wide_transfer/verify_evidence_budget.py": "b8c849949f876252d5b87093de6a5ec7850be90928ab7773ea0099d82e332ef8"
+  }
+}

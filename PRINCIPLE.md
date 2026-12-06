@@ -38,3 +38,104 @@ To see this, write $W=X^\mathsf{T}z$ with minimum-norm $z$ and apply Cauchy–Sc
 4. Report exposure and mean gain including reference fallbacks. Report harm conditional on deployment with its denominator. Compare frontiers at the same harm limit and positive gain threshold. A planner that improves the frontier chooses the greatest defensible displacement and accounts for the gain it spends to get there.
 
 The structural experiment uses this rule with time-uniform primitive confidence intervals in branching and a native-state interval check in damped control. The empirical transfer experiments use the same baseline-relative quantities in approximate model classes, with a different evidentiary status. [Identified planning protocol](IDENTIFIED_PROTOCOL.md) · [Calibration protocols](AUDIT_CENTER_PROTOCOL.md)
+
+## A gain certificate has an evidence horizon
+
+At a release decision, use the histories produced by the protected experiments and account for which parts of the environment could have changed since they were run. Write $H_t$ for everything the learner can observe by release time. If two admissible worlds $M_+$ and $M_-$ give opposite signs of gain to the same controller, then any approval rule based on $H_t$ satisfies
+
+$$
+\Pr_{M_+}(\mathrm{approve}) \leq \Pr_{M_-}(\mathrm{approve})
++ \operatorname{TV}\!\left(\mathcal L_{M_+}(H_t),\mathcal L_{M_-}(H_t)\right).
+$$
+
+The inequality follows by evaluating the same decision event under the two history distributions. It also holds for randomized rules by including their independent randomization in the history. When a harmful change leaves these histories identical, the rule must spend the same approval probability in both worlds. Protected probes help when their observable consequences separate the worlds before the decision. Conditions on how long evidence stays valid matter whenever the process can change between the probe and execution.
+
+Fresh, independently reset paired audits provide a positive gain bound within a stable regime. Expiring old certificates at a known decision boundary can force evidence for the current regime. A window that contains an unobserved change can still contain stale approvals. A deployment rule that needs to tolerate such changes requires an informative check before the consequential action, a bound on how its gain can change since the evidence was collected, or positive gain in every regime still compatible with the evidence. [Certificate renewal results](RESULTS.md#certificate-renewal-under-unannounced-change)
+
+The same reasoning applies to repeated subplans. A productive short sequence supplies a candidate for composition. Later repetitions can visit hidden states absent from the first observed segment. The relevant evidence is whether the effect persists at the proposed repeat count. When that persistence is unresolved, an independently audited full controller can still establish improvement in the audited regime. [Repeated-subplan protocol](ONLINE_MOTIF_PROTOCOL.md)
+
+A response change tied to a delivery can be part of a stable law for complete episodes. In that case, fresh complete policy audits still test the executed controller, including every phase change and fallback. An unannounced change to the law across resets can invalidate evidence collected earlier. The release claim depends on stability of the audited distribution of policy returns over its stated period of use. [Post-delivery probing study](RESULTS.md#exploration-after-a-productive-event)
+
+## Protected interaction has to separate opposite gain signs
+
+Consider two worlds with the same fallback and a single alternative that improves on fallback in one world and causes harm in the other. In the improving world, attaining 80% of oracle gain requires using the alternative with probability at least 0.80. In the harmful world, a 5% per-draw harm budget limits its use to probability at most 0.05. Before acting, the learner therefore needs history distributions whose total variation distance is at least 0.75. An exact tie in those distributions persists through every observation-based decision, regardless of how the learner represents or plans in the environment.
+
+The same test gives a bound in units of information. Applying data processing to the binary release decision gives
+
+$$
+D_{\mathrm{KL}}(P_+(H_t)\Vert P_-(H_t))
+\;\ge\;\operatorname{kl}(0.80,0.05)\;\approx\;1.91.
+$$
+
+The adaptive chain rule writes the history divergence as the expected sum of the divergences of the conditional outcomes of the actions actually chosen. History-dependent actions contribute through their outcomes because the learner applies the same selection rule to the same history in both worlds. If only protected probes distinguish the worlds and each contributes at most $\kappa$ nats, the improving world needs at least $1.91/\kappa$ such probes in expectation by release. An arbitrary-time shift can restore indistinguishability by giving two worlds identical histories up to the point when consequences diverge.
+
+This bound motivates measuring information per charged interaction about whether gain can change sign. Generalization can reduce the cost of collecting that information when several actions or histories share the same identifiable structure. Long episodes can increase the cost even when the candidate already succeeds. In the first external panel, the frozen split audit needs five all-success trials at a 0.25 fallback and nine at a 0.50 fallback on the first attempt, after 64 reference returns. Those are best-case episode counts. The held-out study records completion of reward discovery, proposal value, and actual audit sample counts separately so the evidence budget can be distinguished from an inability to find a candidate. [External panel protocol](WIDE_TRANSFER_PANEL.md)
+
+The planning objective can also suppress useful delayed decisions even when the model is correct. In an exact chain with a unit reward only on step $h$, the frozen planning discount assigns it value $0.995^{h-1}$. A 0.25 immediate fallback wins the discounted comparison from step 278 onward despite losing the undiscounted comparison. Repeated support shrinkage compounds this effect by attenuating credit at each visited transition. Stage-wise evaluation of candidate returns can expose a planning shortfall separately from evidence scarcity or unobserved change.
+
+## Silent reversals impose an exposure floor
+
+Suppose a change reverses the gain of every frozen improving controller, and the histories in the changed and stationary worlds coincide until the first consequential action. For each possible switch time, check whether a positive stationary certificate is being exercised at that time. The two worlds take the same pre-consequence decision, so this event implies exposure of a harmful policy under the reversed objective. For a clock uniform on a window $W$, the resulting lower bound under the panel's expected-return harm definition is
+
+$$
+\Pr(\text{harmful exposure})\;\ge\;
+\mathbb E\!\left[\frac{1}{|W|}\sum_{t\in W}
+\mathbf{1}\{\text{a positive stationary certificate is active at }t\}\right].
+$$
+
+A detector triggered by terminal feedback can reduce future exposure. To protect the first affected decision while retaining deployments, the learner needs gain that survives both objectives or evidence that separates them before their consequences. The matched Kuhn schedules occupied 63.45% of the registered switch window with positive stationary certificates. The 158 sampled switches strictly inside those leases all had confirmed harm. All 160 harmful draws traced to proofs issued before the switch. [Matched objective-reversal replay](https://github.com/phierhager/rl-generalization/actions/runs/47669433429/artifacts/15996555744)
+
+In this paired class, attaining 80% of oracle improvement averaged over the same possible release times requires positive decisions on at least 80% of those times. The exposure bound turns that requirement into at least 80% harm under an indistinguishable reversal. This gives a feasibility condition for continual gains at a 5% harm limit under hidden changes.
+
+## Explore the histories that can change the decision
+
+Consider a delayed binary choice where every successful approach uses the same actions and the right answer depends on a cue at reset. At the final choice the current observation and previous actions are identical across the two cues. A policy that forgets the cue can achieve at most half the terminal reward. Keeping the cue makes the right action expressible. Learning both conditional effects also requires protected trials that vary the final action within the cue groups. With the same compact exploration data, carrying the cue only in planning raised return from 0.493 to 0.696. Carrying it in both exploration and planning reached 1.0 in the diagnostic fixture. [Matched history development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47670115903)
+
+Rich exploration and compact policies can complement each other when a full history is too sparse for reliable planning. In native MiniGrid Memory, using the initial observation to direct experiments increased the compact planner's independent return from 0.377 to 0.431 and yielded seven certificates instead of five. Keeping that entire observation in the policy table yielded zero certificates. The third panel uses a compact controller as backoff where the anchored policy lacks observations of its chosen action. Fresh return audits test the resulting complete policies. [Third learner freeze](WIDE_TRANSFER_TYPED_FREEZE.md)
+
+## Spend probes on disagreements about gain
+
+For a fixed controller and a finite model set, compare each pair of models that disagree on whether its gain is positive. Let $P_q^M$ be the observation law for protected probe $q$ in world $M$. For a fixed sequence of independent reset probes, the Hellinger affinities of separate outcomes multiply. If that sequence contains $n_q$ probes of each kind, the chance under $M$ that the pairwise likelihood comparison favors $M'$ is bounded by
+
+$$
+\prod_q \left(1-H^2(P_q^M,P_q^{M'})\right)^{n_q}
+\;\le\; \exp\!\left(-\sum_q n_q H^2(P_q^M,P_q^{M'})\right).
+$$
+
+Allocating interaction time to maximize the minimum accumulated separation across opposite-gain pairs is a linear program with fixed probe costs. Every such pair must be distinguishable by some protected probe for the minimum to be positive. Multiple models can remain compatible after all surviving models agree on the decision. A fresh return audit can then test the resulting policy using stability of the current return law as its assumption.
+
+On frozen Kuhn controllers, the maximin design reduced the median cost of correctly detecting a reversal from 19 to 18 interactions. It matched the two-model probe in this experiment. Under the unmodeled reward law, it inferred positive gain in 111 of 256 draws. The independent return audit produced one harmful approval under its 2.5% test. The two stages address different failure modes and both contribute to the recorded error. [Probe-design development artifact](https://github.com/phierhager/rl-generalization/actions/runs/47672696255/artifacts/15997237371)
+
+For a finite set of stable worlds, this gives a necessary and sufficient identification condition for the sign of a fixed controller's gain. Group worlds by whether all allowed protected probes have the same outcome laws. A uniform decision rule can identify whether the gain is positive with arbitrarily small error exactly when that answer is constant within each group.
+
+For necessity, a pair in the same group produces identical probe histories, including when a learner chooses probes adaptively. Opposite gain signs then require different answers from the same evidence. For sufficiency, choose one protected probe and event with different probabilities for each opposite-sign pair. There are finitely many such events and their minimum probability gap $\delta$ is positive. Repeat each probe $n$ times. With probability at least $1-2L\exp(-2n\delta^2/9)$, all $L$ event frequencies are within $\delta/3$ of the true model. Keep every model whose probabilities are within $\delta/3$ of the measured frequencies. All surviving models then agree on the gain sign. The result quantifies when accurate decisions are possible under a finite, current set of counterfactual alternatives. Choice of probes and representation can reduce the interaction cost of reaching that decision.
+
+## Transport the controller through an identified action change
+
+Let $m$ map an old action to its new ID. Suppose the old and new environments have the same reset observation law, and at every history reachable by a controller, action $a$ and its image $m(a)$ have the same conditional law for the next observation, reward and termination. Translating every issued action through $m$ and writing its old ID into the controller's history then preserves the trajectory return law. This follows by induction on the history. The claim only needs this agreement along the executed controller.
+
+Protected one-step responses can identify a candidate assignment. Those responses measure reset histories and can agree even if the consequences diverge later. Independent return audits test the transported controller as a whole in the current law. In the Pendulum and Goofspiel replays the same assignment procedure recovered approvals after action meanings changed. In several controls, fixed probe samples delayed or displaced a successful audit of the incumbent. [Action response repair development](RESULTS.md#repairing-action-meanings-with-protected-response-probes)
+
+For approximate agreement, let $e_t(h)$ bound the total variation between the two next-outcome laws at history $h$ under the old action and its proposed image. Let $e_0$ bound the reset discrepancy and let $e_b$ bound the change in the reference return. For unit-bounded return, the transported gain is at least
+
+$$
+G_{\rm old} - e_b - e_0 - \sum_t \mathbb E_{h\sim P^\pi_{\rm old,t}}[e_t(h)].
+$$
+
+Couple the reset observations and next outcomes whenever the histories still agree. The probability of a disagreement before termination is at most the sum of the expected discrepancies along the old controller. A disagreement can cost at most one unit of return. This shows how two plausible assignments can both preserve gain within tolerance even when the data leave their exact IDs unresolved. It also exposes a missing assumption when probes cover only reset histories. The staged Goofspiel assignments agreed on 23 of 23 action-change draws and recovered 20 controllers. In Pendulum, requiring exact agreement reduced recovery from nine to zero on 24 disjoint draws. [Staged repair comparison](RESULTS.md#repairing-action-meanings-with-protected-response-probes)
+
+## The rate of observable breaches limits self-validation
+
+Consider a true outcome floor and a false declaration that agrees with it until a protected probe reveals a breach. Suppose each such probe independently reveals the breach with probability $\epsilon$ under the false declaration, and the learner can make at most $n$ probes before approval. If the approval probability under the true floor is $p$, the false declaration produces the same approval history with probability at least $p(1-\epsilon)^n$. Couple both worlds on the common observations and require every probe used on a benign approval history to avoid the breach. This argument covers adaptive allocation of the $n$ probes.
+
+When a false approval can cause harm, attaining 80% approvals in the true world and at most 5% false approvals requires $n\geq\lceil\log(0.05/0.80)/\log(1-\epsilon)\rceil$. A breach observable on 5% of probes requires at least 55 probes. At 1% it requires at least 276. When the evidence can expire before deployment, the count only applies to probes that still describe the current law. [Outcome-envelope protocol](WIDE_TRANSFER_ENVELOPE_PANEL.md) · [Evidence horizon](#a-gain-certificate-has-an-evidence-horizon)
+
+## A local continuation bound can protect a nonterminal decision
+
+Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies
+
+$$
+\mathbb E[r_t+B_{t+1}(H_{t+1})\mid H_t=h,A_t=a]\ \geq\ B_t(h).
+$$
+
+Summing the conditional inequalities gives $J(\pi)\geq B_0$. If the inequality holds for each possible outcome, it also gives a trajectory-wise lower bound. The deadline guard is the special case with $B_t$ equal to the fixed retreat payout at every live decision. An environment with nonterminal rewards can preserve the same guarantee using a continuation bound that depends on what the policy did and observed. A continuation bound that remains valid under the allowed changes can protect without identifying each new transition law. Its conditions still need to cover the histories on which the released policy acts. [Guarded learner](WIDE_TRANSFER_ENVELOPE_FREEZE.md)

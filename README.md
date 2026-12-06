@@ -2,6 +2,22 @@
 
 When can a policy trained on offline trajectories improve by taking actions absent from the log? This project measures the frontier between policy displacement and reliable gain over a reference policy. The first experiment varies action coverage, source-to-target transfer, plan duration, and search budget. The second tests whether planning around interactions between deviations can move the frontier outward. [Initial protocol](PROTOCOL.md) · [Follow-up protocol](BLOCK_PROTOCOL.md) · [Results](RESULTS.md)
 
+## Online generalization study
+
+The online study tests whether a learner can use protected probes to resolve uncertainty about the decisions that matter. It learns predictive states from interaction, validates frozen controllers against a fallback, and compares their returns with an exact oracle in held-out tasks. [Protocol and acceptance criteria](ONLINE_PROTOCOL.md)
+
+```bash
+python -m pip install -r confirmatory/requirements-core.txt
+python -m unittest discover -s online_study/tests -v
+python -m online_study --stage smoke --output-dir results/online-smoke
+```
+
+The `online` GitHub Actions profile freezes the development prior, evaluates the registered seed shards, and publishes the gate report and frozen data. [Workflow runs](https://github.com/phierhager/rl-generalization/actions/workflows/frontier.yml)
+
+Follow-up workflows test certificate renewal, repeated subplans, and interventions on productive action sequences. The registered results cover controlled stationary learning and recovery, transfer to generated FrozenLake maps, and recovery after relocating the goal. [Controlled results](RESULTS.md#learning-by-composing-observed-transitions) · [External results](RESULTS.md#transfer-to-generated-gymnasium-frozenlake-maps)
+
+The wide-transfer study seals each learner and its recovery rules before testing unfamiliar simulator families. Its panels test predictive-state planning, evidence allocation, typed observation portfolios, and outcome floors under arbitrary-time changes. [First panel results](RESULTS.md#external-transfer-under-arbitrary-time-change) · [Second registered panel](WIDE_TRANSFER_EVIDENCE_PANEL.md) · [Third registered panel](WIDE_TRANSFER_TYPED_PANEL.md) · [Fourth registered panel](WIDE_TRANSFER_ENVELOPE_PANEL.md)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.

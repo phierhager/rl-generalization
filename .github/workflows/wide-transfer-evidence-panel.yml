@@ -1,0 +1,117 @@
+name: Evidence allocation external panel
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-evidence-panel.yml'
+      - 'wide_transfer/evidence-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  MUJOCO_GL: disable
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/evidence-requirements.txt
+      - run: python -m pip install -r wide_transfer/evidence-requirements.txt
+      - run: python -m unittest discover -s wide_transfer/tests -v
+      - run: python -m wide_transfer.evidence_adapter_check
+      - name: Verify the new adapters on disjoint engineering draws
+        run: |
+          for family in cartpole tictactoe memory_chain; do
+            python -m wide_transfer.evidence_study smoke --family "$family" --output results/evidence-panel-smoke
+          done
+
+  held-out:
+    needs: adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        family: [cartpole, tictactoe, memory_chain]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/evidence-requirements.txt
+      - run: python -m pip install -r wide_transfer/evidence-requirements.txt
+      - name: Evaluate the frozen learner on a held-out shard
+        env:
+          EVIDENCE_PANEL_FAMILY: ${{ matrix.family }}
+          EVIDENCE_PANEL_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.evidence_study generate --family "$EVIDENCE_PANEL_FAMILY" \
+            --shard "$EVIDENCE_PANEL_SHARD" --output results/evidence-panel-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: evidence-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/evidence-panel-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: evidence-panel-shard-*
+          path: results/evidence-panel-shards
+      - name: Verify all shards and summarize the registered assessment
+        run: |
+          python -m wide_transfer.evidence_study summarize --input results/evidence-panel-shards \
+            --output results/evidence-panel
+          cat results/evidence-panel/cells.csv
+          cat results/evidence-panel/verdict.json
+          {
+            echo '## Held-out evidence allocation'
+            echo
+            echo 'A successful workflow means the registered analysis ran.'
+            echo
+            echo '```json'
+            cat results/evidence-panel/verdict.json
+            echo '```'
+            echo
+            echo 'See the artifact for each gain, safety, and mechanism result.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: evidence-panel-registered-report
+          path: |
+            results/evidence-panel/
+            wide_transfer/evidence-panel-lock.json
+          if-no-files-found: error

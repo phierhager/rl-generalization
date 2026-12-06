@@ -1,0 +1,5 @@
+-r ../confirmatory/requirements-core.txt
+dm-control==1.0.38
+mujoco==3.6.0
+gymnasium==1.2.3
+minigrid==3.0.0
