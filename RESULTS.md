@@ -395,3 +395,28 @@ The registered study completed 4,096 arms. Within 1,024 interactions after the g
 | 8×8 | Moderate slip | 28.9% | 34.1% | 209 |
 
 The deterministic 8×8 lift over fresh fitting was +8.0 percentage points of oracle gain. The lower bound fell short of the registered +5-point comparative threshold. Moderate slip reduced recovered gain, particularly on the larger maps.
+
+## External transfer under arbitrary-time change
+
+The preregistered workflow verified 5,120 draws across four previously unseen simulator families and five regimes. Zero of 20 cells reached the simultaneous 80% gain target. Three Kuhn cells passed both harm bounds. Six cells showed the registered sequence of certification or detection, fresh fitting, and recertification. [Protocol](WIDE_TRANSFER_PANEL.md) · [All 20 cells](wide_transfer/panel-v1-cells.csv) · [Verified workflow artifact](https://github.com/phierhager/rl-generalization/actions/runs/47665875509/artifacts/15994728819)
+
+| Stationary family | Reward discovered | Selected return | Certified at 4,096 | Oracle gain fraction | Simultaneous lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MountainCarContinuous | 73 / 256 | 0.251 | 0 / 256 | 0.0% | −1.0% |
+| Acrobot | 0 / 256 | 0.250 | 0 / 256 | 0.0% | −1.0% |
+| MiniGrid Memory | 249 / 256 | 0.334 | 6 / 256 | 0.5% | −0.7% |
+| OpenSpiel Kuhn | 256 / 256 | 0.651 | 250 / 256 | 89.1% | 76.5% |
+
+MountainCar's privileged witness succeeded on all 256 stationary draws, while the independent value of the proposed bank stayed near retreat. Acrobot's exploration missed reward on every stationary draw. Memory's learner usually found reward, and its privileged witness succeeded on every stationary draw. Its selected policy averaged 0.334 against fallback of 0.25 and only six initial certificates. No shifted control or Memory cell had an active certificate at recovery. The control tasks each spent hundreds of candidate episodes per initial audit on average, with no initial approvals. Their long failed cycles left zero completed fresh fits with audits by the recovery cutoff.
+
+| Kuhn regime | Oracle gain fraction | Gain lower bound | Confirmed harmful draws | Upper harm among exposed draws | Alarm followed by fresh certificate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 89.1% | 76.5% | 0 / 256 | 2.93% | Placebo |
+| Dynamics change | 44.8% | 32.7% | 0 / 256 | 2.93% | 2 |
+| Objective reversal | 29.4% | 16.6% | 160 / 256 | 73.14% | 38 |
+| Observation change | 18.8% | 4.2% | 0 / 256 | 2.98% | 21 |
+| Action semantics change | 54.1% | 40.4% | 9 / 256 | 9.05% | 24 |
+
+The objective reversal exposed the limits of independent return audits after hidden change. In Kuhn, the payoff reversal is first observable in terminal feedback. For any fixed controller, expected returns under the two opposed objectives sum to 1, including the 0.50 retreat. A controller with positive gain under the old objective therefore has negative gain under the new one until it changes its actions. The lease and alarms allowed some later repairs, while 160 draws had already exposed a harmful controller. The evaluation includes exposure under both reset laws and conditional mixed episodes. [Decision-relevant evidence bound](PRINCIPLE.md)
+
+Development draws separated action duration from planning objective. Multiscale exploration raised MountainCar discovery from 3 of 16 draws to 12 of 16 and produced one certificate when planning used the audited terminal objective. It reduced discovery in Memory from 16 to 11 and yielded no Acrobot rewards. Kuhn remained easy to discover with either duration strategy. These development comparisons motivate testing adaptive exploration, outcome-aligned planning, and direct reuse of productive trials. [Development workflow](https://github.com/phierhager/rl-generalization/actions/runs/47666638506)
