@@ -342,3 +342,7 @@ The new repair made 17,984 post-change approvals with zero observed harm. Its la
 ## Reaching distant observed states on slippery FrozenLake
 
 On 16 fresh engineering draws of slippery 8×8 with the default native slip rate, targeting a distant observed state raised selected return from 0.132 to 0.189. It averaged 0.625 goal encounters during fitting, compared with 1.625 under reward-guided exploration. Both rules yielded zero approvals. These results establish a reward-discovery bottleneck at the highest slip setting of the study. The next engineering comparison uses intermediate native success rates on generated maps. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47658934896)
+
+## Testing intermediate slip rates on generated maps
+
+The support-penalized screen certified improvement on generated maps at native intended-move probabilities of 0.65 and 0.85. At 0.85, it approved 12 of 12 small-map and 10 of 12 large-map engineering draws. Mean certified gain above fallback was 0.653 and 0.374, respectively. At 0.65, the corresponding means were 0.552 and 0.105. These draws inform a prospective test on fresh generated maps. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47659447018)
