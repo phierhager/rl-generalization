@@ -110,6 +110,26 @@ For a finite set of stable worlds, this gives a necessary and sufficient identif
 
 For necessity, a pair in the same group produces identical probe histories, including when a learner chooses probes adaptively. Opposite gain signs then require different answers from the same evidence. For sufficiency, choose one protected probe and event with different probabilities for each opposite-sign pair. There are finitely many such events and their minimum probability gap $\delta$ is positive. Repeat each probe $n$ times. With probability at least $1-2L\exp(-2n\delta^2/9)$, all $L$ event frequencies are within $\delta/3$ of the true model. Keep every model whose probabilities are within $\delta/3$ of the measured frequencies. All surviving models then agree on the gain sign. The result quantifies when accurate decisions are possible under a finite, current set of counterfactual alternatives. Choice of probes and representation can reduce the interaction cost of reaching that decision.
 
+## Bound the attainable gain when evidence cannot distinguish worlds
+
+Fix a finite set of stable worlds, a set of protected experiments, and a finite bank of complete policies that includes retreat. Group worlds into classes with identical observable laws under all protected experiments. Any rule that releases a policy from the bank using the protected history has the same distribution $p$ over policies in every world in a class $E$. This follows from the identical law of the history, including for adaptive probes.
+
+Write $G_M^*=\max_\pi G_M(\pi)$ for the best gain in the bank in world $M$, and $H_M(\pi)=\mathbf{1}\{G_M(\pi)<0\}$ for harmful deployment. The largest worst-case fraction $z$ of bank-oracle gain attainable from that class is bounded by the linear program
+
+$$
+\begin{aligned}
+\operatorname{maximize}_{p,z}\quad & z\\
+\operatorname{subject\ to}\quad &
+\sum_\pi p_\pi=1,\quad p_\pi\ge 0,\\
+&\sum_\pi p_\pi H_M(\pi)\le \alpha &&(M\in E),\\
+&\sum_\pi p_\pi G_M(\pi)\ge zG_M^* &&(M\in E,\ G_M^*>0).
+\end{aligned}
+$$
+
+For a conditional harm cap, also require $\sum_\pi p_\pi H_M(\pi)\le\alpha\sum_{\pi\ne b}p_\pi$ in each world, where $b$ is retreat. The constraints apply to mean returns including retreat. When the class is known, its optimal mixture realizes the bound. Finite protected experiments can identify the class with error approaching zero by repeated resets whenever classes have different probe laws. Reserving part of the harm budget for identification error yields a finite-sample unconditional guarantee. With a positive release probability and slack in the conditional cap, a sufficiently small identification error also preserves that cap. [Protected experiment design](wide_transfer/gain_sign_design.py)
+
+For two indistinguishable worlds, take two nonretreat policies with gains $(1,-1/2)$ and $(-1/2,1)$ across the worlds, in units of each world's oracle gain. At 5% unconditional harm, both probabilities of use are bounded by 0.05. The best worst-case normalized gain is 0.025, attained by using each policy with probability 0.05. A 5% conditional harm cap forces retreat in both worlds. If a protected experiment separates these worlds, a class-specific decision can approach full gain as its evidence improves.
+
 ## Transport the controller through an identified action change
 
 Let $m$ map an old action to its new ID. Suppose the old and new environments have the same reset observation law, and at every history reachable by a controller, action $a$ and its image $m(a)$ have the same conditional law for the next observation, reward and termination. Translating every issued action through $m$ and writing its old ID into the controller's history then preserves the trajectory return law. This follows by induction on the history. The claim only needs this agreement along the executed controller.
