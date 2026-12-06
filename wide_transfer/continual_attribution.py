@@ -7,12 +7,12 @@ from statistics import mean
 
 from confirmatory.study import file_hash, read_json, write_csv
 from online_study.__main__ import read_records
-from wide_transfer import continual_study, structured_study
+from wide_transfer import continual_study, repeated_action_study, structured_study
 from wide_transfer.continual_evaluation import EARLY, TOTAL
 from wide_transfer.study import ticket_at
 
 
-PANELS = {"continual": continual_study, "structured": structured_study}
+PANELS = {"continual": continual_study, "structured": structured_study, "repeated": repeated_action_study}
 
 
 def trace(row, baseline):
