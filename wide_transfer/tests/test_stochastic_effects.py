@@ -6,7 +6,7 @@ import numpy as np
 
 from wide_transfer.spatial_goal import SpatialToken
 from wide_transfer.stochastic_controller import ResponsePolicy, ResponseSignature, restore
-from wide_transfer.stochastic_effects import checked_responses
+from wide_transfer.stochastic_effects import calibrate_responses, checked_responses
 from wide_transfer.stochastic_landmarks import checked_conditional_responses
 from wide_transfer.spatial_search import StructuredSearch
 
@@ -27,7 +27,8 @@ class StochasticEffectsTests(unittest.TestCase):
 
     def test_held_back_effect_mixture_allows_known_slips_only(self):
         first, second = self.example(0), self.example(1)
-        verified = checked_responses(first, second, self.example(2), (0, 1))
+        check = self.example(2)
+        verified = checked_responses(first, second, check, (0, 1))
         self.assertEqual(set(verified), {0, 1})
         token = np.array((0, 1, 2), dtype=np.uint64)
         predicted, valid = verified[0].predict(token)
@@ -35,6 +36,8 @@ class StochasticEffectsTests(unittest.TestCase):
         np.testing.assert_array_equal(predicted, (1, 0, 2))
         self.assertEqual({tuple(board) for board in verified[0].successors(token)}, {(1, 0, 2), (0, 2, 1)})
         self.assertEqual(checked_responses(first, second, self.example(3, outside=True), (0, 1)), {})
+        basis = {action: response.nominal for action, response in verified.items()}
+        self.assertEqual(calibrate_responses(basis, check, 2, attempts=100), {})
 
     def test_goal_obligation_is_evaluated_on_realized_response(self):
         goal = SpatialToken(1, [[1, 2, 3]])

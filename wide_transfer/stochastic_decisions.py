@@ -25,7 +25,7 @@ def run(environment, seed, budget, schedule=BUDGET, fit_factory=None):
     if not interface.can_preserve_retreat:
         return run_envelope(environment, seed, budget, schedule)
     if fit_factory is None:
-        fit_factory = partial(StochasticFit, previous={})
+        fit_factory = partial(StochasticFit, previous={}, require_fresh=True)
     horizon = interface.horizon
     reference = Controller(Representation(), interface.fallback)
     checked = CheckedTrials(environment)
@@ -107,6 +107,8 @@ def run(environment, seed, budget, schedule=BUDGET, fit_factory=None):
                 learn_trial(model, trial, interface.fallback)
                 model.advance(checked, min(training_end, environment.spent + cap), effort=cap)
         model.advance(checked, training_end, effort=allocation)
+        if isinstance(model, StochasticFit) and model.require_fresh:
+            model.calibrate(checked, fit_end)
         bank = proposals()
         while environment.spent < fit_end and not any(
                 policy.action(policy.representation.start(obs), horizon) != policy.fallback

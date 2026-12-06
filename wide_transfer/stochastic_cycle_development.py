@@ -30,7 +30,8 @@ def case(regime, draw, arm):
     try:
         fit = SpatialFit if arm == "spatial" else StochasticFit
         process = response_renewal if arm == "stochastic_renewal" else original_renewal
-        learned = process(world, f"agent:{seed}", TOTAL, fit_factory=partial(fit, previous={}))
+        factory = (partial(fit, previous={}, require_fresh=True) if arm == "stochastic_renewal" else partial(fit, previous={}))
+        learned = process(world, f"agent:{seed}", TOTAL, fit_factory=factory)
         if learned["spent"] != TOTAL or learned["blocked"]:
             raise ValueError("a development run violated its interaction budget")
     finally:
