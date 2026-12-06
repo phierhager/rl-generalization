@@ -1,0 +1,19 @@
+# Native family history
+
+Determine family novelty from prior inspection of the native task mechanism. Count changes to a horizon, reset distribution, actuator mesh, goal, or sensor as within-family conditions. For new registrations, compare the proposed native task against the original registry and related task variants below. Record the shared source when two already frozen learners are tested on new disjoint cohorts in the same family.
+
+| First registration | Families | Source |
+| --- | --- | --- |
+| Earlier native transfer study | Gymnasium FrozenLake | [Original external results](RESULTS.md#transfer-to-generated-gymnasium-frozenlake-maps) |
+| First wide panel | MountainCarContinuous, Acrobot, MiniGrid Memory, Kuhn Poker | [Native registry](WIDE_TRANSFER_PANEL.md) |
+| Second wide panel | Cartpole Swingup, Tic-Tac-Toe, Memory Chain | [Native registry](WIDE_TRANSFER_EVIDENCE_PANEL.md) |
+| Third wide panel | Pendulum, Tiger, Goofspiel | [Native registry](WIDE_TRANSFER_TYPED_PANEL.md) |
+| Fourth wide panel | Ball in Cup, DoorKey, Blackjack | [Native registry](WIDE_TRANSFER_ENVELOPE_PANEL.md) |
+| Fifth wide panel | Finger Turn, Taxi, CliffWalking | [Native registry](WIDE_TRANSFER_TRANSPORT_PANEL.md) |
+| Sixth wide panel | Point Mass Hard, BabyAI GoToLocal, Connect Four | [Native registry](WIDE_TRANSFER_CONTINUAL_PANEL.md) |
+| Seventh wide panel | Freeway, Reacher Hard, Leduc Poker | [Native registry](WIDE_TRANSFER_STRUCTURED_PANEL.md) |
+| Eighth wide panel | 2×2 Cube, FetchSlide, Asterix | [Native registry](WIDE_TRANSFER_REPEATED_PANEL.md) |
+| Ninth wide panel | Sliding Tile Puzzle, Minesweeper | [Native registry](WIDE_TRANSFER_SPATIAL_PANEL.md) |
+| Tenth wide panel and ninth companion | Maze, Swimmer6, Snake | [Tenth registry](WIDE_TRANSFER_STOCHASTIC_PANEL.md) · [Ninth companion](WIDE_TRANSFER_SPATIAL_COMPANION.md) |
+
+The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)

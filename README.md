@@ -41,6 +41,8 @@ The ninth panel tests independently checked categorical action effects on a new 
 
 The tenth panel tests checked stochastic responses and fresh repair on procedural Maze and continuous Swimmer6, with a Snake collision control. Both the tenth learner and its ninth-learner comparator were sealed before selecting these tasks. [Registered tenth panel](WIDE_TRANSFER_STOCHASTIC_PANEL.md)
 
+The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
