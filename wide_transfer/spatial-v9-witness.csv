@@ -1,0 +1,11 @@
+draws,family,interactions,regime,success,value
+32,mountain_car,107.5,actions,32,1.0
+32,mountain_car,112.46875,dynamics,32,1.0
+32,mountain_car,48.15625,objective,32,1.0
+32,mountain_car,107.5,observation,32,1.0
+32,mountain_car,107.5,stationary,32,1.0
+32,sliding_tiles,4.28125,actions,32,1.0
+32,sliding_tiles,4.65625,dynamics,32,1.0
+32,sliding_tiles,4.9375,objective,32,1.0
+32,sliding_tiles,4.28125,observation,32,1.0
+32,sliding_tiles,4.28125,stationary,32,1.0

@@ -1,0 +1,52 @@
+from collections import defaultdict
+from random import Random
+import unittest
+
+import numpy as np
+
+from wide_transfer.spatial_goal import SpatialToken
+from wide_transfer.stochastic_composition_development import ResponseSignature
+from wide_transfer.stochastic_effects import checked_responses
+
+
+class StochasticEffectsTests(unittest.TestCase):
+    def example(self, seed, outside=False):
+        rng = Random(seed)
+        permutations = ((1, 0, 2), (0, 2, 1))
+        evidence = defaultdict(list)
+        for action in (0, 1):
+            for i in range(64):
+                before = np.array(rng.sample(range(3), 3), dtype=np.uint64)
+                after = before[list(permutations[action if i < 53 else 1 - action])]
+                if outside and i >= 44:
+                    after = np.array((0, 0, 0), dtype=np.uint64)
+                evidence[action].append((before, after))
+        return evidence
+
+    def test_held_back_effect_mixture_allows_known_slips_only(self):
+        first, second = self.example(0), self.example(1)
+        verified = checked_responses(first, second, self.example(2), (0, 1))
+        self.assertEqual(set(verified), {0, 1})
+        token = np.array((0, 1, 2), dtype=np.uint64)
+        predicted, valid = verified[0].predict(token)
+        self.assertTrue(valid)
+        np.testing.assert_array_equal(predicted, (1, 0, 2))
+        self.assertEqual({tuple(board) for board in verified[0].successors(token)}, {(1, 0, 2), (0, 2, 1)})
+        self.assertEqual(checked_responses(first, second, self.example(3, outside=True), (0, 1)), {})
+
+    def test_goal_obligation_is_evaluated_on_realized_response(self):
+        goal = SpatialToken(1, [[1, 2, 3]])
+        slip = SpatialToken(2, [[1, 3, 2]])
+        other = SpatialToken(3, [[2, 1, 3]])
+        goal_board, slip_board = (token.view[0].ravel() for token in (goal, slip))
+        expect = ResponseSignature((goal_board, slip_board), (1, 3), (goal_board,), 0.25)
+        self.assertEqual(expect, (slip, 0, 0))
+        self.assertEqual(expect, (goal, 1, 0))
+        self.assertNotEqual(expect, (goal, 0, 0))
+        self.assertEqual(expect[0], goal)
+        self.assertNotEqual(expect, (other, 0, 0))
+        self.assertNotEqual(expect[0], other)
+
+
+if __name__ == "__main__":
+    unittest.main()
