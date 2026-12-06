@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.latent_board import Belief, ExpectedBelief, LatentController, restore
+from wide_transfer.latent_board import Belief, ExpectedBelief, LatentController, distances_to_visibility, restore
 from wide_transfer.spatial_goal import SpatialToken
 from wide_transfer.spatial_hypotheses import Agreement
 from wide_transfer.spatial_permutation import Permutation
@@ -21,6 +21,11 @@ class LatentBoardTests(unittest.TestCase):
         self.assertTrue(restored.known.all())
         np.testing.assert_array_equal(restored.labels, (3, 1, 2, 1))
         self.assertIsNone(predicted.measure(np.array((99, 2, 2, 99), dtype=np.uint64)))
+
+    def test_direct_visibility_requires_a_path_through_checked_moves(self):
+        visible = np.array((True, False, False, False))
+        order = np.array((1, 2, 0, 3))
+        np.testing.assert_array_equal(distances_to_visibility(visible, (order,)), (0, 1, 2, -1))
 
     def test_controller_probes_only_when_a_checked_action_reveals_cells(self):
         initial = SpatialToken(1, [[99, 3, 1, 99]])

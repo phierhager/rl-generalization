@@ -1,6 +1,6 @@
 """Track hidden categorical cells using conserved labels and checked actions."""
 
-from collections import Counter
+from collections import Counter, deque
 from dataclasses import dataclass
 
 import numpy as np
@@ -72,6 +72,22 @@ def exact_permutation(effect):
         selected = alternatives[0]
         return selected if selected is not None and all(np.array_equal(selected, other) for other in alternatives) else None
     return effect.indices if isinstance(effect, Permutation) and effect.identified else None
+
+
+def distances_to_visibility(visible, permutations):
+    """Count the shortest moves that can expose a cell under a fixed mask."""
+    distances = np.full(len(visible), -1, dtype=int)
+    origins = np.flatnonzero(visible)
+    distances[origins] = 0
+    pending = deque(origins)
+    while pending:
+        destination = pending.popleft()
+        for permutation in permutations:
+            source = permutation[destination]
+            if distances[source] < 0:
+                distances[source] = distances[destination] + 1
+                pending.append(source)
+    return distances
 
 
 class ExpectedBelief:
