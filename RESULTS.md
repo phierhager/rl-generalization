@@ -117,3 +117,22 @@ The stricter family-by-family criterion fell short on Minari. The centered forec
 The audit approved the native survival model in 15 of 16 held-out Minari cohorts. The native blend improved Minari Brier score from 0.2240 to 0.1503 and harm AUROC from 0.4948 to 0.6513 compared with audit centering alone. Disagreement retained the lowest public Brier score at 0.1415. An exploratory decomposition found that the 37 candidates with exactly zero observed gain accounted for about 93% of that Brier gap. [Protocol](NATIVE_VALIDATION_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47528574021)
 
 Across all three families the native blend reached 0.1616 Brier, 0.0871 absolute calibration bias, and 0.0014 mean absolute frontier error, compared with 0.3194, 0.2053, and 0.0160 for the joint-margin classifier on the same candidates. It forecast 10.22% mass for branching nominal search, against 9.70% observed. The stronger per-family Brier criterion fell short in damped control and Minari. The evidence supports the preregistered aggregate prediction and controlled frontier-extension targets, with different calibration quality across model classes. [Research principle](PRINCIPLE.md)
+
+## Controlled online generalization
+
+The registered study completed all 48 shards locally on frozen implementation `1ad183f`. It scored 256 independent draws in each of six family and horizon cells. Matched scenarios and controls produced 12,288 interaction runs. The GitHub Actions smoke workflow passed on the same implementation. [Registered protocol](ONLINE_PROTOCOL.md) · [GitHub Actions smoke run](https://github.com/phierhager/rl-generalization/actions/runs/47630167834)
+
+| Held-out family | Horizon | Directed fraction of oracle gain | Uniform fraction of oracle gain | Directed certification at 4,096 |
+| --- | ---: | ---: | ---: | ---: |
+| Gated routing | 16 | 34.6% | 53.5% | 136 / 256 |
+| Gated routing | 64 | 18.4% | 17.5% | 83 / 256 |
+| Gated routing | 128 | 5.9% | 5.1% | 30 / 256 |
+| Delayed actuator | 16 | 47.5% | 52.1% | 180 / 256 |
+| Delayed actuator | 64 | 25.7% | 23.9% | 121 / 256 |
+| Delayed actuator | 128 | 10.7% | 9.0% | 55 / 256 |
+
+Directed probing averaged 23.8% of oracle gain over fallback. It used 3.4% more interactions than uniform probing to reach 80% of oracle gain under the registered capped metric. The transferred prior increased normalized learning-curve area by 0.020, with a one-sided lower bound of −0.009. The worst cell's mean absolute intervention error was 0.352. The near-oracle, sample-efficiency, transfer, intervention-accuracy, and adaptation gates fell short.
+
+The learner executed zero actions that violated the protected envelope and withheld the contested commitment in both indistinguishable worlds. Stationary runs had zero harmful certifications among 686 draws with a certificate. In the 128-step gated cell, 30 such draws gave a simultaneous upper conditional harm bound of 19.7%. All 46 harmful cases in changed regimes came from old certificates at the moment of change. Of those, 41 occurred when the 16-step actuator's goal changed. The 5% harm gate fell short.
+
+An exploratory check traced near-oracle plans through the decision process. At horizon 128, the directed learner proposed a controller worth at least 90% of oracle gain in 25 gated draws and 9 actuator draws. It sent such a controller to audit in 10 and 5 draws, respectively, and deployed zero at the final checkpoint. Both proposal quality and validation coverage limited performance. The shift concentration identifies certificate renewal as a distinct test. [Follow-up protocol](ONLINE_REVALIDATION_PROTOCOL.md)
