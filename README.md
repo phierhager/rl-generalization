@@ -37,7 +37,9 @@ The seventh panel tests proposals learned from spatial contrasts on new native t
 
 The eighth panel adds protected repeated-action probes to the same decision and repair machinery. It tests a native symbolic puzzle, robotic puck manipulation, and an early-loss control, with matched stationary and post-inversion comparisons. [Registered eighth panel](WIDE_TRANSFER_REPEATED_PANEL.md) · [Eighth-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47701350817)
 
-The ninth panel tests independently checked categorical action effects. Its new tasks include a sparse sliding puzzle, continuous MountainCar with masked velocity, and Minesweeper as a hidden-hazard refusal control. It records matched stationary, goal-change, and action-change results against the complete eighth learner. [Registered ninth panel](WIDE_TRANSFER_SPATIAL_PANEL.md) · [Ninth-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47706815804)
+The ninth panel tests independently checked categorical action effects on a new sliding puzzle and Minesweeper. Its MountainCar experiment measures within-family transfer under new edits because the simulator appeared in the first panel. A separate Swimmer6 companion evaluates the frozen ninth learner on new continuous dynamics. [Registered ninth panel](WIDE_TRANSFER_SPATIAL_PANEL.md) · [Family correction and companion](WIDE_TRANSFER_SPATIAL_COMPANION.md)
+
+The tenth panel tests checked stochastic responses and fresh repair on procedural Maze and continuous Swimmer6, with a Snake collision control. Both the tenth learner and its ninth-learner comparator were sealed before selecting these tasks. [Registered tenth panel](WIDE_TRANSFER_STOCHASTIC_PANEL.md)
 
 ## Decision rule
 
