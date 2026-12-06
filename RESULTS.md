@@ -150,3 +150,16 @@ The registered GitHub Actions run scored 18,432 matched arms across two fresh fa
 Both renewal rules passed the registered boundary-change safety, stationary retention, protected exploration, and indistinguishable-world gates. Targeted probes reduced mean capped time to a contradiction from 783.0 to 772.7 interactions. The mean release delay in the change arms was about 964.5 interactions for both renewal methods. The evidence supports fresh paired certification at a boundary where the new regime stays fixed while evidence accrues. It also shows how an unobserved change after certification can erase the gain inside that window.
 
 An exploratory decomposition of the previous online learner's frozen candidates found a search ceiling of 36.1% of oracle gain in 128-step gated routing and 45.7% in 128-step actuator control. The best candidates nominated for audit averaged 26.6% and 44.3%, respectively. Final certified gain averaged 5.9% and 10.7%. Improving candidate discovery is a distinct bottleneck from refreshing a certificate. [Repeated-subplan study](ONLINE_MOTIF_PROTOCOL.md)
+
+## Repeated-subplan search
+
+The registered workflow scored 4,096 matched arms on fresh draws with 2,048 shared probe interactions and independent complete-controller audits. Adding one observed return-to-anchor subplan improved mean best-candidate gain in every stationary cell. The simultaneous lower bounds fell short of the registered 0.10 lift. [Protocol](ONLINE_MOTIF_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47644678238)
+
+| Family | Horizon | Mean candidate lift | Original certified oracle gain | Augmented certified oracle gain |
+| --- | ---: | ---: | ---: | ---: |
+| Gated routing | 64 | +0.107 | 22.9% | 29.2% |
+| Gated routing | 128 | +0.113 | 21.0% | 27.5% |
+| Delayed actuator | 64 | +0.092 | 25.6% | 32.8% |
+| Delayed actuator | 128 | +0.079 | 21.8% | 31.9% |
+
+The augmented rule made 594 stationary approvals with no measured harm. The simultaneous upper conditional harm bounds in those cells were at most 4.3%. Reversing the action response after the first delivery made the selected augmented controller harmful in 674 of 1,024 draws. Fresh audits approved 10 of the 1,024 selected controllers. Each had positive gain. The low approval counts left the combined conditional harm gate unresolved. [Action-deletion study](ONLINE_INTERVENTION_PROTOCOL.md)

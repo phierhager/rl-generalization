@@ -38,3 +38,18 @@ To see this, write $W=X^\mathsf{T}z$ with minimum-norm $z$ and apply Cauchy–Sc
 4. Report exposure and mean gain including reference fallbacks. Report harm conditional on deployment with its denominator. Compare frontiers at the same harm limit and positive gain threshold. A planner that improves the frontier chooses the greatest defensible displacement and accounts for the gain it spends to get there.
 
 The structural experiment uses this rule with time-uniform primitive confidence intervals in branching and a native-state interval check in damped control. The empirical transfer experiments use the same baseline-relative quantities in approximate model classes, with a different evidentiary status. [Identified planning protocol](IDENTIFIED_PROTOCOL.md) · [Calibration protocols](AUDIT_CENTER_PROTOCOL.md)
+
+## A gain certificate has an evidence horizon
+
+At a release decision, use the histories produced by the protected experiments and account for which parts of the environment could have changed since they were run. Write $H_t$ for everything the learner can observe by release time. If two admissible worlds $M_+$ and $M_-$ give opposite signs of gain to the same controller, then any approval rule based on $H_t$ satisfies
+
+$$
+\Pr_{M_+}(\mathrm{approve}) \leq \Pr_{M_-}(\mathrm{approve})
++ \operatorname{TV}\!\left(\mathcal L_{M_+}(H_t),\mathcal L_{M_-}(H_t)\right).
+$$
+
+The inequality follows by evaluating the same decision event under the two history distributions. It also holds for randomized rules by including their independent randomization in the history. When a harmful change leaves these histories identical, the rule must spend the same approval probability in both worlds. Protected probes help when their observable consequences separate the worlds before the decision. Conditions on how long evidence stays valid matter whenever the process can change between the probe and execution.
+
+Fresh, independently reset paired audits provide a positive gain bound within a stable regime. Expiring old certificates at a known decision boundary can force evidence for the current regime. A window that contains an unobserved change can still contain stale approvals. A deployment rule that needs to tolerate such changes requires an informative check before the consequential action, a bound on how its gain can change since the evidence was collected, or positive gain in every regime still compatible with the evidence. [Certificate renewal results](RESULTS.md#certificate-renewal-under-unannounced-change)
+
+The same reasoning applies to repeated subplans. A productive short sequence supplies a candidate for composition. Later repetitions can visit hidden states absent from the first observed segment. The relevant evidence is whether the effect persists at the proposed repeat count. When that persistence is unresolved, an independently audited full controller can still establish improvement in the audited regime. [Repeated-subplan protocol](ONLINE_MOTIF_PROTOCOL.md)
