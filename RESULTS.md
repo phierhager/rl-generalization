@@ -271,3 +271,16 @@ The registered study completed 18,432 arms. The learner that refined exploration
 | Delayed actuator | 128 | 77.9% | 95.2% | 95.3% | 91.9% |
 
 With identical fitting observations, composing a route from observed transitions raised certified actuator gain by 14.7 to 17.3 points. The simultaneous lower bounds ranged from +8.5 to +10.7 points and all exceeded the registered +5-point threshold. The next controlled comparison tests whether checking composed prefixes before editing them improves adaptation. [Repair source protocol](ONLINE_SOURCE_SCREEN_PROTOCOL.md)
+
+## Screening prefixes for repair
+
+The registered study completed 16,384 horizon-128 arms. On identical fitted evidence in delayed actuator control, matching protected prefix trials before repair raised certified gain by about 40 percentage points under both changes. The simultaneous lower bounds were +23.4 points for the goal change and +23.3 points for the response reversal, above the registered +10-point threshold. The lower bounds against choosing a source from its forecast alone were +14.4 and +14.3 points. [Protocol](ONLINE_SOURCE_SCREEN_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47654346056)
+
+| Family | Change | Observed source | Forecast source | Tested source | Refined exploration and tested source | Refined lower bound |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Gated routing | Goal change | 63.7% | 50.6% | 66.8% | 69.7% | 60.9% |
+| Gated routing | Response reversal | 82.6% | 69.0% | 88.3% | 92.0% | 85.3% |
+| Delayed actuator | Goal change | 51.7% | 60.8% | 92.0% | 91.8% | 84.4% |
+| Delayed actuator | Response reversal | 51.9% | 61.0% | 92.1% | 92.7% | 85.4% |
+
+The refinement arm made 3,766 approvals with zero observed harm and zero envelope violations. Its simultaneous upper conditional harm bounds were at most 1.95%. It reached the 80% recovery lower bound in three of four cells. Gated routing under a goal change remained below the target, with only 76.3% of oracle gain in the best frozen proposals. [Interaction-time repair protocol](ONLINE_WARM_REPAIR_PROTOCOL.md)
