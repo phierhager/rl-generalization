@@ -1,4 +1,4 @@
-name: Online external frontier exploration engineering
+name: Online external reward-guided exploration engineering
 
 on:
   push:
@@ -31,10 +31,10 @@ jobs:
       - run: python -m pip install -r confirmatory/requirements-core.txt gymnasium==1.2.3
       - name: Compare protected exploration on example maps
         run: |
-          python -m online_external_frontier --output-dir results/external-frontier
+          python -m online_external_frontier --reward-experiment --output-dir results/external-frontier
           cat results/external-frontier/curves.csv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: frozen-lake-frontier-engineering-study
+          name: frozen-lake-reward-engineering-study
           path: results/external-frontier/
           if-no-files-found: error

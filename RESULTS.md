@@ -316,3 +316,13 @@ The guard-directed rule passed the 80% recovery threshold in all four within-epi
 ## Engineering the FrozenLake interface
 
 Gymnasium 1.2.3 ran the protected interface on its published 4×4 and 8×8 example maps. The wrapper permutes the observation and action tokens, preserves the native transition and reward dynamics, and adds a terminal fallback with return 0.25. Only the evaluator reads the simulator's transition table. Across four draws per map and slip setting, uniform probing made four approvals on deterministic 4×4 and directed probing made two. Neither rule certified an improvement on the two slippery maps or deterministic 8×8. These engineering maps are separate from the held-out external cohort. [Gymnasium source](https://github.com/Farama-Foundation/Gymnasium/blob/v1.2.3/gymnasium/envs/toy_text/frozen_lake.py) · [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47656923126)
+
+## Independent interaction-time recovery replication
+
+The frozen direct repair rule was evaluated on 24,576 new draws. Eleven of 12 cells exceeded the registered simultaneous lower bound of 80% of shifted oracle gain. The remaining cell was a response reversal in horizon-128 gated routing, where certified gain averaged 82.9% and the lower bound was 79.7%. The horizon-128 gated goal-change cell cleared the threshold with a lower bound of 80.7%. The other simultaneous lower bounds ranged from 82.1% to 87.8%. [Protocol](ONLINE_WARM_REPLICATION_PROTOCOL.md) · [Registered workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47656576790)
+
+Both audit phases passed the 5% harm gate. No harmful approvals occurred among 22,818 pre-change and 24,045 post-change approvals. The largest simultaneous upper conditional harm bounds were 0.53% and 0.37%, respectively. Scheduled expiry put fallback in effect at the shift. Exact evaluation found 534 earlier certificates that would have been harmful if retained. The recovery gate remains open for horizon-128 gated response reversal.
+
+## Planning exploration on the FrozenLake example maps
+
+Planning toward under-sampled decisions reached oracle return and certified improvement on all eight engineering draws of deterministic 8×8, compared with one approval from uniform exploration and zero from the original directed rule. It also reached oracle return in all eight deterministic 4×4 draws. The three rules yielded zero approvals on the slippery examples. The next engineering run counts goal-reaching probes and tests whether using observed rewards to direct later probes raises selected return. [Engineering workflow and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47657348202)
