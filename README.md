@@ -37,6 +37,8 @@ The seventh panel tests proposals learned from spatial contrasts on new native t
 
 The eighth panel adds protected repeated-action probes to the same decision and repair machinery. It tests a native symbolic puzzle, robotic puck manipulation, and an early-loss control, with matched stationary and post-inversion comparisons. [Registered eighth panel](WIDE_TRANSFER_REPEATED_PANEL.md) · [Eighth-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47701350817)
 
+The ninth panel tests independently checked categorical action effects. Its new tasks include a sparse sliding puzzle, continuous MountainCar with masked velocity, and Minesweeper as a hidden-hazard refusal control. It records matched stationary, goal-change, and action-change results against the complete eighth learner. [Registered ninth panel](WIDE_TRANSFER_SPATIAL_PANEL.md) · [Ninth-panel workflow](https://github.com/phierhager/rl-generalization/actions/runs/47706815804)
+
 ## Decision rule
 
 The [research principle](PRINCIPLE.md) gives the baseline-relative certificate, the directional coverage argument, and the empirical test procedure.
