@@ -1,0 +1,11 @@
+draws,family,mode,regime,success,value
+0,taxi,full_state_dp,stationary,,1.0
+0,taxi,full_state_dp,objective,,1.0
+0,taxi,full_state_dp,actions,,1.0
+32,finger,validated_simulator_shooting,observation,21,0.7421875
+32,finger,validated_simulator_shooting,objective,15,0.6015625
+32,finger,validated_simulator_shooting,stationary,21,0.7421875
+32,finger,validated_simulator_shooting,actions,23,0.7890625
+0,taxi,full_state_dp,observation,,1.0
+0,taxi,full_state_dp,dynamics,,1.0
+32,finger,validated_simulator_shooting,dynamics,19,0.6953125
