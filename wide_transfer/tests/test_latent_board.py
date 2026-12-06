@@ -1,9 +1,10 @@
 from collections import Counter
+import json
 import unittest
 
 import numpy as np
 
-from wide_transfer.latent_board import Belief, ExpectedBelief, LatentController
+from wide_transfer.latent_board import Belief, ExpectedBelief, LatentController, restore
 from wide_transfer.spatial_goal import SpatialToken
 from wide_transfer.spatial_hypotheses import Agreement
 from wide_transfer.spatial_permutation import Permutation
@@ -38,6 +39,9 @@ class LatentBoardTests(unittest.TestCase):
         self.assertNotEqual(projection, (wrong, 0.0, 0))
         policy.action((after,), 5)
         self.assertEqual(policy.complete_later, 1)
+        persisted = restore(json.loads(json.dumps(policy.record())), 6)
+        self.assertEqual(policy.record(), persisted.record())
+        self.assertEqual(persisted.action((initial,), 6), 1)
         no_probes = LatentController(search, counts, 6, 0, .25, 0)
         self.assertEqual(no_probes.action((initial,), 6), 0)
 

@@ -6,10 +6,12 @@ from dataclasses import dataclass
 import numpy as np
 
 from online_study.learning import Representation
-from wide_transfer.spatial_controller import UnusedCost
+from wide_transfer.envelope_learner import DeadlineController
+from wide_transfer.spatial_controller import SpatialController, UnusedCost
 from wide_transfer.spatial_hypotheses import Agreement
 from wide_transfer.spatial_permutation import Permutation
 from wide_transfer.spatial_search import view
+from wide_transfer.stochastic_controller import restore as restore_response
 
 
 def conserved_labels(trajectories, shape):
@@ -165,3 +167,26 @@ class LatentController:
     def contradiction(self, context, action, result):
         prediction = self.guards.get((context, action))
         return prediction is not None and prediction != (result.observation, result.reward, result.cost)
+
+    def record(self):
+        spatial = SpatialController(self.search, self.horizon, self.fallback, self.floor).record()
+        return dict(latent=dict(spatial=spatial, counts=sorted(self.counts.items()), probes=self.probes),
+                    fallback=self.fallback, rows=[])
+
+
+def latent(record):
+    while record:
+        if "latent" in record:
+            return True
+        record = record.get("deadline")
+    return False
+
+
+def restore(record, horizon):
+    if not latent(record):
+        return restore_response(record, horizon)
+    if "deadline" in record:
+        return DeadlineController(restore(record["deadline"], horizon))
+    item = record["latent"]
+    original = restore_response(item["spatial"], horizon)
+    return LatentController(original.search, Counter(dict(item["counts"])), horizon, original.fallback, original.floor, item["probes"])
