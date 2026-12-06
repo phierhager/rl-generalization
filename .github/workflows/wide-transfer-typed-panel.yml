@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   OPENBLAS_NUM_THREADS: '1'
@@ -18,6 +19,18 @@ env:
   SDL_VIDEODRIVER: dummy
 
 jobs:
+  prior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    steps:
+      - name: Wait for the original shards to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47672181166" --jq .status || true)" != completed ]]; do
+            sleep 30
+          done
+
   adapter:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -40,7 +53,7 @@ jobs:
           done
 
   held-out:
-    needs: adapter
+    needs: [adapter, prior]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -59,13 +72,26 @@ jobs:
           cache: pip
           cache-dependency-path: wide_transfer/typed-requirements.txt
       - run: python -m pip install -r wide_transfer/typed-requirements.txt
-      - name: Evaluate the frozen typed learner on a held-out shard
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        continue-on-error: true
+        with:
+          name: typed-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          github-token: ${{ github.token }}
+          run-id: 47672181166
+          path: results/typed-panel-original
+      - name: Verify the original shard or evaluate its missing draws
         env:
           TYPED_PANEL_FAMILY: ${{ matrix.family }}
           TYPED_PANEL_SHARD: ${{ matrix.shard }}
         run: |
-          python -m wide_transfer.typed_study generate --family "$TYPED_PANEL_FAMILY" \
-            --shard "$TYPED_PANEL_SHARD" --output results/typed-panel-shard
+          original="results/typed-panel-original/$TYPED_PANEL_FAMILY-$TYPED_PANEL_SHARD"
+          if [[ -f "$original.jsonl.gz" && -f "$original.jsonl.json" ]]; then
+            python -m wide_transfer.typed_reuse --family "$TYPED_PANEL_FAMILY" \
+              --shard "$TYPED_PANEL_SHARD" --input results/typed-panel-original --output results/typed-panel-shard
+          else
+            python -m wide_transfer.typed_study generate --family "$TYPED_PANEL_FAMILY" \
+              --shard "$TYPED_PANEL_SHARD" --output results/typed-panel-shard
+          fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: typed-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
@@ -94,6 +120,16 @@ jobs:
         run: |
           python -m wide_transfer.typed_study summarize --input results/typed-panel-shards \
             --output results/typed-panel
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("results/typed-panel-shards")
+          sources = {path.parent.name: json.loads(path.read_text())
+                     for path in sorted(root.rglob("reused-from.json"))}
+          Path("results/typed-panel/provenance.json").write_text(json.dumps(sources, sort_keys=True) + "\n")
+          print("Original shards reused", len(sources))
+          PY
           cat results/typed-panel/cells.csv
           cat results/typed-panel/verdict.json
           {

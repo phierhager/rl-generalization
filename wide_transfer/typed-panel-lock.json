@@ -1,11 +1,13 @@
 {
-  "learner_commit": "3f13ff02b157c719ab8c3fa5613260f145d45a02",
+  "learner_commit": "0543f2cc6c7df254447d2e4a7c68c271790a1da5",
+  "original_panel_lock": "138a97d4171001f25ff49497414242df011359448e737921c5432a152682b882",
   "sources": {
-    "WIDE_TRANSFER_TYPED_PANEL.md": "1b1a90852bf5d838b1ddfca99b22c7d887f10c4d1d3caabf4c69508c17a23367",
+    "WIDE_TRANSFER_TYPED_PANEL.md": "a83b72528f050e067eccea0bc0b97101ad93d47aa87267fb989ad807e5c33312",
     "wide_transfer/evidence_study.py": "d3743ec25449bed41ce5498ac97a78ebfa4bf4d3cd9cb5d3b03b7435ed245e9f",
     "wide_transfer/typed-requirements.txt": "507b5c31f35dd37024991038673130141be0c9d47d18dd99b74e1aa615b13f47",
     "wide_transfer/typed_adapter_check.py": "fcc085e390f43199a30586419026c22a4c175543f3ee78f48bbe7cea66cf8a02",
     "wide_transfer/typed_panel.py": "1c8ea03f409845dcbc602fe503fa3777f542bfd2c83f599b8602d19cc4d92c97",
+    "wide_transfer/typed_reuse.py": "c2bed01d68afd836ba2d248efcddf450e1bc56bcc8db08b154120bbee09807c1",
     "wide_transfer/typed_study.py": "8594169b17f0f57d70117efaa2902c9ce347a026f5fd3866ef0303ad3cb8e761"
   }
 }
