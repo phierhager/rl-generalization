@@ -449,3 +449,21 @@ All 255 stationary Pendulum certificates used numerical feedback. The first proo
 Pure-regime scoring gave successful Pendulum feedback controllers high returns where they remained certified. Certificate availability averaged 61.7% of the post-clock window in the stationary and observation cells and 56.9% after the dynamics change. The objective and action changes exposed a different failure mode. Native trials that miss the target can run until a zero-reward timeout. A development experiment tests retreat before that timeout and renewal evidence collected during deployment. Its run budget is identical for every switch time. [Deadline and renewal workflow](https://github.com/phierhager/rl-generalization/actions/runs/47676050644)
 
 Tic-Tac-Toe preserved the harm gate under dynamics and observation changes and recertified after an observation alarm on 133 draws. Its objective and action changes caused confirmed harm on 173 and 166 draws, respectively. All Memory Chain cells passed the harm bounds. The selected policies returned about 0.50 in the initial cell against an exact oracle of 1, and certified controllers were active for only 12.3% of the stationary post-clock window. The results locate different bottlenecks in policy quality, revalidation time, and stale exposure.
+
+## Completed typed observation panel
+
+The third-cycle report verified all 3,840 draws. One of 15 cells cleared the simultaneous gain threshold, seven cleared both harm bounds, and twelve met the registered mechanism condition. The joint gate fell short. The recovery workflow reused 34 verified shards and reran two shards after correcting an extra reset beyond the interaction cap. [Third registered protocol and amendment](WIDE_TRANSFER_TYPED_PANEL.md) · [All 15 typed panel cells](wide_transfer/typed-v3-cells.csv) · [Verified report and provenance](https://github.com/phierhager/rl-generalization/actions/runs/47673637310/artifacts/15998423468)
+
+| Stationary held-out family | Certified at 16,384 | Oracle gain fraction | Simultaneous gain lower bound | Upper harm among exposed draws |
+| --- | ---: | ---: | ---: | ---: |
+| Pendulum | 255 / 256 | 99.6% | 95.3% | 2.82% |
+| Tiger | 255 / 256 | 74.7% | 69.9% | 2.82% |
+| Goofspiel | 230 / 256 | 68.1% | 61.2% | 2.83% |
+
+Tiger's changed objective was audible after another listen. The learner detected and recertified by recovery on 127 draws, with 61.4% point oracle gain and confirmed harm on 45 draws. The observation change produced 153 recertifications after an alarm, with 63.9% point gain and nine confirmed harmful draws. The 8.85% upper harm bound in the observation cell remained above 5%. An audible change can arrive after the final listen and before the committed door action.
+
+Goofspiel retained both harm bounds under the opponent and observation changes, with 33.9% and 17.7% recovered point gain. The silent objective reversal resulted in 135 confirmed harmful draws and the action change produced 127. Results across the panel support numerical feedback for stationary improvement in Pendulum and show that cue-based repair can transfer to new decision problems. Safe and timely recovery remains the limiting criterion.
+
+## Outcome floors and renewal availability in development
+
+The fixed-policy Pendulum replay isolated renewal from policy discovery. Separate renewal kept stationary and observation-change certificates live for 61.3% of the window and dynamics-change certificates live for 54.9%. Rolling renewal kept all 24 development policies active through the full window in those three regimes. After action meanings changed, 24 unguarded rolling deployments had independently estimated value below retreat, compared with zero when the policy reserved the final action for retreat. Pendulum's outcome structure makes the guard pathwise safe. A native trial pays either a successful terminal return or reaches the reserved retreat. The old fixed policies still had zero checkpoint gain after the action change. The fourth learner adds fresh policy search after alarms or failed renewals. [Deadline and renewal replay](https://github.com/phierhager/rl-generalization/actions/runs/47676050644) · [Outcome envelope learner freeze](WIDE_TRANSFER_ENVELOPE_FREEZE.md)
