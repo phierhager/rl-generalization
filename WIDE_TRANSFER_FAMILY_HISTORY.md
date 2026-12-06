@@ -19,3 +19,5 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Eleventh companion | CayleyPy TopSpin | [TopSpin registry](WIDE_TRANSFER_ARCHIVE_COMPANION.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
+
+Selection for the eleventh cycle included a source inspection of Jumanji Game2048 and the CayleyPy Pancake generators. Future work on those tasks should record that prior inspection. [Game2048 source](https://github.com/instadeepai/jumanji/blob/v1.1.1/jumanji/environments/logic/game_2048/env.py) · [CayleyPy graph definitions](https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/graphs_lib.py)
