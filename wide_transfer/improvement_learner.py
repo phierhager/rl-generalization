@@ -17,6 +17,7 @@ from wide_transfer.typed_portfolio import PortfolioFit
 
 
 IMPROVEMENT_LEASES = 4
+TARGET_FRACTION = 0.80
 
 
 def learn_trial(model, trial, fallback):
@@ -73,6 +74,7 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
     horizon = interface.horizon
     reference = Controller(Representation(), interface.fallback)
     checked = CheckedTrials(environment)
+    target_return = interface.fixed_retreat + TARGET_FRACTION * (1 - interface.fixed_retreat)
     incumbent = active = model = initial = None
     records, cycles, tickets, alarms = {}, [], [], []
     responses = {}
@@ -164,7 +166,7 @@ def run(environment, seed, budget, schedule=BUDGET, learn_incumbent=True):
         first = not cycles
         end = min(budget, schedule.initial if first else start + schedule.repair_total)
         try:
-            if active is not None and leases < IMPROVEMENT_LEASES:
+            if active is not None and (leases < IMPROVEMENT_LEASES or mean(active["returns"]) >= target_return):
                 trials, event = [], None
                 expiry = min(budget, environment.spent + schedule.lease)
                 floor = max(interface.fixed_retreat, mean(active["returns"]) - 0.15)
