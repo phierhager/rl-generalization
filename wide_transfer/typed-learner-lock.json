@@ -1,0 +1,11 @@
+{
+  "development_commit": "28f4a8f21a101dbd4fcd1631b355374f19087930",
+  "sources": {
+    "WIDE_TRANSFER_TYPED_FREEZE.md": "4dd90ae10159708114380ac9812b3a1179831b40b004fe61e537c3701e7bd5c3",
+    "wide_transfer/history_development.py": "89e3039bbb24ce41f81915be0d3ac0728a18d54fb60f672854eda6ac98b76ae1",
+    "wide_transfer/tests/test_typed_portfolio.py": "1a5c93125e5dc691ee0affdfc5fcfa1effd134776033006901cbee46dfad268a",
+    "wide_transfer/typed_learner.py": "39ea3d761ca0b1f5d80b25592217f74062fb597d415a7a95335bb58db884f1e3",
+    "wide_transfer/typed_portfolio.py": "99c3ccba2d8f1092a27dbd1e3bf387129d74f66957f28532d68c79f1d5addf62",
+    "wide_transfer/verify_typed.py": "837c6dc1cbaafc83f13cbcab77c6a826c6aa9fa83594898febef45d462274f1f"
+  }
+}
