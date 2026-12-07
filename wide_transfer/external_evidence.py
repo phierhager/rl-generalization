@@ -23,9 +23,10 @@ PANELS = (
     ("repeated", "repeated-v8-cells", "repeated-v8-witness"),
     ("spatial", "spatial-v9-cells", "spatial-v9-witness"),
     ("spatial_swimmer", "spatial-v9-companion-cells", "stochastic-v10-witness"),
-    ("stochastic_maze", "stochastic-v10-maze-cells", "stochastic-v10-witness"),
+    ("stochastic", "stochastic-v10-cells", "stochastic-v10-witness"),
     ("archive_boxoban", "archive-boxoban-cells", "archive-boxoban-witness"),
     ("archive_companion", "archive-top-spin-cells", "archive-top-spin-witness"),
+    ("replanning_rings", "replanning-rings-cells", "replanning-native-witness"),
     ("replanning_inventory", "replanning-inventory-cells", None),
 )
 ALPHA = 0.05
@@ -43,13 +44,17 @@ def checked_sources(root):
             yield name, key, row, witnesses.get(key)
 
 
-def oracle_witness(family, regime, row, tail):
+def oracle_witness(family, regime, row, tail, rings_failure):
     if family == "taxi" and row["mode"] == "full_state_dp" and float(row["value"]) == 1.0:
         return 1.0, "exact full-state value"
     if family == "top_spin":
         if regime != "dynamics":
             return 1.0, "exact full-state value"
         return 1 - 5.02e-16, "proven full-state lower bound"
+    if family == "hungarian_rings":
+        if regime != "dynamics":
+            return 1.0, "exact full-state value"
+        return nextafter(1 - rings_failure, 0.0), "proven full-state lower bound"
     success, draws = int(row["success"]), int(row["draws"])
     if not (0 <= success <= draws and draws > 0 and isclose(float(row["value"]), 0.25 + 0.75 * success / draws)):
         raise ValueError(f"the independent witness is not a bounded binary gain for {family}/{regime}")
@@ -63,10 +68,13 @@ def optional_number(row, field, convert):
 def report(root, output):
     sources = list(checked_sources(root))
     inventory = read_json(root / "inventory-oracle.json")
+    rings_failure = read_json(root / "replanning-rings-bound.json")["stochastic_failure_upper"]
     tail = ALPHA / (2 * sum(witness is not None or panel == "replanning_inventory"
                             for panel, _, _, witness in sources))
     result = []
+    first_panel = {}
     for panel, (family, regime), row, witness in sources:
+        replication = first_panel.setdefault(family, panel) != panel
         n = int(row.get("draws") or row["n"])
         gain, lower = float(row["fraction"]), float(row["fraction_lower"])
         upper_harm = float(row["harm_upper"])
@@ -85,22 +93,23 @@ def report(root, output):
             score = oracle["oracle"]
             witness_lower = nextafter(int(score["numerator"]) / int(score["denominator"]), 0.0)
             kind = "exact full-state value"
-            gain_test = "paired exact oracle margin"
+        if witness is not None:
+            witness_lower, kind = oracle_witness(family, regime, witness, tail, rings_failure)
+        if panel in ("replanning_rings", "replanning_inventory"):
+            gain_test = "paired oracle margin"
             oracle_fraction = float(row["oracle_fraction"])
             margin_lower = float(row["oracle_margin_80_lower"])
             measured_gain = row["oracle_80_pass"] == "True"
             if measured_gain != (witness_lower > 0 and margin_lower >= 0):
-                raise ValueError(f"inventory pass flag disagrees with the registered paired margin for {regime}")
-        if witness is not None:
-            witness_lower, kind = oracle_witness(family, regime, witness, tail)
+                raise ValueError(f"pass flag disagrees with the registered paired margin for {family}/{regime}")
         if witness_lower is not None:
             if not 0 <= gain <= 1 or n <= 0:
                 raise ValueError(f"witness requires a reward-ceiling normalized learner gain for {panel}/{family}/{regime}")
             gain_upper = min(1.0, gain + sqrt(-log(tail) / (2 * n)))
             ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
-        result.append(dict(panel=panel, family=family, regime=regime, draws=n, gain=gain,
+        result.append(dict(panel=panel, family=family, regime=regime, replication=replication, draws=n, gain=gain,
                            registered_gain_lower=lower, registered_gain_test=gain_test,
-                           exact_oracle_fraction=oracle_fraction, registered_oracle_margin_80_lower=margin_lower,
+                           oracle_upper_fraction=oracle_fraction, registered_oracle_margin_80_lower=margin_lower,
                            registered_gain_pass=measured_gain, harm_upper=upper_harm,
                            conditional_harm_upper=conditional, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
                            potentially_harmful=int(row.get("potential_harm") or row["potentially_harmful"]),
@@ -113,7 +122,9 @@ def report(root, output):
                            oracle_gain_fraction_upper=ratio_upper,
                            below_80=ratio_upper is not None and ratio_upper < 0.80))
     by_regime = {mode: summarize([row for row in result if row["regime"] == mode]) for mode in REGIMES}
-    summary = {**summarize(result), "regimes": by_regime, "joint_witness_bound_error": ALPHA}
+    first_assessments = [row for row in result if not row["replication"]]
+    summary = {**summarize(result), "regimes": by_regime, "joint_witness_bound_error": ALPHA,
+               "first_family_assessments": {**summarize(first_assessments), "families": len(first_panel)}}
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "external-evidence.csv", result)
     write_json(output / "external-evidence.json", summary)
