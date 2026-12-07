@@ -193,6 +193,16 @@ Normalize gain by the distance from the reference payout to the reward ceiling. 
 
 If the learner receives exactly the reference payout whenever there is no live controller at the evaluation checkpoint, its normalized gain is upper-bounded on each draw by the indicator that a controller is live. A one-sided binomial bound on the probability of being live also bounds mean gain. With no live controller on $n$ independent draws, the bound at error level $\alpha$ is $1-\alpha^{1/n}$. This can establish a useful ceiling for methods that almost always abstain, even when performance conditional on successful release is unknown. It bounds operational availability separately from performance after release. [Continuous LunarLander checkpoint](RESULTS.md#complete-held-out-continuous-lunarlander-family)
 
+### Weight action disagreements by their effects on continuation
+
+For a fixed teacher $q$ and a candidate $\pi$, let $Q^q(h,a)$ be expected gain after action $a$ followed by $q$ in the same environment. On a bounded horizon with the same initial law, telescoping the teacher's continuation value gives
+
+$$
+J(q)-J(\pi)=\mathbb E_{\pi}\sum_t\big[V^q(H_t)-Q^q(H_t,A_t)\big].
+$$
+
+Here $H_t$ can include evaluator information when the teacher can read it. An error measured on teacher trajectories generally uses a different distribution of histories. Exact action disagreement can likewise count differences whose continuation values are equal. Matched simulator replays can estimate the value difference at histories reached by either policy. Sampling a fixed number of decisions uniformly within each realized trajectory and weighting by its length estimates the sum, with potentially high variance when consequential decisions are rare. [Matched continuation study](RESULTS.md#which-command-disagreements-change-the-eventual-payout)
+
 ## Detect departures in the consequences that support a gain
 
 For a fixed controller and a fixed continuation estimate, compare the predicted return from a supported action with the realized reward plus estimated continuation. A shortfall is relevant to improvement when the forecast action was expected to beat retreat. This yields a monitoring score even if the simulator dynamics used to construct the estimate are misspecified. The monitor needs calibration on independent trajectories under the law whose certificate it checks.
