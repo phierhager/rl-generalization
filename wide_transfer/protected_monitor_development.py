@@ -68,14 +68,27 @@ class PublicFeatures:
             low, self.center, high = np.quantile(data, (.10, .50, .90), axis=0)
             self.scale = np.maximum(high - low, .025)
         else:
-            self.levels = np.unique([view(token) for token in tokens])
+            shapes = {board.shape if (board := view(token)) is not None else None for token in tokens}
+            self.shape = shapes.pop() if len(shapes) == 1 else None
+            if self.shape is None:
+                self.categories = {token: index for index, token in enumerate(sorted(set(tokens), key=repr)[:128])}
+            else:
+                self.levels = np.unique([view(token) for token in tokens])
             self.center, self.scale = 0, 1
 
     def vector(self, tokens):
         if self.numerical:
             return np.asarray([token.public[:len(token.public) // 2] for token in tokens])
-        labels = np.asarray([view(token).ravel() for token in tokens])
+        if self.shape is None:
+            unknown = len(self.categories)
+            indices = [self.categories.get(token, unknown) for token in tokens]
+            return np.eye(unknown + 1)[indices]
+        boards = [view(token) for token in tokens]
+        matches = [board is not None and board.shape == self.shape for board in boards]
+        missing = np.zeros(int(np.prod(self.shape)), dtype=self.levels.dtype)
+        labels = np.asarray([board.ravel() if valid else missing for board, valid in zip(boards, matches, strict=True)])
         seen = labels[..., None] == self.levels
+        seen[~np.asarray(matches)] = False
         fields = np.concatenate((seen, ~seen.any(axis=-1, keepdims=True)), axis=-1)
         return fields.reshape(len(labels), -1).astype(float)
 
@@ -169,9 +182,13 @@ def case(family, regime, draw):
                    latency=alarm - switch if after else None)
 
 
+def actions_to_probe(interface):
+    allowed = set(interface.protected) & set(interface.deployment)
+    return tuple(sorted(allowed - {interface.fallback}))
+
+
 def calibrate(world, seed):
-    allowed = set(world.interface.protected) & set(world.interface.deployment)
-    actions = tuple(sorted(allowed - {world.interface.fallback}))
+    actions = actions_to_probe(world.interface)
     cap = 5 * len(actions)
     generator = Random(f"pulses-calibration:{seed}")
     transcript = [sample(world, actions, generator, world.spent + cap)
