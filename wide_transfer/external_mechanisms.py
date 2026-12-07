@@ -18,6 +18,7 @@ STAGES = (
     "released_after_change", "selected_translation", "marker_offered", "marker_live", "memory_offered",
     "memory_live", "availability_offered", "availability_live", "early_alarm", "fresh_proof",
     "recertified_active", "context_repair", "identified_repair_live", "ranking_offered", "ranking_live",
+    "feedback_offered", "feedback_at_initial", "feedback_at_clock", "feedback_at_cutoff",
 )
 SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")
@@ -33,7 +34,7 @@ def component_bounds(cell, witness, draws, tail):
     # Perfect releases on formerly missing draws keep the observed live returns.
     availability_only = min(1.0, gain + (1 - live / draws) + mean_radius(tail, draws))
     feasible = (float(witness["value"]) - .25) / .75
-    feasible_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
+    feasible_lower = feasible if witness.get("exact_public") else max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
     return dict(oracle_gain_lower=feasible_lower,
                 perfect_quality_oracle_fraction_upper=min(1.0, quality_only / feasible_lower) if feasible_lower else None,
                 perfect_availability_oracle_fraction_upper=min(1.0, availability_only / feasible_lower)

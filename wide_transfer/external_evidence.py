@@ -41,6 +41,7 @@ MONITORED_PANELS = {
     "knapsack_available": ("knapsack",),
     "partial_repair": ("graph_coloring", "capacitated_routing", "hopper"),
     "checked_command": ("procedural_lqr", "seaquest", "open_spiel_nim"),
+    "relative_feedback": ("battleship",),
 }
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64
@@ -75,7 +76,8 @@ def monitored_sources(root):
             if registered.keys() != expected or any(row["qualified"] != "True" or int(row["draws"]) != MONITORED_DRAWS
                                                     for row in registered.values()):
                 raise ValueError(f"the completed source {path.name} does not cover the registered family")
-            native_path = root / ("live-response-witness.csv" if panel == "live_response" else f"{prefix}-witness.csv")
+            native_file = {"live_response": "live-response-witness.csv", "relative_feedback": "battleship-public-information.csv"}
+            native_path = root / native_file.get(panel, f"{prefix}-witness.csv")
             witnesses = index(native_path)
             companion = {}
             if family == "bipedal_walker":
@@ -85,6 +87,8 @@ def monitored_sources(root):
             for (family, regime), row in registered.items():
                 key = family, regime
                 native = witnesses.get(key)
+                if native is not None and panel == "relative_feedback":
+                    native = dict(native, value=native["expected_payout"], exact_public=True)
                 if native is None or int(native["draws"]) != NATIVE_DRAWS or not 0.25 <= float(native["value"]) <= 1.0:
                     raise ValueError(f"the independent witness is incomplete or invalid for {panel}/{family}/{regime}")
                 diagnostic = companion.get(key, native)
@@ -149,11 +153,14 @@ def report(root, output):
         replication = first_panel.setdefault(family, panel) != panel
         n = int(row.get("draws") or row["n"])
         gain, lower = float(row["fraction"]), float(row["fraction_lower"])
+        if panel == "relative_feedback":
+            gain = (max(float(row["final_value"]), float(row["clock_value"])) - .25) / .75
+            lower = None
         active = int(row["approved"])
         upper_harm = float(row["harm_upper"])
         conditional = optional_number(row, "conditional_harm_upper", float)
         paid_upper = optional_number(row, "paid_harm_upper", float)
-        if panel == "checked_command" and (paid_upper is None or not 0 <= paid_upper <= 1):
+        if panel in ("checked_command", "relative_feedback") and (paid_upper is None or not 0 <= paid_upper <= 1):
             raise ValueError(f"missing or invalid all-phase harm bound for {family}/{regime}")
         deployment_pass = upper_harm <= 0.05 and conditional is not None and conditional <= 0.05
         harm_pass = deployment_pass and (paid_upper is None or paid_upper <= 0.05)
@@ -172,15 +179,27 @@ def report(root, output):
             kind = "exact full-state value"
         if witness is not None and panel in MONITORED_PANELS:
             feasible = (float(witness["value"]) - 0.25) / 0.75
-            witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
-            kind = ("bounded mean for catalogue pulse witness" if family == "bipedal_walker"
-                    else "independent bounded-mean witness lower bound")
+            if witness.get("exact_public"):
+                witness_lower, kind = feasible, "exact public-information value"
+            else:
+                witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
+                kind = ("bounded mean for catalogue pulse witness" if family == "bipedal_walker"
+                        else "independent bounded-mean witness lower bound")
         elif witness is not None:
             witness_lower, kind = oracle_witness(family, regime, witness, tail, rings_failure)
         if panel == "resource_job_shop":
             witness_lower, kind = scheduling[regime]
         known_oracle = panel in ("replanning_rings", "replanning_inventory")
-        if known_oracle or panel in MONITORED_PANELS:
+        if panel == "relative_feedback":
+            gain_test = "paired oracle margins at both recovery checkpoints"
+            clocks = ("final", "clock")
+            oracle_fraction = min(float(row[f"{point}_oracle_fraction_lower_point"]) for point in clocks)
+            margin_lower = min(float(row[f"{point}_oracle_80_margin_lower"]) for point in clocks)
+            measured_gain = all(row[f"{point}_oracle_80_pass"] == "True" for point in clocks)
+            identifiable = all(float(row[f"{point}_oracle_80_feasible_gain_lower"]) > 0 for point in clocks)
+            if measured_gain != (margin_lower >= 0 and identifiable):
+                raise ValueError(f"pass flag disagrees with the registered recovery margins for {family}/{regime}")
+        elif known_oracle or panel in MONITORED_PANELS:
             gain_test = "paired oracle margin"
             oracle_fraction = float(row["oracle_fraction"])
             margin_lower = float(row["oracle_margin_80_lower"])
@@ -198,7 +217,7 @@ def report(root, output):
                 upper_basis = "checkpoint availability"
             else:
                 gain_upper = min(1.0, gain + mean_radius(tail, n))
-                upper_basis = "bounded mean"
+                upper_basis = "bounded means at both recovery checkpoints" if panel == "relative_feedback" else "bounded mean"
             ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
         result.append(dict(panel=panel, family=family, regime=regime, replication=replication, draws=n, gain=gain,
                            registered_gain_lower=lower, registered_gain_test=gain_test,

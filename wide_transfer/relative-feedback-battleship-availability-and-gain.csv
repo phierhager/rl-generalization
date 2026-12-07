@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+67,0.0299072265625,0.1142723880597015,256,battleship,relative_feedback,stationary
+1,0.0,0.0,256,battleship,relative_feedback,dynamics
+0,0.0,,256,battleship,relative_feedback,objective
+0,0.0,,256,battleship,relative_feedback,observation
+2,0.0008544921875,0.109375,256,battleship,relative_feedback,actions

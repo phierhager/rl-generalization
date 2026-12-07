@@ -11,9 +11,11 @@ from wide_transfer import (archive_companion, archived_study, checked_command_st
                            repeated_action_study, replanning_study, resource_study, spatial_companion, spatial_study,
                            stochastic_study, structured_study)
 from wide_transfer.continual_evaluation import EARLY, MIDDLE, RECOVERY
+from wide_transfer.certified_feedback_switch_study import DRAWS as RELATIVE_DRAWS
 from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, checked_sources, mean_radius
 from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, checkpoint_trace, verified_family
 from wide_transfer.panel import REGIMES
+from wide_transfer import relative_feedback_native_panel
 
 
 STUDIES = {
@@ -22,6 +24,7 @@ STUDIES = {
     "archive_boxoban": archived_study, "archive_cheetah": archived_study, "archive_companion": archive_companion,
     "resource_job_shop": resource_study, "replanning_rings": replanning_study, "replanning_inventory": inventory_study,
     "replanning_lander": replanning_study, "checked_command": checked_command_study,
+    "relative_feedback": relative_feedback_native_panel,
     **{name: study for name, (study, _) in PANELS.items()},
 }
 CHECKPOINTS = (EARLY, MIDDLE, RECOVERY)
@@ -34,7 +37,7 @@ def uniform_clock_bound(cell, witness, floor, tail):
         raise ValueError("the uniform clock bound requires measured availability and an independent witness")
     upper = min(1.0, availability + mean_radius(tail, int(cell["draws"])))
     feasible = (float(witness["value"]) - floor) / (1 - floor)
-    witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
+    witness_lower = feasible if witness.get("exact_public") else max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
     ratio = min(1.0, upper / witness_lower) if witness_lower > 0 else None
     return dict(leased_clock_fraction=availability, leased_clock_upper=upper, clock_witness_lower=witness_lower,
                 clock_oracle_fraction_upper=ratio, clock_below_80=ratio is not None and ratio < .80)
@@ -92,6 +95,8 @@ def matched_report(panel, family, source, output):
         draws = PANELS[panel][1]
     elif panel == "checked_command":
         draws = study.QUALIFICATION_DRAWS
+    elif panel == "relative_feedback":
+        draws = RELATIVE_DRAWS
     else:
         draws = range(study.DRAW_BASE, study.DRAW_BASE + study.DRAWS)
     cells = {mode: row for name, (task, mode), row, _ in checked_sources(ROOT) if name == panel and task == family}
