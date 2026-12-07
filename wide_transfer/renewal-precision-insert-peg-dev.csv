@@ -1,0 +1,11 @@
+active_interactions,any_paid_loss,arm,before_edit,clock_live,clock_value,draws,family,final_live,final_value,middle_live,middle_value,paid_losses,possible_deployment_harm,regime,rescued_before_edit,rescued_renewals,return_alarms
+0,0,registered,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,stationary,0,0,0
+0,0,analytic,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,stationary,0,0,0
+0,0,registered,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,dynamics,0,0,0
+0,0,analytic,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,dynamics,0,0,0
+0,0,registered,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,objective,0,0,0
+0,0,analytic,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,objective,0,0,0
+0,0,registered,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,observation,0,0,0
+0,0,analytic,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,observation,0,0,0
+0,0,registered,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,actions,0,0,0
+0,0,analytic,0,0,0.25,8,insert_peg,0,0.25,0,0.25,0,0,actions,0,0,0
