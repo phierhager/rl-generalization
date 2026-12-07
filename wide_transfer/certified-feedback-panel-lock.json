@@ -1,0 +1,11 @@
+{
+  "learnerFreezeCommit": "8d1c8956a7885e6d13688bd5bb1fac79fdb50c57",
+  "sources": {
+    ".github/workflows/wide-transfer-certified-feedback-panel.yml": "fc8a5da11b5a56e00b5e890e24bd82a7095d7aaf997ec1433b17268f396a99c8",
+    "WIDE_TRANSFER_CERTIFIED_FEEDBACK_PANEL.md": "37dd259381b517f70cec830bb42e5bf0ec795e5c6d7bfdfa37f96264d3cd050f",
+    "wide_transfer/certified-feedback-learner-lock.json": "2deb7f65c644a15a633bdad7c3d0b194fd79d7770b1cec039752c4cbdbcdaf93",
+    "wide_transfer/certified_feedback_panel.py": "03ad709b946be2ff4bda0d3c74351e45dea09af68d364f68ed7118a89e1c97d3",
+    "wide_transfer/certified_feedback_study.py": "0cf85e637a8c1a576f7ff35d67a4f569fefdd2e6404a8b3e67baf56e2e09d174",
+    "wide_transfer/live-response-requirements.txt": "6cc6cd836fbe76a072abe207fc20aba083d7ccff621e9da83e173aa5fbe39596"
+  }
+}
