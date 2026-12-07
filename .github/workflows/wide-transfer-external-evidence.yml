@@ -34,7 +34,7 @@ jobs:
           cache: pip
           cache-dependency-path: confirmatory/requirements-core.txt
       - run: python -m pip install -r confirmatory/requirements-core.txt
-      - name: Calculate the registered criteria and independent oracle bounds
+      - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence
           python -m wide_transfer.external_mechanisms --output results/external-evidence

@@ -40,7 +40,8 @@ jobs:
           cache: pip
           cache-dependency-path: wide_transfer/relative-feedback-native-requirements.txt
       - run: python -m pip install -r wide_transfer/relative-feedback-native-requirements.txt
-      - env:
+      - name: Evaluate all five fixed laws on matched fresh resets
+        env:
           FAMILY: ${{ matrix.family }}
           SHARD: ${{ matrix.shard }}
         run: python -m wide_transfer.assignment_structure_development --family "$FAMILY" --shard "$SHARD" --output results/assignment-structure
