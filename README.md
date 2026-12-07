@@ -55,6 +55,8 @@ The relative-feedback panel adds an incumbent-relative switch test and two recov
 
 The temporal portfolio adds action-conditioned observation histories inferred from existing exploration. It begins monitored release under a positive certificate while the response detector calibrates and can recheck recent evidence during structural repair. The held-out panel tests nonlinear tank regulation, Dots and Boxes, and simultaneous two-agent cleaning. [Temporal portfolio freeze](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md)
 
+The motion portfolio adds checked coverage plans learned from component movements and public layout evidence. Its repair checks which command meanings remain compatible with new observations and recertifies the resulting controller. A separate hosted check runs on disclosed cases before the next task selection. [Motion portfolio freeze](WIDE_TRANSFER_MOTION_PORTFOLIO_FREEZE.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule

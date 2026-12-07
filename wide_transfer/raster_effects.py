@@ -18,6 +18,7 @@ class Raster:
     offset: int
     free: tuple
     commands: tuple
+    ambiguous: tuple = ()
 
     def cells(self, vector):
         height, width = self.shape
