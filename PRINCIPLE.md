@@ -39,6 +39,14 @@ To see this, write $W=X^\mathsf{T}z$ with minimum-norm $z$ and apply Cauchy–Sc
 
 The structural experiment uses this rule with time-uniform primitive confidence intervals in branching and a native-state interval check in damped control. The empirical transfer experiments use the same baseline-relative quantities in approximate model classes, with a different evidentiary status. [Identified planning protocol](IDENTIFIED_PROTOCOL.md) · [Calibration protocols](AUDIT_CENTER_PROTOCOL.md)
 
+To measure how a released policy depends on decisions absent from its evidence, fix the pairs observed before release. Let $\pi_S$ follow the released policy $\pi$ until the first decision outside those pairs and use the reference continuation from that point. Under matched resets and the same response law, the policies share their history up to this first departure $\tau$. Their gain difference satisfies
+
+$$
+J(\pi)-J(\pi_S)=\Pr(\tau<T)\,\mathbb E\!\left[G_\tau^{\pi}-G_\tau^{\pi_S}\mid\tau<T\right],
+$$
+
+where $G_\tau$ is the remaining return. A high departure rate can coexist with little gain from departure. The comparison tests the contribution of these decisions to the fixed controller. An optimal policy restricted to observed pairs would answer a separate optimization question. [Matched support intervention](wide_transfer/top_spin_support_ablation.py)
+
 ## A gain certificate has an evidence horizon
 
 At a release decision, use the histories produced by the protected experiments and account for which parts of the environment could have changed since they were run. Write $H_t$ for everything the learner can observe by release time. If two admissible worlds $M_+$ and $M_-$ give opposite signs of gain to the same controller, then any approval rule based on $H_t$ satisfies
