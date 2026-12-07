@@ -41,7 +41,18 @@ MONITORED_PANELS = {
     "knapsack_available": ("knapsack",),
     "partial_repair": ("graph_coloring", "capacitated_routing", "hopper"),
     "checked_command": ("procedural_lqr", "seaquest", "open_spiel_nim"),
-    "relative_feedback": ("battleship",),
+    "relative_feedback": ("battleship", "double_pendulum", "sudoku"),
+    "structural_portfolio": ("flat_pack", "liars_dice", "car_racing"),
+}
+TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio"))
+NATIVE_WITNESSES = {
+    "live_response": "live-response-witness.csv",
+    "relative_feedback": "relative-feedback-native-witness.csv",
+    "structural_portfolio": "structural-portfolio-native-witness.csv",
+}
+PUBLIC_ORACLES = {
+    ("relative_feedback", "battleship"): "battleship-public-information.csv",
+    ("structural_portfolio", "liars_dice"): "structural-portfolio-liars-dice-oracle.csv",
 }
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64
@@ -76,8 +87,8 @@ def monitored_sources(root):
             if registered.keys() != expected or any(row["qualified"] != "True" or int(row["draws"]) != MONITORED_DRAWS
                                                     for row in registered.values()):
                 raise ValueError(f"the completed source {path.name} does not cover the registered family")
-            native_file = {"live_response": "live-response-witness.csv", "relative_feedback": "battleship-public-information.csv"}
-            native_path = root / native_file.get(panel, f"{prefix}-witness.csv")
+            public_oracle = PUBLIC_ORACLES.get((panel, family))
+            native_path = root / (public_oracle or NATIVE_WITNESSES.get(panel, f"{prefix}-witness.csv"))
             witnesses = index(native_path)
             companion = {}
             if family == "bipedal_walker":
@@ -87,7 +98,7 @@ def monitored_sources(root):
             for (family, regime), row in registered.items():
                 key = family, regime
                 native = witnesses.get(key)
-                if native is not None and panel == "relative_feedback":
+                if native is not None and public_oracle:
                     native = dict(native, value=native["expected_payout"], exact_public=True)
                 if native is None or int(native["draws"]) != NATIVE_DRAWS or not 0.25 <= float(native["value"]) <= 1.0:
                     raise ValueError(f"the independent witness is incomplete or invalid for {panel}/{family}/{regime}")
@@ -144,8 +155,11 @@ def report(root, output):
     sources = list(checked_sources(root))
     inventory = read_json(root / "inventory-oracle.json")
     rings_failure = read_json(root / "replanning-rings-bound.json")["stochastic_failure_upper"]
-    tail = ALPHA / (2 * sum(witness is not None or panel in ("replanning_inventory", "resource_job_shop")
-                            for panel, _, _, witness in sources))
+    comparisons = [(panel, witness) for panel, _, _, witness in sources
+                   if witness is not None or panel in ("replanning_inventory", "resource_job_shop")]
+    bounds = sum(2 + int(panel in TWO_RECOVERY_CLOCKS and witness is not None and not witness.get("exact_public"))
+                 for panel, witness in comparisons)
+    tail = ALPHA / bounds
     scheduling = job_shop_witness(root, tail)
     result = []
     first_panel = {}
@@ -153,14 +167,14 @@ def report(root, output):
         replication = first_panel.setdefault(family, panel) != panel
         n = int(row.get("draws") or row["n"])
         gain, lower = float(row["fraction"]), float(row["fraction_lower"])
-        if panel == "relative_feedback":
+        if panel in TWO_RECOVERY_CLOCKS:
             gain = (max(float(row["final_value"]), float(row["clock_value"])) - .25) / .75
             lower = None
         active = int(row["approved"])
         upper_harm = float(row["harm_upper"])
         conditional = optional_number(row, "conditional_harm_upper", float)
         paid_upper = optional_number(row, "paid_harm_upper", float)
-        if panel in ("checked_command", "relative_feedback") and (paid_upper is None or not 0 <= paid_upper <= 1):
+        if (panel == "checked_command" or panel in TWO_RECOVERY_CLOCKS) and (paid_upper is None or not 0 <= paid_upper <= 1):
             raise ValueError(f"missing or invalid all-phase harm bound for {family}/{regime}")
         deployment_pass = upper_harm <= 0.05 and conditional is not None and conditional <= 0.05
         harm_pass = deployment_pass and (paid_upper is None or paid_upper <= 0.05)
@@ -190,7 +204,7 @@ def report(root, output):
         if panel == "resource_job_shop":
             witness_lower, kind = scheduling[regime]
         known_oracle = panel in ("replanning_rings", "replanning_inventory")
-        if panel == "relative_feedback":
+        if panel in TWO_RECOVERY_CLOCKS:
             gain_test = "paired oracle margins at both recovery checkpoints"
             clocks = ("final", "clock")
             oracle_fraction = min(float(row[f"{point}_oracle_fraction_lower_point"]) for point in clocks)
@@ -217,7 +231,7 @@ def report(root, output):
                 upper_basis = "checkpoint availability"
             else:
                 gain_upper = min(1.0, gain + mean_radius(tail, n))
-                upper_basis = "bounded means at both recovery checkpoints" if panel == "relative_feedback" else "bounded mean"
+                upper_basis = "bounded means at both recovery checkpoints" if panel in TWO_RECOVERY_CLOCKS else "bounded mean"
             ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
         result.append(dict(panel=panel, family=family, regime=regime, replication=replication, draws=n, gain=gain,
                            registered_gain_lower=lower, registered_gain_test=gain_test,

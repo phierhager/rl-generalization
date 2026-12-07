@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+251,0.5770263671875,0.5885209163346613,256,sudoku,relative_feedback,stationary
+222,0.5185546875,0.597972972972973,256,sudoku,relative_feedback,dynamics
+249,0.760986328125,0.7823795180722891,256,sudoku,relative_feedback,objective
+0,0.0,,256,sudoku,relative_feedback,observation
+0,0.0,,256,sudoku,relative_feedback,actions

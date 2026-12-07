@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+0,0.0,,256,double_pendulum,relative_feedback,stationary
+0,0.0,,256,double_pendulum,relative_feedback,dynamics
+0,0.0,,256,double_pendulum,relative_feedback,objective
+0,0.0,,256,double_pendulum,relative_feedback,observation
+0,0.0,,256,double_pendulum,relative_feedback,actions

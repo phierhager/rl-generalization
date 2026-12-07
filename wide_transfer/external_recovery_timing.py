@@ -12,10 +12,10 @@ from wide_transfer import (archive_companion, archived_study, checked_command_st
                            stochastic_study, structured_study)
 from wide_transfer.continual_evaluation import EARLY, MIDDLE, RECOVERY
 from wide_transfer.certified_feedback_switch_study import DRAWS as RELATIVE_DRAWS
-from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, checked_sources, mean_radius
+from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, TWO_RECOVERY_CLOCKS, checked_sources, mean_radius
 from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, checkpoint_trace, verified_family
 from wide_transfer.panel import REGIMES
-from wide_transfer import relative_feedback_native_panel
+from wide_transfer import relative_feedback_native_panel, structural_portfolio_panel
 
 
 STUDIES = {
@@ -25,6 +25,7 @@ STUDIES = {
     "resource_job_shop": resource_study, "replanning_rings": replanning_study, "replanning_inventory": inventory_study,
     "replanning_lander": replanning_study, "checked_command": checked_command_study,
     "relative_feedback": relative_feedback_native_panel,
+    "structural_portfolio": structural_portfolio_panel,
     **{name: study for name, (study, _) in PANELS.items()},
 }
 CHECKPOINTS = (EARLY, MIDDLE, RECOVERY)
@@ -95,7 +96,7 @@ def matched_report(panel, family, source, output):
         draws = PANELS[panel][1]
     elif panel == "checked_command":
         draws = study.QUALIFICATION_DRAWS
-    elif panel == "relative_feedback":
+    elif panel in TWO_RECOVERY_CLOCKS:
         draws = RELATIVE_DRAWS
     else:
         draws = range(study.DRAW_BASE, study.DRAW_BASE + study.DRAWS)

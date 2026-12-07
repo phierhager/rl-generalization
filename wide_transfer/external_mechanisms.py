@@ -19,6 +19,8 @@ STAGES = (
     "memory_live", "availability_offered", "availability_live", "early_alarm", "fresh_proof",
     "recertified_active", "context_repair", "identified_repair_live", "ranking_offered", "ranking_live",
     "feedback_offered", "feedback_at_initial", "feedback_at_clock", "feedback_at_cutoff",
+    "assignment_offered", "assignment_initial", "assignment_clock", "assignment_cutoff",
+    "structural_repair_attempted", "early_structural_release",
 )
 SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")
