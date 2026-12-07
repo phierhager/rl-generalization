@@ -1,0 +1,14 @@
+{
+  "parentFreezeCommit": "335fc0182d259152320988e92856405f8a0f9b90",
+  "sources": {
+    ".github/workflows/wide-transfer-replanning-freeze.yml": "f24b08485ad05a4d1edc0e70c942582e96d082f823f94da04a2176ef581f0cd6",
+    "WIDE_TRANSFER_REPLANNING_FREEZE.md": "51581f294c6fb29e9302c408846e3b1247e4fa0426759526d2269278574ef966",
+    "wide_transfer/archive-learner-lock.json": "c9f4d4bd35b05f7f9b89b2cd2e3a01acc59985448b01525ec5fc751e4f6a8656",
+    "wide_transfer/inverse_fit.py": "1a20f43f098cfb205dc31a1b16de07a40979cffe47f97139352a4e0bca9d0bcf",
+    "wide_transfer/inverse_spatial_search.py": "95b565edc0fc9b93cc793a12ed48c6b227968ecdac4abbe9ebe767b2f21ecb56",
+    "wide_transfer/replanning_evaluation.py": "7153be5523f76dc193fbc784b971c1b1516ecd001dd1caf366f583d4ddda8e7d",
+    "wide_transfer/replanning_fit.py": "85f82a021784e3d2fb1cb9f72591b79bc6a4ac818e411ec65fbbd5c5961ade2c",
+    "wide_transfer/stochastic-requirements.txt": "40455b80d5d4e4159ee92ba645547815e272f021c5c4a36d8d32f2f0ad6f2f8a",
+    "wide_transfer/verify_replanning.py": "578136ca4a09dbd4ecac46c2b24e77e95a5acd1afb0fb5a66f69ffe9eccdc255"
+  }
+}
