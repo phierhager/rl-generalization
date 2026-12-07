@@ -10,9 +10,9 @@ from scipy.stats import beta
 from confirmatory.study import write_csv
 
 
-def index(path):
+def index(path, arm=None):
     with path.open(newline="") as handle:
-        rows = list(csv.DictReader(handle))
+        rows = [row for row in csv.DictReader(handle) if arm is None or row["arm"] == arm]
     matches = {(row["family"], row["regime"]): row for row in rows}
     if len(matches) != len(rows):
         raise ValueError(f"duplicate family and regime in {path}")

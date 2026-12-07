@@ -10,6 +10,7 @@ from confirmatory.study import read_json, write_csv, write_json
 from wide_transfer.oracle_gap import index
 from wide_transfer.panel import REGIMES
 from wide_transfer.stochastic_effects import lower_event
+from wide_transfer.study import upper_binomial
 
 
 ROOT = Path(__file__).resolve().parent
@@ -30,6 +31,7 @@ PANELS = (
     ("resource_job_shop", "resource-job-shop-cells", None),
     ("replanning_rings", "replanning-rings-cells", "replanning-native-witness"),
     ("replanning_inventory", "replanning-inventory-cells", None),
+    ("replanning_lander", "replanning-lander-cells", "lander-public-witness"),
 )
 ALPHA = 0.05
 
@@ -41,7 +43,10 @@ def checked_sources(root):
         expected = {(family, regime) for family, _ in qualifying for regime in REGIMES}
         if not qualifying or qualifying.keys() != expected:
             raise ValueError(f"the completed source {cells} does not cover all regimes")
-        witnesses = index(root / f"{witness_file}.csv") if witness_file else {}
+        witness_arm = "public_pose_history" if name == "replanning_lander" else None
+        witnesses = index(root / f"{witness_file}.csv", witness_arm) if witness_file else {}
+        if name == "replanning_lander" and not qualifying.keys() <= witnesses.keys():
+            raise ValueError("the continuous landing witness must cover every matched regime")
         for key, row in qualifying.items():
             yield name, key, row, witnesses.get(key)
 
@@ -102,6 +107,7 @@ def report(root, output):
         replication = first_panel.setdefault(family, panel) != panel
         n = int(row.get("draws") or row["n"])
         gain, lower = float(row["fraction"]), float(row["fraction_lower"])
+        active = int(row["approved"])
         upper_harm = float(row["harm_upper"])
         conditional = optional_number(row, "conditional_harm_upper", float)
         harm_pass = upper_harm <= 0.05 and conditional is not None and conditional <= 0.05
@@ -129,10 +135,18 @@ def report(root, output):
             measured_gain = row["oracle_80_pass"] == "True"
             if measured_gain != (witness_lower > 0 and margin_lower >= 0):
                 raise ValueError(f"pass flag disagrees with the registered paired margin for {family}/{regime}")
+        gain_upper, upper_basis = None, None
         if witness_lower is not None:
             if not 0 <= gain <= 1 or n <= 0:
                 raise ValueError(f"witness requires a reward-ceiling normalized learner gain for {panel}/{family}/{regime}")
-            gain_upper = min(1.0, gain + mean_radius(tail, n))
+            if panel == "replanning_lander":
+                if not 0 <= active <= n or gain > active / n:
+                    raise ValueError("the released landing gain cannot exceed checkpoint availability")
+                gain_upper = upper_binomial(active, n, tail)
+                upper_basis = "checkpoint availability"
+            else:
+                gain_upper = min(1.0, gain + mean_radius(tail, n))
+                upper_basis = "bounded mean"
             ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
         result.append(dict(panel=panel, family=family, regime=regime, replication=replication, draws=n, gain=gain,
                            registered_gain_lower=lower, registered_gain_test=gain_test,
@@ -140,12 +154,13 @@ def report(root, output):
                            registered_gain_pass=measured_gain, harm_upper=upper_harm,
                            conditional_harm_upper=conditional, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
                            potentially_harmful=int(row.get("potential_harm") or row["potentially_harmful"]),
-                           exposed=int(row["exposed"]), active=int(row["approved"]),
+                           exposed=int(row["exposed"]), active=active,
                            checked_fits=optional_number(row, "fitted", int),
                            discovered_in_checked_fits=optional_number(row, "reward_discovered", int),
                            first_fit_bank_return=optional_number(row, "bank_value", float) if row.get("fitted") else None,
                            first_fit_selected_return=optional_number(row, "selected_value", float) if row.get("fitted") else None,
                            feasible_gain_lower=witness_lower, feasible_bound_kind=kind,
+                           learner_gain_upper=gain_upper, learner_gain_upper_basis=upper_basis,
                            oracle_gain_fraction_upper=ratio_upper,
                            below_80=ratio_upper is not None and ratio_upper < 0.80))
     by_regime = {mode: summarize([row for row in result if row["regime"] == mode]) for mode in REGIMES}
