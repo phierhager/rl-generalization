@@ -5,8 +5,9 @@ from pathlib import Path
 from statistics import median
 
 from confirmatory.study import write_csv, write_json
-from wide_transfer.external_evidence import ROOT, checked_sources, optional_number
+from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, checked_sources, mean_radius, optional_number
 from wide_transfer.panel import REGIMES
+from wide_transfer.study import upper_binomial
 
 
 STAGES = (
@@ -22,9 +23,30 @@ SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "de
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")
 
 
+def component_bounds(cell, witness, draws, tail):
+    live = int(cell["approved"])
+    gain = float(cell["fraction"])
+    if not 0 <= live <= draws or not 0 <= gain <= live / draws + 1e-12:
+        raise ValueError("the recorded checkpoint gain exceeds live policy availability")
+    # Perfect live policies earn no gain on draws that still use retreat.
+    quality_only = upper_binomial(live, draws, tail)
+    # Perfect releases on formerly missing draws keep the observed live returns.
+    availability_only = min(1.0, gain + (1 - live / draws) + mean_radius(tail, draws))
+    feasible = (float(witness["value"]) - .25) / .75
+    feasible_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
+    return dict(oracle_gain_lower=feasible_lower,
+                perfect_quality_oracle_fraction_upper=min(1.0, quality_only / feasible_lower) if feasible_lower else None,
+                perfect_availability_oracle_fraction_upper=min(1.0, availability_only / feasible_lower)
+                if feasible_lower else None,
+                perfect_quality_below_80=quality_only < .8 * feasible_lower,
+                perfect_availability_below_80=availability_only < .8 * feasible_lower)
+
+
 def stage_rows(root):
     first = {}
-    for panel, (family, regime), row, _ in checked_sources(root):
+    sources = list(checked_sources(root))
+    monitored = sum(panel in MONITORED_PANELS for panel, _, _, _ in sources)
+    for panel, (family, regime), row, witness in sources:
         replication = first.setdefault(family, panel) != panel
         draws = int(row.get("draws") or row["n"])
         fitted = optional_number(row, "fitted", int)
@@ -36,6 +58,8 @@ def stage_rows(root):
                 raise ValueError(f"invalid {event} count in {panel}/{family}/{regime}")
             record[event] = count
         record.update({score: optional_number(row, score, float) for score in SCORES})
+        if panel in MONITORED_PANELS:
+            record.update(component_bounds(row, witness, draws, ALPHA / (3 * monitored)))
         yield record
 
 
@@ -63,7 +87,12 @@ def report(root, output):
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "external-mechanisms.csv", rows)
     panels = sorted({row["panel"] for row in rows})
-    write_json(output / "external-mechanisms.json", dict(
+    measured = [row for row in rows if "oracle_gain_lower" in row]
+    bounds = dict(conditions=len(measured), positive_witness=sum(r["oracle_gain_lower"] > 0 for r in measured),
+                  quality_alone_below_80=sum(r["perfect_quality_below_80"] for r in measured),
+                  availability_alone_below_80=sum(r["perfect_availability_below_80"] for r in measured),
+                  simultaneous_error=ALPHA)
+    write_json(output / "external-mechanisms.json", dict(component_bounds=bounds,
         first_assessments={mode: stages_for([row for row in first if row["regime"] == mode]) for mode in REGIMES},
         by_learner_and_regime={panel: {mode: stages_for([row for row in rows if (row["panel"], row["regime"]) == (panel, mode)])
                                       for mode in REGIMES} for panel in panels}))
