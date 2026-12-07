@@ -47,6 +47,8 @@ The resource allocation experiment applies those two frozen learners to native j
 
 The replanning panel tests inverse effects and local replanning in CayleyPy Hungarian rings and continuous LunarLander. Its assessment uses paired gain margins against verified oracle upper bounds and retains the simultaneous 5% harm limits. It compares the new learner with the archive and separately measures the contribution of replanning under stochastic dynamics. [Replanning freeze](WIDE_TRANSFER_REPLANNING_FREEZE.md) · [New family registry](WIDE_TRANSFER_REPLANNING_PANEL.md)
 
+The inventory companion applies the same frozen learners to OR-Gym lost-sales replenishment. Orders affect future inventory through two delivery delays, demand is stochastic, and the terminal payoff depends on cumulative profit. The evaluation uses an exact finite oracle under each regime. [Inventory freeze](WIDE_TRANSFER_INVENTORY_FREEZE.md) · [Inventory registry](WIDE_TRANSFER_INVENTORY_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
