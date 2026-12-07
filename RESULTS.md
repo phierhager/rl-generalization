@@ -849,7 +849,7 @@ An independent local replay of the first held-out shard matched the GitHub artif
 
 ### Complete TopSpin companion cohort
 
-The sealed assessment verified 1,280 original draws and 768 matched comparator arms. It used 36 GitHub Actions shards and 28 local executions of the remaining original shards under the registered source and dependencies. Two independent replays matched overlapping Actions shards byte for byte. The separate all-Actions run continues. Both harm upper bounds were 2.70% in every regime, with zero observed potentially harmful releases. All five regimes fell short of the simultaneous 80% gain gate. [Verified cell table](wide_transfer/archive-top-spin-cells.csv) · [Shard digests and origin](wide_transfer/archive-top-spin-shards.csv) · [Registered workflow](https://github.com/phierhager/rl-generalization/actions/runs/47718939300)
+The sealed assessment verified 1,280 original draws and 768 matched comparator arms. It first used 36 GitHub Actions shards and 28 local executions of the remaining original shards under the registered source and dependencies. The all-Actions run then completed all 64 registered shards. Its verified aggregate matched the earlier cell table byte for byte. Both harm upper bounds were 2.70% in every regime, with zero observed potentially harmful releases. All five regimes fell short of the simultaneous 80% gain gate. [Verified cell table](wide_transfer/archive-top-spin-cells.csv) · [Initial shard digests and origin](wide_transfer/archive-top-spin-shards.csv) · [Complete Actions report](https://github.com/phierhager/rl-generalization/actions/runs/47718939300/artifacts/16025071478)
 
 | Regime | Certified gain | Simultaneous gain lower bound | Live certificates |
 | --- | ---: | ---: | ---: |
