@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,seaquest,checked_command,0.82421875,stationary,0.7357351922057174,0.8935403156262056,211,256
+initial reward discovered,initial,seaquest,checked_command,0.0,stationary,0.0,0.03490032755449767,0,211
+all draws,active,seaquest,checked_command,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,seaquest,checked_command,,stationary,,,0,0
+active at the comparison time,early,seaquest,checked_command,,stationary,,,0,0
+all draws,discovered,seaquest,checked_command,0.82421875,dynamics,0.7357351922057174,0.8935403156262056,211,256
+initial reward discovered,initial,seaquest,checked_command,0.0,dynamics,0.0,0.03490032755449767,0,211
+all draws,active,seaquest,checked_command,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,seaquest,checked_command,,dynamics,,,0,0
+active at the edit,early,seaquest,checked_command,,dynamics,,,0,0
+early alarm while active,after_alarm,seaquest,checked_command,,dynamics,,,0,0
+repair attempted,certified,seaquest,checked_command,,dynamics,,,0,0
+fresh repair proof,repaired_active,seaquest,checked_command,,dynamics,,,0,0
+active at recovery,repaired_active,seaquest,checked_command,,dynamics,,,0,0
+active at recovery,renewed_active,seaquest,checked_command,,dynamics,,,0,0
+all draws,discovered,seaquest,checked_command,0.82421875,objective,0.7357351922057174,0.8935403156262056,211,256
+initial reward discovered,initial,seaquest,checked_command,0.0,objective,0.0,0.03490032755449767,0,211
+all draws,active,seaquest,checked_command,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,seaquest,checked_command,,objective,,,0,0
+active at the edit,early,seaquest,checked_command,,objective,,,0,0
+early alarm while active,after_alarm,seaquest,checked_command,,objective,,,0,0
+repair attempted,certified,seaquest,checked_command,,objective,,,0,0
+fresh repair proof,repaired_active,seaquest,checked_command,,objective,,,0,0
+active at recovery,repaired_active,seaquest,checked_command,,objective,,,0,0
+active at recovery,renewed_active,seaquest,checked_command,,objective,,,0,0
+all draws,discovered,seaquest,checked_command,0.82421875,observation,0.7357351922057174,0.8935403156262056,211,256
+initial reward discovered,initial,seaquest,checked_command,0.0,observation,0.0,0.03490032755449767,0,211
+all draws,active,seaquest,checked_command,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,seaquest,checked_command,,observation,,,0,0
+active at the edit,early,seaquest,checked_command,,observation,,,0,0
+early alarm while active,after_alarm,seaquest,checked_command,,observation,,,0,0
+repair attempted,certified,seaquest,checked_command,,observation,,,0,0
+fresh repair proof,repaired_active,seaquest,checked_command,,observation,,,0,0
+active at recovery,repaired_active,seaquest,checked_command,,observation,,,0,0
+active at recovery,renewed_active,seaquest,checked_command,,observation,,,0,0
+all draws,discovered,seaquest,checked_command,0.82421875,actions,0.7357351922057174,0.8935403156262056,211,256
+initial reward discovered,initial,seaquest,checked_command,0.0,actions,0.0,0.03490032755449767,0,211
+all draws,active,seaquest,checked_command,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,seaquest,checked_command,,actions,,,0,0
+active at the edit,early,seaquest,checked_command,,actions,,,0,0
+early alarm while active,after_alarm,seaquest,checked_command,,actions,,,0,0
+repair attempted,certified,seaquest,checked_command,,actions,,,0,0
+fresh repair proof,repaired_active,seaquest,checked_command,,actions,,,0,0
+active at recovery,repaired_active,seaquest,checked_command,,actions,,,0,0
+active at recovery,renewed_active,seaquest,checked_command,,actions,,,0,0
