@@ -24,6 +24,7 @@ PANELS = (
     ("spatial", "spatial-v9-cells", "spatial-v9-witness"),
     ("spatial_swimmer", "spatial-v9-companion-cells", "stochastic-v10-witness"),
     ("stochastic_maze", "stochastic-v10-maze-cells", "stochastic-v10-witness"),
+    ("archive_boxoban", "archive-boxoban-cells", "archive-boxoban-witness"),
     ("archive_companion", "archive-top-spin-cells", "archive-top-spin-witness"),
     ("replanning_inventory", "replanning-inventory-cells", None),
 )
