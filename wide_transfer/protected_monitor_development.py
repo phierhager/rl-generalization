@@ -131,13 +131,7 @@ def case(family, regime, draw):
     model_world = source("stationary", 0, "calibration")
     try:
         world = CheckedTrials(model_world)
-        actions = tuple(sorted((set(world.interface.protected) & set(world.interface.deployment)) - {world.interface.fallback}))
-        cap = 5 * len(actions)
-        generator = Random(f"pulses-calibration:{seed}")
-        transcript = [sample(world, actions, generator, world.spent + cap)
-                      for _ in range(TRAIN_BATCHES + CALIBRATION_BATCHES)]
-        model = ResponseScores(transcript[:TRAIN_BATCHES], actions)
-        baseline = [model.score(batch) for batch in transcript[TRAIN_BATCHES:]]
+        model, baseline, actions, cap = calibrate(world, seed)
         if model_world.blocked:
             raise ValueError("protected monitor calibration used a prohibited action")
         cost = world.spent
@@ -173,6 +167,18 @@ def case(family, regime, draw):
                    trial_batches=batches, calibration_cost=cost, mid_episode=mixed, detected=after,
                    false_alarm=signal and not after, early=after and alarm - switch <= TIMELY,
                    latency=alarm - switch if after else None)
+
+
+def calibrate(world, seed):
+    allowed = set(world.interface.protected) & set(world.interface.deployment)
+    actions = tuple(sorted(allowed - {world.interface.fallback}))
+    cap = 5 * len(actions)
+    generator = Random(f"pulses-calibration:{seed}")
+    transcript = [sample(world, actions, generator, world.spent + cap)
+                  for _ in range(TRAIN_BATCHES + CALIBRATION_BATCHES)]
+    model = ResponseScores(transcript[:TRAIN_BATCHES], actions)
+    baseline = [model.score(batch) for batch in transcript[TRAIN_BATCHES:]]
+    return model, baseline, actions, cap
 
 
 def study(family, shard, output):
