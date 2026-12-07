@@ -1,0 +1,11 @@
+active_interactions,any_paid_loss,arm,before_edit,clock_live,clock_value,clock_value_delta,draws,family,final_live,final_value,final_value_delta,middle_live,middle_value,middle_value_delta,paid_losses,possible_deployment_harm,regime,rescued_before_edit,rescued_renewals,return_alarms
+14699,0,registered,1,2,0.2828125,,8,search_and_rescue,1,0.2716796875,,0,0.25,,0,0,stationary,0,0,12
+17505,0,analytic,3,1,0.25,-0.0328125,8,search_and_rescue,1,0.2716796875,0.0,3,0.291015625,0.041015625,0,0,stationary,2,6,11
+11010,0,registered,1,0,0.25,,8,search_and_rescue,1,0.276953125,,1,0.276953125,,0,0,dynamics,0,0,11
+20147,0,analytic,3,1,0.276953125,0.026953125,8,search_and_rescue,2,0.3044921875,0.027539062500000003,3,0.323828125,0.046875,0,0,dynamics,2,8,9
+6167,0,registered,1,0,0.25,,8,search_and_rescue,0,0.25,,1,0.2611328125,,0,0,objective,0,0,11
+7180,0,analytic,3,1,0.2552734375,0.005273437499999999,8,search_and_rescue,0,0.25,0.0,1,0.2611328125,0.0,0,0,objective,2,2,11
+8276,0,registered,1,0,0.25,,8,search_and_rescue,0,0.25,,0,0.25,,0,0,observation,0,0,12
+19464,0,analytic,3,3,0.2798828125,0.0298828125,8,search_and_rescue,1,0.2716796875,0.021679687500000003,4,0.29921875,0.04921875,0,0,observation,2,10,11
+16767,0,registered,1,2,0.26640625,,8,search_and_rescue,0,0.25,,3,0.2798828125,,0,0,actions,0,0,13
+36209,0,analytic,3,3,0.2693359375,0.0029296875,8,search_and_rescue,3,0.274609375,0.024609374999999996,5,0.291015625,0.011132812499999999,0,0,actions,2,17,10
