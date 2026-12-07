@@ -85,6 +85,6 @@ def study(mode, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--regime", choices=REGIMES, required=True)
+    parser.add_argument("--regime", dest="mode", choices=REGIMES, required=True)
     parser.add_argument("--output", type=Path, required=True)
     study(**vars(parser.parse_args()))
