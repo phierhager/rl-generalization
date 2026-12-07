@@ -72,7 +72,7 @@ jobs:
       - env:
           FAMILY: ${{ matrix.family }}
         run: |
-          python -m wide_transfer.certified_feedback_switch_study --registration "$REGISTRATION" +            generate --family "$FAMILY" --shard 0 --smoke --output results/engineering
+          python -m wide_transfer.certified_feedback_switch_study --registration "$REGISTRATION" generate --family "$FAMILY" --shard 0 --smoke --output results/engineering
 
   witness:
     needs: design
@@ -126,7 +126,7 @@ jobs:
           FAMILY: ${{ matrix.family }}
           SHARD: ${{ matrix.shard }}
         run: |
-          python -m wide_transfer.certified_feedback_switch_study --registration "$REGISTRATION" +            generate --family "$FAMILY" --shard "$SHARD" --output results/qualification
+          python -m wide_transfer.certified_feedback_switch_study --registration "$REGISTRATION" generate --family "$FAMILY" --shard "$SHARD" --output results/qualification
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: relative-feedback-shard-${{ matrix.family }}-${{ matrix.shard }}
@@ -152,7 +152,7 @@ jobs:
           pattern: relative-feedback-shard-*
           path: results/primary
       - run: |
-          python -m wide_transfer.certified_feedback_switch_study --registration "$REGISTRATION" +            summarize --input results/primary --output results/complete
+          python -m wide_transfer.certified_feedback_switch_study --registration "$REGISTRATION" summarize --input results/primary --output results/complete
           cat results/complete/verdict.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
