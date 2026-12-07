@@ -24,21 +24,23 @@ SLOTS = 4
 RESETS = 24
 
 
-def at_midpoint(row):
-    learned = row["learner"]
-    switch = row["switch"]
-    checkpoint = switch + RECOVERY // 2
+def shortlist(learned, boundary, checkpoint):
     recent = [ticket_at(learned["tickets"], checkpoint)]
     archive = []
     for cycle in reversed(learned["cycles"]):
-        if switch <= cycle["start"] <= cycle["finish"] <= checkpoint and cycle.get("bank"):
+        if boundary <= cycle["start"] <= cycle["finish"] <= checkpoint and cycle.get("bank"):
             recent.extend((cycle["policy"], *cycle["bank"].values()))
-        if cycle["finish"] <= switch and cycle["proof"]["bound"] > 0:
+        if cycle["finish"] <= boundary and cycle["proof"]["bound"] > 0:
             archive.append((cycle["proof"]["bound"], cycle["policy"]))
     recent = list(dict.fromkeys(key for key in recent if key is not None))
     latest = tuple((recent + [None] * SLOTS)[:SLOTS])
     archival = next((key for _, key in sorted(archive, reverse=True) if key not in latest), latest[-1])
     return latest, (*latest[:-1], archival)
+
+
+def at_midpoint(row):
+    switch = row["switch"]
+    return shortlist(row["learner"], switch, switch + RECOVERY // 2)
 
 
 def case(family, row):
