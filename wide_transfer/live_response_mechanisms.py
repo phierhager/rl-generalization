@@ -22,9 +22,11 @@ ALARMS = {"pulse", "guard", "distribution", "return", "envelope"}
 
 
 def frozen_records(directory, families):
-    seal = lock()
     modes = {(family, regime) for family in families for regime in regimes(family)}
-    draw_ids = range(DRAW_BASE, DRAW_BASE + DRAWS)
+    return verified_draws(directory, modes, range(DRAW_BASE, DRAW_BASE + DRAWS), lock())
+
+
+def verified_draws(directory, modes, draw_ids, seal):
     expected = {(family, mode, draw) for family, mode in modes for draw in draw_ids}
     groups = {mode: [] for mode in modes}
     seen = set()
@@ -47,6 +49,12 @@ def frozen_records(directory, families):
 
 
 def witness_returns(directory, families):
+    floors = {(family, mode): FAMILIES[family].baseline for family in families for mode in regimes(family)}
+    return verified_witness(directory, floors, WITNESS_DRAWS)
+
+
+def verified_witness(directory, floors, draw_ids):
+    families = {family for family, _ in floors}
     seen = {}
     for path in sorted(directory.rglob("draws.csv")):
         with path.open(newline="") as handle:
@@ -56,12 +64,13 @@ def witness_returns(directory, families):
                 if family not in families:
                     continue
                 value = float(row["value"])
-                if identity in seen or mode not in regimes(family) or draw not in WITNESS_DRAWS or not FAMILIES[family].baseline <= value <= 1:
+                key = family, mode
+                if identity in seen or key not in floors or draw not in draw_ids or not floors[key] <= value <= 1:
                     raise ValueError(f"unexpected feasible comparison identity or outcome: {identity}")
                 seen[identity] = value
-    groups = {(family, mode): [] for family in families for mode in regimes(family)}
+    groups = {key: [] for key in floors}
     for (family, mode), group in groups.items():
-        for draw in WITNESS_DRAWS:
+        for draw in draw_ids:
             if (family, mode, draw) not in seen:
                 raise ValueError(f"missing independently feasible comparison: {family}/{mode}/{draw}")
             group.append(seen[family, mode, draw])
@@ -89,6 +98,8 @@ def describe(row):
                 repair_tried=bool(repairs), repair_certified=bool(positive),
                 translated=any("transport" in cycle["bank"] for cycle in repairs),
                 translated_live=any(cycle["selected"] == "transport" and cycle["policy"] == snapshot["policy"] for cycle in positive),
+                raw_offered=stages.get("memory_offered", False), raw_live=stages.get("feedback_live") == "raw",
+                marker_offered=stages.get("marker_offered", False), marker_live=stages.get("feedback_live") == "markers",
                 release=snapshot["policy"] is not None, value=snapshot["value"], predecessor=row["comparator"],
                 return_monitor=row["return_control"], calibration_cost=stages["calibration"])
 
@@ -99,9 +110,12 @@ def optional_mean(rows, name):
 
 
 def cell(family, mode, rows, comparator):
-    floor = FAMILIES[family].baseline
+    return stage_cell(family, mode, rows, comparator, FAMILIES[family].baseline, CELLS)
+
+
+def stage_cell(family, mode, rows, comparator, floor, registered_cells):
     width = 1 - floor
-    tail = ALPHA / (3 * CELLS)
+    tail = ALPHA / (3 * registered_cells)
     gain_upper = 1 - lower_mean([(1 - row["value"]) / width for row in rows], tail)
     available_upper = upper_binomial(sum(row["release"] for row in rows), len(rows), tail)
     upper = min(gain_upper, available_upper)
