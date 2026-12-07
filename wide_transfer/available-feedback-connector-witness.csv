@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,upper,value
+64,connector,64,0.9245888888835907,stationary,1.0,1.0
+64,connector,64,0.9245888888835907,dynamics,1.0,1.0
+64,connector,63,0.8913514912128448,objective,1.0,0.98828125
+64,connector,64,0.9245888888835907,observation,1.0,1.0
+64,connector,64,0.9245888888835907,actions,1.0,1.0

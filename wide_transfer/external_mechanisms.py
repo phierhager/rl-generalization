@@ -13,9 +13,13 @@ STAGES = (
     "reward_discovered", "approved", "repaired", "rolling_after_shift", "transported", "proposed_goal_view",
     "certified_goal_view", "certified_responses", "frequency_alarm", "remap_proposed", "remap_released",
     "archived_offer", "archived_certificate", "latent_certificate", "inverse_offered", "inverse_live",
-    "replanner_offered", "replanner_live",
+    "replanner_offered", "replanner_live", "available", "pulse_alarm", "false_pulse_alarm",
+    "released_after_change", "selected_translation", "marker_offered", "marker_live", "memory_offered",
+    "memory_live", "availability_offered", "availability_live", "early_alarm", "fresh_proof",
+    "recertified_active", "context_repair", "identified_repair_live",
 )
-SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower")
+SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
+          "context_probes", "identified_commands", "shadow_value", "shadow_protected")
 
 
 def stage_rows(root):

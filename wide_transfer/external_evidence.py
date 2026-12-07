@@ -37,6 +37,9 @@ PANELS = (
 MONITORED_PANELS = {
     "live_response": ("bin_pack", "breakout", "fish_swim"),
     "certified_feedback": ("space_invaders", "insert_peg", "search_and_rescue"),
+    "available_feedback": ("connector", "bipedal_walker", "level_foraging"),
+    "knapsack_available": ("knapsack",),
+    "partial_repair": ("graph_coloring", "capacitated_routing", "hopper"),
 }
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64
