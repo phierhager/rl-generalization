@@ -1,14 +1,16 @@
 """Report conditional stage frequencies from a complete frozen native family."""
 
 import argparse
+from itertools import combinations
 from pathlib import Path
 from statistics import mean
 
 from confirmatory.study import file_hash, read_json, write_csv
+from online_split_audit import lower_mean
 from online_study.__main__ import read_records
 from wide_transfer import available_feedback_study, certified_feedback_study, knapsack_available_study
 from wide_transfer import live_response_study, partial_repair_study
-from wide_transfer.continual_evaluation import CHANGE_WINDOW, EARLY, RECOVERY, TOTAL
+from wide_transfer.continual_evaluation import CHANGE_WINDOW, EARLY, MIDDLE, RECOVERY, TOTAL
 from wide_transfer.live_response_mechanisms import ALARMS
 from wide_transfer.stochastic_effects import lower_event
 from wide_transfer.study import ticket_at, upper_binomial
@@ -23,6 +25,19 @@ PANELS = {
     "knapsack_available": (knapsack_available_study, knapsack_available_study.DRAWS),
     "partial_repair": (partial_repair_study, partial_repair_study.QUALIFICATION_DRAWS),
 }
+CHECKPOINT_PAIRS = tuple(combinations((EARLY, MIDDLE, RECOVERY), 2))
+
+
+def checkpoint_history(row, floor):
+    checkpoints = {}
+    for delay in (EARLY, MIDDLE, RECOVERY):
+        assessment = row["checkpoints"][str(delay)]
+        policy, value = assessment["policy"], assessment["value"]
+        if (policy != ticket_at(row["learner"]["tickets"], row["switch"] + delay) or not 0 <= value <= 1
+                or (policy is None and value != floor)):
+            raise ValueError("the recovery checkpoint does not match the registered release")
+        checkpoints[delay] = (policy, value)
+    return checkpoints
 
 
 def stage_flags(row, floor):
@@ -47,11 +62,16 @@ def stage_flags(row, floor):
         raise ValueError("retreat at the checkpoint had nonzero gain")
     return dict(discovered=initial_fit.get("goals", 0) > 0, initial=initial, at_edit=at_edit, early=early,
                 repair=bool(repair), after_alarm=after_alarm, certified=bool(repaired), active=current is not None,
-                repaired_active=current in repaired, renewed_active=current in renewed, gain=gain)
+                repaired_active=current in repaired, renewed_active=current in renewed, gain=gain,
+                checkpoints=checkpoint_history(row, floor))
 
 
 def verified_cases(suite, family, source):
     protocol, draws = PANELS[suite]
+    return verified_family(protocol, draws, family, source, stage_flags)
+
+
+def verified_family(protocol, draws, family, source, summarize):
     seal = protocol.lock()
     spec = protocol.FAMILIES[family]
     if not spec.qualified:
@@ -72,7 +92,7 @@ def verified_cases(suite, family, source):
                 or row["cutoff"] != row["switch"] + RECOVERY):
                 raise ValueError(f"unexpected or invalid registered draw {identity}")
             seen.add(identity)
-            groups[row["regime"]].append(stage_flags(row, spec.baseline))
+            groups[row["regime"]].append(summarize(row, spec.baseline))
     if seen != expected:
         raise ValueError("conditional stage assessment requires the complete registered family")
     return groups
@@ -113,6 +133,44 @@ def stage_counts(suite, family, groups):
     return records, gains
 
 
+def checkpoint_changes(suite, family, groups, floor):
+    """Attribute paired gain changes to entering, leaving, or replacing a release."""
+    tail = .05 / (2 * len(groups) * len(CHECKPOINT_PAIRS))
+    width = 1 - floor
+    for mode, rows in groups.items():
+        for start, end in CHECKPOINT_PAIRS:
+            contributions = {group: [] for group in ("inactive", "retained", "replaced", "withdrawn", "activated")}
+            before, after, differences = [], [], []
+            for row in rows:
+                old, old_value = row["checkpoints"][start]
+                new, new_value = row["checkpoints"][end]
+                delta = new_value - old_value
+                if old == new:
+                    if delta != 0:
+                        raise ValueError("one policy had two values on the same scored reset stream")
+                    group = "inactive" if old is None else "retained"
+                elif old is None:
+                    group = "activated"
+                elif new is None:
+                    group = "withdrawn"
+                else:
+                    group = "replaced"
+                contributions[group].append(delta)
+                before.append(old_value)
+                after.append(new_value)
+                differences.append(delta)
+            count = len(rows)
+            lower = 2 * lower_mean([(1 + delta) / 2 for delta in differences], tail) - 1
+            upper = 1 - 2 * lower_mean([(1 - delta) / 2 for delta in differences], tail)
+            yield dict(panel=suite, family=family, regime=mode, start=start, end=end, draws=count,
+                       ceiling_gain_start=(mean(before) - floor) / width, ceiling_gain_end=(mean(after) - floor) / width,
+                       ceiling_gain_change=mean(differences) / width, simultaneous_lower=lower / width,
+                       simultaneous_upper=upper / width,
+                       **{group: len(part) for group, part in contributions.items()},
+                       **{f"{group}_contribution": sum(contributions[group]) / (width * count)
+                          for group in ("activated", "withdrawn", "replaced")})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--panel", choices=PANELS, required=True)
@@ -122,9 +180,11 @@ def main():
     args = parser.parse_args()
     rows = verified_cases(args.panel, args.family, args.input)
     stages, gains = stage_counts(args.panel, args.family, rows)
+    floor = PANELS[args.panel][0].FAMILIES[args.family].baseline
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output / "conditional-stages.csv", stages)
     write_csv(args.output / "availability-and-gain.csv", gains)
+    write_csv(args.output / "checkpoint-changes.csv", list(checkpoint_changes(args.panel, args.family, rows, floor)))
 
 
 if __name__ == "__main__":

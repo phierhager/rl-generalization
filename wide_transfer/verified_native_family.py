@@ -8,7 +8,7 @@ from online_study.__main__ import read_records
 from wide_transfer import archived_study
 from wide_transfer.continual_evaluation import CHANGE_WINDOW, RECOVERY, TOTAL
 from wide_transfer.live_response_mechanisms import describe, stage_cell, verified_witness
-from wide_transfer.monitored_stage_counts import PANELS, stage_counts, stage_flags
+from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, stage_counts, stage_flags
 
 
 REGISTRY = {**PANELS, "archive_controls": (archived_study, range(archived_study.DRAW_BASE,
@@ -76,6 +76,7 @@ def report(suite, family, source, witness, output):
         stages, gains = stage_counts(suite, family, conditional)
         tables["conditional-stages.csv"] = stages
         tables["availability-and-gain.csv"] = gains
+        tables["checkpoint-changes.csv"] = list(checkpoint_changes(suite, family, conditional, spec.baseline))
         outcome = dict(cells=len(cells), registered_draws=len(seen), harm_passes=sum(row["risk_pass"] for row in cells),
                        joint_80=sum(row["risk_pass"] and row["oracle_80_pass"] for row in cells),
                        joint_90=sum(row["risk_pass"] and row["oracle_90_pass"] for row in cells))
