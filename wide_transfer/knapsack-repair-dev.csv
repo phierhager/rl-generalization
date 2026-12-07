@@ -1,0 +1,7 @@
+active,arm,before_change,draws,early_alarm,family,fresh,identified,lag,mean_delta_from_registered,partial_live,potential_harm,probes,regime,released
+7,registered,8,8,8,knapsack,7,0.0,4096,0.0,0,0,0.0,actions,0.7664572992786193
+7,registered,8,8,8,knapsack,7,0.0,8192,0.0,0,0,0.0,actions,0.7664572992786193
+0,matched_pulse,8,8,8,knapsack,0,0.0,4096,-0.5164572992786193,0,0,0.0,actions,0.25
+7,matched_pulse,8,8,8,knapsack,7,8.0,8192,0.0,0,0,4096.0,actions,0.7664572992786193
+0,identified_decisions,8,8,8,knapsack,0,0.0,4096,-0.5164572992786193,0,0,0.0,actions,0.25
+8,identified_decisions,8,8,8,knapsack,8,8.0,8192,0.07890540381372001,8,0,4096.0,actions,0.8453627030923393
