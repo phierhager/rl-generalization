@@ -68,7 +68,7 @@ def observe(belief, encoder, hidden, period, action, token, transitions):
         for weight, (after, net) in zip(DEMAND_WEIGHTS, transitions(stock)[action], strict=True):
             current = public_readout(after, profit + net, period + 1, hidden)
             encoder.previous = previous
-            if encoder.read(current, revision=hidden) == token:
+            if token is None or encoder.read(current, revision=hidden) == token:
                 compatible[after, profit + net] += weight * multiplicity
     if not compatible:
         raise ValueError("the independently executed public observation had no compatible inventory history")
@@ -79,14 +79,16 @@ def best_action(scores):
     return max(range(len(scores)), key=scores.__getitem__)
 
 
-def score(mode, arm, draw, transitions, values):
-    world = InventoryEpisodes(FAMILY, mode, 0, f"native-inventory-belief:{draw}")
+def score(mode, arm, draw, transitions, values, measure_regret=False):
+    native_mode = "observation" if mode == "time_only" else mode
+    world = InventoryEpisodes(FAMILY, native_mode, 0, f"native-inventory-belief:{draw}")
     try:
         world.reset()
-        hidden = mode == "observation"
+        hidden = native_mode == "observation"
         # This separate encoder predicts only tokens the learner interface could emit.
         encoder = type(world.task.encoder)(world.task.encoder.low, world.task.encoder.high)
         belief, sizes, conflicts = Counter({(START, 0): 1}), [], 0
+        regret = 0.0
         for period in range(PERIODS):
             remaining = PERIODS - period
             if arm == "full_state":
@@ -95,6 +97,9 @@ def score(mode, arm, draw, transitions, values):
                            for (stock, profit), count in belief.items()]
             combined = tuple(sum(count * candidate[index] for count, candidate in predictions) for index in range(len(CONTROLS)))
             action = best_action(combined)
+            if measure_regret:
+                informed = sum(count * max(candidate) for count, candidate in predictions)
+                regret += (informed - combined[action]) / (belief.total() * sum(DEMAND_WEIGHTS) ** remaining)
             if len(predictions) > 1:
                 shared = set(range(len(CONTROLS)))
                 for _, candidate in predictions:
@@ -104,10 +109,14 @@ def score(mode, arm, draw, transitions, values):
             sizes.append(len(belief))
             _, outcome = world.step(action)
             if outcome.done:
-                return dict(mode=mode, arm=arm, draw=draw, returned=outcome.reward, optimal_action_conflicts=conflicts,
-                            largest_belief=max(sizes), ambiguous_decisions=sum(size > 1 for size in sizes))
+                row = dict(mode=mode, arm=arm, draw=draw, returned=outcome.reward, optimal_action_conflicts=conflicts,
+                           largest_belief=max(sizes), ambiguous_decisions=sum(size > 1 for size in sizes))
+                if measure_regret:
+                    row["directional_regret"] = regret
+                return row
             if arm == "public_belief":
-                belief = observe(belief, encoder, hidden, period, action, outcome.observation, transitions)
+                token = None if mode == "time_only" else outcome.observation
+                belief = observe(belief, encoder, hidden, period, action, token, transitions)
     finally:
         world.close()
     raise ValueError("native inventory witness did not finish by the registered terminal outcome")
