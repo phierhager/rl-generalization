@@ -827,19 +827,19 @@ Both Snake refusal controls passed on all 512 draws. Neither released a nonretre
 
 ### Joint targets across completed external conditions
 
-The first ten complete panels, the verified Boxoban, Job Shop, Hungarian rings, continuous LunarLander, BinPack, and Breakout checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 165 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-nine clear both harm bounds. In another 79 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The first ten complete panels, the verified Boxoban, Job Shop, Hungarian rings, continuous LunarLander, BinPack, Breakout, and Space Invaders checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 170 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-nine clear both harm bounds. In another 84 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Counting the first assessment once per native family leaves seven joint passes across 155 conditions from 31 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Counting the first assessment once per native family leaves seven joint passes across 160 conditions from 32 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 33 | 4 | 16 | 16 |
-| Dynamics change | 33 | 1 | 15 | 16 |
-| Goal change | 33 | 1 | 11 | 16 |
-| Observation change | 33 | 1 | 16 | 15 |
-| Action remapping | 33 | 3 | 11 | 16 |
+| Stationary | 34 | 4 | 16 | 17 |
+| Dynamics change | 34 | 1 | 15 | 17 |
+| Goal change | 34 | 1 | 11 | 17 |
+| Observation change | 34 | 1 | 16 | 16 |
+| Action remapping | 34 | 3 | 11 | 17 |
 
-One hundred and fifteen conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. Eighty-six conditions fall below 80% even on this upper bound. Thirty-five of the 86 meet both harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+One hundred and twenty conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. Ninety-one conditions fall below 80% even on this upper bound. Thirty-five of the 91 meet both harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 ### Which stages transfer across completed families?
 
@@ -1435,6 +1435,14 @@ All 288 arm outcomes passed verification, and an independent Breakout shard repr
 ## Which stages transfer in the certified feedback panel?
 
 For each complete held-out family, verify the registered draw identities and source digests, then trace discoveries with positive protected returns, candidate composition and selection, independent gain certification, alarms after each hidden edit, repair, and live release at the fixed checkpoint. Count raw and marker proposals and their use at the checkpoint. Compare each cell with its independent feasible controller. Spend the diagnostic error budget across the same three one-sided bounds and all fifteen qualifying comparisons, including when only one family has finished. The registered primary tests use the original thresholds. [Stage diagnostics](wide_transfer/certified_feedback_mechanisms.py) · [Completed-family reporting workflow](.github/workflows/wide-transfer-certified-feedback-family-report.yml)
+
+### Complete held-out Space Invaders qualification
+
+All 1,280 registered draws and 320 independent feasible trials passed verification. The compressed hashes matched across all 32 original learner shards. The local and hosted cell, verdict, and mechanism reports agreed byte for byte. The stationary learner attained 17.0% of registered oracle improvement, with a 12.86% simultaneous lower gain bound expressed as a fraction of the reward ceiling. Raw feedback was active in 125 stationary draws. The simultaneous lower lift over the predecessor was 9.97 percentage points, just below the registered ten-point target. Marker feedback was offered on every stationary draw and never deployed. [Registered cells](wide_transfer/certified-feedback-space-invaders-cells.csv) · [Verified hosted report](https://github.com/phierhager/rl-generalization/actions/runs/47802285110/artifacts/16051667573)
+
+At recovery the live policy counts out of 256 were 115 after the sticky-action edit, 53 after the objective edit, 103 after observation masking, and five after action remapping. In the remapped condition all 128 agents active at the edit eventually detected a discrepancy. They attempted 97 repairs and certified 32, with five translated policies still active at the checkpoint. The independent feasible comparison bounds attained gain at 25.65% of the optimum or lower stationary and 4.70% or lower after remapping. The candidate bank's independently assessed stationary value was 0.500, compared with 0.381 for the proposal chosen by screening. [Stage and feasible comparisons](wide_transfer/certified-feedback-space-invaders-transfer-stages.csv)
+
+All five conditions had zero recorded potentially harmful exposures among 131 exposed draws per condition. The simultaneous unconditional upper bound was 2.84%. The conditional upper bound was 5.48%. The registered allocation would require at least 144 exposed draws with zero recorded potential harm to establish the 5% conditional bound. [Registered cells](wide_transfer/certified-feedback-space-invaders-cells.csv)
 
 Each completed family can join the combined external ledger after all five qualifying conditions and their independent native comparisons are verified. The ledger retains the panel's paired oracle margin for its gain gate and uses a bounded-mean lower bound for native comparisons with fractional rewards. [External evidence compiler](wide_transfer/external_evidence.py)
 
