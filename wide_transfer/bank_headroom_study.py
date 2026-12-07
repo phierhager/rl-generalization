@@ -24,11 +24,11 @@ STRIDE = 32
 RESETS = 16
 
 
-def sealed_draws(family, directory):
+def sealed_draws(family, directory, offsets=OFFSETS):
     module = PANELS[family]
     seal = module.lock()
     draws = {draw for draw in range(module.DRAW_BASE, module.DRAW_BASE + module.DRAWS)
-             if (draw - module.DRAW_BASE) % STRIDE in OFFSETS}
+             if (draw - module.DRAW_BASE) % STRIDE in offsets}
     expected = {(mode, draw) for mode in REGIMES for draw in draws}
     seen = set()
     for path in sorted(directory.rglob("*.jsonl.gz")):
