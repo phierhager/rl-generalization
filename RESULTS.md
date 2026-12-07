@@ -813,6 +813,8 @@ A secondary analysis measured the time from each edit to the first non-audit ala
 
 The first nine complete panels, the verified Maze checkpoint, and the TopSpin companion supply 120 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Fifty-four clear both harm bounds. In another 49 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include the MountainCar replication and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
+Excluding the five MountainCar replication conditions leaves seven joint passes across 115 conditions from 23 newly registered families. The strongest families pass three of five conditions. Every earlier family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Verified cross-family report](https://github.com/phierhager/rl-generalization/actions/runs/47738067204/artifacts/16024532896)
+
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
 | Stationary | 24 | 4 | 13 | 10 |
