@@ -102,7 +102,7 @@ class KnapsackTask:
             payout = self.floor + (1 - self.floor) * gain
         else:
             payout = self.floor if self.protected else 0.0
-        return self.read(regime == "observation" and active), payout, done
+        return self.read(regime == "observation" and active), float(payout), done
 
     def close(self):
         pass
