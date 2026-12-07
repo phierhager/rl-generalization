@@ -95,18 +95,20 @@ def repair_with_context(world, incumbent, monitor, seed, learned, budget, attemp
     learned["cycles"].append(dict(start=start, finish=world.spent, policy=key, selected=choice,
                                   bank={name: save(learned, other) for name, other in proposals.items()},
                                   proof=proof, screen=scores, shared_blocks=shared, identified=len(mapping),
-                                  probe_interactions=probe_interactions))
+                                  probe_interactions=probe_interactions, fit_interactions=probe_interactions,
+                                  goals=sum(trial.returned > interface.fixed_retreat for trial in fit.trials),
+                                  states=len(fit.explore.compact.states), retained=0, forecast=None))
     if proof["bound"] > 0:
         deploy(world, candidate, proof, key, learned, budget, None, attempt + 1)
 
 
-def monitored(environment, seed, arm):
+def monitored(environment, seed, arm, monitor_arm=MONITORS[1]):
     interface = environment.interface
     actions = actions_to_probe(interface)
     train_end = BUDGET.initial - 5 * len(actions) * (TRAIN_BATCHES + CALIBRATION_BATCHES)
     minimum = BUDGET.fit + max(384, 6 * (interface.horizon + 1) + 2 * BUDGET.reference_trials)
     if not interface.can_preserve_retreat or interface.horizon < 2 or not actions or train_end < minimum:
-        return dict(run(environment, seed, TOTAL, MONITORS[1]), common_prefix=None)
+        return dict(run(environment, seed, TOTAL, monitor_arm), common_prefix=None)
 
     if interface.features:
         expose_public(environment)
@@ -120,7 +122,7 @@ def monitored(environment, seed, arm):
     try:
         if key is not None and not breach:
             world = CheckedTrials(environment)
-            monitor = Monitor.fit(world, seed, MONITORS[1])
+            monitor = Monitor.fit(world, seed, monitor_arm)
             learned["probe_calibration"] = world.spent - train_end
             while world.spent < BUDGET.initial:
                 episode(world, BUDGET.initial, reference)
