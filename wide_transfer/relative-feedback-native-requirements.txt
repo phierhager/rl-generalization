@@ -1,0 +1,2 @@
+-r checked-command-requirements.txt
+imageio==2.37.0

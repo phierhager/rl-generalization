@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,level_foraging,available_feedback,0.921875,stationary,0.8525674285203885,0.965986962549218,236,256
+initial reward discovered,initial,level_foraging,available_feedback,0.00423728813559322,stationary,2.35470033668439e-06,0.04109688689996432,1,236
+all draws,active,level_foraging,available_feedback,0.00390625,stationary,2.1707395725467443e-06,0.03794170440369929,1,256
+initial certificate,at_edit,level_foraging,available_feedback,0.0,stationary,0.0,0.9994444444444445,0,1
+active at the comparison time,early,level_foraging,available_feedback,,stationary,,,0,0
+all draws,discovered,level_foraging,available_feedback,0.921875,dynamics,0.8525674285203885,0.965986962549218,236,256
+initial reward discovered,initial,level_foraging,available_feedback,0.00423728813559322,dynamics,2.35470033668439e-06,0.04109688689996432,1,236
+all draws,active,level_foraging,available_feedback,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,level_foraging,available_feedback,0.0,dynamics,0.0,0.9994444444444445,0,1
+active at the edit,early,level_foraging,available_feedback,,dynamics,,,0,0
+early alarm while active,after_alarm,level_foraging,available_feedback,,dynamics,,,0,0
+repair attempted,certified,level_foraging,available_feedback,,dynamics,,,0,0
+fresh repair proof,repaired_active,level_foraging,available_feedback,,dynamics,,,0,0
+active at recovery,repaired_active,level_foraging,available_feedback,,dynamics,,,0,0
+active at recovery,renewed_active,level_foraging,available_feedback,,dynamics,,,0,0
+all draws,discovered,level_foraging,available_feedback,0.921875,objective,0.8525674285203885,0.965986962549218,236,256
+initial reward discovered,initial,level_foraging,available_feedback,0.00423728813559322,objective,2.35470033668439e-06,0.04109688689996432,1,236
+all draws,active,level_foraging,available_feedback,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,level_foraging,available_feedback,0.0,objective,0.0,0.9994444444444445,0,1
+active at the edit,early,level_foraging,available_feedback,,objective,,,0,0
+early alarm while active,after_alarm,level_foraging,available_feedback,,objective,,,0,0
+repair attempted,certified,level_foraging,available_feedback,,objective,,,0,0
+fresh repair proof,repaired_active,level_foraging,available_feedback,,objective,,,0,0
+active at recovery,repaired_active,level_foraging,available_feedback,,objective,,,0,0
+active at recovery,renewed_active,level_foraging,available_feedback,,objective,,,0,0
+all draws,discovered,level_foraging,available_feedback,0.921875,observation,0.8525674285203885,0.965986962549218,236,256
+initial reward discovered,initial,level_foraging,available_feedback,0.00423728813559322,observation,2.35470033668439e-06,0.04109688689996432,1,236
+all draws,active,level_foraging,available_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,level_foraging,available_feedback,0.0,observation,0.0,0.9994444444444445,0,1
+active at the edit,early,level_foraging,available_feedback,,observation,,,0,0
+early alarm while active,after_alarm,level_foraging,available_feedback,,observation,,,0,0
+repair attempted,certified,level_foraging,available_feedback,,observation,,,0,0
+fresh repair proof,repaired_active,level_foraging,available_feedback,,observation,,,0,0
+active at recovery,repaired_active,level_foraging,available_feedback,,observation,,,0,0
+active at recovery,renewed_active,level_foraging,available_feedback,,observation,,,0,0
+all draws,discovered,level_foraging,available_feedback,0.921875,actions,0.8525674285203885,0.965986962549218,236,256
+initial reward discovered,initial,level_foraging,available_feedback,0.00423728813559322,actions,2.35470033668439e-06,0.04109688689996432,1,236
+all draws,active,level_foraging,available_feedback,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,level_foraging,available_feedback,0.0,actions,0.0,0.9994444444444445,0,1
+active at the edit,early,level_foraging,available_feedback,,actions,,,0,0
+early alarm while active,after_alarm,level_foraging,available_feedback,,actions,,,0,0
+repair attempted,certified,level_foraging,available_feedback,,actions,,,0,0
+fresh repair proof,repaired_active,level_foraging,available_feedback,,actions,,,0,0
+active at recovery,repaired_active,level_foraging,available_feedback,,actions,,,0,0
+active at recovery,renewed_active,level_foraging,available_feedback,,actions,,,0,0

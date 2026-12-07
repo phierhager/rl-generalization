@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+1,9.1552734375e-05,0.0234375,256,level_foraging,available_feedback,stationary
+0,0.0,,256,level_foraging,available_feedback,dynamics
+0,0.0,,256,level_foraging,available_feedback,objective
+0,0.0,,256,level_foraging,available_feedback,observation
+0,0.0,,256,level_foraging,available_feedback,actions
