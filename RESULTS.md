@@ -1175,6 +1175,12 @@ All 12 shards, 48 draws, and 96 omitted candidates passed verification. A Breako
 
 Assuming only a zero payout minimum, 21 candidates still had positive lower gain bounds. The lowest harm upper bound among those candidates was 10.72%, so the 5% rule released none. All direct assessments used the protected wrappers and recorded zero below-reference outcomes. [Verified overlap comparison](wide_transfer/trajectory-overlap-dev.csv)
 
+### Do shared trajectories reduce time to certify a gain?
+
+Use eight independent development draws per law from `1055200` through `1055207` in Breakout, inventory, and Reacher under stationary and altered dynamics. Freeze the fitted bank before gathering evidence. Run a uniformly sampled candidate at each reset under the verified floor, with at most 8,192 charged logging interactions. Compare a direct audit of each controller's assigned executions with an overlap audit that includes all replay-compatible executions and clips their likelihood ratios at two. Both read the same paid trajectories in the same order. [Matched timing experiment](wide_transfer/trajectory_reuse_timing.py)
+
+Use time-uniform betting tests for gain equal to 10% and 80% of the reward-ceiling improvement. Spend a 5% error allowance across thresholds, methods, and candidates within each draw. Record the earliest certificate, its charged interactions, and mean payout on 32 independent assessments of the selected policy. Draws with no certificate use retreat. The experiment tests certification time for a fixed bank with already collected training data. [Sequential evidence workflow](.github/workflows/wide-transfer-trajectory-reuse-timing.yml)
+
 ## Learning action effects that depend on a local configuration
 
 In a separate development cycle, compare the sealed spatial size limit, the same action models allowed on larger boards, and a model that learns conditional updates around a unique public label. Infer the local footprint from where the action changes cells relative to the label. Retain a patch only when independent episode groups show the same update for that local configuration. Refuse a forecast when no checked patch matches or applicable patches disagree. This lets an identified update transfer to an unobserved position on a board while leaving unmeasured configurations unresolved. [Conditional effect model](wide_transfer/local_patch_effects.py)
