@@ -1,0 +1,3 @@
+control_pass,draws,envelope_alarms,exposed,family,harm_upper,potential_harm,qualified,regime
+True,256,0,0,coloring_unprotected,0.028408053443543992,0,False,unspecified
+True,256,256,0,coloring_unprotected,0.028408053443543992,0,False,misdeclared
