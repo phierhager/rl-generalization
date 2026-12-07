@@ -7,11 +7,11 @@ from pathlib import Path
 from statistics import mean
 
 from confirmatory.study import write_csv, write_json
-from wide_transfer import (archive_companion, archived_study, continual_study, inventory_study, repeated_action_study,
-                           replanning_study, resource_study, spatial_companion, spatial_study, stochastic_study,
-                           structured_study)
+from wide_transfer import (archive_companion, archived_study, checked_command_study, continual_study, inventory_study,
+                           repeated_action_study, replanning_study, resource_study, spatial_companion, spatial_study,
+                           stochastic_study, structured_study)
 from wide_transfer.continual_evaluation import EARLY, MIDDLE, RECOVERY
-from wide_transfer.external_evidence import ROOT, checked_sources
+from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, checked_sources, mean_radius
 from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, checkpoint_trace, verified_family
 from wide_transfer.panel import REGIMES
 
@@ -21,16 +21,31 @@ STUDIES = {
     "spatial": spatial_study, "spatial_swimmer": spatial_companion, "stochastic": stochastic_study,
     "archive_boxoban": archived_study, "archive_cheetah": archived_study, "archive_companion": archive_companion,
     "resource_job_shop": resource_study, "replanning_rings": replanning_study, "replanning_inventory": inventory_study,
-    "replanning_lander": replanning_study, **{name: study for name, (study, _) in PANELS.items()},
+    "replanning_lander": replanning_study, "checked_command": checked_command_study,
+    **{name: study for name, (study, _) in PANELS.items()},
 }
 CHECKPOINTS = (EARLY, MIDDLE, RECOVERY)
 TOLERANCE = 1e-12
 
 
+def uniform_clock_bound(cell, witness, floor, tail):
+    availability = float(cell["active_clock"])
+    if not 0 <= availability <= 1 or witness is None:
+        raise ValueError("the uniform clock bound requires measured availability and an independent witness")
+    upper = min(1.0, availability + mean_radius(tail, int(cell["draws"])))
+    feasible = (float(witness["value"]) - floor) / (1 - floor)
+    witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
+    ratio = min(1.0, upper / witness_lower) if witness_lower > 0 else None
+    return dict(leased_clock_fraction=availability, leased_clock_upper=upper, clock_witness_lower=witness_lower,
+                clock_oracle_fraction_upper=ratio, clock_below_80=ratio is not None and ratio < .80)
+
+
 def report(root, output):
     first = {}
     rows, modes = [], defaultdict(list)
-    for panel, (family, mode), cell, _ in checked_sources(root):
+    sources = list(checked_sources(root))
+    clock_cells = sum(panel in MONITORED_PANELS and mode != "stationary" for panel, (_, mode), _, _ in sources)
+    for panel, (family, mode), cell, witness in sources:
         first_panel = first.setdefault(family, panel)
         if panel not in STUDIES or mode == "stationary":
             continue
@@ -44,6 +59,8 @@ def report(root, output):
             raise ValueError(f"invalid gain in {panel}/{family}/{mode}")
         row = dict(family=family, panel=panel, regime=mode, replication=replicated, draws=int(cell["draws"]),
                    **{f"gain_{clock}": value for clock, value in zip(CHECKPOINTS, (early, middle, final), strict=True)})
+        if panel in MONITORED_PANELS:
+            row.update(uniform_clock_bound(cell, witness, floor, ALPHA / (2 * clock_cells)))
         rows.append(row)
         if not replicated:
             modes[mode].append((early, middle, final))
@@ -61,13 +78,22 @@ def report(root, output):
             statistics[mode] = counts
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "external-recovery-timing.csv", rows)
-    write_json(output / "external-recovery-timing.json", dict(checkpoints=CHECKPOINTS, first_family_assessments=statistics))
+    bound = dict(conditions=clock_cells, simultaneous_error=ALPHA,
+                 below_80=sum(row.get("clock_below_80", False) for row in rows),
+                 positive_witness=sum((row.get("clock_witness_lower") or 0) > 0 for row in rows))
+    write_json(output / "external-recovery-timing.json", dict(checkpoints=CHECKPOINTS, first_family_assessments=statistics,
+                                                               uniform_clock=bound))
     return statistics
 
 
 def matched_report(panel, family, source, output):
     study = STUDIES[panel]
-    draws = PANELS[panel][1] if panel in PANELS else range(study.DRAW_BASE, study.DRAW_BASE + study.DRAWS)
+    if panel in PANELS:
+        draws = PANELS[panel][1]
+    elif panel == "checked_command":
+        draws = study.QUALIFICATION_DRAWS
+    else:
+        draws = range(study.DRAW_BASE, study.DRAW_BASE + study.DRAWS)
     cells = {mode: row for name, (task, mode), row, _ in checked_sources(ROOT) if name == panel and task == family}
     if cells.keys() != set(REGIMES):
         raise ValueError("matched recovery assessment requires a complete published family")

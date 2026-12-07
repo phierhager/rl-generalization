@@ -93,6 +93,8 @@ $$
 
 Both factors must reach 0.80 for the product to reach the 80% target. If they are equal, each must be at least $\sqrt{0.80}\approx0.894$. This identity applies to pure-law evaluation when gain from all active policies is bounded by the oracle and the reference is the same in both terms. Fixed checkpoints measure the same factors at specified times and can miss a short period of successful recovery.
 
+With a known payout ceiling, the gain at an independent uniform clock is bounded by the ceiling gain times the average fraction of time covered by a live certificate. A simultaneous upper bound on time coverage divided by a simultaneous lower bound on normalized feasible gain bounds the oracle fraction at that clock. This can establish an operational shortfall even if each individual controller is effective once released. After stochastic delays in capacitated routing, the frozen learner passed the 80% final recovery gate and the uniform-clock oracle fraction was at most 62.72%. [Recovery timing and bounds](RESULTS.md#when-does-recovery-gain-appear)
+
 In Graph Coloring after a command remap, identified translations were live on 243 of 256 draws. Those live policies earned about 61.35% of the oracle gain, yielding 58.23% across all draws. Under stochastic substitution, 147 repairs passed a fresh gain audit and each lost its first lease after a prediction guard. A development rule that retained protected terminal payouts in the renewal evidence recovered three of four fresh certificates at the final checkpoint and zero at the independently sampled clock. The observed effect locates a cost in evidence handling and a remaining cost in the time needed to complete repair. [Held-out Graph Coloring](RESULTS.md#complete-held-out-graph-coloring-checkpoint) · [Repair withdrawal evidence](wide_transfer/graph-coloring-repair-exits.csv) · [Paired time comparison](wide_transfer/paid-failure-renewal-graph-dev.csv)
 
 ## Protected interaction has to separate opposite gain signs
@@ -241,6 +243,14 @@ Agreement about the sign of improvement can leave a low oracle frontier. Suppose
 ## Feasible controls can establish a gap to the oracle
 
 Normalize gain by the distance from the reference payout to the reward ceiling. Let $U_L$ be a simultaneous upper confidence bound on the learner's normalized gain and $L_W>0$ a simultaneous lower bound for a feasible controller evaluated on independent draws of the same regime. The comparison oracle must have access to the information and decisions used by that controller. The attainable optimal gain is at least the gain of that controller, so the learner attains at most $U_L/L_W$ of the optimal gain on the joint confidence event. A ratio below 0.80 establishes a gap to the target even when the exact optimal return is unknown. A weak feasible controller can leave the ratio unresolved. The sixth-panel diagnostic uses one-sided bounded-mean and binomial bounds and spends its family-wise error budget over both bounds in every matched cell. [Diagnostic implementation](wide_transfer/oracle_gap.py) · [Native-state comparisons](RESULTS.md#native-state-comparisons-for-the-sixth-panel)
+
+A feasible witness can be paired with an upper bound that respects the command catalogue. For a linear plant, write the state cost as a convex quadratic $S(u)$ of the full command sequence and the remaining cost as a sum of per-command efforts $e_t(u_t)$. At any trial sequence $x$, a lower bound on the optimal catalogue cost is
+
+$$
+S(x)-\nabla S(x)^\top x+\sum_t\min_{a\in\mathcal A_t}\left\{\nabla_tS(x)\,a+e_t(a)\right\}.
+$$
+
+The state-cost tangent bounds every discrete sequence. Minimization over each catalogue is independent in this bound. Replaying any feasible command sequence gives the other side of the return bracket. In the LQR companion, this comparison detects a large loss of attainable gain when the objective charges more for integer torques. [Catalogue feasibility results](RESULTS.md#can-discrete-commands-reach-the-continuous-control-ceiling)
 
 If the learner receives exactly the reference payout whenever there is no live controller at the evaluation checkpoint, its normalized gain is upper-bounded on each draw by the indicator that a controller is live. A one-sided binomial bound on the probability of being live also bounds mean gain. With no live controller on $n$ independent draws, the bound at error level $\alpha$ is $1-\alpha^{1/n}$. This can establish a useful ceiling for methods that almost always abstain, even when performance conditional on successful release is unknown. It bounds operational availability separately from performance after release. [Continuous LunarLander checkpoint](RESULTS.md#complete-held-out-continuous-lunarlander-family)
 

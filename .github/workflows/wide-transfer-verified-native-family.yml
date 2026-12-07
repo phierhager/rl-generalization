@@ -43,6 +43,8 @@ jobs:
                                      {'knapsack'}, {'knapsack_unprotected'}),
               'partial_repair': (47809673018, 'partial-repair-shard-', 47809673018, 'partial-repair-witness-',
                                  {'graph_coloring', 'capacitated_routing', 'hopper'}, {'coloring_unprotected'}),
+              'checked_command': (47860181343, 'checked-command-shard-', 47860181343, 'checked-command-witness-',
+                                  {'procedural_lqr', 'seaquest', 'open_spiel_nim'}, {'nim_unprotected'}),
               'archive_controls': (47719927860, 'archive-recovery-', 0, '', set(), {'tetris'}),
           }
           registry = json.loads(Path('wide_transfer/verified-native-ready.json').read_text())['families']
@@ -97,9 +99,15 @@ jobs:
           PANEL: ${{ matrix.panel }}
           FAMILY: ${{ matrix.family }}
         run: |
-          python -m wide_transfer.verified_native_family --panel "$PANEL" --family "$FAMILY" \
-            --input results/draws --witness results/witness --output results/family
-          cat results/family/family-summary.json >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$PANEL" == checked_command ]]; then
+            python -m wide_transfer.checked_command_study summarize --family "$FAMILY" \
+              --input results/draws --witness results/witness --output results/family
+            cat results/family/verdict.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            python -m wide_transfer.verified_native_family --panel "$PANEL" --family "$FAMILY" \
+              --input results/draws --witness results/witness --output results/family
+            cat results/family/family-summary.json >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: verified-native-${{ matrix.panel }}-${{ matrix.family }}

@@ -16,7 +16,7 @@ STAGES = (
     "replanner_offered", "replanner_live", "available", "pulse_alarm", "false_pulse_alarm",
     "released_after_change", "selected_translation", "marker_offered", "marker_live", "memory_offered",
     "memory_live", "availability_offered", "availability_live", "early_alarm", "fresh_proof",
-    "recertified_active", "context_repair", "identified_repair_live",
+    "recertified_active", "context_repair", "identified_repair_live", "ranking_offered", "ranking_live",
 )
 SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")

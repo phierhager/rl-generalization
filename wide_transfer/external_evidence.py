@@ -40,6 +40,7 @@ MONITORED_PANELS = {
     "available_feedback": ("connector", "bipedal_walker", "level_foraging"),
     "knapsack_available": ("knapsack",),
     "partial_repair": ("graph_coloring", "capacitated_routing", "hopper"),
+    "checked_command": ("procedural_lqr", "seaquest", "open_spiel_nim"),
 }
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64
@@ -143,7 +144,11 @@ def report(root, output):
         active = int(row["approved"])
         upper_harm = float(row["harm_upper"])
         conditional = optional_number(row, "conditional_harm_upper", float)
-        harm_pass = upper_harm <= 0.05 and conditional is not None and conditional <= 0.05
+        paid_upper = optional_number(row, "paid_harm_upper", float)
+        if panel == "checked_command" and (paid_upper is None or not 0 <= paid_upper <= 1):
+            raise ValueError(f"missing or invalid all-phase harm bound for {family}/{regime}")
+        deployment_pass = upper_harm <= 0.05 and conditional is not None and conditional <= 0.05
+        harm_pass = deployment_pass and (paid_upper is None or paid_upper <= 0.05)
         if row["risk_pass"] != str(harm_pass):
             raise ValueError(f"registered harm flag disagrees with its bounds for {panel}/{family}/{regime}")
         witness_lower, ratio_upper, kind = None, None, None
@@ -190,7 +195,8 @@ def report(root, output):
                            registered_gain_lower=lower, registered_gain_test=gain_test,
                            oracle_upper_fraction=oracle_fraction, registered_oracle_margin_80_lower=margin_lower,
                            registered_gain_pass=measured_gain, harm_upper=upper_harm,
-                           conditional_harm_upper=conditional, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
+                           conditional_harm_upper=conditional, paid_harm_upper=paid_upper,
+                           deployment_harm_pass=deployment_pass, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
                            potentially_harmful=int(row.get("potential_harm") or row["potentially_harmful"]),
                            exposed=int(row["exposed"]), active=active,
                            checked_fits=optional_number(row, "fitted", int),
@@ -213,9 +219,12 @@ def report(root, output):
 
 def summarize(rows):
     shortfalls = [row for row in rows if row["below_80"]]
+    paid = [row["paid_harm_upper"] for row in rows if row["paid_harm_upper"] is not None]
     return dict(qualifying=len(rows), joint_passes=sum(row["joint_pass"] for row in rows),
                 harm_passes=sum(row["harm_pass"] for row in rows),
-                zero_harm_insufficient_exposure=sum(row["potentially_harmful"] == 0 and not row["harm_pass"] for row in rows),
+                paid_harm_measured=len(paid), paid_harm_passes=sum(bound <= .05 for bound in paid),
+                zero_harm_insufficient_exposure=sum(row["potentially_harmful"] == 0 and not row["deployment_harm_pass"]
+                                                    for row in rows),
                 independent_feasible_comparisons=sum(row["feasible_bound_kind"] is not None for row in rows),
                 demonstrated_shortfalls=len(shortfalls), shortfalls_with_harm_pass=sum(row["harm_pass"] for row in shortfalls),
                 shortfalls_by_panel=dict(Counter(row["panel"] for row in shortfalls)))
