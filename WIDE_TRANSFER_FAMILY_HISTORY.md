@@ -28,6 +28,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Checked command values | dm_control procedural two-body LQR, MinAtar Seaquest, OpenSpiel Nim | [Checked command registry](WIDE_TRANSFER_CHECKED_COMMAND_PANEL.md) |
 | Relative feedback | Gymnasium InvertedDoublePendulum, OpenSpiel Battleship, Jumanji Sudoku | [Relative feedback registry](WIDE_TRANSFER_RELATIVE_FEEDBACK_PANEL.md) |
 | Structural portfolio | Jumanji FlatPack, OpenSpiel Liar's Dice, Gymnasium CarRacing | [Structural portfolio registry](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md) |
+| Temporal portfolio | Nonlinear quadruple-tank regulation, OpenSpiel Dots and Boxes, Jumanji Cleaner | [Temporal portfolio registry](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
@@ -36,3 +37,5 @@ Selection for the eleventh cycle included a source inspection of Jumanji Game204
 The relative feedback panel's two-link balance task shares cart-and-link mechanics with the earlier single-link balance tasks. OpenSpiel Battleship introduces hidden spatial fleets and ship-targeting actions to the earlier OpenSpiel game suites. Sudoku uses the native very-easy puzzle distribution and its irreversible digit assignments. [Task and witness definitions](WIDE_TRANSFER_RELATIVE_FEEDBACK_PANEL.md)
 
 FlatPack uses spatially interlocking pieces, distinct from the capacity constraints of BinPack. Liar's Dice uses private rolls and ordered escalating claims with a final challenge. CarRacing introduces steering and progress along a generated track under vehicle contact dynamics. [Task and witness definitions](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md)
+
+Quadruple-tank regulation introduces flow coupling and a dwell-based terminal objective. Dots and Boxes awards extra turns on scoring and requires a sequence of irreversible edge commitments. Cleaner uses the native maze generator with simultaneous agents and shared coverage goals. [Task and witness definitions](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md)

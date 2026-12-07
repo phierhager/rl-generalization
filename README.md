@@ -53,7 +53,7 @@ The live-response panel tests whether protected measurements reveal hidden chang
 
 The relative-feedback panel adds an incumbent-relative switch test and two recovery clocks. The structural portfolio freeze adds checked assignment search and earlier protected recertification. Its new panel tests geometric packing, hidden-state bidding, and continuous driving. [Relative-feedback registry](WIDE_TRANSFER_RELATIVE_FEEDBACK_PANEL.md) · [Structural portfolio freeze](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_FREEZE.md) · [Held-out task registry](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md)
 
-The temporal portfolio adds action-conditioned observation histories inferred from existing exploration. It begins monitored release under a positive certificate while the response detector calibrates and can recheck recent evidence during structural repair. [Temporal portfolio freeze](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_FREEZE.md)
+The temporal portfolio adds action-conditioned observation histories inferred from existing exploration. It begins monitored release under a positive certificate while the response detector calibrates and can recheck recent evidence during structural repair. The held-out panel tests nonlinear tank regulation, Dots and Boxes, and simultaneous two-agent cleaning. [Temporal portfolio freeze](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
