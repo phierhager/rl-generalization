@@ -821,6 +821,8 @@ The first nine complete panels, the verified Maze checkpoint, and the TopSpin co
 | Observation change | 24 | 1 | 13 | 9 |
 | Action remapping | 24 | 3 | 8 | 10 |
 
+Seventy of these conditions also have an independent full-information comparator on the same task and action limits. Use a bounded-mean upper interval on learner gain and an exact or independently measured lower interval on feasible oracle gain. Divide the upper learner bound by the lower feasible bound, using a combined error budget of 0.05 across these comparisons. Fifty-four conditions fall below 80% even on this upper bound. Twenty-two of the 54 meet both harm limits. Among those 22, the median first fitted bank returned 0.376, where retreat pays 0.25, averaging over draws with a completed fit in each condition. The full-information denominator and the timing of the first-fit diagnostic follow the respective panel definitions. The registered release thresholds remain the primary assessments. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+
 ## Inferring hidden observations from checked evidence
 
 On 12 disclosed Cube draws, none of the 32 independent resets per draw determined the hidden faces from the initial readout and conserved counts alone. Checked revealing moves reconstructed the board in a mean of 30.8 of 32 episodes and used a mean of 1.99 moves. All 12 policies passed a fresh gain audit and averaged return 1.000. The unmodified controller and the zero-probe completion arm issued zero releases. [All 72 development arms](wide_transfer/latent-observation-dev.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901489)

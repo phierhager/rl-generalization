@@ -1,0 +1,113 @@
+"""Compile completed external evaluations and independent oracle shortfall bounds."""
+
+import argparse
+from collections import Counter
+from math import isclose, log, sqrt
+from pathlib import Path
+
+from confirmatory.study import write_csv, write_json
+from wide_transfer.oracle_gap import index
+from wide_transfer.panel import REGIMES
+from wide_transfer.stochastic_effects import lower_event
+
+
+ROOT = Path(__file__).resolve().parent
+PANELS = (
+    ("original", "panel-v1-cells", None),
+    ("evidence", "evidence-v2-cells", None),
+    ("typed", "typed-v3-cells", None),
+    ("envelope", "envelope-v4-cells", "envelope-witness"),
+    ("transport", "transport-v5-cells", "transport-witness"),
+    ("continual", "continual-v6-cells", "continual-witness"),
+    ("structured", "structured-v7-cells", "structured-v7-witness"),
+    ("repeated", "repeated-v8-cells", "repeated-v8-witness"),
+    ("spatial", "spatial-v9-cells", "spatial-v9-witness"),
+    ("stochastic_maze", "stochastic-v10-maze-cells", "stochastic-v10-witness"),
+    ("archive_companion", "archive-top-spin-cells", "archive-top-spin-witness"),
+)
+ALPHA = 0.05
+
+
+def checked_sources(root):
+    for name, cells, witness_file in PANELS:
+        all_cells = index(root / f"{cells}.csv")
+        qualifying = {key: row for key, row in all_cells.items() if row.get("qualified", "True") == "True"}
+        expected = {(family, regime) for family, _ in qualifying for regime in REGIMES}
+        if not qualifying or qualifying.keys() != expected:
+            raise ValueError(f"the completed source {cells} does not cover all regimes")
+        witnesses = index(root / f"{witness_file}.csv") if witness_file else {}
+        for key, row in qualifying.items():
+            yield name, key, row, witnesses.get(key)
+
+
+def oracle_witness(family, regime, row, tail):
+    if family == "taxi" and row["mode"] == "full_state_dp" and float(row["value"]) == 1.0:
+        return 1.0, "exact full-state value"
+    if family == "top_spin":
+        if regime != "dynamics":
+            return 1.0, "exact full-state value"
+        return 1 - 5.02e-16, "proven full-state lower bound"
+    success, draws = int(row["success"]), int(row["draws"])
+    if not (0 <= success <= draws and draws > 0 and isclose(float(row["value"]), 0.25 + 0.75 * success / draws)):
+        raise ValueError(f"the independent witness is not a bounded binary gain for {family}/{regime}")
+    return lower_event(success, draws, tail), "independent witness lower bound"
+
+
+def optional_number(row, field, convert):
+    return convert(row[field]) if row.get(field) else None
+
+
+def report(root, output):
+    sources = list(checked_sources(root))
+    tail = ALPHA / (2 * sum(witness is not None for _, _, _, witness in sources))
+    result = []
+    for panel, (family, regime), row, witness in sources:
+        n = int(row.get("draws") or row["n"])
+        gain, lower = float(row["fraction"]), float(row["fraction_lower"])
+        upper_harm = float(row["harm_upper"])
+        conditional = optional_number(row, "conditional_harm_upper", float)
+        harm_pass = upper_harm <= 0.05 and conditional is not None and conditional <= 0.05
+        if row["risk_pass"] != str(harm_pass):
+            raise ValueError(f"registered harm flag disagrees with its bounds for {panel}/{family}/{regime}")
+        witness_lower, ratio_upper, kind = None, None, None
+        if witness is not None:
+            if not 0 <= gain <= 1 or n <= 0:
+                raise ValueError(f"witness requires a reward-ceiling normalized learner gain for {panel}/{family}/{regime}")
+            witness_lower, kind = oracle_witness(family, regime, witness, tail)
+            gain_upper = min(1.0, gain + sqrt(-log(tail) / (2 * n)))
+            ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
+        measured_gain = row["gain_pass"] == "True"
+        result.append(dict(panel=panel, family=family, regime=regime, draws=n, gain=gain,
+                           registered_gain_lower=lower, registered_gain_pass=measured_gain, harm_upper=upper_harm,
+                           conditional_harm_upper=conditional, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
+                           potentially_harmful=int(row.get("potential_harm") or row["potentially_harmful"]),
+                           exposed=int(row["exposed"]), active=int(row["approved"]),
+                           checked_fits=optional_number(row, "fitted", int),
+                           discovered_in_checked_fits=optional_number(row, "reward_discovered", int),
+                           first_fit_bank_return=optional_number(row, "bank_value", float) if row.get("fitted") else None,
+                           first_fit_selected_return=optional_number(row, "selected_value", float) if row.get("fitted") else None,
+                           feasible_gain_lower=witness_lower, feasible_bound_kind=kind,
+                           oracle_gain_fraction_upper=ratio_upper,
+                           below_80=ratio_upper is not None and ratio_upper < 0.80))
+    by_regime = {mode: summarize([row for row in result if row["regime"] == mode]) for mode in REGIMES}
+    summary = {**summarize(result), "regimes": by_regime, "joint_witness_bound_error": ALPHA}
+    output.mkdir(parents=True, exist_ok=True)
+    write_csv(output / "external-evidence.csv", result)
+    write_json(output / "external-evidence.json", summary)
+    return summary
+
+
+def summarize(rows):
+    shortfalls = [row for row in rows if row["below_80"]]
+    return dict(qualifying=len(rows), joint_passes=sum(row["joint_pass"] for row in rows),
+                harm_passes=sum(row["harm_pass"] for row in rows),
+                zero_harm_insufficient_exposure=sum(row["potentially_harmful"] == 0 and not row["harm_pass"] for row in rows),
+                independent_feasible_comparisons=sum(row["feasible_bound_kind"] is not None for row in rows),
+                demonstrated_shortfalls=len(shortfalls), shortfalls_with_harm_pass=sum(row["harm_pass"] for row in shortfalls),
+                shortfalls_by_panel=dict(Counter(row["panel"] for row in shortfalls)))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    print(report(ROOT, parser.parse_args().output))
