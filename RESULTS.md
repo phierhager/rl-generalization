@@ -1399,6 +1399,8 @@ Seal the raw and marker feedback proposals, the protected evaluation, and the un
 
 Measure feasible returns on 64 independent native resets in each qualifying cell. For the arcade controller, compare short command sequences using the native discrete plant and replan after three decisions. For team search, steer toward currently visible-to-the-evaluator unfound targets using the native positions and velocities. For peg insertion, use native simulator lookahead over candidate commands with a grasp-or-insertion cost. The controls measure attainable gains for the same command catalogues, deadlines, and scoring laws. [Independent native comparison](wide_transfer/certified_feedback_witness.py) · [Workflow](.github/workflows/wide-transfer-certified-feedback-witness.yml)
 
+All 320 native Space Invaders trials passed verification, with a byte-for-byte replay of one stationary shard. The controller succeeded on 63 of 64 resets in the stationary, goal, observation, and command regimes. It succeeded on 61 of 64 when action stickiness increased. The simultaneous lower return bound was 0.891 in the four former conditions and 0.845 under increased stickiness. These comparisons establish attainable gain with the registered command catalogue and deadline. [Verified native cells](wide_transfer/certified-feedback-space-invaders-witness.csv) · [Native comparisons workflow](https://github.com/phierhager/rl-generalization/actions/runs/47778498156)
+
 
 ## Does another feedback proposal crowd out useful decisions during screening?
 
@@ -1427,6 +1429,8 @@ Use eight further development draws each in BinPack, Breakout, inventory, and Ch
 At 16,384 charged interactions, refit the same policy bank from each arm's accumulated evidence and run the same independent screen, audit, and assessment. Count follow-up reward discovery, command interventions, and gain-certified releases. This tests whether the learner can use a first success to collect more informative episodes on fresh resets. [Matched feedback experiment](wide_transfer/feedback_bootstrap_development.py) · [Workflow](.github/workflows/wide-transfer-feedback-bootstrap.yml)
 
 All 96 BinPack outcomes passed verification. Compared with ordinary exploration, feedback replay raised the mean count of follow-up rewarded episodes from 4.125 to 46.875 stationary and to 74.375 under masking. Mean released return changed from 0.291 to 0.269 and from 0.277 to 0.305, respectively. With remapped actions, the recorded command sequences achieved the best released mean, 0.307 versus 0.274 with ordinary exploration. [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/47780295267)
+
+The 96 Breakout outcomes also passed verification. In the stationary condition, replay with command substitutions increased mean released return from 0.675 to 0.827. In the masked and remapped conditions, ordinary exploration released the highest means of 0.783 and 0.818. Feedback replay gathered more rewarded episodes than ordinary exploration under both edits and released weaker means of 0.625 and 0.713. [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/47780295267)
 
 ## What if the evidence needed for certification can itself cause irreversible harm?
 
