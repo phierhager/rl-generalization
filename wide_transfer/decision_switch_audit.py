@@ -30,7 +30,7 @@ class SwitchEvidence:
     paid_losses: int
 
 
-def compare(world, previous, candidate, limit, seed):
+def compare(world, previous, candidate, limit, seed, *, attempt=1, stop_on_disagreement=False):
     """Use the same fixed-policy randomized trials for both sequential tests.
 
     The comparison assumes a stable law, independent resets, and deterministic
@@ -44,7 +44,7 @@ def compare(world, previous, candidate, limit, seed):
     cap, start = interface.horizon + 1, world.spent
     rng = Random(seed)
     policies = previous, candidate
-    full, disagreement = PairedAudit(1), PairedAudit(1)
+    full, disagreement = PairedAudit(attempt), PairedAudit(attempt)
     full_time = disagreement_time = None
     episodes = disagreements = losses = 0
     while world.spent + cap <= limit:
@@ -66,6 +66,8 @@ def compare(world, previous, candidate, limit, seed):
             full_time = elapsed
         if differs and disagreement_time is None and disagreement.log_evidence(0.0) > -log(disagreement.alpha):
             disagreement_time = elapsed
+            if stop_on_disagreement:
+                break
     if losses:
         full_time = disagreement_time = None
     return SwitchEvidence(episodes, disagreements, full_time, disagreement_time, losses)
