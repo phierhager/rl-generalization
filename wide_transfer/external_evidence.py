@@ -27,6 +27,7 @@ PANELS = (
     ("spatial_swimmer", "spatial-v9-companion-cells", "stochastic-v10-witness"),
     ("stochastic", "stochastic-v10-cells", "stochastic-v10-witness"),
     ("archive_boxoban", "archive-boxoban-cells", "archive-boxoban-witness"),
+    ("archive_cheetah", "archive-cheetah-cells", "archive-cheetah-witness"),
     ("archive_companion", "archive-top-spin-cells", "archive-top-spin-witness"),
     ("resource_job_shop", "resource-job-shop-cells", None),
     ("replanning_rings", "replanning-rings-cells", "replanning-native-witness"),

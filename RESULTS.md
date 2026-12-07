@@ -827,19 +827,19 @@ Both Snake refusal controls passed on all 512 draws. Neither released a nonretre
 
 ### Joint targets across completed external conditions
 
-The first ten complete panels, the verified Boxoban, Job Shop, Hungarian rings, continuous LunarLander, BinPack, Breakout, and Space Invaders checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 170 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-nine clear both harm bounds. In another 84 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The first ten complete panels, the verified Boxoban, Cheetah Run, Job Shop, Hungarian rings, continuous LunarLander, BinPack, Breakout, and Space Invaders checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 175 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-nine clear both harm bounds. In another 89 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Counting the first assessment once per native family leaves seven joint passes across 160 conditions from 32 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Counting the first assessment once per native family leaves seven joint passes across 165 conditions from 33 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 34 | 4 | 16 | 17 |
-| Dynamics change | 34 | 1 | 15 | 17 |
-| Goal change | 34 | 1 | 11 | 17 |
-| Observation change | 34 | 1 | 16 | 16 |
-| Action remapping | 34 | 3 | 11 | 17 |
+| Stationary | 35 | 4 | 16 | 18 |
+| Dynamics change | 35 | 1 | 15 | 18 |
+| Goal change | 35 | 1 | 11 | 18 |
+| Observation change | 35 | 1 | 16 | 17 |
+| Action remapping | 35 | 3 | 11 | 18 |
 
-One hundred and twenty conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. Ninety-one conditions fall below 80% even on this upper bound. Thirty-five of the 91 meet both harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+One hundred and twenty-five conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. Ninety-four conditions fall below 80% even on this upper bound. Thirty-five of the 94 meet both harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 ### Which stages transfer across completed families?
 
@@ -870,6 +870,12 @@ All 64 original shard assignments, 1,280 primary draws, and 768 matched comparis
 The first fit discovered reward on 109 of 256 stationary draws and 38 had a live certificate at the initial cutoff. After changes, three stochastic dynamics, zero goal, six observation, and 25 action-remapping draws had a live recovery certificate. There were zero archive proposals in every regime. Action transport accounted for all 25 remapping recoveries. Zero potentially harmful releases were recorded, with unconditional upper bounds of 2.70%. With 38 to 52 exposed draws, the conditional upper bounds ranged from 12.60% to 16.83%. [Verified attribution](wide_transfer/archive-boxoban-attribution.csv) · [Original shard artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47719927860)
 
 Boxoban exposes 100 categorical cells. The frozen spatial proposal only probes arrays of up to 64 cells. The zero archive offers in this cohort therefore include an eligibility limit. An experiment that expands eligibility or changes the effect representation belongs to a new development cycle. [Frozen eligibility rule](wide_transfer/spatial_fit.py)
+
+### Complete Cheetah Run family checkpoint
+
+Verify the archive hashes and panel source receipts for all 128 recovered shards and analyze the original 256 draws in each condition. Stationary certified gain was 20.18% of available improvement, with a simultaneous lower bound of 13.11%. Reward was discovered in 80 draws, and 79 earned a live initial certificate. No policy was active at recovery after the dynamics or objective edit. Observation masking produced 45 live policies and 12.07% of available improvement. Action remapping produced 35 live policies and 9.25%. The feasible native controllers establish a shortfall from the 80% target in all five conditions under the registered family diagnostic. [Registered cells](wide_transfer/archive-cheetah-cells.csv) · [Native oracle gap](wide_transfer/archive-cheetah-oracle-gap.csv) · [Completed source shards](https://github.com/phierhager/rl-generalization/actions/runs/47719927860)
+
+The archive learner recorded no potentially harmful exposures. Its unconditional simultaneous harm upper bound was 2.70%, and the conditional upper bounds ranged from 6.11% to 8.09%. The stage counts show 78 live policies at the edit and 44 action-transport repairs across the action-change draws. Thirty-five policies reached an active release at the recovery cutoff. [Verified stage attribution](wide_transfer/archive-cheetah-attribution.csv) · [Paced independent reporting workflow](https://github.com/phierhager/rl-generalization/actions/runs/47806617621)
 
 ## Full-state gain bounds for the TopSpin companion
 
