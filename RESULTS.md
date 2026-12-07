@@ -787,6 +787,8 @@ The independent comparison uses draw IDs `972000` through `972031` per qualifyin
 
 The Boxoban controller passed all 32 verified draws in stationary, goal, observation, and action conditions. It passed 29 of 32 under stochastic motion, where mean return was 0.930. These independently scored results establish an attainable gain benchmark with the same action limits as the learner. [Verified Boxoban cells](wide_transfer/archive-boxoban-witness.csv) · [Native-state comparisons](https://github.com/phierhager/rl-generalization/actions/runs/47717112788)
 
+The full-state Cheetah controller reached the target in all 32 verified trials per deterministic condition. It reached 15 of 32 targets after the friction change and random command drops, averaging 0.602 return. The deterministic controls used a mean of 179 to 184 charged interactions. These draws establish feasible gain on a contact-dynamics task under the registered action limits. [Verified Cheetah cells](wide_transfer/archive-cheetah-witness.csv) · [Native-state comparisons](https://github.com/phierhager/rl-generalization/actions/runs/47717112788)
+
 ## Full-state gain bounds for the TopSpin companion
 
 The full-state controller passed all 160 verified comparisons. Exact graph distances put every allowed reset within ten moves of the stationary target and twelve moves of the alternate target. This gives return one for a shortest-path controller in the four deterministic regimes with its full-state readout. [Verified comparison artifact](https://github.com/phierhager/rl-generalization/actions/runs/47718939300/artifacts/16016024830) · [All five cells](wide_transfer/archive-top-spin-witness.csv)
