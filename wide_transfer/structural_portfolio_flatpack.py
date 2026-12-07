@@ -10,10 +10,11 @@ from wide_transfer.panel import FALLBACK
 from wide_transfer.typed_portfolio import NumericalTokens
 
 
-SIDE_BLOCKS, GRID, BLOCKS, HORIZON = 2, 5, 4, 10
+SIDE_BLOCKS, GRID, BLOCKS, HORIZON = 2, 5, 4, 19
 PLACEMENTS = tuple(product(range(BLOCKS), range(4), range(GRID - 2), range(GRID - 2)))
-COMMANDS = tuple(index + (index >= FALLBACK) for index in range(len(PLACEMENTS)))
-REMAP = 37
+POSITION_COUNT = (GRID - 2)**2
+COMMANDS = tuple(range(4 * BLOCKS))
+REMAP = 5
 
 
 @cache
@@ -31,7 +32,7 @@ class FlatPack:
 
     def __init__(self, rng, spec):
         self.rng, self.floor = rng, spec.baseline
-        size = GRID**2 + BLOCKS * 10
+        size = GRID**2 + BLOCKS * 10 + 1
         self.encoder = NumericalTokens(np.full(size, -np.inf), np.full(size, np.inf))
         self.reset_native, self.step_native = simulator()
 
@@ -39,7 +40,8 @@ class FlatPack:
         shapes = np.asarray(self.state.blocks != 0, dtype=float)
         if mode == "observation":
             shapes[-1] = -1.
-        values = np.r_[(self.state.grid != 0).ravel(), self.state.placed_blocks, shapes.ravel()]
+        pending = -1 if self.pending is None else self.pending
+        values = np.r_[(self.state.grid != 0).ravel(), self.state.placed_blocks, shapes.ravel(), pending]
         return self.encoder.read(values, revision=mode == "observation")
 
     def reset(self, regime, active):
@@ -47,17 +49,22 @@ class FlatPack:
 
         self.state, _ = self.reset_native(jax.random.PRNGKey(self.rng.getrandbits(32)))
         self.noise = Random(self.rng.getrandbits(64))
+        self.pending = None
         self.encoder.reset()
         return self.read(regime if active else "stationary")
 
     def step(self, command, regime, active):
         mode = regime if active else "stationary"
+        index = (command + REMAP) % len(COMMANDS) if mode == "actions" else command
+        if self.pending is None:
+            self.pending = index
+            return self.read(mode), 0., False
+        if index >= POSITION_COUNT:
+            return self.read(mode), self.floor, True
         if mode == "dynamics" and self.noise.random() < .12:
             return self.read(mode), 0., False
-        index = command - (command > FALLBACK)
-        if mode == "actions":
-            index = (index + REMAP) % len(PLACEMENTS)
-        placement = PLACEMENTS[index]
+        placement = PLACEMENTS[self.pending * POSITION_COUNT + index]
+        self.pending = None
         valid = bool(self.state.action_mask[placement])
         if valid:
             self.state, result = self.step_native(self.state, np.asarray(placement, dtype=np.int32))
@@ -112,6 +119,7 @@ class PackingWitness:
             return FALLBACK
         for index in path:
             if not bool(self.task.state.placed_blocks[PLACEMENTS[index][0]]):
-                physical = (index - REMAP) % len(PLACEMENTS) if self.regime == "actions" else index
-                return COMMANDS[physical]
+                piece_rotation, position = divmod(index, POSITION_COUNT)
+                physical = piece_rotation if self.task.pending is None else position
+                return (physical - REMAP) % len(COMMANDS) if self.regime == "actions" else physical
         raise ValueError("a native full packing should already have ended the episode")
