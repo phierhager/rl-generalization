@@ -865,6 +865,16 @@ In the complete TopSpin cohort, the stationary learner released a spatial contro
 
 Use the first eight registered TopSpin shards as fixed sources of fitted controllers and score their 32 draws under fresh audit and scoring streams. In each draw choose the latest eligible checked effect proposal completed by the scored checkpoint. The evaluator restricts post-change sources to fits begun under the new law. Compare the released controller with a matched forward and inverse search using the same effects, target, guard and optional latent decoder. Score all five regimes and keep all fallback outcomes in the averages. This development comparison varies planning while holding the sampled training evidence fixed. [Diagnostic runner](wide_transfer/inverse_search_development.py) · [Workflow](.github/workflows/wide-transfer-inverse-search.yml)
 
+All 480 matched arms passed verification. All eight Actions shards matched the independent replays byte for byte. In the disclosed TopSpin cohort, inverse search recovered full stationary gain, 96.88% after masking, and 81.93% after a goal move. The method found no eligible exact inverse proposal under stochastic dynamics, so all arms used the same controller there. These are measurements from fresh audits of the same fitted action effects within a **development** comparison. [Verified development cells](wide_transfer/inverse-search-dev.csv) · [All eight Actions artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47731051073)
+
+| Regime | Gain from forward search | Gain from inverse search |
+| --- | ---: | ---: |
+| Stationary | 61.23% | 100.00% |
+| Stochastic dynamics | 41.41% | 41.41% |
+| Goal change | 40.92% | 81.93% |
+| Observation mask | 58.30% | 96.88% |
+| Action remapping | 62.50% | 75.29% |
+
 The complete-loop comparison adds inverse plans to the existing proposal bank whenever checked invertible effects and an observed goal are available. It retains forward proposals, the original exploration, the outcome-floor checks, independent certification, and the same change and repair rules. Compare the two learners on four new development draws each in the disclosed Cube, TopSpin, and sliding-tile tasks, with the same hidden edit and interaction budget in all five regimes. Record whether inverse plans are proposed and released and compare independent return at the usual recovery checkpoint. [Integrated candidate source](wide_transfer/inverse_fit.py) · [Complete-loop workflow](.github/workflows/wide-transfer-inverse-cycle.yml)
 
 The support diagnostic uses 16 separate TopSpin draws with the frozen learner. At each release, it snapshots the preceding observation-action pairs and command IDs. For every nonretreat deployment decision, it measures novelty in the learner's public readout and independently in the complete native board. It also measures first occurrences since the current regime began. The native board and the regime clock are used only to score the decisions. This measures action combinations absent from prior evidence, including after the sensors hide part of the state. [Support diagnostic](wide_transfer/top_spin_support_development.py) · [Workflow](.github/workflows/wide-transfer-top-spin-support.yml)
