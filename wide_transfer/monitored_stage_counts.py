@@ -81,6 +81,22 @@ def verified_cases(suite, family, source):
     return verified_family(protocol, draws, family, source, stage_flags)
 
 
+def verified_shard(path, seal):
+    receipt = read_json(path.with_suffix(".json"))
+    count = receipt.get("rows")
+    if type(count) is not int or count <= 0 or receipt != dict(sha256=file_hash(path), lock=seal, rows=count):
+        raise ValueError(f"unverified source shard {path.name}")
+
+    def records():
+        observed = 0
+        for observed, row in enumerate(read_records(path), 1):
+            yield row
+        if observed != count:
+            raise ValueError(f"source row count did not match the receipt for {path.name}")
+
+    return receipt, records()
+
+
 def verified_family(protocol, draws, family, source, summarize):
     seal = protocol.lock()
     spec = protocol.FAMILIES[family]
@@ -90,10 +106,7 @@ def verified_family(protocol, draws, family, source, summarize):
     expected = {(mode, draw) for mode in groups for draw in draws}
     seen = set()
     for path in sorted(source.rglob("*.jsonl.gz")):
-        shard = list(read_records(path))
-        receipt = dict(sha256=file_hash(path), lock=seal, rows=len(shard))
-        if read_json(path.with_suffix(".json")) != receipt:
-            raise ValueError(f"unverified source shard {path.name}")
+        _, shard = verified_shard(path, seal)
         for row in shard:
             identity = row["regime"], row["draw"]
             learned = row["learner"]

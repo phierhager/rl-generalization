@@ -1,5 +1,0 @@
-arm,draws,family,forecasts,programs,regime,steps,success,value
-registered_short_search,16,hopper,0,0.0,dynamics,141.0,0,0.25
-full_trajectory_search,16,hopper,0,1685.0,dynamics,141.0,0,0.25
-registered_short_search,16,hopper,0,0.0,objective,141.0,0,0.25
-full_trajectory_search,16,hopper,0,1685.0,objective,141.0,0,0.25

@@ -3,12 +3,11 @@
 import argparse
 from pathlib import Path
 
-from confirmatory.study import file_hash, read_json, write_csv, write_json
-from online_study.__main__ import read_records
+from confirmatory.study import write_csv, write_json
 from wide_transfer import archived_study
 from wide_transfer.continual_evaluation import CHANGE_WINDOW, RECOVERY, TOTAL
 from wide_transfer.live_response_mechanisms import describe, stage_cell, verified_witness
-from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, stage_counts, stage_flags
+from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, stage_counts, stage_flags, verified_shard
 
 
 REGISTRY = {**PANELS, "archive_controls": (archived_study, range(archived_study.DRAW_BASE,
@@ -42,10 +41,7 @@ def report(suite, family, source, witness, output):
     conditional = {mode: [] for mode in modes}
     receipts, seen = [], set()
     for path in sorted(source.rglob("*.jsonl.gz")):
-        records = list(read_records(path))
-        receipt = dict(sha256=file_hash(path), lock=seal, rows=len(records))
-        if read_json(path.with_suffix(".json")) != receipt:
-            raise ValueError(f"source receipt failed for {path.name}")
+        receipt, records = verified_shard(path, seal)
         receipts.append(dict(family=family, file=path.name, **receipt))
         for row in records:
             mode, draw = identity = row["regime"], row["draw"]
