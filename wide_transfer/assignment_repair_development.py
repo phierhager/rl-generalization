@@ -12,7 +12,7 @@ import numpy as np
 from confirmatory.study import write_csv
 from online_study.learning import Controller, Representation
 from wide_transfer.assignment_structure_development import (
-    MINIMUM, REGIMES, AssignmentPolicy, Constraints, Layout, fit_constraints, fit_layout, graph_accuracy, records, write_labels,
+    MINIMUM, REGIMES, AssignmentPolicy, Constraints, Layout, fit_constraints, fit_layout, graph_accuracy, read, records, write_labels,
 )
 from wide_transfer.assignment_structure_development import WORLDS as ASSIGNMENT_WORLDS
 from wide_transfer.continual_evaluation import CHANGE_WINDOW, EARLY, RECOVERY, TOTAL
@@ -34,7 +34,7 @@ from wide_transfer.transport_learner import CheckedTrials, EnvelopeBreach
 
 WORLDS = {name: ASSIGNMENT_WORLDS[name] for name in ("sudoku", "graph_coloring", "ball_in_cup")}
 MODES = (*REGIMES, "observation_then_actions")
-ARMS = ("cold", "selective", "balanced")
+ARMS = ("cold", "selective", "balanced", "coverage")
 DRAWS = range(1057800, 1057808)
 SHARDS = 4
 SMOKE = 1057860
@@ -110,20 +110,37 @@ def proposals(world, evidence, arm, incumbent):
     return None, "unidentified"
 
 
-def balanced_probes(world, fit, actions, budget, seed):
+def action_probes(world, fit, incumbent, budget, seed, target_coverage):
     start = world.spent
     cap = start + 3 * budget // 4
     interface = world.interface
-    fallback = interface.fallback
+    actions, fallback = incumbent.actions, interface.fallback
     rng = Random(f"balanced-assignment-probes:{seed}")
     deck, trials = [], 0
+    counts = [{action: 0 for action in actions} for _ in range(3)]
+    attempts = [{action: 0 for action in actions} for _ in range(3)]
     while world.spent + 5 <= cap:
-        if not deck:
-            deck = list(actions)
-            rng.shuffle(deck)
-        prefix = rng.choices(actions, k=min(interface.horizon - 2, trials % 3))
-        path = (*prefix, deck.pop())
+        fold = len(fit.trials) % 3
+        if target_coverage:
+            command = min(actions, key=lambda action: (counts[fold][action], attempts[fold][action], action))
+            attempts[fold][command] += 1
+        else:
+            if not deck:
+                deck = list(actions)
+                rng.shuffle(deck)
+            command = deck.pop()
+        prefix = rng.choices(actions, k=rng.randrange(min(interface.horizon - 2, 2) + 1))
+        path = (*prefix, command)
         trial = episode(world, cap, ContextPulse(path, interface.horizon, fallback))
+        if target_coverage:
+            before = read(trial.observation)
+            for _, executed, result in trial.trace:
+                after = read(result.observation)
+                if executed in counts[fold] and before is not None and after is not None and (
+                        not result.done or result.reward > interface.fixed_retreat):
+                    changed = before[incumbent.layout.slots] != after[incumbent.layout.slots]
+                    counts[fold][executed] += int(changed.sum() == 1)
+                before = after
         learn_trial(fit, trial, fallback)
         trials += 1
     return trials, world.spent - start
@@ -133,8 +150,8 @@ def choose(world, reference, learned, seed, deadline, fit_budget, attempt, arm, 
     start = world.spent
     interface = world.interface
     fit = ReplanningFit(interface, f"fit:{seed}", interface.fixed_retreat, previous={}, archives={})
-    probes, spent = (balanced_probes(world, fit, incumbent.actions, fit_budget, seed)
-                     if arm == "balanced" and incumbent is not None else (0, 0))
+    probes, spent = (action_probes(world, fit, incumbent, fit_budget, seed, target_coverage=arm == "coverage")
+                     if arm in ("balanced", "coverage") and incumbent is not None else (0, 0))
     fit.advance(world, start + fit_budget, fit_budget - spent)
     assignment, source = proposals(world, fit.trials, arm, incumbent)
     bank = build_bank(fit)

@@ -2028,11 +2028,31 @@ Compare the ordinary bank, a controller that respects the inferred constraints a
 
 On separate stationary engineering settings, whole-assignment search reached 1.000 in Sudoku and Graph Coloring. Their stepwise counterparts reached 0.813 and 0.966. In the masked engineering settings, whole-assignment search returned 1.000 and 0.900 respectively. The Ball in Cup control produced no assignment readout. These results come from fresh scoring resets in an engineering check and precede the development cohorts. [Engineering entry point](wide_transfer/assignment_structure_development.py)
 
+The pinned local run completed all 480 matched outcomes after GitHub Actions failed before launching a job. The checked assignment layout appeared in every Sudoku and Graph Coloring fit and in zero Ball in Cup fits. Every whole-assignment controller won screening and passed its independent gain audit in the two discrete tasks. No assessment recorded a paid loss. Permuting the inferred graph removed nearly all the improvement in Graph Coloring, and the permuted proposal won no Sudoku screens. [Verified local results](wide_transfer/assignment-structure-development-local.csv) · [Hosted startup failure](https://github.com/phierhager/rl-generalization/actions/runs/47900728582)
+
+| Law | Sudoku stepwise | Sudoku whole assignment | Graph Coloring stepwise | Graph Coloring whole assignment |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 0.771 | 1.000 | 0.966 | 0.995 |
+| Stochastic dynamics | 0.771 | 1.000 | 0.829 | 0.833 |
+| Changed objective | 0.859 | 1.000 | 0.836 | 0.820 |
+| Masked observations | 0.771 | 1.000 | 0.876 | 0.898 |
+| Action remapping | 0.786 | 1.000 | 0.966 | 0.995 |
+
+These fixed-law development draws test whether a fresh fit composes new solutions under each law. The changed Graph Coloring objective exposes a separate limitation. Both planners used the inferred feasibility constraints, and their value depended on how they chose among feasible assignments. The monitored repair experiment tests what the same structure can retain after a hidden edit during deployment. [Development protocol](wide_transfer/assignment_repair_development.py)
+
 ### Can a monitored policy repair its action meanings while retaining learned constraints?
 
-Train the same assignment learner and require a fresh payout audit before its first release. At a monitor alarm, compare learning the assignment model from scratch, rechecking its layout and pairwise constraints while re-estimating command meanings, and giving the latter method a fixed balanced schedule of short protected action probes. In every arm charge at most 2,048 new fitting interactions per repair and give the winner an independent payout audit. Reuse the same deployment monitor and interleave detector recalibration after a fresh certificate. [Development algorithm](wide_transfer/assignment_repair_development.py)
+Train the same assignment learner and require a fresh payout audit before its first release. At a monitor alarm, compare learning the assignment model from scratch, rechecking its layout and constraints while re-estimating command meanings, and applying either balanced or adaptive short protected probes with the same cap. The adaptive probes target commands with few informative writes in each episode fold. Independently randomize the number of preceding actions to expose each fold to multiple decision ages. In every arm charge at most 2,048 new fitting interactions per repair and give the winner an independent payout audit. Reuse the same deployment monitor and interleave detector recalibration after a fresh certificate. [Development algorithm](wide_transfer/assignment_repair_development.py)
 
 Use eight new settings per regime and family from `1057800` through `1057807`. Hide the edit time within the normal interaction window. Include all five pure laws and a second action edit at a random offset from 2,500 through 6,000 interactions after the observation edit. Report continued release, alarms, fit attempts, retained structure, fresh certificates, and independent returns at the cutoff and a random recovery clock. Charge and score harm across the complete interaction budget. [Development workflow](.github/workflows/wide-transfer-assignment-repair.yml)
+
+On one Sudoku engineering setting, cold and selective repair detected an action edit in 131 interactions, then failed to confirm enough writes for every command in their episode folds. Adaptive coverage gathered 719 protected probe episodes in 1,533 charged interactions. It rebound the command map and earned a fresh certificate 4,228 interactions after the edit. Its independently assessed payout was 1.000 at both recovery endpoints. On the same schedule with a second edit, coverage recovered from the first change and detected the second, then used retreat at both scored endpoints. [Engineering entry point](wide_transfer/assignment_repair_development.py)
+
+### Can directly tested feedback discover gain before a dynamical model is reliable?
+
+On eight disclosed settings per law in two-link balance, procedural LQR, and Reacher, learn a compact action geometry from randomized one-command responses in two episode groups. Verify the response agreement before searching linear feedback policies from public observations and their changes. Compare ordinary protected exploration, search ranked by paid return, and search that also ranks otherwise tied policies by time to termination. Share the fitting budget and audit selected proposals independently. [Development experiment](wide_transfer/direct_feedback_development.py) · [Workflow](.github/workflows/wide-transfer-direct-feedback.yml)
+
+On the stationary two-link engineering setting, the return-only search stayed active for at most 16 commands and the survival-guided search reached 22. Both produced zero rewarded search episodes and no released gain. The LQR and Reacher engineering releases matched the ordinary bank in both search arms. [Engineering entry point](wide_transfer/direct_feedback_development.py)
 
 ### Can relative evidence prevent a worse policy from displacing a certified one?
 
