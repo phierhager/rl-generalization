@@ -77,12 +77,20 @@ def monitored_sources(root):
                 raise ValueError(f"the completed source {path.name} does not cover the registered family")
             native_path = root / ("live-response-witness.csv" if panel == "live_response" else f"{prefix}-witness.csv")
             witnesses = index(native_path)
+            companion = {}
+            if family == "bipedal_walker":
+                companion = index(root / "walker-catalogue-witness.csv", "pulse_dither")
+                if companion.keys() != expected:
+                    raise ValueError("the catalogue pulse witness must cover all BipedalWalker regimes")
             for (family, regime), row in registered.items():
                 key = family, regime
                 native = witnesses.get(key)
                 if native is None or int(native["draws"]) != NATIVE_DRAWS or not 0.25 <= float(native["value"]) <= 1.0:
                     raise ValueError(f"the independent witness is incomplete or invalid for {panel}/{family}/{regime}")
-                yield panel, key, row, native
+                diagnostic = companion.get(key, native)
+                if int(diagnostic["draws"]) != NATIVE_DRAWS or not 0.25 <= float(diagnostic["value"]) <= 1.0:
+                    raise ValueError(f"invalid catalogue witness for {family}/{regime}")
+                yield panel, key, row, diagnostic
 
 
 def oracle_witness(family, regime, row, tail, rings_failure):
@@ -165,7 +173,8 @@ def report(root, output):
         if witness is not None and panel in MONITORED_PANELS:
             feasible = (float(witness["value"]) - 0.25) / 0.75
             witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
-            kind = "independent bounded-mean witness lower bound"
+            kind = ("bounded mean for catalogue pulse witness" if family == "bipedal_walker"
+                    else "independent bounded-mean witness lower bound")
         elif witness is not None:
             witness_lower, kind = oracle_witness(family, regime, witness, tail, rings_failure)
         if panel == "resource_job_shop":
