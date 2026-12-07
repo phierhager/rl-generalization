@@ -54,7 +54,9 @@ class Packing:
         self.encoder = NumericalTokens(np.zeros(width), np.ones(width))
 
     def read(self, observation, masked):
-        spaces, items = np.concatenate(observation.ems), np.concatenate(observation.items)
+        space = observation.ems
+        spaces = np.r_[space.x1, space.x2, space.y1, space.y2, space.z1, space.z2]
+        items = np.concatenate(observation.items)
         if masked:
             spaces = np.zeros_like(spaces)
         values = np.r_[spaces, items, observation.ems_mask, observation.items_mask, observation.items_placed,
