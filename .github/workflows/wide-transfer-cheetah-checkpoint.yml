@@ -108,6 +108,8 @@ jobs:
             --registered results/cheetah-checkpoint/cells.csv \
             --witness wide_transfer/archive-cheetah-witness.csv \
             --output results/cheetah-checkpoint/oracle-gap.csv
+          python -m wide_transfer.external_recovery_timing --panel archive_cheetah --family cheetah \
+            --input results/cheetah-source-shards --output results/cheetah-checkpoint
           cat results/cheetah-checkpoint/attribution.csv >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

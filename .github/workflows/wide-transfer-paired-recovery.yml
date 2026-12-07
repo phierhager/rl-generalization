@@ -28,10 +28,6 @@ jobs:
             family: boxoban
             source: 47719927860
             prefix: archive-recovery-boxoban
-          - panel: archive_cheetah
-            family: cheetah
-            source: 47719927860
-            prefix: archive-recovery-cheetah
           - panel: archive_companion
             family: top_spin
             source: 47718939300
