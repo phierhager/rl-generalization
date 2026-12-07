@@ -827,27 +827,27 @@ Both Snake refusal controls passed on all 512 draws. Neither released a nonretre
 
 ### Joint targets across completed external conditions
 
-The complete panels and verified native family checkpoints through two-link balance and Sudoku supply 255 qualifying conditions. Thirteen pass the registered 80% gain and required 5% harm gates. One hundred and four clear their registered harm bounds. In another 134 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The completed panels and verified native family checkpoints through Liar's Dice supply 260 qualifying conditions. Sixteen pass the registered 80% gain and required 5% harm gates. One hundred and nine clear their registered harm bounds. In another 134 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Counting the first assessment once per native family gives ten joint passes across 245 conditions from 49 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Counting the first assessment once per native family gives thirteen joint passes across 250 conditions from 50 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
-Stationary Pendulum and stationary BipedalWalker met both targets among the 90 first-assessment conditions in 18 native continuous-state control families. The continuous-state group includes Acrobot, Ball in Cup, BipedalWalker, Cartpole Swingup, Cheetah Run, Finger Turn, Fish Swim, FetchSlide, Hopper Hop, Insert Peg, continuous LunarLander, MountainCarContinuous, Pendulum, Point Mass Hard, procedural LQR, Reacher Hard, Swimmer6, and two-link balance. The other eight joint passes were in Graph Coloring, capacitated routing, Maze, and sliding tiles. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Stationary Pendulum and stationary BipedalWalker met both targets among the 90 first-assessment conditions in 18 native continuous-state control families. The continuous-state group includes Acrobot, Ball in Cup, BipedalWalker, Cartpole Swingup, Cheetah Run, Finger Turn, Fish Swim, FetchSlide, Hopper Hop, Insert Peg, continuous LunarLander, MountainCarContinuous, Pendulum, Point Mass Hard, procedural LQR, Reacher Hard, Swimmer6, and two-link balance. The other eleven joint passes were in Graph Coloring, capacitated routing, Maze, sliding tiles, and Liar's Dice. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 51 | 5 | 23 | 27 |
-| Dynamics change | 51 | 2 | 22 | 27 |
-| Goal change | 51 | 2 | 18 | 27 |
-| Observation change | 51 | 1 | 23 | 26 |
-| Action remapping | 51 | 3 | 18 | 27 |
+| Stationary | 52 | 6 | 24 | 27 |
+| Dynamics change | 52 | 3 | 23 | 27 |
+| Goal change | 52 | 3 | 19 | 27 |
+| Observation change | 52 | 1 | 24 | 26 |
+| Action remapping | 52 | 3 | 19 | 27 |
 
-Two hundred and five conditions have an independent feasible comparison on the same task and action limits. Upper-bound gain using the learner's measured returns, or the probability of having a live policy in LunarLander. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. One hundred and thirty-nine conditions fall below 80% even on this upper bound. Fifty-one of those meet the registered harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Two hundred and ten conditions have an independent feasible comparison on the same task and action limits. Upper-bound gain using the learner's measured returns, or the probability of having a live policy in LunarLander. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. One hundred and forty-one conditions fall below 80% even on this upper bound. Fifty-three of those meet the registered harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
-The hosted and local reports reproduced all six combined evidence files byte for byte across the 255 conditions. The 30 procedural LQR, Nim, Seaquest, Battleship, two-link balance, and Sudoku conditions passed the paid-harm limit across the charged interaction budget in addition to reporting deployment-harm bounds. [Verified 255-condition ledger](https://github.com/phierhager/rl-generalization/actions/runs/47920221795/artifacts/16104302814) · [Latest complete panel](#complete-relative-feedback-qualification)
+The 35 conditions with paid-outcome accounting passed the paid-harm limit across the charged interaction budget. This includes the five Liar's Dice conditions and the prior 30 in procedural LQR, Nim, Seaquest, Battleship, two-link balance, and Sudoku. All six files in the previous 255-condition ledger reproduced byte for byte. [Verified prior ledger](https://github.com/phierhager/rl-generalization/actions/runs/47920221795/artifacts/16104302814) · [Liar's Dice checkpoint](#complete-held-out-liars-dice-checkpoint)
 
 ### Which stages transfer across completed families?
 
-In the first assessment of each family with stationary discovery data, 7,855 of 9,984 draws across 39 families recorded at least one initial payout above retreat. This count includes the raw reported LQR discovery flag. Across 49 families, the median independently scored initial bank and selected proposal both returned 0.361. Among the 78 conditions with positive feasible witness lower bounds and availability measurements, 54 fail the gain target even if every live controller earns the payout ceiling. Three conditions fail even if all abstaining draws reach the ceiling while previously live controllers retain their observed returns. After changing observations, archive proposals appeared in 421 of 1,792 draws across the seven families with archive measurements. The checkpoint had 342 live latent-state controllers, all in TopSpin and Hungarian rings. [Stage compilation](wide_transfer/external_mechanisms.py) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+In the first assessment of each family with stationary discovery data, 8,111 of 10,240 draws across 40 families recorded at least one initial payout above retreat. This count includes the raw reported LQR discovery flag. Across 50 families, the median independently scored initial bank and selected proposal returned 0.366 and 0.364 respectively. Among the 83 conditions with positive feasible witness lower bounds and availability measurements, 56 fail the gain target even if every live controller earns the payout ceiling. Three conditions fail even if all abstaining draws reach the ceiling while previously live controllers retain their observed returns. After changing observations, archive proposals appeared in 421 of 1,792 draws across the seven families with archive measurements. The checkpoint had 342 live latent-state controllers, all in TopSpin and Hungarian rings. [Stage compilation](wide_transfer/external_mechanisms.py) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 Action transport occurred on 1,963 of 9,472 action-remapping draws in the first family assessments with the diagnostic available and on 249 of 9,472 under dynamics changes. The additional local replanner was live on two of 768 stochastic recovery draws in the three families with the measurement. These counts track which mechanisms were observed in each eligible study. Matched gain contrasts measure whether those mechanisms improved return under the same protocol. [Verified comparison ledger](wide_transfer/external_evidence.py)
 
@@ -2133,6 +2133,20 @@ An independent replay of the first Liar's Dice qualification shard matched all 4
 The first FlatPack and Liar's Dice refusal shards reproduced byte for byte. Together they contain 84 native assessments, and both source receipts matched the hosted copies. [FlatPack source](https://github.com/phierhager/rl-generalization/actions/runs/47916395149/artifacts/16104183420) · [Refusal source](https://github.com/phierhager/rl-generalization/actions/runs/47916395149/artifacts/16104001489)
 
 The independent CarRacing replay matched all 20 complete outcomes and the source receipt in the first qualification shard byte for byte. These outcomes include the five laws on four registered draws. [Verified CarRacing shard](https://github.com/phierhager/rl-generalization/actions/runs/47916395149/artifacts/16107466402)
+
+### Complete held-out Liar's Dice checkpoint
+
+All 32 sealed qualification shards passed receipt, identity, budget, and recovery-clock checks. The learner cleared the joint 80% gain and 5% harm gate under three of the five laws. Zero conditions cleared the simultaneous 90% gate. There were zero recorded potential harms or paid losses across the five conditions. All 256 draws per law were exposed at some point in the run, giving simultaneous registered unconditional, conditional, and paid-harm upper bounds of 3.01% per law. [Registered evaluation](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md) · [Five verified cells](wide_transfer/structural-portfolio-liars-dice-cells.csv) · [Raw source receipts](wide_transfer/structural-portfolio-liars-dice-source-receipts.csv)
+
+| Law | Final oracle gain | Independently sampled oracle gain | Live at final cutoff | Joint 80% gate |
+| --- | ---: | ---: | ---: | --- |
+| Stationary | 98.00% | 95.26% | 256 / 256 | Pass |
+| Changed opponent dynamics | 95.51% | 92.36% | 255 / 256 | Pass |
+| Changed goal | 94.05% | 92.58% | 253 / 256 | Pass |
+| Masked observation | 6.79% | 2.61% | 20 / 256 | Below target |
+| Remapped commands | 5.56% | 3.46% | 31 / 256 | Below target |
+
+The mask and command edits left 11 and nine freshly recertified policies live at the cutoff respectively. The assignment proposal never activated in this family. The high-gain laws relied on the ordinary policy bank, with little need for fresh repair after the changed opponent or goal. The two failures locate a gap in transporting the decision rule through observation and command changes. [Conditional stages](wide_transfer/structural-portfolio-liars-dice-conditional-stages.csv) · [Availability and gain](wide_transfer/structural-portfolio-liars-dice-availability-and-gain.csv) · [Paired checkpoint changes](wide_transfer/structural-portfolio-liars-dice-checkpoint-changes.csv)
 
 ### How much placement gain is physically attainable in FlatPack?
 
