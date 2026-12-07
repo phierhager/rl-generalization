@@ -30,12 +30,66 @@ jobs:
           cache: pip
           cache-dependency-path: confirmatory/requirements-core.txt
       - run: python -m pip install -r confirmatory/requirements-core.txt
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
-        with:
-          pattern: archive-recovery-cheetah-*
-          github-token: ${{ github.token }}
-          run-id: 47719927860
-          path: results/cheetah-source-shards
+      - name: Download complete Cheetah shards with paced requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import time
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          repository = os.environ["GITHUB_REPOSITORY"]
+          root = Path("results/cheetah-source-shards")
+          root.mkdir(parents=True)
+          expected = {f"archive-recovery-cheetah-{number}" for number in range(128)}
+
+          def request(arguments, output=subprocess.PIPE):
+              for attempt in range(3):
+                  result = subprocess.run(["gh", "api", *arguments], stdout=output, stderr=subprocess.PIPE, timeout=90)
+                  if result.returncode == 0:
+                      return result.stdout
+                  error = result.stderr.decode(errors="replace").lower()
+                  if not any(reason in error for reason in ("rate limit", "429", "502", "503", "504")) or attempt == 2:
+                      raise SystemExit("GitHub did not supply a registered artifact")
+                  print("GitHub asked the download to pause. Waiting before retrying.", flush=True)
+                  time.sleep(60)
+                  if output != subprocess.PIPE:
+                      output.seek(0)
+                      output.truncate()
+
+          listing = f"repos/{repository}/actions/runs/47719927860/artifacts?per_page=100"
+          for attempt in range(3):
+              pages = json.loads(request(["--paginate", "--slurp", listing]))
+              registry = {artifact["name"]: artifact for page in pages for artifact in page["artifacts"]
+                          if artifact["name"] in expected and not artifact["expired"]}
+              if registry.keys() == expected:
+                  break
+              time.sleep(20)
+          if registry.keys() != expected:
+              raise SystemExit("the complete 128-shard Cheetah source is required")
+
+          archive = root / "received.zip"
+          for index in range(128):
+              item = registry[f"archive-recovery-cheetah-{index}"]
+              with archive.open("wb+") as output:
+                  request([f"repos/{repository}/actions/artifacts/{item['id']}/zip"], output)
+                  output.seek(0)
+                  if f"sha256:{hashlib.file_digest(output, 'sha256').hexdigest()}" != item["digest"]:
+                      raise SystemExit(f"Cheetah shard {index} failed its archive digest")
+              raw = f"cheetah-{index}.jsonl.gz"
+              receipt = f"cheetah-{index}.jsonl.json"
+              with ZipFile(archive) as bundle:
+                  if set(bundle.namelist()) != {raw, receipt}:
+                      raise SystemExit(f"Cheetah shard {index} had unexpected members")
+                  bundle.extractall(root)
+              time.sleep(1.5)
+          archive.unlink()
+          PY
       - name: Verify the complete registered Cheetah draw identities and report stage outcomes
         run: |
           python - <<'PY'
