@@ -99,3 +99,7 @@ draws,family,gain_1024,gain_4096,gain_8192,panel,regime,replication
 256,knapsack,0.7435424008227826,0.7435424008227826,0.7435424008227826,knapsack_available,objective,False
 256,knapsack,0.7607210488973263,0.7577683747524092,0.7577683747524092,knapsack_available,observation,False
 256,knapsack,0.0,0.577434626532855,0.577434626532855,knapsack_available,actions,False
+256,graph_coloring,0.001853434244791637,0.0,0.0,partial_repair,dynamics,False
+256,graph_coloring,0.8713935718201755,0.8820629454495613,0.9068539268092106,partial_repair,objective,False
+256,graph_coloring,0.0,0.0070794968377976275,0.6028192429315476,partial_repair,observation,False
+256,graph_coloring,0.0,0.0,0.5823245093936013,partial_repair,actions,False
