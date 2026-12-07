@@ -1,0 +1,136 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,bin_pack,live_response,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,bin_pack,live_response,0.0,stationary,0.0,0.0289664721914174,0,255
+all draws,active,bin_pack,live_response,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,bin_pack,live_response,,stationary,,,0,0
+active at the comparison time,early,bin_pack,live_response,,stationary,,,0,0
+all draws,discovered,bin_pack,live_response,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,bin_pack,live_response,0.0,dynamics,0.0,0.0289664721914174,0,255
+all draws,active,bin_pack,live_response,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,bin_pack,live_response,,dynamics,,,0,0
+active at the edit,early,bin_pack,live_response,,dynamics,,,0,0
+early alarm while active,after_alarm,bin_pack,live_response,,dynamics,,,0,0
+repair attempted,certified,bin_pack,live_response,,dynamics,,,0,0
+fresh repair proof,repaired_active,bin_pack,live_response,,dynamics,,,0,0
+active at recovery,repaired_active,bin_pack,live_response,,dynamics,,,0,0
+active at recovery,renewed_active,bin_pack,live_response,,dynamics,,,0,0
+all draws,discovered,bin_pack,live_response,0.99609375,objective,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,bin_pack,live_response,0.0,objective,0.0,0.0289664721914174,0,255
+all draws,active,bin_pack,live_response,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,bin_pack,live_response,,objective,,,0,0
+active at the edit,early,bin_pack,live_response,,objective,,,0,0
+early alarm while active,after_alarm,bin_pack,live_response,,objective,,,0,0
+repair attempted,certified,bin_pack,live_response,,objective,,,0,0
+fresh repair proof,repaired_active,bin_pack,live_response,,objective,,,0,0
+active at recovery,repaired_active,bin_pack,live_response,,objective,,,0,0
+active at recovery,renewed_active,bin_pack,live_response,,objective,,,0,0
+all draws,discovered,bin_pack,live_response,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,bin_pack,live_response,0.0,observation,0.0,0.0289664721914174,0,255
+all draws,active,bin_pack,live_response,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,bin_pack,live_response,,observation,,,0,0
+active at the edit,early,bin_pack,live_response,,observation,,,0,0
+early alarm while active,after_alarm,bin_pack,live_response,,observation,,,0,0
+repair attempted,certified,bin_pack,live_response,,observation,,,0,0
+fresh repair proof,repaired_active,bin_pack,live_response,,observation,,,0,0
+active at recovery,repaired_active,bin_pack,live_response,,observation,,,0,0
+active at recovery,renewed_active,bin_pack,live_response,,observation,,,0,0
+all draws,discovered,bin_pack,live_response,0.99609375,actions,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,bin_pack,live_response,0.0,actions,0.0,0.0289664721914174,0,255
+all draws,active,bin_pack,live_response,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,bin_pack,live_response,,actions,,,0,0
+active at the edit,early,bin_pack,live_response,,actions,,,0,0
+early alarm while active,after_alarm,bin_pack,live_response,,actions,,,0,0
+repair attempted,certified,bin_pack,live_response,,actions,,,0,0
+fresh repair proof,repaired_active,bin_pack,live_response,,actions,,,0,0
+active at recovery,repaired_active,bin_pack,live_response,,actions,,,0,0
+active at recovery,renewed_active,bin_pack,live_response,,actions,,,0,0
+all draws,discovered,breakout,live_response,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,breakout,live_response,0.69140625,stationary,0.5907147279148877,0.7808404299271088,177,256
+all draws,active,breakout,live_response,0.69140625,stationary,0.5907147279148877,0.7808404299271088,177,256
+initial certificate,at_edit,breakout,live_response,0.03389830508474576,stationary,0.005640894479128132,0.10297725939914082,6,177
+active at the comparison time,early,breakout,live_response,0.3333333333333333,stationary,0.006135863428625887,0.9193469389857754,2,6
+all draws,discovered,breakout,live_response,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,breakout,live_response,0.69140625,dynamics,0.5907147279148877,0.7808404299271088,177,256
+all draws,active,breakout,live_response,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,breakout,live_response,0.03389830508474576,dynamics,0.005640894479128132,0.10297725939914082,6,177
+active at the edit,early,breakout,live_response,0.6666666666666666,dynamics,0.08065306101422554,0.9938641365713743,4,6
+early alarm while active,after_alarm,breakout,live_response,0.5,dynamics,0.009685012060249711,0.9903149879397505,2,4
+repair attempted,certified,breakout,live_response,0.25,dynamics,0.00013891783345480044,0.9475148804132019,1,4
+fresh repair proof,repaired_active,breakout,live_response,0.0,dynamics,0.0,0.9994444444444445,0,1
+active at recovery,repaired_active,breakout,live_response,,dynamics,,,0,0
+active at recovery,renewed_active,breakout,live_response,,dynamics,,,0,0
+all draws,discovered,breakout,live_response,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,breakout,live_response,0.69140625,objective,0.5907147279148877,0.7808404299271088,177,256
+all draws,active,breakout,live_response,0.0078125,objective,0.00013192682561461938,0.04569646920522252,2,256
+initial certificate,at_edit,breakout,live_response,0.03389830508474576,objective,0.005640894479128132,0.10297725939914082,6,177
+active at the edit,early,breakout,live_response,0.3333333333333333,objective,0.006135863428625887,0.9193469389857754,2,6
+early alarm while active,after_alarm,breakout,live_response,0.5,objective,0.0002778163687451491,0.9997221836312549,1,2
+repair attempted,certified,breakout,live_response,0.6666666666666666,objective,0.013670715088468866,0.9998147805106736,2,3
+fresh repair proof,repaired_active,breakout,live_response,0.5,objective,0.0002778163687451491,0.9997221836312549,1,2
+active at recovery,repaired_active,breakout,live_response,0.5,objective,0.0002778163687451491,0.9997221836312549,1,2
+active at recovery,renewed_active,breakout,live_response,1.0,objective,0.023570226039551584,1.0,2,2
+all draws,discovered,breakout,live_response,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,breakout,live_response,0.69140625,observation,0.5907147279148877,0.7808404299271088,177,256
+all draws,active,breakout,live_response,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,breakout,live_response,0.03389830508474576,observation,0.005640894479128132,0.10297725939914082,6,177
+active at the edit,early,breakout,live_response,1.0,observation,0.28671775170775354,1.0,6,6
+early alarm while active,after_alarm,breakout,live_response,0.6666666666666666,observation,0.08065306101422554,0.9938641365713743,4,6
+repair attempted,certified,breakout,live_response,0.0,observation,0.0,0.8464740216134381,0,4
+fresh repair proof,repaired_active,breakout,live_response,,observation,,,0,0
+active at recovery,repaired_active,breakout,live_response,,observation,,,0,0
+active at recovery,renewed_active,breakout,live_response,,observation,,,0,0
+all draws,discovered,breakout,live_response,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,breakout,live_response,0.69140625,actions,0.5907147279148877,0.7808404299271088,177,256
+all draws,active,breakout,live_response,0.01171875,actions,0.0006087163370737636,0.05279066297227019,3,256
+initial certificate,at_edit,breakout,live_response,0.03389830508474576,actions,0.005640894479128132,0.10297725939914082,6,177
+active at the edit,early,breakout,live_response,1.0,actions,0.28671775170775354,1.0,6,6
+early alarm while active,after_alarm,breakout,live_response,0.6666666666666666,actions,0.08065306101422554,0.9938641365713743,4,6
+repair attempted,certified,breakout,live_response,1.0,actions,0.15352597838656357,1.0,4,4
+fresh repair proof,repaired_active,breakout,live_response,0.75,actions,0.05248511958679893,0.9998610821665452,3,4
+active at recovery,repaired_active,breakout,live_response,1.0,actions,0.08220706914434901,1.0,3,3
+active at recovery,renewed_active,breakout,live_response,1.0,actions,0.08220706914434901,1.0,3,3
+all draws,discovered,space_invaders,certified_feedback,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,space_invaders,certified_feedback,0.51171875,stationary,0.40875229708258126,0.6139972221655803,131,256
+all draws,active,space_invaders,certified_feedback,0.51171875,stationary,0.40875229708258126,0.6139972221655803,131,256
+initial certificate,at_edit,space_invaders,certified_feedback,0.9770992366412213,stationary,0.8988880611176998,0.9988063108368154,128,131
+active at the comparison time,early,space_invaders,certified_feedback,0.03125,stationary,0.002884540652261099,0.11627835499653545,4,128
+all draws,discovered,space_invaders,certified_feedback,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,space_invaders,certified_feedback,0.51171875,dynamics,0.40875229708258126,0.6139972221655803,131,256
+all draws,active,space_invaders,certified_feedback,0.44921875,dynamics,0.3485749439998169,0.5528441316730002,115,256
+initial certificate,at_edit,space_invaders,certified_feedback,0.9770992366412213,dynamics,0.8988880611176998,0.9988063108368154,128,131
+active at the edit,early,space_invaders,certified_feedback,0.0625,dynamics,0.014333063351208583,0.16306162769103272,8,128
+early alarm while active,after_alarm,space_invaders,certified_feedback,0.875,dynamics,0.26440715420090743,0.9999305386708345,7,8
+repair attempted,certified,space_invaders,certified_feedback,1.0,dynamics,0.8120368984262675,1.0,36,36
+fresh repair proof,repaired_active,space_invaders,certified_feedback,0.8333333333333334,dynamics,0.5618892743220482,0.9709225600711748,30,36
+active at recovery,repaired_active,space_invaders,certified_feedback,0.2608695652173913,dynamics,0.14171359465591116,0.41124002522229264,30,115
+active at recovery,renewed_active,space_invaders,certified_feedback,1.0,dynamics,0.936900094089125,1.0,115,115
+all draws,discovered,space_invaders,certified_feedback,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,space_invaders,certified_feedback,0.51171875,objective,0.40875229708258126,0.6139972221655803,131,256
+all draws,active,space_invaders,certified_feedback,0.20703125,objective,0.13189738269556558,0.2994516214367082,53,256
+initial certificate,at_edit,space_invaders,certified_feedback,0.9770992366412213,objective,0.8988880611176998,0.9988063108368154,128,131
+active at the edit,early,space_invaders,certified_feedback,0.09375,objective,0.03033891042863696,0.20550654365850168,12,128
+early alarm while active,after_alarm,space_invaders,certified_feedback,0.8333333333333334,objective,0.3341144820222465,0.997070236859847,10,12
+repair attempted,certified,space_invaders,certified_feedback,0.8571428571428571,objective,0.6887446571121507,0.9558907585389937,66,77
+fresh repair proof,repaired_active,space_invaders,certified_feedback,0.36363636363636365,objective,0.18694835050379224,0.5708875452173098,24,66
+active at recovery,repaired_active,space_invaders,certified_feedback,0.4528301886792453,objective,0.23982893564607935,0.6788740911184755,24,53
+active at recovery,renewed_active,space_invaders,certified_feedback,1.0,objective,0.8681200046300508,1.0,53,53
+all draws,discovered,space_invaders,certified_feedback,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,space_invaders,certified_feedback,0.51171875,observation,0.40875229708258126,0.6139972221655803,131,256
+all draws,active,space_invaders,certified_feedback,0.40234375,observation,0.30448060772059954,0.5059425251700194,103,256
+initial certificate,at_edit,space_invaders,certified_feedback,0.9770992366412213,observation,0.8988880611176998,0.9988063108368154,128,131
+active at the edit,early,space_invaders,certified_feedback,0.765625,observation,0.6264424763606427,0.8735847729829719,98,128
+early alarm while active,after_alarm,space_invaders,certified_feedback,0.9897959183673469,observation,0.903601410539153,0.9999943295065495,97,98
+repair attempted,certified,space_invaders,certified_feedback,1.0,observation,0.9256365386101252,1.0,97,97
+fresh repair proof,repaired_active,space_invaders,certified_feedback,0.8247422680412371,observation,0.6712918301966235,0.9278236220551009,80,97
+active at recovery,repaired_active,space_invaders,certified_feedback,0.7766990291262136,observation,0.6211125875983621,0.8919518422136256,80,103
+active at recovery,renewed_active,space_invaders,certified_feedback,1.0,observation,0.9298125689756355,1.0,103,103
+all draws,discovered,space_invaders,certified_feedback,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,space_invaders,certified_feedback,0.51171875,actions,0.40875229708258126,0.6139972221655803,131,256
+all draws,active,space_invaders,certified_feedback,0.01953125,actions,0.0025462392133998074,0.06584964706459684,5,256
+initial certificate,at_edit,space_invaders,certified_feedback,0.9770992366412213,actions,0.8988880611176998,0.9988063108368154,128,131
+active at the edit,early,space_invaders,certified_feedback,0.359375,actions,0.2285874203393414,0.5066310763063214,46,128
+early alarm while active,after_alarm,space_invaders,certified_feedback,0.782608695652174,actions,0.5392478319787991,0.935995606628485,36,46
+repair attempted,certified,space_invaders,certified_feedback,0.32989690721649484,actions,0.1868199073801925,0.49917639221806176,32,97
+fresh repair proof,repaired_active,space_invaders,certified_feedback,0.15625,actions,0.021380057197454956,0.44496968071126275,5,32
+active at recovery,repaired_active,space_invaders,certified_feedback,1.0,actions,0.22332919422076195,1.0,5,5
+active at recovery,renewed_active,space_invaders,certified_feedback,1.0,actions,0.22332919422076195,1.0,5,5
