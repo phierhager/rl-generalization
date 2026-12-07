@@ -1,0 +1,6 @@
+draws,family,gains,lower,mean_steps,regime,upper,value
+64,knapsack,64,0.9372963458299637,5.84375,stationary,1.0,1.0
+64,knapsack,64,0.9205811321735382,5.296875,dynamics,0.985,0.982421875
+64,knapsack,64,0.9372963458299637,5.734375,objective,1.0,1.0
+64,knapsack,64,0.9372963458299637,5.84375,observation,1.0,1.0
+64,knapsack,64,0.9372963458299637,5.84375,actions,1.0,1.0
