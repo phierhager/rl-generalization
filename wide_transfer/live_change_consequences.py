@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 from statistics import mean
 
-from confirmatory.study import file_hash, read_json, write_csv
+from confirmatory.study import file_hash, read_json, write_csv, write_json
 from online_study.__main__ import read_records
 from wide_transfer import certified_feedback_study, live_response_study
 from wide_transfer.certified_marker_memory import restore as restore_feedback
@@ -75,11 +75,17 @@ def describe(panel, family, row, stationary_replays):
                 assessed_recovery=recovered, restored_gain=(recovered - mean(changed)) / (1 - floor))
 
 
-def report(family, directory, output):
+def identities(panel, family, part, parts):
+    if not 0 <= part < parts <= panel.DRAWS:
+        raise ValueError("unregistered consequence report partition")
+    draws = range(panel.DRAW_BASE + part, panel.DRAW_BASE + panel.DRAWS, parts)
+    return {(mode, draw) for mode in panel.regimes(family) for draw in draws}
+
+
+def report(family, directory, output, part=0, parts=1):
     panel = PANELS[family]
     seal = panel.lock()
-    modes = panel.regimes(family)
-    expected = {(mode, draw) for mode in modes for draw in range(panel.DRAW_BASE, panel.DRAW_BASE + panel.DRAWS)}
+    expected = identities(panel, family, part, parts)
     samples = {}
     stationary_replays = {}
     for path in sorted(directory.rglob("*.jsonl.gz")):
@@ -94,10 +100,39 @@ def report(family, directory, output):
                 raise ValueError(f"unexpected source identity {identity}")
             samples[identity] = describe(panel, family, row, stationary_replays)
     if samples.keys() != expected:
-        raise ValueError("episode consequences require the complete registered family")
+        raise ValueError("episode consequences require every registered draw in the requested partition")
+    if parts == 1:
+        publish(family, samples, output)
+    else:
+        output.mkdir(parents=True, exist_ok=True)
+        write_json(output / f"part-{part}.json", dict(family=family, part=part, parts=parts, lock=seal,
+                                                      draws=[samples[key] for key in sorted(samples)]))
 
+
+def combine(family, directory, output, parts):
+    panel = PANELS[family]
+    seal = panel.lock()
+    seen, samples = set(), {}
+    for path in sorted(directory.rglob("part-*.json")):
+        data = read_json(path)
+        index = data["part"]
+        if (data["family"] != family or data["lock"] != seal or data["parts"] != parts or index in seen
+            or path.name != f"part-{index}.json"):
+            raise ValueError(f"invalid consequence partition {path.name}")
+        expected = identities(panel, family, index, parts)
+        groups = {(row["regime"], row["draw"]): row for row in data["draws"] if row["family"] == family}
+        if len(data["draws"]) != len(expected) or groups.keys() != expected or not samples.keys().isdisjoint(groups):
+            raise ValueError(f"incomplete or duplicated consequence results in {path.name}")
+        samples.update(groups)
+        seen.add(index)
+    if seen != set(range(parts)) or samples.keys() != identities(panel, family, 0, 1):
+        raise ValueError("the consequence report requires every registered partition")
+    publish(family, samples, output)
+
+
+def publish(family, samples, output):
     cells = []
-    for mode in modes:
+    for mode in PANELS[family].regimes(family):
         cases = [r for (label, _), r in samples.items() if label == mode]
         exposed = [r for r in cases if r["exposed"]]
         material = [r for r in exposed if r["material_drop"]]
@@ -123,5 +158,11 @@ if __name__ == "__main__":
     parser.add_argument("--family", choices=PANELS, required=True)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--part", type=int, default=0)
+    parser.add_argument("--parts", type=int, default=1)
+    parser.add_argument("--combine", action="store_true")
     args = parser.parse_args()
-    report(args.family, args.input, args.output)
+    if args.combine:
+        combine(args.family, args.input, args.output, args.parts)
+    else:
+        report(args.family, args.input, args.output, args.part, args.parts)
