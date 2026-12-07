@@ -39,7 +39,7 @@ def returns(panel, family, mode, policy, seed):
     return values
 
 
-def describe(panel, family, row):
+def describe(panel, family, row, stationary_replays):
     mode, draw, switch, cutoff = row["regime"], row["draw"], row["switch"], row["cutoff"]
     learned = row["learner"]
     floor = panel.FAMILIES[family].baseline
@@ -51,7 +51,10 @@ def describe(panel, family, row):
                     stable=None, changed=None, drop=None, assessed_recovery=released["value"], restored_gain=None)
     seed = f"live-consequence:{panel.PANEL.namespace}:{family}:{draw}"
     old_record = learned["records"][stale]
-    stable = returns(panel, family, "stationary", old_record, seed)
+    replay_key = draw, stale
+    if replay_key not in stationary_replays:
+        stationary_replays[replay_key] = returns(panel, family, "stationary", old_record, seed)
+    stable = stationary_replays[replay_key]
     changed = stable if mode == "stationary" else returns(panel, family, mode, old_record, seed)
     drop = mean(a - b for a, b in zip(stable, changed, strict=True)) / (1 - floor)
     alarms = [event for event in learned["alarms"] if switch < event["time"] <= cutoff and event["stage"] != "audit"]
@@ -78,6 +81,7 @@ def report(family, directory, output):
     modes = panel.regimes(family)
     expected = {(mode, draw) for mode in modes for draw in range(panel.DRAW_BASE, panel.DRAW_BASE + panel.DRAWS)}
     samples = {}
+    stationary_replays = {}
     for path in sorted(directory.rglob("*.jsonl.gz")):
         source = list(read_records(path))
         if read_json(path.with_suffix(".json")) != dict(sha256=file_hash(path), lock=seal, rows=len(source)):
@@ -88,7 +92,7 @@ def report(family, directory, output):
             if (row["family"] != family or identity not in expected or identity in samples
                 or row["learner"]["spent"] != TOTAL or row["learner"]["blocked"]):
                 raise ValueError(f"unexpected source identity {identity}")
-            samples[identity] = describe(panel, family, row)
+            samples[identity] = describe(panel, family, row, stationary_replays)
     if samples.keys() != expected:
         raise ValueError("episode consequences require the complete registered family")
 
