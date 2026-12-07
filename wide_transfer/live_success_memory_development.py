@@ -32,18 +32,18 @@ SHARDS = 3
 RESETS = 32
 
 
-def with_memory(environment, seed, budget):
+def with_memory(environment, seed, budget, fit_type=SuccessMemoryFit, restore_policy=restore, monitor_arm=MONITORS[1]):
     interface = environment.interface
     actions = actions_to_probe(interface)
     train_end = BUDGET.initial - 5 * len(actions) * (TRAIN_BATCHES + CALIBRATION_BATCHES)
     minimum = BUDGET.fit + max(384, 6 * (interface.horizon + 1) + 2 * BUDGET.reference_trials)
     if (not interface.can_preserve_retreat or interface.horizon < 2 or not actions or train_end < minimum
         or budget <= BUDGET.initial or budget >= ATTEMPT_OFFSET):
-        return sealed_run(environment, seed, budget, MONITORS[1])
+        return sealed_run(environment, seed, budget, monitor_arm)
 
     if interface.features:
         expose_public(environment)
-    factory = partial(SuccessMemoryFit, previous={}, archives={})
+    factory = partial(fit_type, previous={}, archives={})
     learned = replanning_run(environment, seed, train_end, replace(BUDGET, initial=train_end), fit_factory=factory)
     key = learned["initial"]
     learned["probe_calibration"] = 0
@@ -52,13 +52,13 @@ def with_memory(environment, seed, budget):
     try:
         if key is not None and not breach:
             world = CheckedTrials(environment)
-            monitor = Monitor.fit(world, seed, MONITORS[1])
+            monitor = Monitor.fit(world, seed, monitor_arm)
             learned["probe_calibration"] = world.spent - train_end
             while world.spent < BUDGET.initial:
                 episode(world, BUDGET.initial, reference)
             proof = next(cycle["proof"] for cycle in reversed(learned["cycles"])
                          if cycle["policy"] == key and cycle["proof"]["bound"] > 0)
-            policy = restore(learned["records"][key], interface.horizon)
+            policy = restore_policy(learned["records"][key], interface.horizon)
             attempt, event = deploy(world, policy, proof, key, learned, budget, monitor, ATTEMPT_OFFSET)
             if event is not None:
                 repair(world, policy, monitor, seed, learned, budget, attempt, reference, event["reward_only"])
