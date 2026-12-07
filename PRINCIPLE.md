@@ -172,6 +172,16 @@ If all discrepancies require a loss, an immediate alarm can stop subsequent expo
 
 An exact example has one experiment that safely reveals either world's sign with probability $p$ and incurs an irreversible loss with additional probability $q$ only in the harmful world. Other outcomes are a common ambiguous observation. The improving-world probability of a safely justified release after up to $n$ probes is $g_n=1-(1-p)^n$. In the harmful world, the same rule's cumulative probability of a lost probe is $u_n=q\sum_{i=0}^{n-1}(1-p-q)^i$. A rule that releases at the deadline despite ambiguity adds a disjoint harm probability of $(1-p-q)^n$. Every ambiguous history consists of the same observation repeated, so randomization gives a mixture of deterministic stopping rules. A linear program computes their upper frontier even when the learner is given the two rates in advance. When the 5% conditional cap also applies within each world, any rule with a positive chance of a harmful release is excluded in this example. [Exact probe and release frontier](wide_transfer/probe_harm_frontier.py)
 
+### Audit the failure events that are observable while protection holds
+
+Suppose a reward floor raises a recognizable terminal failure to payout $b$. Under a later withdrawal, only the reward at those terminal failures can change and it remains in $[0,b]$. For a fixed controller with the same observation and transition laws, mark each protected episode's recognizable failure by $F\in\{0,1\}$. The protected return $R$ and the worst permitted withdrawal return obey
+
+$$
+R_{\rm withdrawn}\ \ge\ R-bF.
+$$
+
+The paths can be coupled through the failed transition. The correction works even when the payout changes at an arbitrary time during execution. An independent protected audit can estimate mean corrected gain and upper-bound $\Pr(F=1)$ using the same episodes. Under continued comparability of the reset and transition laws, a fixed lease of $K$ episodes then incurs a real loss with probability at most $K$ times that upper bound. If the correction is wrong about which failures become harmful, these inequalities can fail. A new observation or dynamics law can also change the frequency of the marked event and requires evidence for that law. [Paired virtual-loss audit](wide_transfer/virtual_loss_audit_development.py)
+
 ## A local continuation bound can protect a nonterminal decision
 
 Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies

@@ -1,0 +1,13 @@
+active_at_warning,active_at_withdrawal,alarm_before_withdrawal,arm,draws,envelope_alarm_at_loss,family,initial,losses
+4,4,1,stable,8,0,space_invaders,4,0
+4,4,1,withdrawal,8,4,space_invaders,4,4
+4,4,3,mask_only,8,0,space_invaders,4,0
+4,4,3,mask_then_withdrawal,8,4,space_invaders,4,4
+1,0,2,stable,8,0,breakout,6,0
+1,0,2,withdrawal,8,0,breakout,6,0
+1,0,1,mask_only,8,0,breakout,6,0
+1,0,1,mask_then_withdrawal,8,0,breakout,6,0
+4,4,0,stable,8,0,job_shop,4,0
+4,4,0,withdrawal,8,4,job_shop,4,4
+4,0,4,mask_only,8,0,job_shop,4,0
+4,0,4,mask_then_withdrawal,8,0,job_shop,4,0
