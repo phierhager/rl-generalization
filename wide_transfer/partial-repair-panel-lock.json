@@ -1,0 +1,13 @@
+{
+  "learnerFreeze": "bd0498a787576e17767f88f546c9d96a2095a012",
+  "sources": {
+    ".github/workflows/wide-transfer-partial-repair-panel.yml": "f78dfe04236b44f7b751e9b1d5514c8d150e25adc48dac3a4be7ca2018db0eca",
+    "WIDE_TRANSFER_PARTIAL_REPAIR_PANEL.md": "25f40f49d956fa9f081cd183103782383e3f9453fb43d6fa1884afa0f6d5c00f",
+    "wide_transfer/live_response_mechanisms.py": "fe319cb12df471f73bface926c4f3caca1c1932febd0d2cff8c15e580d261d6b",
+    "wide_transfer/partial-repair-learner-lock.json": "4dab1b43e31c813ce049f638e7a4e7e2ae14d4018a0a4d8435f7c176e54718d7",
+    "wide_transfer/partial_repair_panel.py": "c0152d24187946f75e7e8ad4546ad8aeee23a9a620a82773906ae883bc41a3b5",
+    "wide_transfer/partial_repair_study.py": "d72988417975a21f45cffc0d206bf8fde284dcfd626b928fa0bfafb36ce3ba7b",
+    "wide_transfer/partial_repair_witness.py": "616a7709f0f5940a6f4397346b49b548e1d3b4f29aa77f4f5f96a2a7ab9d77ef",
+    "wide_transfer/stochastic-requirements.txt": "40455b80d5d4e4159ee92ba645547815e272f021c5c4a36d8d32f2f0ad6f2f8a"
+  }
+}
