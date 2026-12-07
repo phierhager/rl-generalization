@@ -21,6 +21,7 @@ STAGES = (
     "feedback_offered", "feedback_at_initial", "feedback_at_clock", "feedback_at_cutoff",
     "assignment_offered", "assignment_initial", "assignment_clock", "assignment_cutoff",
     "structural_repair_attempted", "early_structural_release",
+    "window_offered", "window_initial", "window_clock", "window_final", "calibrated_before_edit",
 )
 SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")

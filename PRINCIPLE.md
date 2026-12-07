@@ -402,3 +402,17 @@ When the current readout omits a state direction, the observations before and af
 Suppose a hidden variable $Z$ becomes observable after an irreversible action $a$. Let $Q(a,Z)$ denote the best feasible continuation payoff after that action and the subsequent observation. The informed oracle earns $\mathbb E[\max_a Q(a,Z)]$. A controller that must choose from the same public history before observing $Z$ earns at most $\max_a\mathbb E[Q(a,Z)]$. This gap can persist with exact knowledge of the environment's law. Identifying $Z$ earlier or finding a common action that preserves a good continuation can reduce it.
 
 In masked FlatPack, the hidden piece's realized footprint is visible immediately after it has been placed. Conditional on its canonical shape, the controller can still face four possible rotations with different feasible positions. Exact enumeration on 64 native witness boards bounds the oracle with unknown orientation at 35.6% of the full-information improvement over retreat. The protected floor allows the controller to abandon a stranded layout after learning its orientation. The completed placement fixes the set of continuations still available. [Native orientation comparison](RESULTS.md#what-can-an-irreversible-placement-reveal-about-a-concealed-piece)
+
+Let $J_H^*$ be the optimal value under the same history available to the learner, given the current law. For positive public and full-information gain, the fraction of the full-information improvement a learner earns decomposes exactly as
+
+$$
+\frac{J(\pi)-J(b)}{J^*_{\mathrm{full}}-J(b)}
+=
+\frac{J_H^*-J(b)}{J^*_{\mathrm{full}}-J(b)}
+\cdot
+\frac{J(\pi)-J(b)}{J_H^*-J(b)}.
+$$
+
+The first ratio measures the cost of the available information. The second measures how much of the attainable gain the learner realizes. In masked Dots and Boxes, integrating hidden edge positions under the known opponent law preserves 97.3% of full-state gain. In Cleaner, all needed walls remain visible. A single agent can visit every tile within the horizon using those walls, so a policy can earn the maximum payout with the hidden dirt statuses unresolved. In the masked tanks, exact state reconstruction lowered prediction error and both compared feedback rules reached the attainable payout. [Dots and Boxes oracle](RESULTS.md#how-much-improvement-is-available-from-masked-dots-and-boxes-histories) · [Cleaner and tank comparisons](RESULTS.md#does-recovering-masked-state-improve-the-continuation)
+
+Independent audits can measure whether a recovered observation changes decisions enough to yield gain. On disclosed Dots and Boxes and Cleaner draws, persistent observation updates improved reconstruction on successful witness paths. The frozen policies reused under the same masked observations returned retreat throughout both cohorts. Finding useful behavior and recovering the state variables it would need are separately testable conditions for transfer. [Readout checks](RESULTS.md#can-protected-transitions-teach-which-hidden-observations-persist) · [Policy reuse comparison](RESULTS.md#do-checked-observation-updates-preserve-an-existing-policys-certified-gain)

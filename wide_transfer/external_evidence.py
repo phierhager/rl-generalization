@@ -43,16 +43,20 @@ MONITORED_PANELS = {
     "checked_command": ("procedural_lqr", "seaquest", "open_spiel_nim"),
     "relative_feedback": ("battleship", "double_pendulum", "sudoku"),
     "structural_portfolio": ("flat_pack", "liars_dice", "car_racing"),
+    "temporal_portfolio": ("quadruple_tank", "dots_and_boxes", "cleaner"),
 }
-TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio"))
+TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio"))
 NATIVE_WITNESSES = {
     "live_response": "live-response-witness.csv",
     "relative_feedback": "relative-feedback-native-witness.csv",
     "structural_portfolio": "structural-portfolio-native-witness.csv",
+    "temporal_portfolio": "temporal-portfolio-native-witnesses.csv",
 }
 PUBLIC_ORACLES = {
     ("relative_feedback", "battleship"): "battleship-public-information.csv",
     ("structural_portfolio", "liars_dice"): "structural-portfolio-liars-dice-oracle.csv",
+    ("temporal_portfolio", "cleaner"): "temporal-portfolio-cleaner-oracle.csv",
+    ("temporal_portfolio", "dots_and_boxes"): "temporal-portfolio-dots-and-boxes-oracle.csv",
 }
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64

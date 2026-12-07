@@ -10,6 +10,8 @@ on:
       - 'wide_transfer/external_recovery_timing.py'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
+      - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
+      - 'wide_transfer/temporal-portfolio-*-oracle.csv'
   workflow_dispatch:
 
 permissions:

@@ -9,8 +9,9 @@ from statistics import mean
 
 from confirmatory.study import write_csv
 from wide_transfer.certified_feedback_switch_study import WITNESS_DRAWS
+from wide_transfer.panel import REGIMES
 from wide_transfer.temporal_portfolio_dots import ACTIONS, BOARD, COLS, exact_payout, legal, step, won
-from wide_transfer.temporal_portfolio_panel import FAMILIES, NativeEpisodes, lock
+from wide_transfer.temporal_portfolio_panel import FAMILIES, NativeEpisodes, feasible_values, lock
 from wide_transfer.transport_learner import CheckedTrials
 
 
@@ -111,6 +112,17 @@ def study(output):
     write_csv(output / "public-oracle.csv", [dict(family=family, regime=REGIME, draws=len(rows), exact=exact, state_oracle=privileged,
                                                  win_numerator=success.numerator, win_denominator=success.denominator,
                                                  first_action=first, value=mean(r["value"] for r in rows), lock=seal)])
+    by_law = []
+    for regime in REGIMES:
+        value = exact_payout(regime, floor)
+        if regime == REGIME:
+            public, scores = exact, [r["value"] for r in rows]
+        else:
+            public = value
+            scores = [feasible_values(family, regime, f"temporal-native-witness:{family}:{draw}", 1)[0] for draw in WITNESS_DRAWS]
+        by_law.append(dict(family=family, regime=regime, draws=len(scores), expected_payout=public, state_oracle=value,
+                           native_mean=mean(scores), lock=seal))
+    write_csv(output / "public-oracle-by-law.csv", by_law)
 
 
 if __name__ == "__main__":
