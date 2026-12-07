@@ -187,6 +187,15 @@ A controller can use both return and continuation evidence with a common false-a
 
 An incorrect one-step prediction invalidates that continuation. An episode controller can respond by retreating or by finding a new continuation from the current observation. The response becomes part of the controller evaluated by a fresh gain audit. When an applicable pathwise floor protects every checked action, such an audit can include episodes where individual forecasts failed. A frequency or return change can still invalidate the release. The full-policy gain bound accounts for how often local corrections succeed and how often they lead to retreat. [Guarded replanning comparison](wide_transfer/local_replan_development.py)
 
+For a path of length $d$ that aborts on its first forecast error, the probability of executing the whole predicted path is $\prod_{t=1}^d(1-q_t)$, where $q_t$ is the error probability conditional on the previous predictions holding. A controller that can plan again from each observed state has a different limitation. Suppose its remaining distance starts at $d$, decreases by at least one on a correct response, and increases by at most $c$ on an error. If the conditional chance of an error at each live step is at most $q$, then after $H\ge d$ decisions,
+
+$$
+\Pr(\text{goal unfinished})
+\le \Pr\!\left\{\mathrm{Binomial}(H,q) > \left\lfloor\frac{H-d}{1+c}\right\rfloor\right\}.
+$$
+
+On an unfinished path the elapsed actions would otherwise have reduced distance by at least $H$ from its initial value. Each error can erase at most $1+c$ of that reduction. Independent uniforms can couple the error indicators with Bernoulli draws of rate $q$ because the bound holds conditional on every live history. This makes the amount of correctable drift and time available for repair measurable. Applying the bound requires a verified notion of progress on the states the replanner can reach. [Exact TopSpin comparison](RESULTS.md#full-state-gain-bounds-for-the-topspin-companion)
+
 ## Audit a deviation where it can change an action
 
 If two controllers share every action until a fixed trigger, they reach that trigger with the same probability $p$ under the same law. On trajectories where the trigger never occurs they have equal return distributions. The gain between them is therefore $p$ times the difference in expected return conditional on reaching the trigger. When $p>0$, fresh comparisons among triggered episodes can identify the sign of the improvement without mixing it with episodes on which the edit cannot act. Estimating the unconditional magnitude also requires estimating reach probability. The comparison remains conditional on the evidence law, and a rare trigger still costs interaction to reach. [Triggered audit comparison](wide_transfer/triggered_audit_development.py)
