@@ -27,9 +27,12 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Partially identified action repair | Jumanji GraphColoring, Jumanji CVRP, dm_control Hopper Hop | [Partial repair registry](WIDE_TRANSFER_PARTIAL_REPAIR_PANEL.md) |
 | Checked command values | dm_control procedural two-body LQR, MinAtar Seaquest, OpenSpiel Nim | [Checked command registry](WIDE_TRANSFER_CHECKED_COMMAND_PANEL.md) |
 | Relative feedback | Gymnasium InvertedDoublePendulum, OpenSpiel Battleship, Jumanji Sudoku | [Relative feedback registry](WIDE_TRANSFER_RELATIVE_FEEDBACK_PANEL.md) |
+| Structural portfolio | Jumanji FlatPack, OpenSpiel Liar's Dice, Gymnasium CarRacing | [Structural portfolio registry](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
 Selection for the eleventh cycle included a source inspection of Jumanji Game2048 and the CayleyPy Pancake generators. Future work on those tasks should record that prior inspection. [Game2048 source](https://github.com/instadeepai/jumanji/blob/v1.1.1/jumanji/environments/logic/game_2048/env.py) · [CayleyPy graph definitions](https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/graphs_lib.py)
 
 The relative feedback panel's two-link balance task shares cart-and-link mechanics with the earlier single-link balance tasks. OpenSpiel Battleship introduces hidden spatial fleets and ship-targeting actions to the earlier OpenSpiel game suites. Sudoku uses the native very-easy puzzle distribution and its irreversible digit assignments. [Task and witness definitions](WIDE_TRANSFER_RELATIVE_FEEDBACK_PANEL.md)
+
+FlatPack uses spatially interlocking pieces, distinct from the capacity constraints of BinPack. Liar's Dice uses private rolls and ordered escalating claims with a final challenge. CarRacing introduces steering and progress along a generated track under vehicle contact dynamics. [Task and witness definitions](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md)
