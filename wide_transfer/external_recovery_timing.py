@@ -12,7 +12,7 @@ from wide_transfer import (archive_companion, archived_study, continual_study, i
                            structured_study)
 from wide_transfer.continual_evaluation import EARLY, MIDDLE, RECOVERY
 from wide_transfer.external_evidence import ROOT, checked_sources
-from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, checkpoint_history, verified_family
+from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, checkpoint_trace, verified_family
 from wide_transfer.panel import REGIMES
 
 
@@ -71,8 +71,7 @@ def matched_report(panel, family, source, output):
     cells = {mode: row for name, (task, mode), row, _ in checked_sources(ROOT) if name == panel and task == family}
     if cells.keys() != set(REGIMES):
         raise ValueError("matched recovery assessment requires a complete published family")
-    groups = verified_family(study, draws, family, source,
-                             lambda row, floor: {"checkpoints": checkpoint_history(row, floor)})
+    groups = verified_family(study, draws, family, source, checkpoint_trace)
     floor = study.PANEL.families[family].baseline
     for mode, rows in groups.items():
         cell = cells[mode]

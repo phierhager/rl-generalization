@@ -40,6 +40,16 @@ def checkpoint_history(row, floor):
     return checkpoints
 
 
+def checkpoint_trace(row, floor):
+    checkpoints = checkpoint_history(row, floor)
+    edit, learner = row["switch"], row["learner"]
+    upgrades = [cycle for cycle in learner["cycles"] if cycle.get("upgrade")]
+    return dict(checkpoints=checkpoints,
+                upgrades={delay for delay in checkpoints
+                          if any(cycle["start"] <= edit + delay < cycle["finish"] for cycle in upgrades)},
+                alarms=tuple(event["time"] - edit for event in learner["alarms"]))
+
+
 def stage_flags(row, floor):
     learned = row["learner"]
     mode, edit, cutoff = row["regime"], row["switch"], row["cutoff"]
@@ -63,7 +73,7 @@ def stage_flags(row, floor):
     return dict(discovered=initial_fit.get("goals", 0) > 0, initial=initial, at_edit=at_edit, early=early,
                 repair=bool(repair), after_alarm=after_alarm, certified=bool(repaired), active=current is not None,
                 repaired_active=current in repaired, renewed_active=current in renewed, gain=gain,
-                checkpoints=checkpoint_history(row, floor))
+                **checkpoint_trace(row, floor))
 
 
 def verified_cases(suite, family, source):
@@ -141,6 +151,7 @@ def checkpoint_changes(suite, family, groups, floor):
         for start, end in CHECKPOINT_PAIRS:
             contributions = {group: [] for group in ("inactive", "retained", "replaced", "withdrawn", "activated")}
             before, after, differences = [], [], []
+            withdrawn_during_upgrade = withdrawn_without_alarm = 0
             for row in rows:
                 old, old_value = row["checkpoints"][start]
                 new, new_value = row["checkpoints"][end]
@@ -153,6 +164,9 @@ def checkpoint_changes(suite, family, groups, floor):
                     group = "activated"
                 elif new is None:
                     group = "withdrawn"
+                    if end in row["upgrades"]:
+                        withdrawn_during_upgrade += 1
+                        withdrawn_without_alarm += not any(start < alarm <= end for alarm in row["alarms"])
                 else:
                     group = "replaced"
                 contributions[group].append(delta)
@@ -165,7 +179,8 @@ def checkpoint_changes(suite, family, groups, floor):
             yield dict(panel=suite, family=family, regime=mode, start=start, end=end, draws=count,
                        ceiling_gain_start=(mean(before) - floor) / width, ceiling_gain_end=(mean(after) - floor) / width,
                        ceiling_gain_change=mean(differences) / width, simultaneous_lower=lower / width,
-                       simultaneous_upper=upper / width,
+                       simultaneous_upper=upper / width, withdrawn_during_upgrade=withdrawn_during_upgrade,
+                       withdrawn_during_upgrade_without_alarm=withdrawn_without_alarm,
                        **{group: len(part) for group, part in contributions.items()},
                        **{f"{group}_contribution": sum(contributions[group]) / (width * count)
                           for group in ("activated", "withdrawn", "replaced")})
