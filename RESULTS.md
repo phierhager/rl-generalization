@@ -811,15 +811,15 @@ A secondary analysis measured the time from each edit to the first non-audit ala
 
 ### Joint targets across completed external conditions
 
-The first nine complete panels and the verified Maze checkpoint supply 115 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Forty-nine clear both harm bounds. In another 49 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include the MountainCar replication and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The first nine complete panels, the verified Maze checkpoint, and the TopSpin companion supply 120 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Fifty-four clear both harm bounds. In another 49 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include the MountainCar replication and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 23 | 4 | 12 | 10 |
-| Dynamics change | 23 | 1 | 11 | 10 |
-| Goal change | 23 | 1 | 7 | 10 |
-| Observation change | 23 | 1 | 12 | 9 |
-| Action remapping | 23 | 3 | 7 | 10 |
+| Stationary | 24 | 4 | 13 | 10 |
+| Dynamics change | 24 | 1 | 12 | 10 |
+| Goal change | 24 | 1 | 8 | 10 |
+| Observation change | 24 | 1 | 13 | 9 |
+| Action remapping | 24 | 3 | 8 | 10 |
 
 ## Inferring hidden observations from checked evidence
 
@@ -844,6 +844,20 @@ The full-state controller passed all 160 verified comparisons. Exact graph dista
 In the stochastic regime, a command differs from its intended direction with probability 0.08. Each correct command reduces graph distance by one, and an incorrect command can increase it by at most one. A shortest-path controller therefore reaches the target during the 71 allowed nonretreat actions whenever at most 30 commands differ. The probability of more than 30 differences is below $5.02\times10^{-16}$. The reward ceiling gives a tight gain denominator for the companion without assuming the learner recovers the full graph. [Registered move and noise laws](WIDE_TRANSFER_ARCHIVE_COMPANION.md)
 
 An independent local replay of the first held-out shard matched the GitHub artifact byte for byte under the pinned NumPy and SciPy versions. The replay includes all 20 condition and draw records, their policy traces, and the source seal. [Original workflow shard](https://github.com/phierhager/rl-generalization/actions/runs/47718939300/artifacts/16016693126)
+
+### Complete TopSpin companion cohort
+
+The sealed assessment verified 1,280 original draws and 768 matched comparator arms. It used 36 GitHub Actions shards and 28 local executions of the remaining original shards under the registered source and dependencies. Two independent replays matched overlapping Actions shards byte for byte. The separate all-Actions run continues. Both harm upper bounds were 2.70% in every regime, with zero observed potentially harmful releases. All five regimes fell short of the simultaneous 80% gain gate. [Verified cell table](wide_transfer/archive-top-spin-cells.csv) · [Shard digests and origin](wide_transfer/archive-top-spin-shards.csv) · [Registered workflow](https://github.com/phierhager/rl-generalization/actions/runs/47718939300)
+
+| Regime | Certified gain | Simultaneous gain lower bound | Live certificates |
+| --- | ---: | ---: | ---: |
+| Stationary | 77.36% | 73.95% | 256/256 |
+| Stochastic dynamics | 39.73% | 32.22% | 174/256 |
+| Goal change | 5.02% | 2.48% | 53/256 |
+| Observation mask | 43.09% | 36.83% | 230/256 |
+| Action remapping | 70.97% | 64.77% | 236/256 |
+
+The archive met the registered comparative observation gate. Gain after masking rose from 7.15% to 43.09% of oracle improvement. The simultaneous lower lift was 29.12 percentage points, and all three matched comparisons cleared the preservation bound. There were 180 live latent-state controllers at the recovery checkpoint. On their separate diagnostic resets, the controllers reconstructed the complete board in every episode using a mean of one reveal. The effects archive transferred to this new graph, while absolute recovery remained far below the gain target. [Exact paired comparisons](wide_transfer/archive-top-spin-cells.csv)
 
 The support diagnostic uses 16 separate TopSpin draws with the frozen learner. At each release, it snapshots the preceding observation-action pairs and command IDs. For every nonretreat deployment decision, it measures novelty in the learner's public readout and independently in the complete native board. It also measures first occurrences since the current regime began. The native board and the regime clock are used only to score the decisions. This measures action combinations absent from prior evidence, including after the sensors hide part of the state. [Support diagnostic](wide_transfer/top_spin_support_development.py) · [Workflow](.github/workflows/wide-transfer-top-spin-support.yml)
 
