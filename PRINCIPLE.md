@@ -160,6 +160,18 @@ When a false approval can cause harm, attaining 80% approvals in the true world 
 
 For a fixed payout $b$, expected gain equals the expected positive excess $\mathbb E[(R-b)_+]$ minus expected shortfall. If a violation costs at most $c$ and its probability is at most $u$, the shortfall is at most $cu$. A positive lower bound on excess minus $cu$ certifies mean improvement under the law that supplied those bounds. A small potential gain demands correspondingly strong evidence about even rare losses. The stable-breach diagnostic makes this trade-off exact and repeats it when the breach begins after the evidence expires. [Rare-breach diagnostic](RESULTS.md#stress-test-with-rare-failures-of-a-declared-floor)
 
+### Count irreversible losses incurred while testing the floor
+
+Couple an improving and a harmful world on the same learner randomization and the same observations up to the first discrepancy. Suppose every release in the harmful world causes harm. Let $S$ be the event that the histories separate before the improving world releases and before harm occurs in the harmful world. Every improving-world release outside $S$ has a counterpart in which the harmful world has already incurred harm during the comparison or makes the same harmful release. Thus
+
+$$
+\Pr_+(\mathrm{release}) \le \Pr_-(\mathrm{harm\ during\ any\ probe\ or\ release}) + \Pr(S).
+$$
+
+If all discrepancies require a loss, an immediate alarm can stop subsequent exposure while the first loss still counts. Safe pre-decision separation is the part of the evidence that can raise gain beyond the harm allowance.
+
+An exact example has one experiment that safely reveals either world's sign with probability $p$ and incurs an irreversible loss with additional probability $q$ only in the harmful world. Other outcomes are a common ambiguous observation. The improving-world probability of a safely justified release after up to $n$ probes is $g_n=1-(1-p)^n$. In the harmful world, the same rule's cumulative probability of a lost probe is $u_n=q\sum_{i=0}^{n-1}(1-p-q)^i$. A rule that releases at the deadline despite ambiguity adds a disjoint harm probability of $(1-p-q)^n$. Every ambiguous history consists of the same observation repeated, so randomization gives a mixture of deterministic stopping rules. A linear program computes their upper frontier even when the learner is given the two rates in advance. When the 5% conditional cap also applies within each world, any rule with a positive chance of a harmful release is excluded in this example. [Exact probe and release frontier](wide_transfer/probe_harm_frontier.py)
+
 ## A local continuation bound can protect a nonterminal decision
 
 Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies
