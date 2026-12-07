@@ -70,7 +70,7 @@ def case(family, draw):
         chosen_metric = metric if arm == "terminal_directions" else None
         return DeadlineController(DirectionChoice(world, paths, starts, successes, scale, chosen_metric))
 
-    rows, paired_starts = [], None
+    rows, paired_starts, ordinary_choices = [], None, None
     for arm in ARMS:
         audit = factory(family, f"audit:{seed}")
         try:
@@ -83,15 +83,19 @@ def case(family, draw):
             cap = evaluation.interface.horizon + 1
             trials = [episode(evaluation, evaluation.spent + cap, controller) for _ in range(EVALUATION_RESETS)]
             resets = np.asarray([evaluation.logs[trial.start][0] for trial in trials])
+            choices = [controller.base.choice(observation) for observation in resets]
         finally:
             evaluation.close()
         if paired_starts is not None and not np.array_equal(resets, paired_starts):
             raise ValueError("the two choices must use identical independent reset observations")
         paired_starts = resets
+        if ordinary_choices is None:
+            ordinary_choices = choices
+        changes = mean(before != after for before, after in zip(ordinary_choices, choices, strict=True))
         value = mean(trial.returned for trial in trials)
         rows.append(dict(family=family, draw=draw, arm=arm, approved=admitted, fit_interactions=spent,
                          positive_programs=len(successes), dimensions=dimensions, value=value,
-                         released=value if admitted else baseline))
+                         released=value if admitted else baseline, choice_change=changes))
     return rows
 
 
@@ -103,7 +107,7 @@ def develop(family, shard, output):
     for arm in ARMS:
         group = [row for row in rows if row["arm"] == arm]
         metrics = {name: mean(row[name] for row in group) for name in
-                   ("fit_interactions", "positive_programs", "dimensions", "value", "released")}
+                   ("fit_interactions", "positive_programs", "dimensions", "value", "released", "choice_change")}
         summary.append(dict(family=family, arm=arm, draws=len(group),
                             identified=sum(row["dimensions"] > 0 for row in group),
                             approved=sum(row["approved"] for row in group), **metrics))
