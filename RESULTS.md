@@ -765,6 +765,20 @@ All 1,280 registered draws and 768 matched comparisons passed source and draw ve
 
 After the goal edit, the categorical learner exceeded the eighth learner by 80.92 percentage points of reward-ceiling improvement, with a simultaneous lower difference of 72.86 points. All three matched cells passed preservation. The stationary matched lower difference was −3.85 points, so the joint preregistered comparative threshold requiring a positive stationary gain difference did not pass. All 256 draws alarmed within 1,024 interactions in every edited regime. The independent witness bounds the learner below 31.7% of full-information oracle gain in the stochastic dynamics and sensor cells. [Stage counts](wide_transfer/spatial-v9-sliding-attribution.csv) · [Oracle gap](wide_transfer/spatial-v9-sliding-oracle-gap.csv)
 
+## Complete ninth-panel assessment
+
+All 3,072 primary draws and 1,536 matched arms passed source and draw verification. Six of ten qualifying conditions cleared both the 80% gain and 5% harm bounds, and five cleared 90%. Both harm upper bounds were 2.70% in every qualifying condition. Three gain passes came from the new sliding-tile family and three from MountainCar replication. All six paired differences passed preservation. The criterion requiring a gain increase of at least ten percentage points in both a stationary and a shifted condition in the same family missed its threshold. [Complete verified report](https://github.com/phierhager/rl-generalization/actions/runs/47706815804/artifacts/16018147648) · [All 12 cells](wide_transfer/spatial-v9-cells.csv)
+
+| MountainCar replication regime | Certified gain | Simultaneous gain lower bound |
+| --- | ---: | ---: |
+| Stationary | 100.00% | 96.23% |
+| Stochastic dynamics | 99.54% | 95.77% |
+| Goal change | 19.91% | 15.05% |
+| Observation mask | 57.42% | 45.00% |
+| Action remapping | 99.79% | 96.02% |
+
+The MountainCar goal-change policy achieved at most 37.06% of oracle gain under the simultaneous feasible-control comparison. In Minesweeper, neither control exposed a nonretreat policy on any of 256 draws. The learner registered every breach in the 256 false-declaration draws. Their harm upper bounds were both 2.70%. [Feasible-control gaps](wide_transfer/spatial-v9-oracle-gap.csv) · [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
+
 ## Checked stochastic renewal in the complete decision loop
 
 On four disclosed Cube dynamics-change draws, the spatial learner and the stochastic proposal bank both returned retreat at the recovery cutoff. The complete renewal rule rechecked and reused the old action effects, audited four replacements, and averaged 0.988 recovery return. It reached return 1.000 after action remapping and retained 1.000 stationary. Goal-change return was 0.613 for the complete renewal rule and the spatial learner, with two live policies each. These comparisons motivated testing the new runtime on task families unseen by either learner. [All 48 development arms](wide_transfer/stochastic-cycle-dev.csv) · [Complete cycle workflow](https://github.com/phierhager/rl-generalization/actions/runs/47710939511)
