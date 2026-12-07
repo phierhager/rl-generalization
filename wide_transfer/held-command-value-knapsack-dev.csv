@@ -1,0 +1,10 @@
+approved,arm,assessed,available,changed,draws,family,held_command_check,regime,released,released_declined,released_difference,released_improved
+8,availability_memory,0.8678523222703445,8,0,8,knapsack,0,stationary,0.8678523222703445,,,
+8,aligned_fields,0.9091121658931126,8,1480,8,knapsack,4,stationary,0.9091121658931126,0,0.041259843622768064,4
+8,shuffled_fields,0.8668718296784704,8,172,8,knapsack,2,stationary,0.8668718296784704,1,-0.0009804925918740631,1
+8,availability_memory,0.8313394255570928,8,0,8,knapsack,0,observation,0.8313394255570928,,,
+8,aligned_fields,0.8313394255570928,8,0,8,knapsack,2,observation,0.8313394255570928,0,0.0,0
+8,shuffled_fields,0.8315299927384711,8,477,8,knapsack,2,observation,0.8315299927384711,0,0.00019056718137819284,2
+8,availability_memory,0.8326178185223534,8,0,8,knapsack,0,dynamics,0.8326178185223534,,,
+8,aligned_fields,0.9294399801280534,8,2679,8,knapsack,8,dynamics,0.9294399801280534,0,0.09682216160570008,8
+8,shuffled_fields,0.8257384599466994,8,806,8,knapsack,8,dynamics,0.8257384599466994,4,-0.0068793585756540265,4
