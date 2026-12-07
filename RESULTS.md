@@ -827,21 +827,21 @@ Both Snake refusal controls passed on all 512 draws. Neither released a nonretre
 
 ### Joint targets across completed external conditions
 
-The complete panels and verified native family checkpoints through Graph Coloring supply 200 qualifying conditions. Eleven pass the registered 80% gain and both 5% deployment-harm gates. Seventy-nine clear both harm bounds. In another 104 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts use each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The complete panels and verified native family checkpoints through capacitated routing supply 205 qualifying conditions. Twelve pass the registered 80% gain and both 5% deployment-harm gates. Eighty-four clear both harm bounds. In another 104 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts use each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Counting the first assessment once per native family gives eight joint passes across 190 conditions from 38 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Counting the first assessment once per native family gives nine joint passes across 195 conditions from 39 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
-Among the 70 first-assessment conditions in 14 native continuous-state control families, only stationary Pendulum met both targets. The continuous-state group includes Acrobot, Ball in Cup, Cartpole Swingup, Cheetah Run, Finger Turn, Fish Swim, FetchSlide, Insert Peg, continuous LunarLander, MountainCarContinuous, Pendulum, Point Mass Hard, Reacher Hard, and Swimmer6. The other seven joint passes were in Graph Coloring, Maze, and sliding tiles. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Among the 70 first-assessment conditions in 14 native continuous-state control families, only stationary Pendulum met both targets. The continuous-state group includes Acrobot, Ball in Cup, Cartpole Swingup, Cheetah Run, Finger Turn, Fish Swim, FetchSlide, Insert Peg, continuous LunarLander, MountainCarContinuous, Pendulum, Point Mass Hard, Reacher Hard, and Swimmer6. The other eight joint passes were in Graph Coloring, capacitated routing, Maze, and sliding tiles. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 40 | 4 | 18 | 21 |
-| Dynamics change | 40 | 1 | 17 | 21 |
-| Goal change | 40 | 2 | 13 | 21 |
-| Observation change | 40 | 1 | 18 | 20 |
-| Action remapping | 40 | 3 | 13 | 21 |
+| Stationary | 41 | 4 | 19 | 21 |
+| Dynamics change | 41 | 2 | 18 | 21 |
+| Goal change | 41 | 2 | 14 | 21 |
+| Observation change | 41 | 1 | 19 | 20 |
+| Action remapping | 41 | 3 | 14 | 21 |
 
-One hundred and fifty conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. One hundred conditions fall below 80% even on this upper bound. Thirty-six of those meet both deployment-harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+One hundred and fifty-five conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. One hundred conditions fall below 80% even on this upper bound. Thirty-six of those meet both deployment-harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 The hosted report reproduced all six combined evidence files byte for byte through Graph Coloring. The registered harm gates concern potential exposure after a deployment decision. The paid-outcome controls below also measure loss during fitting. [Verified combined ledger](https://github.com/phierhager/rl-generalization/actions/runs/47849038143/artifacts/16073052791) · [Paid-outcome controls](#independent-reproduction-of-the-live-response-refusal-controls)
 
@@ -1743,6 +1743,24 @@ Under stochastic color substitution all 147 freshly certified policies entered d
 The companion oracle checks how much gain the stochastic command law makes attainable. Given the native graph and partial coloring, compute the best expected continuation over colorings that differ only by color names. At each decision, average over the intended color and every possible substitution. An invalid assignment contributes zero gain over retreat. Replay the original witness and the optimal controller on 64 fresh matched graphs per law, stationary and stochastic, and report both the exact expected value conditional on each graph and the realized payout. The companion preserves the preregistered analytical ceiling and qualification results. [Exact stochastic oracle](wide_transfer/coloring_stochastic_oracle.py) · [Workflow](.github/workflows/wide-transfer-coloring-stochastic-oracle.yml)
 
 All 256 oracle and witness trials passed verification. Each hosted shard reproduced both files byte for byte. Under substitution, the mean exact expected optimal return across 64 random graphs was 0.8516, with simultaneous bounds of 0.8029 and 0.8659 across the two laws. On matched native trajectories, the optimal controller averaged 0.8643 and the registered witness averaged 0.7914. Both achieved 1.000 in every deterministic trial. The exact finite-instance comparison establishes substantial stochastic headroom with the same command catalogue and payoff law. [Verified oracle table](wide_transfer/coloring-stochastic-oracle-dev.csv) · [Completed workflow](https://github.com/phierhager/rl-generalization/actions/runs/47852813489)
+
+### Complete held-out capacitated routing checkpoint
+
+The compact report verified all 32 sealed source receipts, 1,280 learner draws, and 320 independent native-controller draws. The learner discovered reward and issued an initial certificate on every draw. All five conditions passed both deployment-harm bounds at 2.84% with no recorded potential harm among the 256 exposed draws per condition. The stochastic-dynamics condition passed the joint 80% gate. Its simultaneous paired gain margin implies at least 84.17% of oracle improvement. [Registered cells](wide_transfer/partial-repair-capacitated-routing-cells.csv) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/47860298103/artifacts/16079415743)
+
+| Regime | Point fraction of oracle improvement | Live policies at the registered checkpoint |
+| --- | ---: | ---: |
+| Stationary | 71.33% | 256/256 |
+| Stochastic command delays | 88.16% | 256/256 |
+| Changed routing objective | 67.38% | 256/256 |
+| Observation masking | 70.33% | 255/256 |
+| Command remapping | 68.61% | 246/256 |
+
+All 246 active policies detected the edit within 1,024 interactions after stochastic delays, masking, and remapping. All attempted repairs acquired fresh certificates. After stochastic delays, a freshly repaired controller was live at the cutoff on all 246 affected draws. Mean return across all draws rose from 0.260 at 4,096 interactions to 0.911 at 8,192. Remapping recovered 245 live identified translations by the cutoff, with a gain lift of 64.39 percentage points of oracle improvement over the matched pulse arm and a simultaneous lower lift of 56.47 points. The translation arm still averaged retreat at 4,096 interactions. [Conditional stages](wide_transfer/partial-repair-capacitated-routing-conditional-stages.csv) · [Transfer stages](wide_transfer/partial-repair-capacitated-routing-transfer-stages.csv) · [Live gain](wide_transfer/partial-repair-capacitated-routing-availability-and-gain.csv)
+
+The same preregistered loop passed the stochastic recovery gate in routing and released no live final policy after stochastic substitution in Graph Coloring. The routing edit sometimes delays a command, and the coloring edit can execute a different color. Both native witnesses establish substantial available gain. The family comparison identifies a difference in the durability of fresh certificates under the two response laws. [Registered change laws](WIDE_TRANSFER_PARTIAL_REPAIR_PANEL.md) · [Graph Coloring withdrawal counts](wide_transfer/graph-coloring-repair-exits.csv)
+
+### Can renewal use recognized terminal failures as return evidence?
 
 On eight fresh development draws in each of Graph Coloring, Knapsack, and Connector, test the original post-repair deployment alongside a policy that counts a protected terminal failure at the retreat payout as a realized return. Use stationary, stochastic-dynamics, and command-remapping laws with the original hidden clock. The narrower rule applies only after fresh certification and only to an action-availability prediction under an enforced floor. Keep the original return-distribution and renewal checks active. Verify the same history through the first affected episode and measure recovery gain, guard and distribution alarms, and actual paid losses. [Protected-failure renewal comparison](wide_transfer/paid_failure_renewal_development.py) · [Workflow](.github/workflows/wide-transfer-paid-failure-renewal.yml)
 

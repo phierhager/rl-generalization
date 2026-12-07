@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,0.7133161030244416,0.7133161030244416,256,capacitated_routing,partial_repair,stationary
+256,0.8816128546424249,0.8816128546424249,256,capacitated_routing,partial_repair,dynamics
+256,0.6738253073780109,0.6738253073780109,256,capacitated_routing,partial_repair,objective
+255,0.703282754017743,0.7060407256021263,256,capacitated_routing,partial_repair,observation
+246,0.6861272426637001,0.7140185939914927,256,capacitated_routing,partial_repair,actions

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,capacitated_routing,partial_repair,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,capacitated_routing,partial_repair,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,capacitated_routing,partial_repair,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,capacitated_routing,partial_repair,0.9609375,stationary,0.9048624298433773,0.9891763643398797,246,256
+active at the comparison time,early,capacitated_routing,partial_repair,0.0,stationary,0.0,0.03001016090436896,0,246
+all draws,discovered,capacitated_routing,partial_repair,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,capacitated_routing,partial_repair,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,capacitated_routing,partial_repair,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,capacitated_routing,partial_repair,0.9609375,dynamics,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,capacitated_routing,partial_repair,1.0,dynamics,0.9699898390956312,1.0,246,246
+early alarm while active,after_alarm,capacitated_routing,partial_repair,1.0,dynamics,0.9699898390956312,1.0,246,246
+repair attempted,certified,capacitated_routing,partial_repair,1.0,dynamics,0.9699898390956312,1.0,246,246
+fresh repair proof,repaired_active,capacitated_routing,partial_repair,1.0,dynamics,0.9699898390956312,1.0,246,246
+active at recovery,repaired_active,capacitated_routing,partial_repair,0.9609375,dynamics,0.9048624298433773,0.9891763643398797,246,256
+active at recovery,renewed_active,capacitated_routing,partial_repair,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,discovered,capacitated_routing,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,capacitated_routing,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,capacitated_routing,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,capacitated_routing,partial_repair,0.9609375,objective,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,capacitated_routing,partial_repair,0.0,objective,0.0,0.03001016090436896,0,246
+early alarm while active,after_alarm,capacitated_routing,partial_repair,,objective,,,0,0
+repair attempted,certified,capacitated_routing,partial_repair,,objective,,,0,0
+fresh repair proof,repaired_active,capacitated_routing,partial_repair,,objective,,,0,0
+active at recovery,repaired_active,capacitated_routing,partial_repair,0.0,objective,0.0,0.02885497034687104,0,256
+active at recovery,renewed_active,capacitated_routing,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,discovered,capacitated_routing,partial_repair,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,capacitated_routing,partial_repair,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,capacitated_routing,partial_repair,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+initial certificate,at_edit,capacitated_routing,partial_repair,0.9609375,observation,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,capacitated_routing,partial_repair,1.0,observation,0.9699898390956312,1.0,246,246
+early alarm while active,after_alarm,capacitated_routing,partial_repair,1.0,observation,0.9699898390956312,1.0,246,246
+repair attempted,certified,capacitated_routing,partial_repair,1.0,observation,0.9699898390956312,1.0,246,246
+fresh repair proof,repaired_active,capacitated_routing,partial_repair,0.9959349593495935,observation,0.9605436729247865,0.9999977410190811,245,246
+active at recovery,repaired_active,capacitated_routing,partial_repair,0.9607843137254902,observation,0.9045004786684179,0.9891333847866991,245,255
+active at recovery,renewed_active,capacitated_routing,partial_repair,1.0,observation,0.9710335278085828,1.0,255,255
+all draws,discovered,capacitated_routing,partial_repair,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,capacitated_routing,partial_repair,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,capacitated_routing,partial_repair,0.9609375,actions,0.9048624298433773,0.9891763643398797,246,256
+initial certificate,at_edit,capacitated_routing,partial_repair,0.9609375,actions,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,capacitated_routing,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
+early alarm while active,after_alarm,capacitated_routing,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
+repair attempted,certified,capacitated_routing,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
+fresh repair proof,repaired_active,capacitated_routing,partial_repair,0.9959349593495935,actions,0.9605436729247865,0.9999977410190811,245,246
+active at recovery,repaired_active,capacitated_routing,partial_repair,0.9959349593495935,actions,0.9605436729247865,0.9999977410190811,245,246
+active at recovery,renewed_active,capacitated_routing,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
