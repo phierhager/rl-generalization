@@ -43,6 +43,8 @@ The tenth panel tests checked stochastic responses and fresh repair on procedura
 
 The eleventh learner stores checked categorical effects and uses them to infer hidden state after an observation change. Its release still requires an independent gain audit. The held-out panel tests Boxoban, Cheetah Run, and a Tetris refusal control. The TopSpin companion tests the archive on a new graph inside the representation's eligibility limits. [Learner and assessment freeze](WIDE_TRANSFER_ARCHIVE_FREEZE.md) · [Registered eleventh panel](WIDE_TRANSFER_ARCHIVE_PANEL.md) · [TopSpin companion](WIDE_TRANSFER_ARCHIVE_COMPANION.md)
 
+The resource allocation experiment applies those two frozen learners to native job scheduling with irreversible commitments, stochastic delays, and a terminal payoff based on the whole schedule. Exact deterministic scheduling comparisons quantify attainable gain independently of the learner. [Resource allocation freeze](WIDE_TRANSFER_RESOURCE_FREEZE.md) · [Job Shop registry](WIDE_TRANSFER_RESOURCE_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
