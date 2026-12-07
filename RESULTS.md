@@ -831,6 +831,8 @@ The first ten complete panels, the verified Boxoban, Cheetah Run, Job Shop, Hung
 
 Counting the first assessment once per native family leaves seven joint passes across 165 conditions from 33 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
+Among the 60 first-assessment conditions in 12 native continuous-state control families, only stationary Pendulum met both targets. The continuous-state group includes Acrobot, Ball in Cup, Cartpole Swingup, Cheetah Run, Finger Turn, FetchSlide, continuous LunarLander, MountainCarContinuous, Pendulum, Point Mass Hard, Reacher Hard, and Swimmer6. The other six joint passes were in Maze and sliding tiles. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Verified evidence ledger](https://github.com/phierhager/rl-generalization/actions/runs/47813122983/artifacts/16056112965)
+
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
 | Stationary | 35 | 4 | 16 | 18 |
@@ -1617,6 +1619,8 @@ The complete Job Shop cohort verified another 80 matched outcomes. Only one of e
 ## Native feasibility for the partial action repair panel
 
 The engineering jobs passed in GraphColoring, capacitated routing, Hopper, and the coloring refusal control. The independent GraphColoring witness solved all 64 instances in each deterministic regime. Under stochastic color substitution it earned gain on 57 of 64 draws and averaged return 0.885. Its simultaneous lower return bounds were 0.925 in the deterministic conditions and 0.743 under substitution. The learner is evaluated on separate registered draws. [Verified coloring witness](wide_transfer/partial-repair-graph-coloring-witness.csv) · [Frozen panel](WIDE_TRANSFER_PARTIAL_REPAIR_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47809673018)
+
+The local replay of the registered stationary Hopper witness reached the target twice in 64 trials and averaged return 0.273. A separate native comparison uses 16 new matched witness draws per regime, the same action catalogue and sustained reward requirement, and the original short search as a control. The longer planner starts with constant commands, coordinated gaits and pulses. It ranks candidate sequences by the best contiguous window of sustained height and forward speed. It recombines high-scoring sequences for up to 12 rounds and tests the selected control on the original environment. Report predicted and realized target attainment and the native planning cost. The batched calculation matched measured height and speed within $7\times 10^{-16}$ across 15 separate engineering trajectories covering all five regimes, including the first Euler substep after the actuator gear changes. This companion comparison measures feasible return with the dynamics supplied. [Full-trajectory comparison](wide_transfer/hopper_feasibility.py) · [Workflow](.github/workflows/wide-transfer-hopper-feasibility.yml)
 
 ## How much gain is tied to support after exactly matching stopping times?
 
