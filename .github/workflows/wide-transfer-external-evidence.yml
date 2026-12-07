@@ -7,6 +7,7 @@ on:
       - '.github/workflows/wide-transfer-external-evidence.yml'
       - 'wide_transfer/external_evidence.py'
       - 'wide_transfer/external_mechanisms.py'
+      - 'wide_transfer/external_recovery_timing.py'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
   workflow_dispatch:
@@ -37,6 +38,7 @@ jobs:
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence
           python -m wide_transfer.external_mechanisms --output results/external-evidence
+          python -m wide_transfer.external_recovery_timing --output results/external-evidence
           cat results/external-evidence/external-evidence.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

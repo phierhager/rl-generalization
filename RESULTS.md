@@ -855,6 +855,8 @@ The five Space Invaders remap releases averaged 36.88% of available gain on sepa
 
 The hosted conditional stage workflow reproduced both tables byte for byte for BinPack, Breakout and Space Invaders. [Verified stage artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47815681659)
 
+Across 19 first-assessed native families with matching 1,024, 4,096 and 8,192-interaction checkpoints, 30 of 76 edited conditions had lower mean gain at the final checkpoint than at an earlier one. Six declined by more than five percentage points of reward-ceiling gain. TopSpin fell from 33.67% at 4,096 interactions to 5.02% at 8,192 after a goal edit. Inventory fell from 42.86% to 17.50% over the same interval after a remap. Seven other conditions first achieved positive mean gain after 4,096 interactions. The registered recovery gate uses the final checkpoint. [Checkpoint trajectories](wide_transfer/external-recovery-timing.csv) · [Timing compiler](wide_transfer/external_recovery_timing.py)
+
 ## Inferring hidden observations from checked evidence
 
 On 12 disclosed Cube draws, none of the 32 independent resets per draw determined the hidden faces from the initial readout and conserved counts alone. Checked revealing moves reconstructed the board in a mean of 30.8 of 32 episodes and used a mean of 1.99 moves. All 12 policies passed a fresh gain audit and averaged return 1.000. The unmodified controller and the zero-probe completion arm issued zero releases. [All 72 development arms](wide_transfer/latent-observation-dev.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901489)
