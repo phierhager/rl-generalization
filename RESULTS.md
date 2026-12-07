@@ -1405,6 +1405,8 @@ Measure feasible returns on 64 independent native resets in each qualifying cell
 
 All 320 native Space Invaders trials passed verification, with a byte-for-byte replay of one stationary shard. The controller succeeded on 63 of 64 resets in the stationary, goal, observation, and command regimes. It succeeded on 61 of 64 when action stickiness increased. The simultaneous lower return bound was 0.891 in the four former conditions and 0.845 under increased stickiness. These comparisons establish attainable gain with the registered command catalogue and deadline. [Verified native cells](wide_transfer/certified-feedback-space-invaders-witness.csv) · [Native comparisons workflow](https://github.com/phierhager/rl-generalization/actions/runs/47778498156)
 
+All 320 native Insert Peg trials passed verification. The controller succeeded on four of 64 resets in three insertion regimes and five of 64 after the command remap. It achieved the alternate grasp objective on 15 of 64 resets. The strongest simultaneous lower bound was 0.305 on grasp maintenance. The remaining bounds leave near-optimal insertion return unresolved under this action catalogue. [Verified native cells](wide_transfer/certified-feedback-insert-peg-witness.csv) · [Native comparisons workflow](https://github.com/phierhager/rl-generalization/actions/runs/47778498156)
+
 
 ## Does another feedback proposal crowd out useful decisions during screening?
 
@@ -1452,6 +1454,8 @@ All 280 BinPack arm outcomes passed verification. The learner abstained at every
 
 All 280 Breakout arm outcomes passed verification. The frozen learner released five of eight stationary controllers and none in the four edited regimes. It made 4,223 native decisions during the independent stationary assessments, all with observation and command pairs present in the initial logs. The restrictions left stationary mean return at 0.458. [Supplemental workflow](https://github.com/phierhager/rl-generalization/actions/runs/47781834574)
 
+All 280 Fish Swim arm outcomes passed verification. The learner abstained at every checkpoint in these 40 supplemental draws. [Supplemental workflow](https://github.com/phierhager/rl-generalization/actions/runs/47781834574)
+
 ## Can the learner discover public fields that indicate command availability?
 
 Use eight further development draws each in BinPack, Breakout, Job Shop, and inventory across stationary, masked observation, remapped action, and altered dynamics laws. Share the first 8,192 protected interactions across ordinary exploration, the existing independent field rules, and a new one-to-one matching hypothesis. The new method searches a generic flattened public view for binary blocks the size of the command catalogue. A candidate block must permit a complete matching between its fields and the observed decisions that continued or earned gain. Check the matching constraints on a disjoint episode fold with both outcomes observed for at least three commands in each fold.
@@ -1466,8 +1470,16 @@ Use eight further development draws each in BinPack, Breakout, inventory, and Ch
 
 Compare the archives against 64 independent episodes executed by the full memory controller. Record the distance to the nearest archived path and the distance when only reset observations are used. Screen each bank with the same budget and run the same audit and assessment. Assess each feedback proposal directly as well to measure whether wider coverage improves the proposal before selection. [Matched archive experiment](wide_transfer/feedback_archive_coverage_development.py) · [Workflow](.github/workflows/wide-transfer-feedback-archive-coverage.yml)
 
+All 96 BinPack outcomes passed verification. The subset chosen to maximize separation between archived paths had higher mean distances to fresh trajectories in all three regimes than the equally sized random subset. Under masking, mean distance rose from 2.115 to 2.345 and mean released return fell from 0.323 to 0.296. This comparison distinguishes separation within an archive from coverage of fresh trajectories. [Verified BinPack cells](wide_transfer/feedback-archive-coverage-bin-pack-dev.csv) · [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/47785352018)
+
 ## Can a visible change warn the learner before protection disappears?
 
 Use eight further draws each in Space Invaders, Breakout, and Job Shop. Execute the corresponding frozen feedback or live-response learner across four matched laws. Compare a stable interface, silent withdrawal of protection, a public observation mask alone, and the same mask 1,024 charged interactions before withdrawal. Choose the withdrawal time in the original random edit window. The mask preserves native transitions and command meanings. Withdrawal changes only an otherwise protected native failure to a below-floor outcome. The learner receives the same declared floor throughout.
 
 Verify the common public history before the mask can act and the paired history before any changed payout. Record alarms before withdrawal, controller availability at the two times, and the first realized loss across fitting, monitoring, repair and release. The mask-only comparison measures how much the learner changes its behavior in response to the same signal while the floor still applies. [Paired lead-time experiment](wide_transfer/leading_evidence_development.py) · [Workflow](.github/workflows/wide-transfer-leading-evidence.yml)
+
+## Does retaining the checked action constraints turn discovery into certified return?
+
+Use eight further draws each in BinPack, Breakout, Job Shop, and inventory in the four laws from the availability study. Share one protected fit per draw. Discover candidate action-availability blocks in the first 8,192 interactions and use the checked blocks during exploration up to 16,384. Offer candidates that use availability only if a block still survives the live checks. Compare the existing bank, one added unconstrained feedback rule trained on the same successes, and two added feedback rules that choose only commands every surviving assignment calls viable.
+
+One constrained rule keeps the successful feedback command when available and selects a seeded alternative from the viable set otherwise. The other ranks the viable commands by observed terminal return at the same availability pattern and time, shrunk toward the observed return for the command at that time. If viability remains unresolved for every command, both retreat. Use the same independent screening, audit, and assessment for every bank. Assess each proposal in isolation to distinguish failure to compose useful actions from failure to select or certify a useful candidate. [Composition comparison](wide_transfer/availability_composition_development.py) · [Workflow](.github/workflows/wide-transfer-availability-composition.yml)
