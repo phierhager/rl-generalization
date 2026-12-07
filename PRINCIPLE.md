@@ -74,6 +74,14 @@ The same reasoning applies to repeated subplans. A productive short sequence sup
 
 A response change tied to a delivery can be part of a stable law for complete episodes. In that case, fresh complete policy audits still test the executed controller, including every phase change and fallback. An unannounced change to the law across resets can invalidate evidence collected earlier. The release claim depends on stability of the audited distribution of policy returns over its stated period of use. [Post-delivery probing study](RESULTS.md#exploration-after-a-productive-event)
 
+Testing a replacement can also interrupt an incumbent whose evidence is still valid. Consider a release time sampled uniformly from a window of length $W$. Suppose the incumbent would earn gain $G$ throughout the window, an upgrade occupies $L\le W$ interactions without an active release, and its expected incremental gain after testing is $\mathbb E[\Delta]$, counting failed searches as zero. Under the same current law and certificate validity for both schedules, the net effect on mean certified gain at that sampled time is
+
+$$
+\frac{(W-L)\,\mathbb E[\Delta]-L G}{W}.
+$$
+
+An upgrade can yield a better policy after it finishes and still reduce gain across release times. A shorter upgrade or a longer useful lifetime for its evidence changes that balance. Renewal and repair still depend on current evidence. A clock sampled independently of the learner's schedule measures how often a deployable controller is available while these processes run. [Checkpoint analysis](RESULTS.md#which-stages-transfer-across-completed-families)
+
 ## Protected interaction has to separate opposite gain signs
 
 Consider two worlds with the same fallback and a single alternative that improves on fallback in one world and causes harm in the other. In the improving world, attaining 80% of oracle gain requires using the alternative with probability at least 0.80. In the harmful world, a 5% per-draw harm budget limits its use to probability at most 0.05. Before acting, the learner therefore needs history distributions whose total variation distance is at least 0.75. An exact tie in those distributions persists through every observation-based decision, regardless of how the learner represents or plans in the environment.
