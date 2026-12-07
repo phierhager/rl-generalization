@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+8,0.000732421875,0.0234375,256,connector,available_feedback,stationary
+0,0.0,,256,connector,available_feedback,dynamics
+0,0.0,,256,connector,available_feedback,objective
+0,0.0,,256,connector,available_feedback,observation
+0,0.0,,256,connector,available_feedback,actions
