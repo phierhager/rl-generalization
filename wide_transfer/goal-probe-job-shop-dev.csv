@@ -1,0 +1,16 @@
+arm,attempts,calibrated,calibration_attempts,calibration_return,calibration_scores,candidates,crossed,delay,draws,early,false_alarm,family,gate,observed_return,prior_cost,regime,scores,timely
+favorable_reset,220.75,1,6.25,1.0,6.25,1,1,19.0,8,1,0,job_shop,0,0.3825028312570782,246.0,actions,220.75,1
+full_controller,220.75,1,6.25,1.0,6.25,1,1,19.0,8,1,0,job_shop,0,0.3825028312570782,246.0,actions,220.75,1
+short_pulse,3565.5,8,819.0,0.25,819.0,1,2,,8,0,0,job_shop,0,0.25,246.0,actions,3565.5,0
+favorable_reset,109.5,1,6.25,1.0,6.25,1,1,48.0,8,1,0,job_shop,0,0.6232876712328768,246.0,dynamics,109.5,1
+full_controller,109.5,1,6.25,1.0,6.25,1,1,48.0,8,1,0,job_shop,0,0.6232876712328768,246.0,dynamics,109.5,1
+short_pulse,3567.375,8,819.0,0.25,819.0,1,2,,8,0,0,job_shop,0,0.25,246.0,dynamics,3567.375,0
+favorable_reset,84.5,1,6.25,1.0,6.25,1,1,76.0,8,1,0,job_shop,0,0.8223076923076923,246.0,objective,84.5,1
+full_controller,84.5,1,6.25,1.0,6.25,1,1,76.0,8,1,0,job_shop,0,0.8223076923076923,246.0,objective,84.5,1
+short_pulse,3567.5,8,819.0,0.25,819.0,1,2,,8,0,0,job_shop,0,0.25,246.0,objective,3567.5,0
+favorable_reset,311.5,1,6.25,1.0,6.25,1,1,14.0,8,1,0,job_shop,0,0.343900481540931,246.0,observation,311.5,1
+full_controller,311.5,1,6.25,1.0,6.25,1,1,14.0,8,1,0,job_shop,0,0.343900481540931,246.0,observation,311.5,1
+short_pulse,3567.5,8,819.0,0.25,819.0,1,2,,8,0,0,job_shop,0,0.25,246.0,observation,3567.5,0
+favorable_reset,84.5,1,6.25,1.0,6.25,1,0,,8,0,0,job_shop,0,1.0,246.0,stationary,84.5,0
+full_controller,84.5,1,6.25,1.0,6.25,1,0,,8,0,0,job_shop,0,1.0,246.0,stationary,84.5,0
+short_pulse,3567.5,8,819.0,0.25,819.0,1,0,,8,0,0,job_shop,0,0.25,246.0,stationary,3567.5,0
