@@ -809,6 +809,18 @@ The learner discovered reward and had a useful candidate bank on all 256 initial
 
 A secondary analysis measured the time from each edit to the first non-audit alarm and the beginning of the uninterrupted release period that reached the recovery checkpoint. Missing releases were capped at 8,192 interactions. Median detection took one to ten interactions across the four edits. After stochastic dynamics changed, a fresh certificate appeared at a median of 50 interactions, while the uninterrupted release period began at 7,868. That period began at 7,814 interactions after masking and 1,186 after action remapping. This distinguishes fast detection and brief release attempts from sustained recovery. [Renewal timing table](wide_transfer/stochastic-v10-maze-renewal.csv) · [Sealed draw attribution](https://github.com/phierhager/rl-generalization/actions/runs/47721704683/artifacts/16017232795)
 
+### Joint targets across completed external conditions
+
+The first nine complete panels and the verified Maze checkpoint supply 115 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Forty-nine clear both harm bounds. In another 49 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include the MountainCar replication and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+
+| Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 23 | 4 | 12 | 10 |
+| Dynamics change | 23 | 1 | 11 | 10 |
+| Goal change | 23 | 1 | 7 | 10 |
+| Observation change | 23 | 1 | 12 | 9 |
+| Action remapping | 23 | 3 | 7 | 10 |
+
 ## Inferring hidden observations from checked evidence
 
 On 12 disclosed Cube draws, none of the 32 independent resets per draw determined the hidden faces from the initial readout and conserved counts alone. Checked revealing moves reconstructed the board in a mean of 30.8 of 32 episodes and used a mean of 1.99 moves. All 12 policies passed a fresh gain audit and averaged return 1.000. The unmodified controller and the zero-probe completion arm issued zero releases. [All 72 development arms](wide_transfer/latent-observation-dev.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901489)
@@ -856,3 +868,9 @@ Point Mass Hard samples new actuator directions at every reset. A matched develo
 All 16 matched arms passed verification. Fixing the actuator map changed full-bank hindsight return from 0.387 to 0.395. The best fixed program averaged 0.309 under either reset law. Both arms found a mean of half a reward-positive program out of 50 tested per draw. The paired effects varied in sign across the eight draws. The program bank remained weak when the actuator law was stable. [Verified ablation table](wide_transfer/actuator-variation-dev.csv) · [Workflow artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47723206650)
 
 The terminal-direction comparison tests whether public features that distinguish successful outcomes also help select programs at reset. Fit the same bank in both arms. One arm chooses by the scaled distance between public reset observations. The other increases the weight of directions where successful terminal observations are concentrated in two episode folds. It uses public distance alone when the two folds fail to agree on any direction. Choose using training evidence, run the same fresh gain audit in each arm, and evaluate both arms on 32 identical unseen reset observations per draw. Record how often the learned direction changes the selected program, alongside independent gain and audit approvals. The comparison uses eight separate development draws in each of the same three disclosed families. [Diagnostic source](wide_transfer/program_direction_development.py) · [Development workflow](.github/workflows/wide-transfer-program-directions.yml)
+
+## Native scheduling comparisons for resource allocation
+
+All 160 native comparisons passed verification and matched an independent local replay byte for byte. The deterministic integer programs achieved their native objective on every replay. They averaged 0.988 return in stationary, observation, and action conditions and 0.839 under the alternative objective. The feasible stochastic control averaged 0.825 and completed every schedule. On the alternative-objective comparison draws, even the native optimum captured only 78.5% of reward-ceiling gain. [Verified witness table](wide_transfer/resource-job-shop-witness.csv) · [Native comparison artifact](https://github.com/phierhager/rl-generalization/actions/runs/47727788412/artifacts/16019818478)
+
+A secondary comparison fixes the oracle analysis before viewing held-out learner outcomes. Solve both deterministic objectives for each of the 256 registered scheduling instances. The nominal optimum also upper-bounds the stochastic optimum because added processing delays cannot improve the best makespan. Within each regime, compare the learner's gain with 80% and 90% of the matched oracle gain using a paired bounded-mean interval. Allocate 0.025 over the two bounds at both targets in all five regimes. Negative upper margins establish a shortfall when the oracle is exact. The primary reward-ceiling gate remains the registered assessment. [Matched oracle source](wide_transfer/resource_oracle.py) · [Oracle workflow](.github/workflows/wide-transfer-resource-oracle.yml)
