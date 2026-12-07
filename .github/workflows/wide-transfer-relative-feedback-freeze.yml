@@ -32,5 +32,5 @@ jobs:
       - run: python -m pip install -r confirmatory/requirements-core.txt
       - run: |
           python -m wide_transfer.verify_relative_feedback
-          python -m wide_transfer.checked_command_panel_lock
+          python -c 'from wide_transfer.checked_command_panel_lock import lock; print(lock())'
           python -m unittest discover -s wide_transfer/tests
