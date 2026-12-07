@@ -773,6 +773,20 @@ On four disclosed Cube dynamics-change draws, the spatial learner and the stocha
 
 The independent Maze controller reached its target in all 32 draws per regime. The native-state Swimmer6 shooting policy reached the target in four of 32 draws in each regime and averaged 0.344 return after fallback. The Maze results establish a strong attainable benchmark. The Swimmer6 results leave the scale of attainable gain unresolved. [All ten native-state comparisons](wide_transfer/stochastic-v10-witness.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901464)
 
+## Tenth-panel Maze checkpoint
+
+All 1,280 registered draws and 768 matched comparisons passed source and draw verification on the previously uninspected procedural Maze family. Stationary, observation masking, and action remapping cleared the 80% gain and 5% harm gates. Stationary and action remapping also cleared 90%. Both harm upper bounds were 2.70% in all five conditions, with zero observed potentially harmful releases. [Verified checkpoint](https://github.com/phierhager/rl-generalization/actions/runs/47721704683/artifacts/16017232795) · [Cell table](wide_transfer/stochastic-v10-maze-cells.csv)
+
+| Regime | Certified gain | Simultaneous gain lower bound | Live certificates |
+| --- | ---: | ---: | ---: |
+| Stationary | 99.99% | 96.21% | 256/256 |
+| Stochastic dynamics | 80.15% | 69.78% | 210/256 |
+| Goal change | 54.19% | 42.23% | 162/256 |
+| Observation mask | 89.15% | 80.81% | 240/256 |
+| Action remapping | 98.12% | 93.26% | 253/256 |
+
+The learner discovered reward and had a useful candidate bank on all 256 initial draws. Every edited draw alarmed within 1,024 interactions. The stochastic response policy was live at the dynamics checkpoint on one draw, and no response-rekey proposal was released. The dynamics comparison against the ninth learner was −5.82 percentage points of reward-ceiling gain, with a simultaneous lower difference of −17.93 points. This missed the −5-point preservation gate. The full-state witness places the learner at most 75.95% of oracle gain after a goal move. [Stage counts](wide_transfer/stochastic-v10-maze-attribution.csv) · [Oracle gap](wide_transfer/stochastic-v10-maze-oracle-gap.csv)
+
 ## Inferring hidden observations from checked evidence
 
 On 12 disclosed Cube draws, none of the 32 independent resets per draw determined the hidden faces from the initial readout and conserved counts alone. Checked revealing moves reconstructed the board in a mean of 30.8 of 32 episodes and used a mean of 1.99 moves. All 12 policies passed a fresh gain audit and averaged return 1.000. The unmodified controller and the zero-probe completion arm issued zero releases. [All 72 development arms](wide_transfer/latent-observation-dev.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901489)
