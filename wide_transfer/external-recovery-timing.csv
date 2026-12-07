@@ -87,3 +87,7 @@ draws,family,gain_1024,gain_4096,gain_8192,panel,regime,replication
 256,connector,0.0,0.0,0.0,available_feedback,objective,False
 256,connector,0.0,0.0,0.0,available_feedback,observation,False
 256,connector,0.0,0.0,0.0,available_feedback,actions,False
+256,knapsack,0.7479132437801951,0.763163477781045,0.763163477781045,knapsack_available,dynamics,False
+256,knapsack,0.7435424008227826,0.7435424008227826,0.7435424008227826,knapsack_available,objective,False
+256,knapsack,0.7607210488973263,0.7577683747524092,0.7577683747524092,knapsack_available,observation,False
+256,knapsack,0.0,0.577434626532855,0.577434626532855,knapsack_available,actions,False
