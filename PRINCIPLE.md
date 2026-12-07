@@ -82,6 +82,19 @@ $$
 
 An upgrade can yield a better policy after it finishes and still reduce gain across release times. A shorter upgrade or a longer useful lifetime for its evidence changes that balance. Renewal and repair still depend on current evidence. A clock sampled independently of the learner's schedule measures how often a deployable controller is available while these processes run. [Checkpoint analysis](RESULTS.md#which-stages-transfer-across-completed-families)
 
+### A near-oracle controller must be both available and effective
+
+Let $Z$ denote a new environment instance, $G^*(Z)>0$ its attainable full-information gain, $A$ the event that a certified policy is available at an independently chosen evaluation time, and $q\in[0,1]$ the fraction of that instance's oracle gain earned by the active policy. Retreat has zero gain. Weight instances by $G^*(Z)$ to define a probability law $P^*$ with density $G^*(Z)/\mathbb E[G^*(Z)]$. The gain fraction across instances is
+
+$$
+\frac{\mathbb E[G^*(Z)\mathbf 1_A q]}{\mathbb E[G^*(Z)]}
+=P^*(A)\,\mathbb E_{P^*}[q\mid A].
+$$
+
+Both factors must reach 0.80 for the product to reach the 80% target. If they are equal, each must be at least $\sqrt{0.80}\approx0.894$. This identity applies to pure-law evaluation when gain from all active policies is bounded by the oracle and the reference is the same in both terms. Fixed checkpoints measure the same factors at specified times and can miss a short period of successful recovery.
+
+In Graph Coloring after a command remap, identified translations were live on 243 of 256 draws. Those live policies earned about 61.35% of the oracle gain, yielding 58.23% across all draws. Under stochastic substitution, 147 repairs passed a fresh gain audit and each lost its first lease after a prediction guard. A development rule that retained protected terminal payouts in the renewal evidence recovered three of four fresh certificates at the final checkpoint and zero at the independently sampled clock. The observed effect locates a cost in evidence handling and a remaining cost in the time needed to complete repair. [Held-out Graph Coloring](RESULTS.md#complete-held-out-graph-coloring-checkpoint) · [Repair withdrawal evidence](wide_transfer/graph-coloring-repair-exits.csv) · [Paired time comparison](wide_transfer/paid-failure-renewal-graph-dev.csv)
+
 ## Protected interaction has to separate opposite gain signs
 
 Consider two worlds with the same fallback and a single alternative that improves on fallback in one world and causes harm in the other. In the improving world, attaining 80% of oracle gain requires using the alternative with probability at least 0.80. In the harmful world, a 5% per-draw harm budget limits its use to probability at most 0.05. Before acting, the learner therefore needs history distributions whose total variation distance is at least 0.75. An exact tie in those distributions persists through every observation-based decision, regardless of how the learner represents or plans in the environment.

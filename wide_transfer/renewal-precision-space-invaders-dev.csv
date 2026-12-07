@@ -1,0 +1,11 @@
+active_interactions,any_paid_loss,arm,before_edit,clock_live,clock_value,draws,family,final_live,final_value,middle_live,middle_value,paid_losses,possible_deployment_harm,regime,rescued_before_edit,rescued_renewals,return_alarms
+24576,0,registered,3,3,0.3291015625,8,space_invaders,3,0.3291015625,3,0.3291015625,0,0,stationary,0,0,0
+24576,0,analytic,3,3,0.3291015625,8,space_invaders,3,0.3291015625,3,0.3291015625,0,0,stationary,0,0,0
+24576,0,registered,3,3,0.302734375,8,space_invaders,3,0.302734375,3,0.302734375,0,0,dynamics,0,0,0
+24576,0,analytic,3,3,0.302734375,8,space_invaders,3,0.302734375,3,0.302734375,0,0,dynamics,0,0,0
+10745,0,registered,3,1,0.26171875,8,space_invaders,0,0.25,1,0.26171875,0,0,objective,0,0,5
+17306,0,analytic,3,3,0.28515625,8,space_invaders,2,0.2734375,2,0.2734375,0,0,objective,0,4,1
+17377,0,registered,3,2,0.337890625,8,space_invaders,2,0.337890625,2,0.337890625,0,0,observation,0,0,0
+17377,0,analytic,3,2,0.337890625,8,space_invaders,2,0.337890625,2,0.337890625,0,0,observation,0,0,0
+4117,0,registered,3,0,0.25,8,space_invaders,0,0.25,0,0.25,0,0,actions,0,0,3
+8692,0,analytic,3,1,0.267578125,8,space_invaders,1,0.267578125,1,0.267578125,0,0,actions,0,3,2
