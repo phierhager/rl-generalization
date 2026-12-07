@@ -827,19 +827,19 @@ Both Snake refusal controls passed on all 512 draws. Neither released a nonretre
 
 ### Joint targets across completed external conditions
 
-The first ten complete panels, the verified Boxoban and Hungarian rings checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 145 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-four clear both harm bounds. In another 64 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The first ten complete panels, the verified Boxoban, Job Shop, and Hungarian rings checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 150 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-four clear both harm bounds. In another 69 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Counting the first assessment once per native family leaves seven joint passes across 135 conditions from 27 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Counting the first assessment once per native family leaves seven joint passes across 140 conditions from 28 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 29 | 4 | 15 | 13 |
-| Dynamics change | 29 | 1 | 14 | 13 |
-| Goal change | 29 | 1 | 10 | 13 |
-| Observation change | 29 | 1 | 15 | 12 |
-| Action remapping | 29 | 3 | 10 | 13 |
+| Stationary | 30 | 4 | 15 | 14 |
+| Dynamics change | 30 | 1 | 14 | 14 |
+| Goal change | 30 | 1 | 10 | 14 |
+| Observation change | 30 | 1 | 15 | 13 |
+| Action remapping | 30 | 3 | 10 | 14 |
 
-Ninety-five of these conditions also have an independent full-information comparator on the same task and action limits. Use a bounded-mean upper interval on learner gain and an exact or independently measured lower interval on feasible oracle gain. Divide the upper learner bound by the lower feasible bound, using a combined error budget of 0.05 across these comparisons. Sixty-eight conditions fall below 80% even on this upper bound. Thirty-one of the 68 meet both harm limits. The first-fit diagnostic and registered gain test follow the respective panel definitions, including the paired oracle margins in rings and inventory. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+One hundred of these conditions also have an independent full-information comparison on the same task and action limits. Use a bounded-mean upper interval on learner gain and an exact or independently measured lower interval on feasible oracle gain. Divide the upper learner bound by the lower feasible bound, using a combined error budget of 0.05 across these comparisons. Seventy-two conditions fall below 80% even on this upper bound. Thirty-one of the 72 meet both harm limits. The larger comparison set widens these simultaneous intervals, while the registered gain tests retain their original allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 ## Inferring hidden observations from checked evidence
 
@@ -956,6 +956,12 @@ All 160 native comparisons passed verification and matched an independent local 
 A secondary comparison fixes the oracle analysis before viewing held-out learner outcomes. Solve both deterministic objectives for each of the 256 registered scheduling instances. The nominal optimum also upper-bounds the stochastic optimum because added processing delays cannot improve the best makespan. Within each regime, compare the learner's gain with 80% and 90% of the matched oracle gain using a paired bounded-mean interval. Allocate 0.025 over the two bounds at both targets in all five regimes. Negative upper margins establish a shortfall when the oracle is exact. The primary reward-ceiling gate remains the registered assessment. [Matched oracle source](wide_transfer/resource_oracle.py) · [Oracle workflow](.github/workflows/wide-transfer-resource-oracle.yml)
 
 The exact solver results for all 256 registered instances matched the official artifact byte for byte. The maximum mean payoff is 0.99482 for makespan and 0.80316 for the sum of completion times. On the goal-change instances, the exact oracle earns 73.75% of the reward-ceiling improvement. Thus the registered ceiling gate at 80% cannot pass in that cell even with an optimal controller on every instance. The matched analysis will score how much of the actual optimum the learner attains. [Verified matched optimum table](wide_transfer/resource-job-shop-matched-oracle.csv) · [Oracle artifact](https://github.com/phierhager/rl-generalization/actions/runs/47728927631/artifacts/16020328673)
+
+### Complete held-out Job Shop family
+
+All 32 qualifying shards passed verification, covering 1,280 primary draws and 768 paired archive comparisons. The learner captured 29.38% of exact oracle gain stationary, 15.66% after the objective edit, 3.15% with masked observations, and 29.69% after remapping. All four deterministic regimes had negative upper margins against the 80% actual-oracle target. For stochastic durations the independently feasible controller places the learner below 32.89% of oracle gain by the simultaneous upper bound. [Verified Job Shop checkpoint](https://github.com/phierhager/rl-generalization/actions/runs/47746824525/artifacts/16029063602) · [Primary cells](wide_transfer/resource-job-shop-cells.csv) · [Instance-matched margins](wide_transfer/resource-job-shop-oracle-margins.csv)
+
+The first fit discovered reward on 75 stationary draws, each with a live initial certificate. Action transport accounted for recovery on 75 of the 76 remapped draws with live certificates. The remaining edited regimes had four live policies for stochastic durations, 45 for the new objective, and eight after masking. The archive produced zero proposals across the family. Zero potentially harmful deployments were recorded, with an unconditional upper bound of 2.70%. The conditional limits remained between 7.18% and 8.91%. [Stage attribution](wide_transfer/resource-job-shop-attribution.csv) · [Original workflow](https://github.com/phierhager/rl-generalization/actions/runs/47727788412)
 
 ## Local replanning after a forecast fails
 
@@ -1098,3 +1104,9 @@ Use six new development draws per disclosed family under stationary and remapped
 ### Do local proposals improve the complete decision loop?
 
 Use four further development draws in each disclosed family and all five regimes. Offer the local model alongside the existing candidates once it has an observed goal and a checked path from a sampled start. Compare with the sealed learner and with a control that reserves the same extra screening slot for a duplicate of the existing compact controller whenever the local proposal would qualify. Use the original interaction budget, held-back audits, change detection, and recovery schedule. A local candidate carries its own checked action table and the standard transition guard. Its recovery uses revalidation and fresh fitting through the existing loop. Record how often it is offered, audited, and live at the independent gain checkpoint. [Complete-cycle comparison](wide_transfer/local_patch_cycle.py) · [Workflow](.github/workflows/wide-transfer-local-patch-cycle.yml)
+
+## Learning feedback from observed return instead of forecasting observations
+
+Use six new development draws in inventory, Ball in Cup, and Reacher Hard under stationary, stochastic, and masked laws. Learn action values from the same protected histories using the signs in the public numerical readout and time remaining. Fit ridge models in two groups of complete episodes. Compare the existing bank, direct prediction of the logged terminal gain, six fitted value updates that bootstrap four steps along a logged trajectory, and the same fitted update using the lower of the two scores with a leverage penalty. The value-based controllers require feature support in both groups and use the deadline guard. [Return feedback implementation](wide_transfer/return_feedback_development.py)
+
+The fitted targets can inherit errors from the logging policy and from repeated maximization. Use fresh return audits for every proposed controller and record nonretreat actions and released gain on 32 independent resets. This comparison measures whether direct return evidence supports useful feedback in different numerical environments, and whether feature uncertainty improves the resulting decisions. [Development workflow](.github/workflows/wide-transfer-return-feedback.yml)

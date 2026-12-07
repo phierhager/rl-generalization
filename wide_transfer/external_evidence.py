@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from csv import DictReader
 from math import isclose, log, nextafter, sqrt
 from pathlib import Path
 
@@ -26,6 +27,7 @@ PANELS = (
     ("stochastic", "stochastic-v10-cells", "stochastic-v10-witness"),
     ("archive_boxoban", "archive-boxoban-cells", "archive-boxoban-witness"),
     ("archive_companion", "archive-top-spin-cells", "archive-top-spin-witness"),
+    ("resource_job_shop", "resource-job-shop-cells", None),
     ("replanning_rings", "replanning-rings-cells", "replanning-native-witness"),
     ("replanning_inventory", "replanning-inventory-cells", None),
 )
@@ -65,12 +67,35 @@ def optional_number(row, field, convert):
     return convert(row[field]) if row.get(field) else None
 
 
+def mean_radius(tail, draws):
+    return sqrt(-log(tail) / (2 * draws))
+
+
+def job_shop_witness(root, tail):
+    with (root / "resource-job-shop-oracle-margins.csv").open(newline="") as handle:
+        exact = {row["regime"]: (float(row["oracle_gain_upper"]) / 0.75, int(row["draws"]))
+                 for row in DictReader(handle) if row["target"] == "0.8" and row["oracle_exact"] == "True"}
+    with (root / "resource-job-shop-witness.csv").open(newline="") as handle:
+        dynamics, = (row for row in DictReader(handle) if row["regime"] == "dynamics")
+    feasible = (float(dynamics["value"]) - 0.25) / 0.75
+    dynamics_draws = int(dynamics["draws"])
+    if (exact.keys() != set(REGIMES) - {"dynamics"} or not 0 <= feasible <= 1 or dynamics_draws <= 0
+            or any(not 0 <= gain <= 1 or draws <= 0 for gain, draws in exact.values())):
+        raise ValueError("incomplete exact Job Shop comparison")
+    verified = {regime: (max(0.0, gain - mean_radius(tail, draws)), "exact instance optima with a bounded-mean interval")
+                for regime, (gain, draws) in exact.items()}
+    verified["dynamics"] = (max(0.0, feasible - mean_radius(tail, dynamics_draws)),
+                            "independent bounded-mean witness lower bound")
+    return verified
+
+
 def report(root, output):
     sources = list(checked_sources(root))
     inventory = read_json(root / "inventory-oracle.json")
     rings_failure = read_json(root / "replanning-rings-bound.json")["stochastic_failure_upper"]
-    tail = ALPHA / (2 * sum(witness is not None or panel == "replanning_inventory"
+    tail = ALPHA / (2 * sum(witness is not None or panel in ("replanning_inventory", "resource_job_shop")
                             for panel, _, _, witness in sources))
+    scheduling = job_shop_witness(root, tail)
     result = []
     first_panel = {}
     for panel, (family, regime), row, witness in sources:
@@ -95,6 +120,8 @@ def report(root, output):
             kind = "exact full-state value"
         if witness is not None:
             witness_lower, kind = oracle_witness(family, regime, witness, tail, rings_failure)
+        if panel == "resource_job_shop":
+            witness_lower, kind = scheduling[regime]
         if panel in ("replanning_rings", "replanning_inventory"):
             gain_test = "paired oracle margin"
             oracle_fraction = float(row["oracle_fraction"])
@@ -105,7 +132,7 @@ def report(root, output):
         if witness_lower is not None:
             if not 0 <= gain <= 1 or n <= 0:
                 raise ValueError(f"witness requires a reward-ceiling normalized learner gain for {panel}/{family}/{regime}")
-            gain_upper = min(1.0, gain + sqrt(-log(tail) / (2 * n)))
+            gain_upper = min(1.0, gain + mean_radius(tail, n))
             ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
         result.append(dict(panel=panel, family=family, regime=regime, replication=replication, draws=n, gain=gain,
                            registered_gain_lower=lower, registered_gain_test=gain_test,
