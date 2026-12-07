@@ -57,7 +57,10 @@ def constraints(data, commands, subset, live, actions):
 
 def matched_blocks(samples, actions):
     folds, commands, observations, failed = zip(*samples, strict=True)
-    data = np.asarray([fields(observation) for observation in observations])
+    observed_fields = [fields(observation) for observation in observations]
+    if len(observed_fields[0]) < len(actions) or any(x.shape != observed_fields[0].shape for x in observed_fields):
+        return (), 0
+    data = np.asarray(observed_fields)
     train = np.asarray(folds) == 0
     commands, live = np.asarray(commands), ~np.asarray(failed, dtype=bool)
     for subset in (train, ~train):
