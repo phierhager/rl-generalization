@@ -1,0 +1,18 @@
+# Held-out companion on native subset selection
+
+The checked-availability learner, exploration scheme, composition, monitor, gain and harm gates, and repair rule were sealed before source inspection. This companion isolates transfer to a new task where native command validity has an immediate observable consequence and the objective is over an unordered set. Use the same protected explorer and compare checked availability with the certified feedback predecessor and the matched short-return monitor. The earlier wiring, walking and foraging cohorts are independent. [Learner freeze](WIDE_TRANSFER_AVAILABLE_FEEDBACK_FREEZE.md) · [Frozen evaluator](wide_transfer/available_feedback_evaluation.py)
+
+Use [Jumanji 1.1.1 Knapsack](https://github.com/instadeepai/jumanji/tree/v1.1.1/jumanji/environments/packing/knapsack) with eight uniformly generated items, capacity 2.0, and the native sparse reward and terminal rules. The eight commands select items by index. Every item placed uses irreversible capacity until reset. A native invalid choice terminates the episode. Give the learner the public weights, public values, already-packed mask, and native legality mask in their original field order. The same numerical encoder used for other families receives all four arrays with a nine-command decision horizon, including the option of retreat. [Native adapter](wide_transfer/knapsack_available_panel.py)
+
+The protected terminal floor is 0.25, including invalid choices, and deliberate retreat pays 0.25. At a valid finish, pay 0.25 plus 75% of the ratio of realized objective to the best feasible subset's objective. Compute the denominator by enumerating all 256 subsets and constrain mixed-episode payouts to the registered unit ceiling. The objective is normally the sum of packed values. The native budget and command execution remain hidden behind observations and outcomes.
+
+| Hidden regime | Registered change |
+| --- | --- |
+| Dynamics | Increase the weight of each remaining placement by 25% from the edit tick. Earlier placements keep their charged capacity. Discount successful gain by 10% with independently sampled probability 20%. |
+| Objective | Maximize the sum of squared packed item values, including items committed before the change. |
+| Observation | Replace public item values by zero, preserving all other fields. |
+| Action semantics | Physical item index becomes `(3 * command + 1) % 8`. |
+
+The analytical oracle upper return is 1 in four regimes and 0.985 in pure changed dynamics from the payout lottery. Independently evaluate an exhaustive native-state controller on 64 resets per regime. Feed its solution through the same command catalogue and native transition rather than directly awarding the optimum. Include the two registered refusal conditions with irreversible invalid choices paying zero and a protective floor either absent or contradicted. [Companion evaluator and witness](wide_transfer/knapsack_available_study.py)
+
+The namespace is `external-knapsack-available`. Use training draw IDs 1,050,000 through 1,050,255, witness IDs 1,050,300 through 1,050,363 with separate reset and policy namespaces, and engineering ID 1,050,400. Keep the total charged limit, hidden edit window, 8,192-interaction recovery time, independent assessment resets, simultaneous 80% and 90% oracle-gain margins, both 5% harm limits, and preservation margin from the frozen evaluator. Report whether available commands were discovered and used, which regimes show the ten-point paired gain, and where detection led to a live recertification. A single family only contributes one independent test of transfer. [Workflow](.github/workflows/wide-transfer-knapsack-available.yml)

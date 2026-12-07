@@ -23,6 +23,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Live action-response transfer | Jumanji BinPack, MinAtar Breakout, dm_control Fish Swim | [Live response registry](WIDE_TRANSFER_LIVE_RESPONSE_PANEL.md) |
 | Certified feedback reuse | MinAtar Space Invaders, dm_control Insert Peg, Jumanji Search and Rescue | [Feedback registry](WIDE_TRANSFER_CERTIFIED_FEEDBACK_PANEL.md) |
 | Checked action availability | Jumanji Connector, Gymnasium BipedalWalker, Jumanji LevelBasedForaging | [Availability registry](WIDE_TRANSFER_AVAILABLE_FEEDBACK_PANEL.md) |
+| Checked availability companion | Jumanji Knapsack | [Subset-selection registry](WIDE_TRANSFER_KNAPSACK_AVAILABLE.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 

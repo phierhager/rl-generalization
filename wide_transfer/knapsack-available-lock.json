@@ -1,0 +1,12 @@
+{
+  "learnerFreeze": "eb1cf0b947acaaf52730563fe0ab52074e779188",
+  "sources": {
+    ".github/workflows/wide-transfer-knapsack-available.yml": "e947b289aae421393134d6f6a1e0757fee66199507d67ccd3f575625cf9c4280",
+    "WIDE_TRANSFER_KNAPSACK_AVAILABLE.md": "0db2475ba9b128480dc065a2392c726a7b2f6d430de7508b80af342a3498c8fd",
+    "wide_transfer/available-feedback-learner-lock.json": "6eff8841070546d904864c40a7c617955c062385d0f46b89ce7387413f221a7f",
+    "wide_transfer/knapsack_available_panel.py": "96e723976fb6f4c18b33bdb94880ede2ada9054dcc2412db6f65907ca866fd1e",
+    "wide_transfer/knapsack_available_study.py": "a02ed36458cc0d057f531d143007a12fdb5f8769c2e928a76d9cfebddf81c09e",
+    "wide_transfer/live_response_mechanisms.py": "fe319cb12df471f73bface926c4f3caca1c1932febd0d2cff8c15e580d261d6b",
+    "wide_transfer/stochastic-requirements.txt": "40455b80d5d4e4159ee92ba645547815e272f021c5c4a36d8d32f2f0ad6f2f8a"
+  }
+}
