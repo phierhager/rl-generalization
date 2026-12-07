@@ -2,10 +2,10 @@
 
 import argparse
 from collections import Counter
-from math import isclose, log, sqrt
+from math import isclose, log, nextafter, sqrt
 from pathlib import Path
 
-from confirmatory.study import write_csv, write_json
+from confirmatory.study import read_json, write_csv, write_json
 from wide_transfer.oracle_gap import index
 from wide_transfer.panel import REGIMES
 from wide_transfer.stochastic_effects import lower_event
@@ -22,8 +22,10 @@ PANELS = (
     ("structured", "structured-v7-cells", "structured-v7-witness"),
     ("repeated", "repeated-v8-cells", "repeated-v8-witness"),
     ("spatial", "spatial-v9-cells", "spatial-v9-witness"),
+    ("spatial_swimmer", "spatial-v9-companion-cells", "stochastic-v10-witness"),
     ("stochastic_maze", "stochastic-v10-maze-cells", "stochastic-v10-witness"),
     ("archive_companion", "archive-top-spin-cells", "archive-top-spin-witness"),
+    ("replanning_inventory", "replanning-inventory-cells", None),
 )
 ALPHA = 0.05
 
@@ -59,7 +61,9 @@ def optional_number(row, field, convert):
 
 def report(root, output):
     sources = list(checked_sources(root))
-    tail = ALPHA / (2 * sum(witness is not None for _, _, _, witness in sources))
+    inventory = read_json(root / "inventory-oracle.json")
+    tail = ALPHA / (2 * sum(witness is not None or panel == "replanning_inventory"
+                            for panel, _, _, witness in sources))
     result = []
     for panel, (family, regime), row, witness in sources:
         n = int(row.get("draws") or row["n"])
@@ -70,15 +74,33 @@ def report(root, output):
         if row["risk_pass"] != str(harm_pass):
             raise ValueError(f"registered harm flag disagrees with its bounds for {panel}/{family}/{regime}")
         witness_lower, ratio_upper, kind = None, None, None
+        oracle_fraction, margin_lower = None, None
+        gain_test = "reward-ceiling fraction"
+        measured_gain = row["gain_pass"] == "True"
+        if panel == "replanning_inventory":
+            oracle = inventory[regime]
+            if not isclose(float(row["oracle_upper_gain"]), oracle["oracle_payoff_upper"] - 0.25):
+                raise ValueError(f"inventory gain disagrees with the registered exact oracle for {regime}")
+            score = oracle["oracle"]
+            witness_lower = nextafter(int(score["numerator"]) / int(score["denominator"]), 0.0)
+            kind = "exact full-state value"
+            gain_test = "paired exact oracle margin"
+            oracle_fraction = float(row["oracle_fraction"])
+            margin_lower = float(row["oracle_margin_80_lower"])
+            measured_gain = row["oracle_80_pass"] == "True"
+            if measured_gain != (witness_lower > 0 and margin_lower >= 0):
+                raise ValueError(f"inventory pass flag disagrees with the registered paired margin for {regime}")
         if witness is not None:
+            witness_lower, kind = oracle_witness(family, regime, witness, tail)
+        if witness_lower is not None:
             if not 0 <= gain <= 1 or n <= 0:
                 raise ValueError(f"witness requires a reward-ceiling normalized learner gain for {panel}/{family}/{regime}")
-            witness_lower, kind = oracle_witness(family, regime, witness, tail)
             gain_upper = min(1.0, gain + sqrt(-log(tail) / (2 * n)))
             ratio_upper = min(1.0, gain_upper / witness_lower) if witness_lower > 0 else None
-        measured_gain = row["gain_pass"] == "True"
         result.append(dict(panel=panel, family=family, regime=regime, draws=n, gain=gain,
-                           registered_gain_lower=lower, registered_gain_pass=measured_gain, harm_upper=upper_harm,
+                           registered_gain_lower=lower, registered_gain_test=gain_test,
+                           exact_oracle_fraction=oracle_fraction, registered_oracle_margin_80_lower=margin_lower,
+                           registered_gain_pass=measured_gain, harm_upper=upper_harm,
                            conditional_harm_upper=conditional, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
                            potentially_harmful=int(row.get("potential_harm") or row["potentially_harmful"]),
                            exposed=int(row["exposed"]), active=int(row["approved"]),

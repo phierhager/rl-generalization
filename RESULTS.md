@@ -785,6 +785,12 @@ All 3,072 primary draws and 1,536 matched arms passed source and draw verificati
 
 The MountainCar goal-change policy achieved at most 37.06% of oracle gain under the simultaneous feasible-control comparison. In Minesweeper, neither control exposed a nonretreat policy on any of 256 draws. The learner registered every breach in the 256 false-declaration draws. Their harm upper bounds were both 2.70%. [Feasible-control gaps](wide_transfer/spatial-v9-oracle-gap.csv) · [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
+## Complete Swimmer6 companion for the ninth learner
+
+Verify all 1,280 main draws and 768 matched arms in the previously uninspected continuous family. The stationary controller attained 0.54% of the reward-ceiling improvement. The four edited conditions each attained less than 0.05%. All three matched comparisons passed preservation and none passed the positive lift threshold. The stationary learner discovered reward on 220 of 256 draws. Its first candidate bank averaged 0.260 against the 0.25 retreat payout. At the initial checkpoint 65 stationary policies were live. At the recovery checkpoint only one to three policies were live in each edited condition. [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/47711962648/artifacts/16027900982) · [Complete cell table](wide_transfer/spatial-v9-companion-cells.csv)
+
+All five regimes had zero recorded potentially harmful exposure. The unconditional upper bound was 2.70%. With 92 to 101 exposed draws per regime, the conditional upper bounds ranged from 6.70% to 7.33%. The currently available native witness leaves the attainable fraction unresolved under the simultaneous bounds. [Independent comparator and oracle gaps](wide_transfer/spatial-v9-companion-oracle-gap.csv)
+
 ## Checked stochastic renewal in the complete decision loop
 
 On four disclosed Cube dynamics-change draws, the spatial learner and the stochastic proposal bank both returned retreat at the recovery cutoff. The complete renewal rule rechecked and reused the old action effects, audited four replacements, and averaged 0.988 recovery return. It reached return 1.000 after action remapping and retained 1.000 stationary. Goal-change return was 0.613 for the complete renewal rule and the spatial learner, with two live policies each. These comparisons motivated testing the new runtime on task families unseen by either learner. [All 48 development arms](wide_transfer/stochastic-cycle-dev.csv) · [Complete cycle workflow](https://github.com/phierhager/rl-generalization/actions/runs/47710939511)
@@ -792,6 +798,8 @@ On four disclosed Cube dynamics-change draws, the spatial learner and the stocha
 ## Native-state comparisons for the tenth panel
 
 The independent Maze controller reached its target in all 32 draws per regime. The native-state Swimmer6 shooting policy reached the target in four of 32 draws in each regime and averaged 0.344 return after fallback. The Maze results establish a strong attainable benchmark. The Swimmer6 results leave the scale of attainable gain unresolved. [All ten native-state comparisons](wide_transfer/stochastic-v10-witness.csv) · [Verified workflow](https://github.com/phierhager/rl-generalization/actions/runs/47712901464)
+
+Test a stronger Swimmer6 feasibility witness on sixteen separate matched resets per regime. Compare the original shooting controller with one that resimulates every sixteen actions from the native state and carries the remaining program into the next search. Both execute commands from the registered actuator catalogue within the same deadline. The new comparator uses additional native planning and accounts for realized deviations when it replans. Record terminal success and checked interaction counts on the actual native trajectory. [Native feasibility comparison](wide_transfer/swimmer_feasibility.py) · [Workflow](.github/workflows/wide-transfer-swimmer-feasibility.yml)
 
 ## Tenth-panel Maze checkpoint
 
@@ -811,19 +819,19 @@ A secondary analysis measured the time from each edit to the first non-audit ala
 
 ### Joint targets across completed external conditions
 
-The first nine complete panels, the verified Maze checkpoint, and the TopSpin companion supply 120 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Fifty-four clear both harm bounds. In another 49 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include the MountainCar replication and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The first nine complete panels, the verified Maze checkpoint, and the Swimmer6, TopSpin, and inventory companions supply 130 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Fifty-nine clear both harm bounds. In another 54 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include the MountainCar replication and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Excluding the five MountainCar replication conditions leaves seven joint passes across 115 conditions from 23 newly registered families. The strongest families pass three of five conditions. Every earlier family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Verified cross-family report](https://github.com/phierhager/rl-generalization/actions/runs/47738067204/artifacts/16024532896)
+Excluding the five MountainCar replication conditions leaves seven joint passes across 125 conditions from 25 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 24 | 4 | 13 | 10 |
-| Dynamics change | 24 | 1 | 12 | 10 |
-| Goal change | 24 | 1 | 8 | 10 |
-| Observation change | 24 | 1 | 13 | 9 |
-| Action remapping | 24 | 3 | 8 | 10 |
+| Stationary | 26 | 4 | 14 | 11 |
+| Dynamics change | 26 | 1 | 13 | 11 |
+| Goal change | 26 | 1 | 9 | 11 |
+| Observation change | 26 | 1 | 14 | 10 |
+| Action remapping | 26 | 3 | 9 | 11 |
 
-Seventy of these conditions also have an independent full-information comparator on the same task and action limits. Use a bounded-mean upper interval on learner gain and an exact or independently measured lower interval on feasible oracle gain. Divide the upper learner bound by the lower feasible bound, using a combined error budget of 0.05 across these comparisons. Fifty-four conditions fall below 80% even on this upper bound. Twenty-two of the 54 meet both harm limits. Among those 22, the median first fitted bank returned 0.376, where retreat pays 0.25, averaging over draws with a completed fit in each condition. The full-information denominator and the timing of the first-fit diagnostic follow the respective panel definitions. The registered release thresholds remain the primary assessments. The official report matched the independent local compilation byte for byte. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Verified report artifact](https://github.com/phierhager/rl-generalization/actions/runs/47738067204/artifacts/16024532896)
+Eighty of these conditions also have an independent full-information comparator on the same task and action limits. Use a bounded-mean upper interval on learner gain and an exact or independently measured lower interval on feasible oracle gain. Divide the upper learner bound by the lower feasible bound, using a combined error budget of 0.05 across these comparisons. Fifty-eight conditions fall below 80% even on this upper bound. Twenty-six of the 58 meet both harm limits. The first-fit diagnostic and registered gain test follow the respective panel definitions, including a paired margin against the exact inventory oracle. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 ## Inferring hidden observations from checked evidence
 
@@ -1000,6 +1008,22 @@ All 512 matched witness outcomes reproduced byte for byte. The public-history po
 A further comparison estimates the oracle gap using the posterior expected cost of each chosen request relative to the full-state choice. Sum these costs across the episode. Compare the resulting prediction with the observed success probability on 256 new resets in each of three observation conditions. Use the original tokens, tokens with hidden deliveries, and a control in which only the elapsed period is known. The last control still knows the transition law and its own prior orders. Track the number of ambiguous decisions alongside their value cost. [Directional regret comparison](wide_transfer/inventory_regret_study.py) · [Workflow](.github/workflows/wide-transfer-inventory-regret.yml)
 
 All 768 rows reproduced byte for byte. The original and masked token policies each succeeded on 248 of 256 draws. Their directional cost predicted 97.32% success, compared with 96.88% observed and an exact full-state optimum of 97.55%. The time-only control succeeded on 247 of 256 draws. Its directional cost predicted 96.71%, compared with 96.48% observed. On average it faced eight decisions with conflicting state-optimal requests, whose combined predicted cost was 0.83 percentage points of success. The cost estimates fell within the simultaneous intervals for the measured oracle gaps. A high checkpoint gain alone leaves the role of feedback unresolved in this inventory variant. [Verified regret comparison](wide_transfer/inventory-directional-regret.csv) · [All three workflow artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47741858246)
+
+### Complete registered inventory cohort
+
+All 1,280 primary draws, 768 archive comparisons, and 256 inverse-only dynamics comparisons passed the sealed evaluator. The first complete readout used 15 Actions shards and 17 independent executions of the omitted registered shards. Four of the Actions shards also reproduced byte for byte on the independent runner. Every shard retained the registered source digest and original draw assignments. The exact full-state optimum reproduced independently in Actions. [Complete cells](wide_transfer/replanning-inventory-cells.csv) · [Shard origins and digests](wide_transfer/replanning-inventory-shards.csv) · [Registered workflow](https://github.com/phierhager/rl-generalization/actions/runs/47740983999)
+
+| Regime | Fraction of exact oracle gain | Lower gain margin against the 80% target | Live certificates | Conditional harm upper bound |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 57.67% | −0.2055 | 250/256 | 2.46% |
+| Stochastic demand | 76.63% | −0.0975 | 218/256 | 2.46% |
+| Cost change | 24.97% | −0.4171 | 121/256 | 2.46% |
+| Hidden deliveries | 34.88% | −0.3915 | 136/256 | 2.46% |
+| Action remapping | 17.95% | −0.4993 | 83/256 | 2.42% |
+
+No potentially harmful release was recorded under the registered payoff floor. The unconditional harm upper bound was 2.40% in each regime. All five conditions met the registered mechanism criterion, and all three matched comparisons preserved gain with exactly zero observed difference between learners. No inverse or local replanning proposal was offered. After observations changed, the trace recorded repairs on 54 of 256 draws. After action remapping it recorded transport on 240 and repair on 182. Those mechanisms restored fewer live certificates than the learner maintained stationary. Four conditions were demonstrably below 80% of exact oracle gain in the independent upper-interval analysis. The demand-shift condition missed the registered gain gate, with an upper interval that still included 80%. [Assessment and exact margins](wide_transfer/replanning-inventory-cells.csv) · [Interval computation](wide_transfer/external_evidence.py)
+
+### Exact directional regret in Tiger and Goofspiel
 
 Enumerate information histories in the disclosed Tiger and Goofspiel problems as independent checks of the same gap identity. Compare the full-state optimum with the posterior-weighted controller under the registered public observations and when the controller has only its action history. Use all five existing regime laws. Compute exact return, the sum of directional losses, the expected count of decisions with no shared optimal action, and the public-information optimum where available. These analytic comparisons use known native laws and supply no new information to the frozen learner. [Finite-model comparison](wide_transfer/analytic_information_gap.py) · [Workflow](.github/workflows/wide-transfer-analytic-information.yml)
 
