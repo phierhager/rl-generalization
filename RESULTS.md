@@ -843,7 +843,7 @@ Stationary Pendulum and stationary BipedalWalker met both targets among the 85 f
 
 One hundred and seventy-five conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. One hundred and twelve conditions fall below 80% even on this upper bound. Forty-four of those meet both deployment-harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
-The hosted report reproduced all six combined evidence files byte for byte through Hopper. The first 220 conditions use deployment-harm gates. The five procedural LQR conditions additionally passed the paid-harm limit across the charged interaction budget. The ledger records these bounds separately. [Verified combined ledger](https://github.com/phierhager/rl-generalization/actions/runs/47874817213/artifacts/16085305642) · [Checked command evaluation](WIDE_TRANSFER_CHECKED_COMMAND_FREEZE.md)
+The hosted report reproduced all six combined evidence files byte for byte through procedural LQR. The first 220 conditions use deployment-harm gates. The five procedural LQR conditions additionally passed the paid-harm limit across the charged interaction budget. The ledger records these bounds separately. [Verified combined ledger](https://github.com/phierhager/rl-generalization/actions/runs/47878450953/artifacts/16085143140) · [Checked command evaluation](WIDE_TRANSFER_CHECKED_COMMAND_FREEZE.md)
 
 ### Which stages transfer across completed families?
 
@@ -1911,6 +1911,10 @@ Start a development cycle on disclosed procedural LQR, Reacher, and Ball in Cup.
 Compare the original bank with one-step and finite-horizon feedback across the same fixed effort grid. Hold the number of screening slots constant, and give the selected policy an independent gain audit and return assessment. Report model fit, the inferred command, task reward found during fitting, and released value. The controller uses the public readout and protected histories for every model fit. [Development workflow](.github/workflows/wide-transfer-equilibrium-feedback.yml)
 
 On one separate normalized-effort engineering draw per LQR law, finite-horizon feedback released returns of 0.386 stationary, 0.543 after changing actuator gain, and 0.391 under sensor masking. The ordinary arm used retreat in all three. These implementation checks precede the eight-draw development comparison. [Engineering entry point](wide_transfer/equilibrium_feedback_development.py)
+
+### How much does drawing a new LQR plant change a known controller's value?
+
+The procedural LQR constructor draws spring and damping coefficients when a new environment is created. Use 64 fresh matched initial states per law from `1055900` through `1055963` to compare a known-model Riccati controller on a fresh reset of its original plant and on an independently drawn plant. On the second plant, also score a Riccati controller computed from its own coefficients. Use the same initial state, commands, effort law, and horizon throughout. Report a simultaneous paired interval for the payoff difference between inherited and matched feedback on the second plant. This comparison measures parameter transfer with the native state available to both controllers. [Matched plant comparison](wide_transfer/lqr_plant_transfer.py) · [Workflow](.github/workflows/wide-transfer-lqr-plant-transfer.yml)
 
 ## How much gain is tied to support after exactly matching stopping times?
 
