@@ -25,6 +25,11 @@ RESETS = 32
 
 
 class GoalAdvice:
+    @staticmethod
+    def terminal_metric(histories, rewards, floor, scale):
+        metric, _ = estimate_metric(histories, rewards, floor, scale)
+        return metric
+
     def __init__(self, paths, observed, rewards, floor, scale, successful_only):
         self.scale = scale
         positives = np.flatnonzero(rewards > floor)
@@ -32,7 +37,7 @@ class GoalAdvice:
         self.advice = {}
         if not len(positives):
             return
-        metric, _ = estimate_metric(observed, rewards, floor, scale)
+        metric = self.terminal_metric(observed, rewards, floor, scale)
         if metric is None:
             self.effects = np.eye(len(scale))
         else:
@@ -98,7 +103,7 @@ class AdviceControl:
         return int(self.commands.pop(0))
 
 
-def case(family, draw):
+def case(family, draw, advice_type=GoalAdvice):
     make = WORLDS[family]
     seed = f"hindsight-continuous:{family}:{draw}"
     training = make(family, f"training:{seed}", capture=True)
@@ -108,7 +113,7 @@ def case(family, draw):
         scale = scales(seen)
         observed = tuple(np.asarray(readout) for readout in training.logs.values())
         continuations = ContinuationBank(demonstrations, scale)
-        banks = {arm: GoalAdvice(paths, observed, rewards, floor, scale, arm == "successful_hindsight") for arm in ARMS[1:]}
+        banks = {arm: advice_type(paths, observed, rewards, floor, scale, arm == "successful_hindsight") for arm in ARMS[1:]}
         fit_steps = training.spent
     finally:
         training.close()

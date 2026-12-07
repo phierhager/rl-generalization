@@ -30,6 +30,8 @@ $$
 
 To see this, write $W=X^\mathsf{T}z$ with minimum-norm $z$ and apply Cauchy–Schwarz to $z^\mathsf{T}X\delta$. A zero-count action can have low uncertainty when other actions measure the directions that matter. Components of $W$ in unmeasured directions need independent structural bounds. Longer or more sensitive plans can also require a larger nonlinear remainder. [Value-aware model learning](https://proceedings.mlr.press/v54/farahmand17a.html)
 
+The same identification issue arises when fitting a distance between continuous observations. If an estimated covariance has a repeated eigenvalue, its associated subspace is fixed by the matrix while its individual axes can be rotated freely within that subspace. A rule that accepts individual axes can pick different distances from the same evidence. Applying the same scalar weight to equal eigenvalues defines a matrix function $f$ with $f(Q^\mathsf{T}CQ)=Q^\mathsf{T}f(C)Q$ for every orthogonal $Q$. Ridge regularization by the identity and harmonic combination of positive definite matrices preserve that transformation. The resulting directional evidence can still be weak or irrelevant to return. The complete continuation still faces a fresh gain audit. [Coordinate invariance comparison](wide_transfer/numerical_invariance_development.py)
+
 ## Measure and optimize the frontier
 
 1. Freeze a common candidate bank and the reference. For each policy record predicted gain, the paired error budget, and its predicted exposure to absent actions. Track support, state shift, and model and policy disagreement separately.
