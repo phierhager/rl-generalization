@@ -827,19 +827,19 @@ Both Snake refusal controls passed on all 512 draws. Neither released a nonretre
 
 ### Joint targets across completed external conditions
 
-The first ten complete panels, the verified Boxoban, Job Shop, Hungarian rings, continuous LunarLander, and BinPack checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 160 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-four clear both harm bounds. In another 79 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
+The first ten complete panels, the verified Boxoban, Job Shop, Hungarian rings, continuous LunarLander, BinPack, and Breakout checkpoints, and the Swimmer6, TopSpin, and inventory companions supply 165 qualifying conditions. Ten pass the registered 80% gain and both 5% harm gates. Sixty-nine clear both harm bounds. In another 79 conditions there was zero recorded potential harm, with too few deployments to establish the conditional harm bound. The counts describe decisions made under each panel's registered definition and multiplicity allocation. They include repeated assessments of MountainCar and Swimmer6 and several generations of the learner. [Wide-transfer study index](README.md#online-generalization-study)
 
-Counting the first assessment once per native family leaves seven joint passes across 150 conditions from 30 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
+Counting the first assessment once per native family leaves seven joint passes across 155 conditions from 31 newly registered families. The strongest families pass three of five conditions. Every completed family has at least one regime below the joint criterion. [Native family history](WIDE_TRANSFER_FAMILY_HISTORY.md) · [Reporting workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 | Condition | Qualifying cells | Joint gain and harm passes | Both harm bounds pass | Zero recorded potential harm with insufficient exposure |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 32 | 4 | 15 | 16 |
-| Dynamics change | 32 | 1 | 14 | 16 |
-| Goal change | 32 | 1 | 10 | 16 |
-| Observation change | 32 | 1 | 15 | 15 |
-| Action remapping | 32 | 3 | 10 | 16 |
+| Stationary | 33 | 4 | 16 | 16 |
+| Dynamics change | 33 | 1 | 15 | 16 |
+| Goal change | 33 | 1 | 11 | 16 |
+| Observation change | 33 | 1 | 16 | 15 |
+| Action remapping | 33 | 3 | 11 | 16 |
 
-One hundred and ten conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. Eighty-two conditions fall below 80% even on this upper bound. Thirty-one of the 82 meet both harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
+One hundred and fifteen conditions have an independent feasible comparison on the same task and action limits. Upper-bound learner gain using the measured mean or, in LunarLander, the probability of having a live policy at the checkpoint. Divide by an exact or independently measured lower bound on feasible gain, using a combined error budget of 0.05 across the comparisons. Eighty-six conditions fall below 80% even on this upper bound. Thirty-five of the 86 meet both harm limits. The registered gain tests retain their original uncertainty allocations. [Reproducible evidence compilation](wide_transfer/external_evidence.py) · [Ledger workflow](.github/workflows/wide-transfer-external-evidence.yml)
 
 ### Which stages transfer across completed families?
 
@@ -1336,6 +1336,12 @@ Use the complete registered draws to count reward discovery, candidate availabil
 All 1,280 registered BinPack evaluations passed source and identity checks. Both report tables matched the analysis rerun from all 32 compressed shards byte for byte. The initial fit encountered reward in 255 of 256 seed draws, with a median of four rewarded episodes. These same initial draws precede each regime edit. The independently scored candidate bank and the selected compact controller both returned 0.25 on average. All 1,280 checkpoints used retreat following the gain audit. There was zero recorded potential harm and a 2.84% simultaneous unconditional harm upper bound per regime. Zero deployments left the conditional harm bound unresolved. [Registered cells](wide_transfer/live-response-bin-pack-cells.csv) · [Verified family report](https://github.com/phierhager/rl-generalization/actions/runs/47788396166/artifacts/16046915109)
 
 The feasible controls bound the learner at about 3.04% of optimal gain or less in four regimes and 10.15% under placement noise. The failure begins at composing controllers that preserve the gains seen during exploration. The compact controller was selected on every draw. Across its 294,393 stationary audit episodes, the observed return exceeded retreat three times. Every draw exhausted its first audit budget, leaving the monitor with zero certified controllers to maintain or repair. [Stage and native feasibility comparisons](wide_transfer/live-response-bin-pack-transfer-stages.csv) · [Original held-out workflow](https://github.com/phierhager/rl-generalization/actions/runs/47768616239)
+
+### Complete held-out Breakout qualification
+
+Verify all 32 compressed shards and all five independent witness cohorts. The local cell, stage, and verdict files match the hosted reports byte for byte. The initial fit discovered reward on every draw and 177 of 256 stationary draws earned an initial certificate. The mean assessed return was 0.486, or 31.5% of the registered oracle gain. There was zero recorded potential harm in all five conditions. The simultaneous unconditional and conditional upper bounds were 2.84% and 4.08% per condition. [Registered cells](wide_transfer/live-response-breakout-cells.csv) · [Verified family report](https://github.com/phierhager/rl-generalization/actions/runs/47796431951/artifacts/16048358515)
+
+Only six policies were active immediately before the registered edit clock. At the recovery cutoff, zero were active after dynamics or observation changes, two after the goal change, and three after action remapping. The independent native controller succeeded on all 64 trials in every condition. With the panel's simultaneous diagnostic allocation, the learner captured at most 43.05% of feasible gain stationary and at most 3.74% after any change. This leaves two distinct deficits in Breakout, limited composition quality before the edit and near-complete loss of active release by the recovery cutoff. [Stage and feasible comparisons](wide_transfer/live-response-breakout-transfer-stages.csv) · [Original held-out workflow](https://github.com/phierhager/rl-generalization/actions/runs/47768616239)
 
 ## How much of sparse reward discovery is reaching a useful starting state?
 
