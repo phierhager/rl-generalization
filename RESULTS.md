@@ -2144,6 +2144,12 @@ Enumerate the uncovered board footprints reachable with the three visible pieces
 
 Across the 64 native witness boards, the conditional orientation bound averaged payout 0.4375 against full-information payout 0.7773. This limits the masked controller to 35.6% of improvement over retreat on that board cohort. Both the public controller and the orientation oracle's replay averaged 0.3906 on the sampled rotations. The replay evaluates successful placement under each board's sampled orientation. The analytical bound integrates all four orientations. [Conditional calculation](wide_transfer/flat_pack_hidden_orientation.py)
 
+### How long does hidden bidding information remain valuable?
+
+For Liar's Dice, compute the Bayes-optimal action if both rolls are revealed at the outset or after one, two, or three learner decisions. Integrate the native opponent law and each unpaid branch before taking the best action. A challenge or opponent termination before the reveal ends the game. The no-reveal values reproduce the registered same-information oracle. Compare the timed-information policies on the same 64 native resets per law. [Exact information-timing calculation](wide_transfer/liars_dice_reveal_timing.py) · [Workflow](.github/workflows/wide-transfer-liars-dice-reveal-timing.yml)
+
+The exact masked-law payout is 1.000 when the rolls are known before play, 0.90278 after one learner decision, 0.80035 after two, and 0.80000 without a reveal. In the goal law that pays only for a successful learner challenge, the values are 0.69028 before play, 0.68495 after one decision, and 0.65000 without a reveal. The objective determines whether the same information still helps after an irreversible bid. [Exact calculations and native replay](wide_transfer/liars_dice_reveal_timing.py)
+
 ### Can directly tested feedback discover gain before a dynamical model is reliable?
 
 On eight disclosed settings per law in two-link balance, procedural LQR, and Reacher, learn a compact action geometry from randomized one-command responses in two episode groups. Verify the response agreement before searching linear feedback policies from public observations and their changes. Compare ordinary protected exploration, search ranked by paid return, and search that also ranks otherwise tied policies by time to termination. Share the fitting budget and audit selected proposals independently. [Development experiment](wide_transfer/direct_feedback_development.py) · [Workflow](.github/workflows/wide-transfer-direct-feedback.yml)
