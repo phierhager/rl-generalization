@@ -1,0 +1,11 @@
+arm,draws,family,forecast_hits,regime,steps,successes,value
+short_receding,16,fish_swim,0,stationary,174.25,2,0.34375
+full_horizon_search,16,fish_swim,2,stationary,173.25,2,0.34375
+short_receding,16,fish_swim,0,dynamics,176.5625,1,0.296875
+full_horizon_search,16,fish_swim,2,dynamics,174.6875,2,0.34375
+short_receding,16,fish_swim,0,objective,181,0,0.25
+full_horizon_search,16,fish_swim,0,objective,181,0,0.25
+short_receding,16,fish_swim,0,observation,174.25,2,0.34375
+full_horizon_search,16,fish_swim,2,observation,173.25,2,0.34375
+short_receding,16,fish_swim,0,actions,176.875,1,0.296875
+full_horizon_search,16,fish_swim,2,actions,174.5625,2,0.34375
