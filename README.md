@@ -45,6 +45,8 @@ The eleventh learner stores checked categorical effects and uses them to infer h
 
 The resource allocation experiment applies those two frozen learners to native job scheduling with irreversible commitments, stochastic delays, and a terminal payoff based on the whole schedule. Exact deterministic scheduling comparisons quantify attainable gain independently of the learner. [Resource allocation freeze](WIDE_TRANSFER_RESOURCE_FREEZE.md) · [Job Shop registry](WIDE_TRANSFER_RESOURCE_PANEL.md)
 
+The replanning panel tests inverse effects and local replanning in CayleyPy Hungarian rings and continuous LunarLander. Its assessment uses paired gain margins against verified oracle upper bounds and retains the simultaneous 5% harm limits. It compares the new learner with the archive and separately measures the contribution of replanning under stochastic dynamics. [Replanning freeze](WIDE_TRANSFER_REPLANNING_FREEZE.md) · [New family registry](WIDE_TRANSFER_REPLANNING_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
