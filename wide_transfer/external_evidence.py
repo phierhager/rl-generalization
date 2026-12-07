@@ -33,6 +33,12 @@ PANELS = (
     ("replanning_inventory", "replanning-inventory-cells", None),
     ("replanning_lander", "replanning-lander-cells", "lander-public-witness"),
 )
+MONITORED_PANELS = {
+    "live_response": ("bin_pack", "breakout", "fish_swim"),
+    "certified_feedback": ("space_invaders", "insert_peg", "search_and_rescue"),
+}
+MONITORED_DRAWS = 256
+NATIVE_DRAWS = 64
 ALPHA = 0.05
 
 
@@ -49,6 +55,29 @@ def checked_sources(root):
             raise ValueError("the continuous landing witness must cover every matched regime")
         for key, row in qualifying.items():
             yield name, key, row, witnesses.get(key)
+    yield from monitored_sources(root)
+
+
+def monitored_sources(root):
+    for panel, families in MONITORED_PANELS.items():
+        for family in families:
+            prefix = f"{panel}-{family}".replace("_", "-")
+            path = root / f"{prefix}-cells.csv"
+            if not path.exists():
+                continue
+            registered = index(path)
+            expected = {(family, regime) for regime in REGIMES}
+            if registered.keys() != expected or any(row["qualified"] != "True" or int(row["draws"]) != MONITORED_DRAWS
+                                                    for row in registered.values()):
+                raise ValueError(f"the completed source {path.name} does not cover the registered family")
+            native_path = root / ("live-response-witness.csv" if panel == "live_response" else f"{prefix}-witness.csv")
+            witnesses = index(native_path)
+            for (family, regime), row in registered.items():
+                key = family, regime
+                native = witnesses.get(key)
+                if native is None or int(native["draws"]) != NATIVE_DRAWS or not 0.25 <= float(native["value"]) <= 1.0:
+                    raise ValueError(f"the independent witness is incomplete or invalid for {panel}/{family}/{regime}")
+                yield panel, key, row, native
 
 
 def oracle_witness(family, regime, row, tail, rings_failure):
@@ -124,16 +153,21 @@ def report(root, output):
             score = oracle["oracle"]
             witness_lower = nextafter(int(score["numerator"]) / int(score["denominator"]), 0.0)
             kind = "exact full-state value"
-        if witness is not None:
+        if witness is not None and panel in MONITORED_PANELS:
+            feasible = (float(witness["value"]) - 0.25) / 0.75
+            witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
+            kind = "independent bounded-mean witness lower bound"
+        elif witness is not None:
             witness_lower, kind = oracle_witness(family, regime, witness, tail, rings_failure)
         if panel == "resource_job_shop":
             witness_lower, kind = scheduling[regime]
-        if panel in ("replanning_rings", "replanning_inventory"):
+        known_oracle = panel in ("replanning_rings", "replanning_inventory")
+        if known_oracle or panel in MONITORED_PANELS:
             gain_test = "paired oracle margin"
             oracle_fraction = float(row["oracle_fraction"])
             margin_lower = float(row["oracle_margin_80_lower"])
             measured_gain = row["oracle_80_pass"] == "True"
-            if measured_gain != (witness_lower > 0 and margin_lower >= 0):
+            if measured_gain != (margin_lower >= 0 and (not known_oracle or witness_lower > 0)):
                 raise ValueError(f"pass flag disagrees with the registered paired margin for {family}/{regime}")
         gain_upper, upper_basis = None, None
         if witness_lower is not None:

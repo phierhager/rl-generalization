@@ -1404,9 +1404,13 @@ Use eight further development draws in BinPack, Breakout, and inventory under st
 
 The duplicate tests how much an extra slot can change selection on its own. The paired test asks whether a reserve of fresh evidence can preserve incumbent selection while admitting useful feedback. Record matched fit hashes, screen interactions, selected policies, forecast optimism, and released return. [Paired screening code](wide_transfer/feedback_screening_development.py) · [Workflow](.github/workflows/wide-transfer-feedback-screening.yml)
 
+All 288 arm outcomes passed verification, and an independent Breakout shard reproduced both CSVs byte for byte. With remapped Breakout commands, joint screening selected the feedback on seven of eight draws and raised mean released return from 0.432 to 0.757. The independent challenge selected it on zero draws and released 0.432. Doubling one existing proposal increased mean forecast optimism in all three Breakout regimes and left returns at or below the original bank in this cohort. In stationary inventory, joint screening raised mean return from 0.713 to 0.739, while duplicating a proposal left the same released mean as the original bank. The earlier inventory drop remains unresolved by this fixed-budget comparison. [Verified cells](wide_transfer/feedback-screening-dev.csv) · [Twelve workflow artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47779195738)
+
 ## Which stages transfer in the certified feedback panel?
 
 For each complete held-out family, verify the registered draw identities and source digests, then trace discoveries with positive protected returns, candidate composition and selection, independent gain certification, alarms after each hidden edit, repair, and live release at the fixed checkpoint. Count raw and marker proposals and their use at the checkpoint. Compare each cell with its independent feasible controller. Spend the diagnostic error budget across the same three one-sided bounds and all fifteen qualifying comparisons, including when only one family has finished. The registered primary tests use the original thresholds. [Stage diagnostics](wide_transfer/certified_feedback_mechanisms.py) · [Completed-family reporting workflow](.github/workflows/wide-transfer-certified-feedback-family-report.yml)
+
+Each completed family can join the combined external ledger after all five qualifying conditions and their independent native comparisons are verified. The ledger retains the panel's paired oracle margin for its gain gate and uses a bounded-mean lower bound for native comparisons with fractional rewards. [External evidence compiler](wide_transfer/external_evidence.py)
 
 ## Independent reproduction of the live-response refusal controls
 
