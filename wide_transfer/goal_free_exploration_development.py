@@ -139,11 +139,36 @@ class TargetFeedback:
         return self.current
 
 
-def case(family, mode, draw):
+def probe_targets(world, fit, dynamics, targets, shuffled_feedback, seed):
+    horizon, floor, fallback = world.interface.horizon, world.interface.fixed_retreat, world.interface.fallback
+    rng = Random(f"targets:{seed}")
+    shuffler = Random(f"action-permutations:{seed}")
+    opportunities = (BUDGET.fit - world.spent) // (horizon + 1)
+    positives, progress = [], []
+    for _ in range(opportunities):
+        target = targets[rng.randrange(len(targets))]
+        order = list(range(len(dynamics.actions)))
+        if shuffled_feedback:
+            original = order.copy()
+            shuffler.shuffle(order)
+            if original == order:
+                order = [*order[1:], order[0]]
+        policy = DeadlineController(TargetFeedback(dynamics, target, order, horizon, fallback))
+        trial = episode(world, BUDGET.fit, policy)
+        learn_trial(fit, trial, fallback)
+        initial = dynamics.encode(trial.observation.public)
+        visits = [dynamics.encode(result.observation.public) for _, a, result in trial.trace if a != fallback]
+        progress.append(float(dynamics.distance(initial, target) - min(dynamics.distance(visits, target))))
+        if trial.returned > floor:
+            positives.append((trial.returned, target, order))
+    return positives, progress
+
+
+def compare(family, mode, draw, arms, namespace, target_source):
     make = WORLDS[family]
-    seed = f"public-target-exploration:{family}:{draw}"
+    seed = f"{namespace}:{family}:{draw}"
     shared, dynamics = None, None
-    for arm in ARMS:
+    for arm in arms:
         environment = expose_public(make(family, mode, 0, f"training:{seed}"))
         try:
             world = CheckedTrials(environment)
@@ -158,26 +183,9 @@ def case(family, mode, draw):
 
             first = len(fit.trials)
             positives, progress = [], []
-            if arm != "ordinary" and dynamics.dimensions:
-                rng = Random(f"targets:{seed}")
-                shuffler = Random(f"action-permutations:{seed}")
-                opportunities = (BUDGET.fit - world.spent) // (horizon + 1)
-                for _ in range(opportunities):
-                    target = dynamics.targets[rng.randrange(len(dynamics.targets))]
-                    real = list(range(len(actions)))
-                    shuffled = real.copy()
-                    shuffler.shuffle(shuffled)
-                    if shuffled == real:
-                        shuffled = [*shuffled[1:], shuffled[0]]
-                    order = shuffled if arm == "shuffled_feedback" else real
-                    policy = DeadlineController(TargetFeedback(dynamics, target, order, horizon, fallback))
-                    trial = episode(world, BUDGET.fit, policy)
-                    learn_trial(fit, trial, fallback)
-                    initial = dynamics.encode(trial.observation.public)
-                    visits = [dynamics.encode(result.observation.public) for _, a, result in trial.trace if a in actions]
-                    progress.append(float(dynamics.distance(initial, target) - min(dynamics.distance(visits, target))))
-                    if trial.returned > floor:
-                        positives.append((trial.returned, target, order))
+            targets, shuffled, diagnostic = target_source(arm, dynamics, fit.trials, actions)
+            if targets is not None:
+                positives, progress = probe_targets(world, fit, dynamics, targets, shuffled, seed)
             fit.advance(world, BUDGET.fit, BUDGET.fit - world.spent)
             bank = build_bank(fit)
             if world.spent != BUDGET.fit or environment.blocked:
@@ -201,7 +209,16 @@ def case(family, mode, draw):
                    goal_rewards=len(positives), progress=mean(progress) if progress else None,
                    initial_rewards=sum(row.returned > floor for row in fit.trials[:first]),
                    later_rewards=sum(row.returned > floor for row in fit.trials[first:]),
-                   selected=selected, approved=approved, value=value, released=value if approved else floor)
+                   selected=selected, approved=approved, value=value, released=value if approved else floor, **diagnostic)
+
+
+def original_targets(arm, dynamics, _trials, _actions):
+    targets = dynamics.targets if arm != "ordinary" and dynamics.dimensions else None
+    return targets, arm == "shuffled_feedback", {}
+
+
+def case(family, mode, draw):
+    return compare(family, mode, draw, ARMS, "public-target-exploration", original_targets)
 
 
 def study(family, shard, output):
