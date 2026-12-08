@@ -57,6 +57,8 @@ The temporal portfolio adds action-conditioned observation histories inferred fr
 
 The motion portfolio adds checked coverage plans learned from component movements and public layout evidence. Its repair checks which command meanings remain compatible with new observations and recertifies the resulting controller. The hosted freeze reproduced before selecting simultaneous warehouse delivery, Oshi Zumo, and nonlinear orbital rendezvous. [Motion portfolio freeze](WIDE_TRANSFER_MOTION_PORTFOLIO_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_MOTION_PORTFOLIO_PANEL.md)
 
+The completion portfolio adds a separately audited planning proposal for irreversible choices and their scoring prerequisites. It maintains beliefs over partially visible states, checks the observable consequences of its model, and can refit command meanings or response frequencies after a change. The engineering workflow uses disclosed tasks before the next external selection. [Completion portfolio freeze](WIDE_TRANSFER_COMPLETION_PORTFOLIO_FREEZE.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
