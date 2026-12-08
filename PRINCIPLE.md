@@ -227,6 +227,12 @@ $$
 
 The paths can be coupled through the failed transition. The correction works even when the payout changes at an arbitrary time during execution. An independent protected audit can estimate mean corrected gain and upper-bound $\Pr(F=1)$ using the same episodes. Under continued comparability of the reset and transition laws, a fixed lease of $K$ episodes then incurs a real loss with probability at most $K$ times that upper bound. If the correction is wrong about which failures become harmful, these inequalities can fail. A new observation or dynamics law can also change the frequency of the marked event and requires evidence for that law. [Paired virtual-loss audit](wide_transfer/virtual_loss_audit_development.py)
 
+### A known retreat payoff lets one trajectory test several stopping rules
+
+Let a fixed controller produce return $R$ and a marked terminal failure $F$ on a protected episode. A stopping rule follows the controller until it first vetoes a live task action based on the public history. At that decision it takes retreat with known payoff $b$. Let $I$ denote a veto before the original controller terminates. The stopped controller's return and marked failure are $R-I(R-b)$ and $(1-I)F$. Its task exposure counts each command executed before any veto. An earlier terminal failure remains a failure.
+
+These identities follow because the controller and the stopping rule execute the same commands up to the veto, and the only new outcome is the known retreat. A single protected rollout therefore gives the outcome of every previously fixed stopping rule. With separately selected rules, independent rollouts bound gain and unconditional loss, and the exposed subset gives a binomial sample for conditional loss. This separates the value of information available before an irreversible decision from losses that already occurred. [Prefix audit comparison](WIDE_TRANSFER_PUBLIC_RESPONSE_PREFIX_SHADOW.md)
+
 ## A local continuation bound can protect a nonterminal decision
 
 Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies

@@ -1,0 +1,71 @@
+name: Audit shadow-loss decisions from shared public prefixes
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-public-response-prefix-shadow.yml'
+      - 'wide_transfer/prefix_shadow_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+  SDL_VIDEODRIVER: dummy
+  MPLBACKEND: Agg
+
+jobs:
+  prefix_audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [chaotic_synchronization, delayed_diagnosis, open_spiel_hanabi]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/structural-portfolio-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/structural-portfolio-native-requirements.txt
+      - id: source
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from confirmatory.study import read_json
+          from wide_transfer.response_generalization_panel import lock
+
+          registration = read_json(Path("wide_transfer/public-response-bank-ready.json"))
+          if registration.get("lock") != lock() or type(registration.get("workflow_run")) is not int:
+              raise ValueError("the archived source does not match its registered response panel")
+          with Path(environ["GITHUB_OUTPUT"]).open("a") as output:
+              print("run=" + str(registration["workflow_run"]), file=output)
+          PY
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: public-response-panel-shard-${{ matrix.family }}-*
+          path: results/source
+          run-id: ${{ steps.source.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - env:
+          FAMILY: ${{ matrix.family }}
+        run: python -m wide_transfer.prefix_shadow_development --family "$FAMILY" --input results/source --output results/audit
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: public-response-prefix-shadow-${{ matrix.family }}
+          path: results/audit/
+          if-no-files-found: error
