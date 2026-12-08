@@ -2368,6 +2368,12 @@ Independent replays of 20 qualifying outcomes each in chaotic synchronization an
 
 In the independent two-edit cohort, the eight-outcome replay for each family under goal change followed by action remapping matched the corresponding hosted records and receipts byte for byte. [Repeated public-response qualification](https://github.com/phierhager/rl-generalization/actions/runs/47988782853)
 
+### Complete held-out chaotic synchronization qualification
+
+All 1,280 assessments and 12 hosted qualification and timing files verified, with every report file matching the local compilation byte for byte. Zero of five laws cleared either joint gain target, and all five had an 80% gain shortfall at both recovery clocks. Initial exploration recorded gain on 87 of 256 draws. The stationary candidate bank averaged 0.2515 on independent resets and the selected candidate averaged 0.2513. The learner released an initial policy on 20 draws. No fitted public-response proposal reached screening, and both learners used retreat at both recovery clocks in every law. [Verified cell results](wide_transfer/public-response-chaotic-synchronization-cells.csv) · [Paired assessment and custody](https://github.com/phierhager/rl-generalization/actions/runs/48008778300/artifacts/16144604411)
+
+Across each law, 92.19% of recovery-clock time belonged to draws without an initial certificate. The rest of the window was also spent at retreat. The learner recorded zero paid losses and 20 exposed draws per law. The simultaneous conditional harm upper bound was 32.31%, above the qualification limit. [Verified recovery-stage cells](wide_transfer/public-response-chaotic-synchronization-recovery-stages.csv) · [Hosted timing files](https://github.com/phierhager/rl-generalization/actions/runs/48008778300/artifacts/16144604411)
+
 ### Can archived policies retain gain under a bound on potential floor losses?
 
 Replay the new panel's archived initial proposal banks after qualification supplies the complete source. Compare a pure controller with mixtures under unconditional and exposure-conditional shadow loss limits. Select all nominees before an independent gain and loss audit. Report the resulting gain, task use and loss estimates on separate resets, with one fresh mixed episode per learner draw. This isolates the value that remains in the bank when the audit also requires evidence about dependence on the floor. [Shadow mixture protocol](WIDE_TRANSFER_PUBLIC_RESPONSE_SHADOW.md) · [Companion workflow](.github/workflows/wide-transfer-public-response-bank-shadow.yml)
