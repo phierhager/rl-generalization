@@ -78,7 +78,8 @@ def assessment(panel, family, regime, draw):
                 blocked=learned["blocked"], paid_loss=learned["paid"]["loss"], task_commands=learned["paid"]["task_commands"],
                 change_delay=min(detections) - switch if detections else None, repair_delay=min(repairs) - switch if repairs else None,
                 fitted=first.get("response_windows", 0), additional_probes=first.get("response_probe_interactions", 0),
-                offered=bool(first.get("response_offered")),
+                offered=bool(first.get("response_offered")), response_bound=first.get("response_bound"),
+                relative_supported=bool((first.get("response_comparison") or {}).get("disagreement_time")),
                 **measured, **{f"{point}_response": bool(kind(records.get(key))) for point, key in policies.items()})
 
 

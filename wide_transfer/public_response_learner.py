@@ -36,23 +36,55 @@ def restore(record, interface):
     return structure.restore(record, interface)
 
 
-def fit_offer(world, learned, reference, seed, end, effort, attempt, incumbent=None):
+def response_challenge(world, fit, actions, reference, seed, end, attempt, incumbent, proof):
+    start, interface = world.spent, world.interface
+    cap, budget = interface.horizon + 1, end - start
+    bank, scores = {}, {}
+    info = dict(response_windows=0, response_probe_interactions=0, response_offered=None, response_bound=None,
+                response_comparison=None)
+    if not fit.probes or budget < max(1536, 18 * cap):
+        return None, attempt, bank, scores, info
+    pool, cost = candidates(fit.probes, interface, actions)
+    if not pool or proof["bound"] <= 0:
+        probes = balanced_probes(world, actions, seed, start + min(3072, budget // 2))
+        if probes:
+            refreshed, checked_cost = candidates([*fit.probes, *probes], interface, actions)
+            if refreshed:
+                pool, cost = refreshed, checked_cost
+    info.update(response_windows=len(pool), response_probe_interactions=world.spent - start)
+    short_end = world.spent + min(1344, (end - world.spent) // 2)
+    shortlist = select_response(world, pool, cost, short_end)
+    if not shortlist:
+        return None, attempt, bank, scores, info
+    bank = {name: pool[name][0] for name in shortlist}
+    screen_end = world.spent + min(6 * len(bank) * cap, (end - world.spent) // 3)
+    choice, scores = select(world, bank, screen_end)
+    picked = bank[choice]
+    info["response_offered"] = choice
+    attempt += 1
+    challenge_end = world.spent + (end - world.spent) // 2 if proof["bound"] > 0 else end
+    offered = motion.certify(world, picked, reference, challenge_end, attempt)
+    info["response_bound"] = offered["bound"]
+    if offered["bound"] <= 0:
+        return None, attempt, bank, scores, info
+    if proof["bound"] > 0:
+        attempt += 1
+        evidence = compare(world, incumbent, picked, end, f"public-response-switch:{seed}", attempt=attempt,
+                           stop_on_disagreement=True)
+        info["response_comparison"] = vars(evidence)
+        if evidence.paid_losses:
+            raise EnvelopeBreach
+        if evidence.disagreement_time is None:
+            return None, attempt, bank, scores, info
+    return (choice, picked, offered), attempt, bank, scores, info
+
+
+def fit_offer(world, learned, reference, seed, end, effort, attempt, incumbent=None, response_end=None):
     interface, start = world.interface, world.spent
     if incumbent is not None and isinstance(incumbent.base, RecordedAssignment):
         return structure.fit_offer(world, learned, reference, seed, end, effort, attempt, incumbent)
     actions = tuple(actions_to_probe(interface))
     fit, paired = structure.fit_probes(world, seed, effort, actions)
-    cap, budget = interface.horizon + 1, end - world.spent
-    evidence = max(1536, 18 * cap)
-    windows, cost, extra = {}, None, 0
-    if fit.probes and budget >= evidence:
-        windows, cost = candidates(fit.probes, interface, actions)
-        if not windows:
-            start_extra = world.spent
-            probes = balanced_probes(world, fit, actions, seed, end - evidence)
-            extra = world.spent - start_extra
-            if probes:
-                windows, cost = candidates(probes, interface, actions)
     bank = build_bank(fit)
     if incumbent is not None:
         bank["incumbent"] = incumbent
@@ -62,15 +94,8 @@ def fit_offer(world, learned, reference, seed, end, effort, attempt, incumbent=N
         if reads and (coverage := choose_raster(*examples(reads, interface.fixed_retreat), use_terminal=True)) is not None:
             bank = dict(coverage=DeadlineController(GuardedCoverage(coverage, interface)), **bank)
     alternatives, diagnostics = structure.proposals(fit, actions)
-    window = None
-    if windows:
-        shortlist_end = world.spent + min(1008, (end - world.spent) // 6)
-        window = select_response(world, windows, cost, shortlist_end)
-        if window is not None:
-            alternatives[window] = windows[window][0]
-    budget = end - world.spent
-    reserve = max(2048, 24 * cap) if window else max(1024, 12 * cap)
-    reserved = min(reserve, budget // 2)
+    cap, budget = interface.horizon + 1, end - world.spent
+    reserved = min(max(1024, 12 * cap), budget // 2)
     use_alternatives = bool(alternatives) and reserved >= max(128, 8 * cap)
     primary_end = end - reserved if use_alternatives else end
     selected_name, scores = screen(world, bank, primary_end - cap - 8, BUDGET)
@@ -96,14 +121,19 @@ def fit_offer(world, learned, reference, seed, end, effort, attempt, incumbent=N
                     raise EnvelopeBreach
             if comparison is None or comparison.disagreement_time is not None:
                 selected, selected_name, proof = candidate, option, offered
+    check_end = response_end if proof["bound"] <= 0 and response_end is not None else end
+    replacement, attempt, feedback, measured, response = response_challenge(
+        world, fit, actions, reference, seed, check_end, attempt, selected, proof)
+    if replacement is not None:
+        selected_name, selected, proof = replacement
+    scores.update(measured)
     key = save(learned, selected)
     learned["cycles"].append(dict(start=start, finish=world.spent, policy=key, selected=selected_name, proof=proof,
-                                  bank={name: save(learned, policy) for name, policy in (bank | alternatives).items()},
+                                  bank={name: save(learned, policy) for name, policy in (bank | alternatives | feedback).items()},
                                   screen=scores, retained=0, forecast=None, paired_write_probes=paired,
                                   goals=sum(t.returned > interface.fixed_retreat for t in fit.trials), states=len(fit.state.starts),
-                                  fit_interactions=effort + extra, completion_checked=diagnostics, response_windows=len(windows),
-                                  response_probe_interactions=extra,
-                                  response_offered=window, proposed_bound=proposed_bound,
+                                  fit_interactions=effort + response["response_probe_interactions"],
+                                  completion_checked=diagnostics, proposed_bound=proposed_bound, **response,
                                   structure_comparison=vars(comparison) if comparison is not None else None))
     return ((selected, proof, key) if proof["bound"] > 0 else None), attempt
 
@@ -123,7 +153,8 @@ def run(environment, seed, floor, arm=ARMS[1]):
                    layout_repair=[], completion_repair=[])
     first, calibration = {}, None
     try:
-        release, _ = fit_offer(world, learned, reference, f"initial:{seed}", training_end, BUDGET.fit, 0)
+        release, _ = fit_offer(world, learned, reference, f"initial:{seed}", training_end, BUDGET.fit, 0,
+                               response_end=BUDGET.initial)
         if release is not None:
             learned["initial"] = release[2]
             monitor = structure.monitor_for(world, release[0], seed, arm, first)

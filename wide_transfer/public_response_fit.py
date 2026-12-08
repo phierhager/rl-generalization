@@ -16,7 +16,6 @@ from wide_transfer.public_readout_development import PublicVector
 from wide_transfer.public_response_policy import RecordedResponse
 from wide_transfer.span_checked_feedback_development import CircularReadout, LocalFit, Readout
 from wide_transfer.spatial_fit import ContextPulse
-from wide_transfer.structured_decisions import learn_trial
 from wide_transfer.transport_learner import EnvelopeBreach
 
 
@@ -69,6 +68,9 @@ def candidates(trials, interface, actions):
     groups = collect_history(trials, actions, width)
     if not groups or not all(np.isfinite(values).all() for group in groups for values in group):
         return {}, None
+    groups = [tuple(values[group[-1] < max(AGES)] for values in group) for group in groups]
+    if min(len(group[0]) for group in groups) < 64:
+        return {}, None
     commands = command_geometry(groups, len(actions))
     if commands is None:
         return {}, None
@@ -92,7 +94,7 @@ def candidates(trials, interface, actions):
             try:
                 model = LocalFit(encoded, readout, commands, age)
                 error = forecast_current(model, encoded[-1], coordinates)
-                if error is None or not np.isfinite(error):
+                if error is None or not np.isfinite(error) or error >= 1.:
                     continue
                 feedback = HistoryFeedback(model, transform, actions, interface.fallback, EFFORT)
                 if not directions(model, feedback, encoded[:2]):
@@ -103,13 +105,12 @@ def candidates(trials, interface, actions):
     return bank, ResponseCost(circular, common, width)
 
 
-def balanced_probes(world, fit, actions, seed, end):
+def balanced_probes(world, actions, seed, end):
     """Expose every command in every fold before its two randomized continuations."""
     horizon, fallback = world.interface.horizon, world.interface.fallback
     folds, depth = 4, 3
-    rounds = max(3, ceil(64 / (depth * len(actions))))
-    allowance = rounds * folds * len(actions) * (depth + 2)
-    if world.spent + allowance > end:
+    rounds = (end - world.spent) // (folds * len(actions) * (depth + 2))
+    if rounds < max(3, ceil(64 / (depth * len(actions)))):
         return ()
     rng = Random(f"public-response-probes:{seed}")
     probes = []
@@ -118,9 +119,7 @@ def balanced_probes(world, fit, actions, seed, end):
         for commands in zip(*groups, strict=True):
             for first in commands:
                 prefix = (first, *rng.choices(actions, k=depth - 1))
-                trial = episode(world, end, ContextPulse(prefix, horizon, fallback))
-                probes.append(trial)
-                learn_trial(fit, trial, fallback)
+                probes.append(episode(world, end, ContextPulse(prefix, horizon, fallback)))
     return probes
 
 
@@ -155,13 +154,13 @@ def short_check(world, policy, cost, depth):
 
 def select_response(world, bank, cost, end):
     if not bank:
-        return None
+        return ()
     depth = min(12, world.interface.horizon - 1)
     count = (end - world.spent) // ((depth + 2) * len(bank))
     if count < 4:
-        return None
+        return ()
     results = {name: [] for name in bank}
-    for _, name in product(range(min(count, 12)), bank):
+    for _, name in product(range(min(count, 16)), bank):
         row = short_check(world, bank[name][0], cost, depth)
         if row is not None:
             results[name].append(row)
@@ -170,4 +169,4 @@ def select_response(world, bank, cost, end):
         failed, loss, initial = zip(*results[name])
         return mean(failed), mean(loss) / max(mean(initial), 1e-12), bank[name][1]
 
-    return min((name for name in bank if len(results[name]) >= 4), key=rank, default=None)
+    return tuple(sorted((name for name in bank if len(results[name]) >= 4), key=rank)[:2])
