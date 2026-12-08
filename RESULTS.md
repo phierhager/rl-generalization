@@ -2314,11 +2314,17 @@ Every new family supplied a feasible public-information witness for each edit. T
 
 Both refusal conditions completed all 256 draws. The learner executed zero task commands, issued zero releases and incurred zero paid losses when the floor lacked independent protection. This includes the condition that falsely advertised a floor. Each condition's simultaneous harm and paid loss upper bounds were 3.00%. [Verified refusal controls](wide_transfer/public-response-panel-refusal-cells.csv) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
 
+### Can archived policies retain gain under a bound on potential floor losses?
+
+Replay the new panel's archived initial proposal banks after qualification supplies the complete source. Compare a pure controller with mixtures under unconditional and exposure-conditional shadow loss limits. Select all nominees before an independent gain and loss audit. Report the resulting gain, task use and loss estimates on separate resets, with one fresh mixed episode per learner draw. This isolates the value that remains in the bank when the audit also requires evidence about dependence on the floor. [Shadow mixture protocol](WIDE_TRANSFER_PUBLIC_RESPONSE_SHADOW.md) · [Companion workflow](.github/workflows/wide-transfer-public-response-bank-shadow.yml)
+
 ### Complete repeated-change assessment for the adaptive structure learner
 
 All 192 shards and 1,536 registered outcomes passed verification. The three hosted report files matched the local compilation byte for byte. Zero of the six held-out conditions passed the joint 80% or 90% oracle-gain and harm gates. All six had an 80% gain shortfall at both recovery clocks. Both maintenance and both flexible-payload conditions passed the harm bounds. Their conditional upper bounds were 2.77% and 3.71%, respectively. Yacht never released a policy, leaving conditional harm unresolved. No draw incurred a paid loss. [Verified repeated-change cells](wide_transfer/adaptive-novel-repeated-cells.csv) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/47972329571/artifacts/16135859640)
 
 After the first edit, maintenance recorded 97 or 123 alarms in its two sequences and zero repair certificates before the second change. Its second edits produced 34 and eight repair certificates respectively. Flexible-payload dynamics followed by a goal edit produced 72 repair certificates after the second edit, with mean payouts of 0.301 at the sampled clock and 0.329 at the cutoff. One flexible-payload draw repaired and recertified after both edits in the mask-then-remap sequence. This was the only full two-edit recovery in the registered draws. [Registered repeated-edit mechanism counts](wide_transfer/adaptive-novel-repeated-cells.csv)
+
+In the concurrent single-edit qualification, one Yacht shard was canceled. The recovery workflow assigns its four original draws to separate jobs, verifies every law under the original seal, and assembles the registered shard from those outcomes. Reassembling a completed maintenance shard reproduced its two original files byte for byte. [Recovery workflow](.github/workflows/wide-transfer-adaptive-shard-recovery.yml) · [Original qualification](https://github.com/phierhager/rl-generalization/actions/runs/47972329648)
 
 ### Can the monitored learner choose among feasible assignments when the goal changes?
 
