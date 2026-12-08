@@ -2342,7 +2342,7 @@ The 17 task engineering records and all 960 independent witness outcomes matched
 
 Independent replays of 20 qualifying outcomes each in bargaining, cache admission and reaction–diffusion control matched the hosted raw records and receipts byte for byte. [Bargaining shard](https://github.com/phierhager/rl-generalization/actions/runs/47997737275/artifacts/16141971537) · [Cache shard](https://github.com/phierhager/rl-generalization/actions/runs/47997737275/artifacts/16141123817) · [Field shard](https://github.com/phierhager/rl-generalization/actions/runs/47997737275/artifacts/16141338609)
 
-The eight-outcome replay for each of bargaining, cache admission and reaction–diffusion control under goal change followed by action remapping matched the hosted records and receipts byte for byte. [Repeated transport qualification](https://github.com/phierhager/rl-generalization/actions/runs/47998574365)
+All six independent eight-outcome repeated-edit replays matched the hosted records and receipts byte for byte. The replays cover both registered edit sequences in bargaining, cache admission and reaction–diffusion control. [Repeated transport qualification](https://github.com/phierhager/rl-generalization/actions/runs/47998574365)
 
 All 512 bargaining refusal outcomes passed verification. The learner executed zero task commands, made zero releases and incurred zero paid losses when the outcome floor lacked independent protection. This includes the mode that falsely advertised a floor. Each mode's simultaneous harm and paid-loss upper bounds were 3.00%. [Verified refusal controls](wide_transfer/transport-response-panel-refusal-cells.csv) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47997737275)
 
