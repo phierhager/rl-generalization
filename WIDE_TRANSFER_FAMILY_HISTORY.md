@@ -31,6 +31,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Temporal portfolio | Nonlinear quadruple-tank regulation, OpenSpiel Dots and Boxes, Jumanji Cleaner | [Temporal portfolio registry](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md) |
 | Motion portfolio | Jumanji Robot Warehouse, OpenSpiel Oshi Zumo, nonlinear orbital rendezvous | [Motion portfolio registry](WIDE_TRANSFER_MOTION_PORTFOLIO_PANEL.md) |
 | Completion portfolio | OpenSpiel Pig, Jumanji Multi Minimum Spanning Tree, hybrid microgrid dispatch | [Completion portfolio registry](WIDE_TRANSFER_COMPLETION_PORTFOLIO_PANEL.md) |
+| Adaptive structure | OpenSpiel Yacht, latent asset maintenance, flexible payload gantry | [Adaptive structure registry](WIDE_TRANSFER_ADAPTIVE_NOVEL_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
@@ -45,3 +46,5 @@ Quadruple-tank regulation introduces flow coupling and a dwell-based terminal ob
 Robot Warehouse shares simultaneous agent motion with Cleaner and adds orientation, loading, and delivery dependent on latent requests. Oshi Zumo adds simultaneous actions with permanently depleted resources. The rendezvous simulator uses nonlinear rotating-frame dynamics and a single irreversible capture decision. [Task and witness definitions](WIDE_TRANSFER_MOTION_PORTFOLIO_PANEL.md)
 
 Pig uses stochastic accumulation with an irreversible banking decision that can lose the unbanked turn total. Multi Minimum Spanning Tree constructs competing connected subgraphs by claiming shared utility vertices on a generated network. The microgrid adds continuous storage with heat, a stochastic renewable supply, a delayed one-time reserve start, and terminal service obligations. [Task and witness definitions](WIDE_TRANSFER_COMPLETION_PORTFOLIO_PANEL.md)
+
+Yacht shares stochastic dice with Pig and Liar’s Dice, with a finite scorecard of mutually exclusive assignments and selectively controlled rerolls. Asset maintenance adds degradation, action-dependent sensing, and a delayed stock of overhaul opportunities. The gantry adds coupled flexible-body motion and unpowered payload flight after release. [Task and witness definitions](WIDE_TRANSFER_ADAPTIVE_NOVEL_PANEL.md) · [OpenSpiel Yacht](https://github.com/google-deepmind/open_spiel/tree/master/open_spiel/games/yacht)
