@@ -1,6 +1,7 @@
 """Monitor the observable predictions required by a factorized write policy."""
 
 from dataclasses import dataclass, replace
+from functools import cached_property, lru_cache
 
 import numpy as np
 
@@ -11,6 +12,24 @@ from wide_transfer.core import episode
 from wide_transfer.envelope_learner import DeadlineController
 from wide_transfer.learned_readout_memory_development import raw
 from wide_transfer.public_readout_development import PublicVector
+
+
+class CachedGeometry(Geometry):
+    @cached_property
+    def lookup(self):
+        fields = np.unique(self.sources)
+
+        @lru_cache(maxsize=256)
+        def cached(values):
+            observation = np.zeros(int(fields[-1]) + 1)
+            observation[fields] = values
+            return Geometry.options(self, observation)
+
+        return fields, cached
+
+    def options(self, fields):
+        indices, lookup = self.lookup
+        return lookup(tuple(fields[indices]))
 
 
 @dataclass(frozen=True, eq=False)
@@ -42,8 +61,8 @@ class WritePrediction:
 class GuardedWrites(EffectPolicy):
     def __init__(self, effects, fallback):
         geometry = effects.geometry
-        ordered = replace(geometry, pieces=dict(sorted(geometry.pieces.items())),
-                          positions=dict(sorted(geometry.positions.items())))
+        ordered = CachedGeometry(geometry.sources, geometry.poses, geometry.board, geometry.written,
+                                 dict(sorted(geometry.pieces.items())), dict(sorted(geometry.positions.items())), geometry.flags)
         super().__init__(replace(effects, geometry=ordered), fallback, "factorized_writes")
         self.commits = {command: label for label, command in effects.assigned.items()}
 
