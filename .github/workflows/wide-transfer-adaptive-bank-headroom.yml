@@ -62,6 +62,46 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - env:
           FAMILY: ${{ matrix.family }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from shutil import copy2
+          from subprocess import run
+
+          from confirmatory.study import read_json
+          from wide_transfer.adaptive_novel_panel import lock
+          from wide_transfer.adaptive_shard_recovery import draws_for
+
+          source = read_json(Path('wide_transfer/adaptive-bank-evidence-ready.json'))
+          family = environ['FAMILY']
+          root = Path('results/source')
+          for recovery in source.get('recoveries', ()):
+              shard_ids = {item['shard'] for item in recovery['shards'] if item['family'] == family}
+              if not shard_ids:
+                  continue
+              number = recovery['workflow_run']
+              if source['workflow_run'] != 47972329648 or source['lock'] != lock() or type(number) is not int or number < 1:
+                  raise ValueError('the bank replay recovery must use the original qualification')
+              folder = Path('results/recovery', str(number))
+              run(['gh', 'run', 'download', str(number), '--name', 'adaptive-recovered-primary-shards',
+                   '--dir', str(folder)], check=True)
+              for shard in sorted(shard_ids):
+                  draws_for(family, shard)
+                  original, = folder.rglob(f'{family}-{shard}.jsonl.gz')
+                  earlier = list(root.rglob(original.name))
+                  if earlier:
+                      if len(earlier) != 1 or any(a.read_bytes() != b.read_bytes() for a, b in (
+                              (earlier[0], original), (earlier[0].with_suffix('.json'), original.with_suffix('.json')))):
+                          raise ValueError('conflicting receipts for the same adaptive bank')
+                  else:
+                      root.mkdir(parents=True, exist_ok=True)
+                      copy2(original, root / original.name)
+                      copy2(original.with_suffix('.json'), root / original.with_suffix('.json').name)
+          PY
+      - env:
+          FAMILY: ${{ matrix.family }}
         run: |
           python - <<'PY'
           from os import environ
