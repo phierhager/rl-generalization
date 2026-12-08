@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,0.510498046875,0.510498046875,256,quadruple_tank,temporal_portfolio,stationary
+86,0.1884765625,0.561046511627907,256,quadruple_tank,temporal_portfolio,dynamics
+22,0.0389404296875,0.453125,256,quadruple_tank,temporal_portfolio,objective
+57,0.185546875,0.8333333333333334,256,quadruple_tank,temporal_portfolio,observation
+66,0.1414794921875,0.5487689393939394,256,quadruple_tank,temporal_portfolio,actions

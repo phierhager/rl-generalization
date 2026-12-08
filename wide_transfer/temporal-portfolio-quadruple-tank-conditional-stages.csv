@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,quadruple_tank,temporal_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,quadruple_tank,temporal_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,quadruple_tank,temporal_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,quadruple_tank,temporal_portfolio,0.5703125,stationary,0.46658841454007527,0.6699078070314494,146,256
+active at the comparison time,early,quadruple_tank,temporal_portfolio,0.04794520547945205,stationary,0.009556088412608962,0.13403909017770513,7,146
+all draws,discovered,quadruple_tank,temporal_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,quadruple_tank,temporal_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,quadruple_tank,temporal_portfolio,0.3359375,dynamics,0.24362492724169704,0.4378942014757436,86,256
+initial certificate,at_edit,quadruple_tank,temporal_portfolio,0.5703125,dynamics,0.46658841454007527,0.6699078070314494,146,256
+active at the edit,early,quadruple_tank,temporal_portfolio,0.3972602739726027,dynamics,0.26976220916945237,0.5353139694594717,58,146
+early alarm while active,after_alarm,quadruple_tank,temporal_portfolio,0.08620689655172414,dynamics,0.011500983787784521,0.26774045263095986,5,58
+repair attempted,certified,quadruple_tank,temporal_portfolio,1.0,dynamics,0.5059016966370286,1.0,11,11
+fresh repair proof,repaired_active,quadruple_tank,temporal_portfolio,1.0,dynamics,0.5059016966370286,1.0,11,11
+active at recovery,repaired_active,quadruple_tank,temporal_portfolio,0.12790697674418605,dynamics,0.039295963552295,0.28175615606865884,11,86
+active at recovery,renewed_active,quadruple_tank,temporal_portfolio,0.8604651162790697,dynamics,0.7036406450972106,0.9541690367369426,74,86
+all draws,discovered,quadruple_tank,temporal_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,quadruple_tank,temporal_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,quadruple_tank,temporal_portfolio,0.0859375,objective,0.03923350865279922,0.15733586499515545,22,256
+initial certificate,at_edit,quadruple_tank,temporal_portfolio,0.5703125,objective,0.46658841454007527,0.6699078070314494,146,256
+active at the edit,early,quadruple_tank,temporal_portfolio,0.4794520547945205,objective,0.3450728849379019,0.6159411631637556,70,146
+early alarm while active,after_alarm,quadruple_tank,temporal_portfolio,0.14285714285714285,objective,0.040969972152722196,0.32116140092748413,10,70
+repair attempted,certified,quadruple_tank,temporal_portfolio,1.0,objective,0.7495441368622155,1.0,26,26
+fresh repair proof,repaired_active,quadruple_tank,temporal_portfolio,0.8461538461538461,objective,0.5205322318348109,0.9851796697751352,22,26
+active at recovery,repaired_active,quadruple_tank,temporal_portfolio,1.0,objective,0.7112676687696612,1.0,22,22
+active at recovery,renewed_active,quadruple_tank,temporal_portfolio,0.22727272727272727,objective,0.03194669359269519,0.5923910250423896,5,22
+all draws,discovered,quadruple_tank,temporal_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,quadruple_tank,temporal_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,quadruple_tank,temporal_portfolio,0.22265625,observation,0.1448991092412678,0.31676686952811145,57,256
+initial certificate,at_edit,quadruple_tank,temporal_portfolio,0.5703125,observation,0.46658841454007527,0.6699078070314494,146,256
+active at the edit,early,quadruple_tank,temporal_portfolio,0.6712328767123288,observation,0.534723156396629,0.7901299932001853,98,146
+early alarm while active,after_alarm,quadruple_tank,temporal_portfolio,0.16326530612244897,observation,0.0647776873435841,0.3135068527181981,16,98
+repair attempted,certified,quadruple_tank,temporal_portfolio,1.0,observation,0.7852197409383156,1.0,31,31
+fresh repair proof,repaired_active,quadruple_tank,temporal_portfolio,1.0,observation,0.7852197409383156,1.0,31,31
+active at recovery,repaired_active,quadruple_tank,temporal_portfolio,0.543859649122807,observation,0.32586033540585785,0.7505487723856894,31,57
+active at recovery,renewed_active,quadruple_tank,temporal_portfolio,0.7543859649122807,observation,0.5353653082019492,0.9074882663113594,43,57
+all draws,discovered,quadruple_tank,temporal_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,quadruple_tank,temporal_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,quadruple_tank,temporal_portfolio,0.2578125,actions,0.17475377414510157,0.3551338670750308,66,256
+initial certificate,at_edit,quadruple_tank,temporal_portfolio,0.5703125,actions,0.46658841454007527,0.6699078070314494,146,256
+active at the edit,early,quadruple_tank,temporal_portfolio,0.5547945205479452,actions,0.4172185100223775,0.6867432384493914,81,146
+early alarm while active,after_alarm,quadruple_tank,temporal_portfolio,0.2222222222222222,actions,0.09570894818467776,0.3999957597433299,18,81
+repair attempted,certified,quadruple_tank,temporal_portfolio,1.0,actions,0.8251472834588778,1.0,39,39
+fresh repair proof,repaired_active,quadruple_tank,temporal_portfolio,0.8974358974358975,actions,0.6557560595460797,0.9902985441069024,35,39
+active at recovery,repaired_active,quadruple_tank,temporal_portfolio,0.5303030303030303,actions,0.32831297790337916,0.7255094207132791,35,66
+active at recovery,renewed_active,quadruple_tank,temporal_portfolio,0.696969696969697,actions,0.4907710599059573,0.8589549328463281,46,66
