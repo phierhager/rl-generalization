@@ -121,8 +121,10 @@ def run(environment, seed, floor, arm=ARMS[1]):
             learned["cycles"].append(dict(start=0, finish=world.spent, policy=key, selected="retreat", bank={"retreat": key},
                                           screen={}, proof=empty_proof("unverified_envelope"), goals=0, states=0,
                                           retained=0, forecast=None, fit_interactions=world.spent))
+    retreat_start = world.spent
     while world.spent < TOTAL:
         episode(world, TOTAL, reference)
     if calibration is not None:
         learned["probe_calibration"] = calibration.calibration_cost
-    return dict(learned, spent=world.spent, blocked=environment.blocked, initial_monitor_ready=first.get("ready"))
+    return dict(learned, spent=world.spent, blocked=environment.blocked, initial_monitor_ready=first.get("ready"),
+                retreat_start=retreat_start)
