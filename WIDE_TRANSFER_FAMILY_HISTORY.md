@@ -33,6 +33,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Completion portfolio | OpenSpiel Pig, Jumanji Multi Minimum Spanning Tree, hybrid microgrid dispatch | [Completion portfolio registry](WIDE_TRANSFER_COMPLETION_PORTFOLIO_PANEL.md) |
 | Adaptive structure | OpenSpiel Yacht, latent asset maintenance, flexible payload gantry | [Adaptive structure registry](WIDE_TRANSFER_ADAPTIVE_NOVEL_PANEL.md) |
 | Public response | OpenSpiel Hanabi, Lorenz synchronization, delayed parity diagnosis | [Public-response registry](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) |
+| Checked response transport | OpenSpiel Bargaining, hidden-workload cache admission, stochastic reaction–diffusion control | [Response-transport registry](WIDE_TRANSFER_TRANSPORT_RESPONSE_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
@@ -51,3 +52,5 @@ Pig uses stochastic accumulation with an irreversible banking decision that can 
 Yacht shares stochastic dice with Pig and Liar’s Dice, with a finite scorecard of mutually exclusive assignments and selectively controlled rerolls. Asset maintenance adds degradation, action-dependent sensing, and a delayed stock of overhaul opportunities. The gantry adds coupled flexible-body motion and unpowered payload flight after release. [Task and witness definitions](WIDE_TRANSFER_ADAPTIVE_NOVEL_PANEL.md) · [OpenSpiel Yacht](https://github.com/google-deepmind/open_spiel/tree/master/open_spiel/games/yacht)
 
 Hanabi adds cooperative communication about privately held cards and a shared hint budget. Synchronization makes the objective follow a separately evolving chaotic process. Diagnosis makes delayed noisy experiments identify a hidden fault before a single consequential commitment. [Task and witness definitions](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md)
+
+Bargaining adds privately valued allocations and stochastic negotiation endings. Cache admission depends on persistent unobserved workloads and the consequences of eviction for future requests. Reaction–diffusion controls a spatially coupled field with local actuation and irreversible excursions. [Task and witness definitions](WIDE_TRANSFER_TRANSPORT_RESPONSE_PANEL.md)
