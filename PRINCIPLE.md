@@ -405,6 +405,16 @@ For recovery policies that retreat until a new release, checkpoint choice impose
 
 For an integer recovery clock uniform on $W$, a draw with live certificate intervals $L$ has exact active probability $|W\cap L|/|W|$. With bounded payouts and retreat outside $L$, this probability bounds normalized gain for that draw. If the registered feasible comparator has normalized gain $G$, the paired difference $0.8G-|W\cap L|/|W|$ can detect a shortfall that would persist even if every live controller earned the payout ceiling. The time before the first live policy and later gaps sum to the total availability loss. The raw data can distinguish them without comparing two independently sampled clocks. [Verified timing comparison](RESULTS.md#how-much-time-is-covered-at-the-registered-recovery-clock)
 
+### Evidence growth and audit allocation
+
+A randomized comparison can ignore episodes in which the two policies make identical decisions. Let $X$ be the signed, centered normalized return of a completed comparison, counting identical decisions as zero. The center must be fixed before randomization, or shared and predictable before the two policies diverge. The log growth of a fixed bet $0\leq f<1$ satisfies
+
+$$
+\log(1+fX)\geq fX-\frac{f^2 X^2}{2(1-f)},\qquad -1\leq X\leq1.
+$$
+
+This follows by integrating $t/(1+t)$ between $0$ and $fX$. When the law and comparison are fixed, the mean and variance of signed credit therefore determine a lower bound on expected log evidence per completed trial. Dividing by mean charged trial cost expresses the bound per interaction in the long-run limit. A finite pilot estimate carries sampling uncertainty. Forecasts can prioritize independent audits, while fresh randomized evidence supplies the release decision. Under stable independent resets, an adaptively interleaved audit keeps its per-comparison error bound when the next stream is chosen from previously completed evidence and each whole episode can finish. A union bound covers all tested comparisons, including a comparison selected for early release. [Transport forecasts](WIDE_TRANSFER_CERTIFICATE_FORECAST_TRANSPORT.md) · [Registered scheduling intervention](WIDE_TRANSFER_AUDIT_SCHEDULING.md)
+
 ## Check whether repair evidence comes from the current law
 
 Consider a command with two distinct deterministic effects before and after a change. If a fraction $\lambda$ of its observed writes precede the change, the most accurate single-effect predictor over the pooled data has accuracy $\max(\lambda,1-\lambda)$. An 80% agreement check rejects both effects whenever $0.2<\lambda<0.8$, regardless of the total number of observed writes. A chronological subset can make the current effect identifiable when it contains enough independent current-law evidence. The selected controller then needs fresh payoff evidence under the new law.
