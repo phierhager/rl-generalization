@@ -401,6 +401,19 @@ Localizing the fitting window can reduce approximation error while shrinking the
 
 When the current readout omits a state direction, the observations before and after a randomized intervention can identify its effect on subsequent observations. The earlier command can matter because it influences the measured difference. Under masked two-link observations, conditioning on that command enabled four releases among eight development draws, while a single observation and observation history alone produced zero. The same history reduced forecast error in LQR's changed-actuation law while returning less than the instantaneous and shuffled-history controls. A new whole-policy audit measures whether the improved readout helps the actual decision. [History comparison](RESULTS.md#can-short-observation-histories-identify-weak-or-hidden-control-directions)
 
+For an affine transition with fitted coefficient matrix $W$, write $X$ for the matrix of observed state, action, and intercept regressors. A linear feedback law embeds a state perturbation in the regressor as $Zx$, where $Z=[I;-K;0]$. If $v$ is in the null space of $X$ and $v^\top Z\ne0$, the models $W$ and $W+c v(v^\top Z)$ agree on all observed transitions for every real $c$. Their closed-loop maps differ by $c Z^\top v v^\top Z$. Its trace grows without bound. The absolute trace of an $n$-dimensional map is at most $n$ times its spectral radius, so this unmeasured direction permits a model with unstable feedback.
+
+Otherwise take the nonzero singular values $\Sigma$ and corresponding right vectors $V$ of $X/\sqrt{m}$, where $m$ is the number of transitions. For a linear model perturbation $E$ satisfying $\|XE\|_F/\sqrt{m}\le\rho$ and a positive definite stability metric $P$, the largest compatible closed-loop operator error is
+
+$$
+\sup_E\big\|P^{1/2} E^\top Z P^{-1/2}\big\|_2
+=\rho\,\big\|P^{1/2}\big\|_2\,\big\|\Sigma^{-1}V^\top ZP^{-1/2}\big\|_2.
+$$
+
+The formula follows by substituting the singular value decomposition and aligning a rank-one perturbation with the two largest singular directions of the product. If the fitted contraction plus this error is below one, every compatible linear map is contractive in the same metric. The condition requires the residual budget and the affine description to apply to the closed loop. Independent transition errors diagnose the residual assumption, and a protected payout audit tests whether the measured feedback serves the task.
+
+This quantity can also guide data collection. For a regularized information matrix $G$ and a possible new row $z$, the Sherman–Morrison identity gives the reduction in $\operatorname{tr}(Z^\top G^{-1}Z)$ as $\|Z^\top G^{-1} z\|^2/(1+z^\top G^{-1}z)$. The new development test compares random commands with probes ranked by this reduction. It measures where extra coverage matters for the intended feedback and where local approximation error still prevents a usable controller. [Development comparison](wide_transfer/closed_loop_directions_development.py)
+
 ## Observing after commitment cannot improve the decision already made
 
 Suppose a hidden variable $Z$ becomes observable after an irreversible action $a$. Let $Q(a,Z)$ denote the best feasible continuation payoff after that action and the subsequent observation. The informed oracle earns $\mathbb E[\max_a Q(a,Z)]$. A controller that must choose from the same public history before observing $Z$ earns at most $\max_a\mathbb E[Q(a,Z)]$. This gap can persist with exact knowledge of the environment's law. Identifying $Z$ earlier or finding a common action that preserves a good continuation can reduce it.
