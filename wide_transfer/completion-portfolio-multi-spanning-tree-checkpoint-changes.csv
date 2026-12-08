@@ -1,0 +1,16 @@
+activated,activated_contribution,ceiling_gain_change,ceiling_gain_end,ceiling_gain_start,draws,end,family,inactive,panel,regime,replaced,replaced_contribution,retained,simultaneous_lower,simultaneous_upper,start,withdrawn,withdrawn_contribution,withdrawn_during_upgrade,withdrawn_during_upgrade_without_alarm
+0,0.0,0.0,0.0,0.0,256,4096,multi_spanning_tree,256,completion_portfolio,stationary,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,stationary,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,stationary,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,multi_spanning_tree,256,completion_portfolio,dynamics,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,dynamics,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,dynamics,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,multi_spanning_tree,256,completion_portfolio,objective,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,objective,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,objective,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,multi_spanning_tree,256,completion_portfolio,observation,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,observation,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,observation,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,multi_spanning_tree,256,completion_portfolio,actions,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,actions,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,multi_spanning_tree,256,completion_portfolio,actions,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
