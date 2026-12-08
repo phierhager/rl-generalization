@@ -5,9 +5,12 @@ from pathlib import Path
 from statistics import median
 
 from confirmatory.study import write_csv, write_json
+from wide_transfer.adaptive_structure_evaluation import STAGES as ADAPTIVE_STAGES
 from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, checked_sources, mean_radius, optional_number
 from wide_transfer.panel import REGIMES
+from wide_transfer.public_response_evaluation import STAGES as RESPONSE_STAGES
 from wide_transfer.study import upper_binomial
+from wide_transfer.transport_response_evaluation import STAGES as TRANSPORT_STAGES
 
 
 STAGES = (
@@ -26,6 +29,7 @@ STAGES = (
     "layout_repair_attempted", "layout_repair_certified",
     "completion_offered", "completion_initial", "completion_clock", "completion_final",
     "completion_repair_attempted", "completion_repair_certified",
+    *ADAPTIVE_STAGES, *RESPONSE_STAGES, *TRANSPORT_STAGES,
 )
 SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")

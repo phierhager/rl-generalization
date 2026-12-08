@@ -46,9 +46,12 @@ MONITORED_PANELS = {
     "temporal_portfolio": ("quadruple_tank", "dots_and_boxes", "cleaner"),
     "motion_portfolio": ("robot_warehouse", "oshi_zumo", "orbital_rendezvous"),
     "completion_portfolio": ("open_spiel_pig", "multi_spanning_tree", "microgrid_dispatch"),
+    "adaptive_novel": ("flexible_payload_gantry", "latent_asset_maintenance", "open_spiel_yacht"),
+    "public_response": ("open_spiel_hanabi", "chaotic_synchronization", "delayed_diagnosis"),
+    "transport_response": ("open_spiel_bargaining", "hidden_workload_cache", "reaction_diffusion_field"),
 }
 TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio", "motion_portfolio",
-                                "completion_portfolio"))
+                                "completion_portfolio", "adaptive_novel", "public_response", "transport_response"))
 NATIVE_WITNESSES = {
     "live_response": "live-response-witness.csv",
     "relative_feedback": "relative-feedback-native-witness.csv",
@@ -56,6 +59,9 @@ NATIVE_WITNESSES = {
     "temporal_portfolio": "temporal-portfolio-native-witnesses.csv",
     "motion_portfolio": "motion-portfolio-native-witness.csv",
     "completion_portfolio": "completion-portfolio-native-witness.csv",
+    "adaptive_novel": "adaptive-novel-panel-witness.csv",
+    "public_response": "public-response-panel-witness.csv",
+    "transport_response": "transport-response-panel-witness.csv",
 }
 PUBLIC_ORACLES = {
     ("relative_feedback", "battleship"): "battleship-public-information.csv",
@@ -182,6 +188,16 @@ def job_shop_witness(root, tail):
     return verified
 
 
+def recovery_target(row, target):
+    clocks = ("final", "clock")
+    margin = min(float(row[f"{point}_oracle_{target}_margin_lower"]) for point in clocks)
+    passed = all(row[f"{point}_oracle_{target}_pass"] == "True" for point in clocks)
+    identifiable = all(float(row[f"{point}_oracle_{target}_feasible_gain_lower"]) > 0 for point in clocks)
+    if passed != (margin >= 0 and identifiable):
+        raise ValueError(f"pass flag disagrees with the registered {target}% recovery margins")
+    return passed, margin
+
+
 def report(root, output):
     sources = list(checked_sources(root))
     inventory = read_json(root / "inventory-oracle.json")
@@ -213,6 +229,7 @@ def report(root, output):
             raise ValueError(f"registered harm flag disagrees with its bounds for {panel}/{family}/{regime}")
         witness_lower, ratio_upper, kind = None, None, None
         oracle_fraction, margin_lower = None, None
+        gain_pass_90, margin_90_lower = None, None
         gain_test = "reward-ceiling fraction"
         measured_gain = row["gain_pass"] == "True"
         if panel == "replanning_inventory":
@@ -245,11 +262,8 @@ def report(root, output):
             gain_test = "paired oracle margins at both recovery checkpoints"
             clocks = ("final", "clock")
             oracle_fraction = min(float(row[f"{point}_oracle_fraction_lower_point"]) for point in clocks)
-            margin_lower = min(float(row[f"{point}_oracle_80_margin_lower"]) for point in clocks)
-            measured_gain = all(row[f"{point}_oracle_80_pass"] == "True" for point in clocks)
-            identifiable = all(float(row[f"{point}_oracle_80_feasible_gain_lower"]) > 0 for point in clocks)
-            if measured_gain != (margin_lower >= 0 and identifiable):
-                raise ValueError(f"pass flag disagrees with the registered recovery margins for {family}/{regime}")
+            measured_gain, margin_lower = recovery_target(row, 80)
+            gain_pass_90, margin_90_lower = recovery_target(row, 90)
         elif known_oracle or panel in MONITORED_PANELS:
             gain_test = "paired oracle margin"
             oracle_fraction = float(row["oracle_fraction"])
@@ -273,6 +287,7 @@ def report(root, output):
         result.append(dict(panel=panel, family=family, regime=regime, replication=replication, draws=n, gain=gain,
                            registered_gain_lower=lower, registered_gain_test=gain_test,
                            oracle_upper_fraction=oracle_fraction, registered_oracle_margin_80_lower=margin_lower,
+                           registered_oracle_margin_90_lower=margin_90_lower, registered_gain_90_pass=gain_pass_90,
                            registered_gain_pass=measured_gain, harm_upper=upper_harm,
                            conditional_harm_upper=conditional, paid_harm_upper=paid_upper,
                            deployment_harm_pass=deployment_pass, harm_pass=harm_pass, joint_pass=measured_gain and harm_pass,
@@ -299,6 +314,15 @@ def report(root, output):
 def summarize(rows):
     shortfalls = [row for row in rows if row["below_80"]]
     paid = [row["paid_harm_upper"] for row in rows if row["paid_harm_upper"] is not None]
+    two_clocks = [row for row in rows if row["panel"] in TWO_RECOVERY_CLOCKS]
+    clock_groups = Counter((row["panel"], row["family"]) for row in two_clocks)
+    group_80 = Counter((row["panel"], row["family"]) for row in two_clocks if row["joint_pass"])
+    group_90 = Counter((row["panel"], row["family"]) for row in two_clocks if row["registered_gain_90_pass"] and row["harm_pass"])
+    recovery = dict(conditions=len(two_clocks), family_assessments=len(clock_groups),
+                    all_laws_assessed=sum(count == len(REGIMES) for count in clock_groups.values()),
+                    joint_80=sum(group_80.values()), joint_90=sum(group_90.values()),
+                    joint_80_all_laws=sum(count == len(REGIMES) for count in group_80.values()),
+                    joint_90_all_laws=sum(count == len(REGIMES) for count in group_90.values()))
     return dict(qualifying=len(rows), joint_passes=sum(row["joint_pass"] for row in rows),
                 harm_passes=sum(row["harm_pass"] for row in rows),
                 paid_harm_measured=len(paid), paid_harm_passes=sum(bound <= .05 for bound in paid),
@@ -306,6 +330,7 @@ def summarize(rows):
                                                     for row in rows),
                 independent_feasible_comparisons=sum(row["feasible_bound_kind"] is not None for row in rows),
                 demonstrated_shortfalls=len(shortfalls), shortfalls_with_harm_pass=sum(row["harm_pass"] for row in shortfalls),
+                both_recovery_clocks=recovery,
                 shortfalls_by_panel=dict(Counter(row["panel"] for row in shortfalls)))
 
 

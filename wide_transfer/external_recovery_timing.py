@@ -10,6 +10,7 @@ from confirmatory.study import write_csv, write_json
 from wide_transfer import (archive_companion, archived_study, checked_command_study, continual_study, inventory_study,
                            repeated_action_study, replanning_study, resource_study, spatial_companion, spatial_study,
                            stochastic_study, structured_study)
+from wide_transfer import adaptive_novel_panel, response_generalization_panel, transport_response_panel
 from wide_transfer.continual_evaluation import EARLY, MIDDLE, RECOVERY
 from wide_transfer.certified_feedback_switch_study import DRAWS as RELATIVE_DRAWS
 from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, TWO_RECOVERY_CLOCKS, checked_sources, mean_radius
@@ -30,6 +31,9 @@ STUDIES = {
     "temporal_portfolio": temporal_portfolio_panel,
     "motion_portfolio": motion_portfolio_panel,
     "completion_portfolio": completion_portfolio_panel,
+    "adaptive_novel": adaptive_novel_panel,
+    "public_response": response_generalization_panel,
+    "transport_response": transport_response_panel,
     **{name: study for name, (study, _) in PANELS.items()},
 }
 CHECKPOINTS = (EARLY, MIDDLE, RECOVERY)
