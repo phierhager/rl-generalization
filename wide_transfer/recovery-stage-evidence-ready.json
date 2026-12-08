@@ -1,1 +1,1 @@
-{"families": ["open_spiel_bargaining", "hidden_workload_cache", "reaction_diffusion_field"], "lock": "1cf3b58097ba62f4c44bb3fce858521879c3181808fb60fb9c2e054d921e29ab", "panel": "transport_response", "recoveries": [{"shards": [{"family": "open_spiel_bargaining", "shard": 19}, {"family": "reaction_diffusion_field", "shard": 21}], "workflow_run": 48014404815}], "workflow_run": 47997737275}
+{"families":["latent_asset_maintenance"],"lock":"ff1654c99ecb043c0f2807adb27040fb44aae832bed9729b1f5305dfb6464131","panel":"adaptive_novel","workflow_run":47972329648}
