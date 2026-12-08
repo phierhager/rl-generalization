@@ -100,6 +100,11 @@ jobs:
           request = read_json(Path('wide_transfer/recovery-stage-evidence-ready.json'))
           family = environ['FAMILY']
           root = Path('results/source')
+          if request['panel'] == 'transport_response' and request.get('recoveries'):
+              from wide_transfer.transport_recovered_sources import stage_sources
+
+              stage_sources(request, root, Path('results/recovery'), family)
+              raise SystemExit(0)
           for recovery in request.get('recoveries', ()):
               parts = [item['shard'] for item in recovery['shards'] if item['family'] == family]
               if not parts:
