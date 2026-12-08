@@ -1,0 +1,94 @@
+name: Forecast time to a protected policy certificate
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'wide_transfer/certificate-time-evidence-ready.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        family: [breakout, inventory_lost_sales, reacher]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/live-response-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+        run: python -m wide_transfer.certificate_time_forecast forecast --family "$FAMILY" --shard "$SHARD" --output results/certificate-time
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: certificate-time-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/certificate-time/
+          if-no-files-found: error
+
+  report:
+    needs: development
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: certificate-time-*
+          path: results/raw
+      - id: original
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from confirmatory.study import read_json
+
+          request = read_json(Path('wide_transfer/certificate-time-evidence-ready.json'))
+          if request != {'workflow_run': 48005115764, 'commit': '77581d5d2a17017bcedcdd8d5e669b115343b8ce'}:
+              raise ValueError('the timing assessment requires the registered centered audit run')
+          with Path(environ['GITHUB_OUTPUT']).open('a') as output:
+              print('run=' + str(request['workflow_run']), file=output)
+          PY
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: centered-switch-*
+          path: results/outcomes
+          run-id: ${{ steps.original.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: python -m wide_transfer.certificate_time_forecast summarize --predictions results/raw --outcomes results/outcomes --output results/complete
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: certificate-time-report
+          path: results/complete/
+          if-no-files-found: error
