@@ -44,11 +44,12 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          from importlib import import_module
           from os import environ
           from pathlib import Path
           from wide_transfer.certified_feedback_switch_study import matrix
-          from wide_transfer import adaptive_novel_panel as panel
 
+          panel = import_module(environ["REGISTRATION"])
           plan = matrix(panel)
           plan["include"].sort(key=lambda item: item["shard"])
           with Path(environ["GITHUB_OUTPUT"]).open("a") as output:
