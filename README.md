@@ -59,7 +59,7 @@ The motion portfolio adds checked coverage plans learned from component movement
 
 The completion portfolio adds a separately audited planning proposal for irreversible choices and their scoring prerequisites. It maintains beliefs over partially visible states, checks the observable consequences of its model, and can refit command meanings or response frequencies after a change. The held-out panel tests stochastic banking, competing graph construction, and hybrid microgrid dispatch. [Completion portfolio freeze](WIDE_TRANSFER_COMPLETION_PORTFOLIO_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_COMPLETION_PORTFOLIO_PANEL.md)
 
-The adaptive structure learner adds checked geometric writes, stochastic commitment planning, and inferred terminal-goal feedback. Its engineering checks use disclosed environments. The next held-out registry follows hosted verification of the learner and its recovery rules. [Adaptive structure freeze](WIDE_TRANSFER_ADAPTIVE_STRUCTURE_FREEZE.md)
+The adaptive structure learner adds checked geometric writes, stochastic commitment planning, and inferred terminal-goal feedback. The hosted verification preceded selection of OpenSpiel Yacht, latent asset maintenance, and a flexible payload gantry. The held-out panel includes separate single-edit and repeated-edit assessments under the same frozen learner. [Adaptive structure freeze](WIDE_TRANSFER_ADAPTIVE_STRUCTURE_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_ADAPTIVE_NOVEL_PANEL.md)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
