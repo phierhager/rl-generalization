@@ -52,7 +52,11 @@ jobs:
               raise ValueError('the stage timing source does not match its registration')
           prefixes = dict(adaptive_novel='adaptive-novel', public_response='public-response-panel',
                           transport_response='transport-response-panel')
-          matrix = dict(include=[dict(family=family) for family, spec in design.FAMILIES.items() if spec.qualified])
+          registered = [family for family, spec in design.FAMILIES.items() if spec.qualified]
+          families = request.get('families', registered)
+          if not isinstance(families, list) or not families or any(family not in registered for family in families):
+              raise ValueError('the request needs a complete registered family')
+          matrix = dict(include=[dict(family=family) for family in registered if family in families])
           with Path(environ['GITHUB_OUTPUT']).open('a') as output:
               for key, value in dict(matrix=json.dumps(matrix), panel=panel, prefix=prefixes[panel], source=source).items():
                   print(f'{key}={value}', file=output)
@@ -123,7 +127,13 @@ jobs:
       - env:
           FAMILY: ${{ matrix.family }}
           PANEL: ${{ needs.design.outputs.panel }}
-        run: python -m wide_transfer.recovery_stage_budget --panel "$PANEL" --family "$FAMILY" --input results/source --output results/stages
+        run: |
+          python -m wide_transfer.recovery_stage_budget --panel "$PANEL" --family "$FAMILY" --input results/source --output results/stages
+          case "$PANEL" in
+            adaptive_novel) python -m wide_transfer.adaptive_novel_report summarize --family "$FAMILY" --input results/source --output results/stages/qualification ;;
+            public_response) python -m wide_transfer.response_generalization_report summarize --family "$FAMILY" --input results/source --output results/stages/qualification ;;
+            transport_response) python -m wide_transfer.transport_response_report --registration wide_transfer.transport_response_panel summarize --family "$FAMILY" --input results/source --output results/stages/qualification ;;
+          esac
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: recovery-stages-${{ needs.design.outputs.panel }}-${{ matrix.family }}
