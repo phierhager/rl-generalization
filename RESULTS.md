@@ -2260,6 +2260,8 @@ On twelve further disclosed draws per law and family, compare keeping the strong
 
 In the two-link engineering setting the initial prototype earned 0.820. A gain audit against retreat approved the learned-cost controller, which earned 0.272. Neither relative comparison approved its proposed replacement. The LQR setting supplied no learned cost, leaving all four arms at the prototype payout of 0.447. [Engineering entry point](wide_transfer/feedback_cost_switch_development.py)
 
+All 192 outcomes and both independent shard replays verified byte for byte. The retreat-only audit approved five payoff reductions in stationary two-link balance and seven after changed actuation. Both incumbent-relative rules approved zero measured reductions. Interpolation approved three stationary replacements and increased mean payout from 0.588 to 0.663. Under changed actuation both relative rules retained the prototype payout of 0.875 on all draws. LQR again supplied no validated cost model. [Verified switching cells](wide_transfer/feedback-cost-switch-development.csv) · [Completed workflow](https://github.com/phierhager/rl-generalization/actions/runs/47979755620)
+
 ### Do feedback response checks transfer to an inferred readout?
 
 Use twelve new disclosed draws per law in LQR, two-link balance, and Reacher. Collect protected public measurements and infer an action geometry and state scaling. Fit local feedback from one-, two-, and three-command windows under both the current readout and an action-conditioned history. Use a cost estimated from variation around reset and the measured neutral response. Compare the ordinary bank, the lowest held-out prediction error, a 12-step measured response check, and that check after verifying the directions used by the candidate. A fifth rule requires positive relative evidence to replace an already certified controller. Compare independent released payoffs across stationary, altered-dynamics, and masked laws. The comparisons use the same public measurements and generic state and cost construction across all three tasks. [Public feedback windows](wide_transfer/public_feedback_windows_development.py) · [Development workflow](.github/workflows/wide-transfer-public-feedback-windows.yml)
@@ -2581,6 +2583,12 @@ All 720 outcomes verified. The fit supplied a certified incumbent on ten of twel
 ### Adaptive panel refusal controls
 
 All 512 registered maintenance refusal outcomes passed verification. Both the missing-protection and misdeclared-protection conditions had zero task commands, releases, and paid losses. The registered simultaneous harm upper bounds were 3.00% in each condition. [Verified controls](wide_transfer/adaptive-novel-maintenance-unprotected-cells.csv) · [Source receipts](wide_transfer/adaptive-novel-maintenance-unprotected-source-receipts.csv)
+
+### Where is the gain available in the archived adaptive policy banks?
+
+Replay the initial bank before and after the registered edit. At each recovery clock, also replay all controllers offered by then and the policy that was actually released. Select a candidate using the first half of independent replay episodes and estimate its payout on the second half. The candidates in this diagnostic were already present in the archived run. The comparison measures attainable payoff within that bank and whether it survived selection, certification, and deployment. [Policy-bank replay](wide_transfer/adaptive_bank_headroom.py) · [Companion workflow](.github/workflows/wide-transfer-adaptive-bank-headroom.yml)
+
+For every live policy, pair one protected replay with one simulated episode where the task payout floor disappears at a uniformly sampled decision age. Both copies share initial state, stochastic draws, and native dynamics. Verify that the observed states and chosen commands still agree. Measure below-retreat payments, whether the controller acted after the withdrawal, and whether the envelope detects that first payment. Compute simultaneous upper bounds across family, law, and recovery clock using one shadow episode per independent learner draw. This stress test measures the cost of relying on continued enforcement when its disappearance supplies no earlier observation. [Shadow floor replay](wide_transfer/adaptive_bank_headroom.py)
 
 ### Complete held-out graph construction and microgrid qualification
 
