@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+0,0.0,,256,flat_pack,structural_portfolio,stationary
+0,0.0,,256,flat_pack,structural_portfolio,dynamics
+0,0.0,,256,flat_pack,structural_portfolio,objective
+0,0.0,,256,flat_pack,structural_portfolio,observation
+0,0.0,,256,flat_pack,structural_portfolio,actions

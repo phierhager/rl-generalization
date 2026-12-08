@@ -68,8 +68,14 @@ PUBLIC_ORACLES = {
 PUBLIC_WITNESSES = {
     ("motion_portfolio", "robot_warehouse"): ("robot-warehouse-public-information.csv", "two_available"),
     ("motion_portfolio", "orbital_rendezvous"): ("orbital-rendezvous-public-information.csv", "inverted_transition"),
+    ("completion_portfolio", "multi_spanning_tree"): ("mmst-public-information.csv", "robust"),
+    ("completion_portfolio", "microgrid_dispatch"): ("microgrid-public-information.csv", "public_upper_heat"),
 }
-STATE_INFORMED_WITNESSES = {("completion_portfolio", "multi_spanning_tree"), ("completion_portfolio", "microgrid_dispatch")}
+STATE_INFORMED_WITNESSES = {
+    ("structural_portfolio", "flat_pack"),
+    ("completion_portfolio", "multi_spanning_tree"),
+    ("completion_portfolio", "microgrid_dispatch"),
+}
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64
 ALPHA = 0.05
@@ -116,13 +122,15 @@ def monitored_sources(root):
                 native = witnesses.get(key)
                 if native is not None and public_oracle:
                     native = dict(native, value=native["expected_payout"], exact_public=True)
-                if regime == "observation" and (panel, family) in PUBLIC_WITNESSES:
-                    filename, arm = PUBLIC_WITNESSES[panel, family]
-                    with (root / filename).open(newline="") as handle:
-                        visible, = (item for item in DictReader(handle) if item["arm"] == arm and item["regime"] == regime)
-                    native = dict(visible, public_feasible=True)
-                if regime == "observation" and native is not None and (panel, family) in STATE_INFORMED_WITNESSES:
-                    native = dict(native, state_informed=True)
+                if regime == "observation":
+                    if (panel, family) in PUBLIC_WITNESSES:
+                        filename, arm = PUBLIC_WITNESSES[panel, family]
+                        with (root / filename).open(newline="") as handle:
+                            visible, = (item for item in DictReader(handle) if item["arm"] == arm
+                                        and item["regime"] == regime and item.get("family", family) == family)
+                        native = dict(visible, public_feasible=True)
+                    elif native is not None and (panel, family) in STATE_INFORMED_WITNESSES:
+                        native = dict(native, state_informed=True)
                 if native is None or int(native["draws"]) != NATIVE_DRAWS or not 0.25 <= float(native["value"]) <= 1.0:
                     raise ValueError(f"the independent witness is incomplete or invalid for {panel}/{family}/{regime}")
                 diagnostic = companion.get(key, native)
