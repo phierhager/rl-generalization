@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,oshi_zumo,motion_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,oshi_zumo,motion_portfolio,0.96484375,stationary,0.9104680355264173,0.9910980659474957,247,256
+all draws,active,oshi_zumo,motion_portfolio,0.96484375,stationary,0.9104680355264173,0.9910980659474957,247,256
+initial certificate,at_edit,oshi_zumo,motion_portfolio,0.9757085020242915,stationary,0.9254375597957972,0.9959709345816268,241,247
+active at the comparison time,early,oshi_zumo,motion_portfolio,0.004149377593360996,stationary,2.3058476889272916e-06,0.040259903275326615,1,241
+all draws,discovered,oshi_zumo,motion_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,oshi_zumo,motion_portfolio,0.96484375,dynamics,0.9104680355264173,0.9910980659474957,247,256
+all draws,active,oshi_zumo,motion_portfolio,0.95703125,dynamics,0.8993486000530664,0.98715736045852,245,256
+initial certificate,at_edit,oshi_zumo,motion_portfolio,0.9757085020242915,dynamics,0.9254375597957972,0.9959709345816268,241,247
+active at the edit,early,oshi_zumo,motion_portfolio,0.0,dynamics,0.0,0.030623147271262266,0,241
+early alarm while active,after_alarm,oshi_zumo,motion_portfolio,,dynamics,,,0,0
+repair attempted,certified,oshi_zumo,motion_portfolio,,dynamics,,,0,0
+fresh repair proof,repaired_active,oshi_zumo,motion_portfolio,,dynamics,,,0,0
+active at recovery,repaired_active,oshi_zumo,motion_portfolio,0.0,dynamics,0.0,0.030130787209909794,0,245
+active at recovery,renewed_active,oshi_zumo,motion_portfolio,1.0,dynamics,0.9698692127900904,1.0,245,245
+all draws,discovered,oshi_zumo,motion_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,oshi_zumo,motion_portfolio,0.96484375,objective,0.9104680355264173,0.9910980659474957,247,256
+all draws,active,oshi_zumo,motion_portfolio,0.79296875,objective,0.7005483785632921,0.8681026173044346,203,256
+initial certificate,at_edit,oshi_zumo,motion_portfolio,0.9757085020242915,objective,0.9254375597957972,0.9959709345816268,241,247
+active at the edit,early,oshi_zumo,motion_portfolio,0.8713692946058091,objective,0.7876767912376665,0.9316603403340596,210,241
+early alarm while active,after_alarm,oshi_zumo,motion_portfolio,0.9095238095238095,objective,0.8278081247782103,0.9614746988226357,191,210
+repair attempted,certified,oshi_zumo,motion_portfolio,0.995260663507109,objective,0.9541357255496968,0.9999973663070998,210,211
+fresh repair proof,repaired_active,oshi_zumo,motion_portfolio,0.9095238095238095,objective,0.8278081247782103,0.9614746988226357,191,210
+active at recovery,repaired_active,oshi_zumo,motion_portfolio,0.9408866995073891,objective,0.8673231549556266,0.9810781679530916,191,203
+active at recovery,renewed_active,oshi_zumo,motion_portfolio,0.9605911330049262,objective,0.895054739674895,0.9910321558439183,195,203
+all draws,discovered,oshi_zumo,motion_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,oshi_zumo,motion_portfolio,0.96484375,observation,0.9104680355264173,0.9910980659474957,247,256
+all draws,active,oshi_zumo,motion_portfolio,0.859375,observation,0.7763697628297348,0.9210869164511373,220,256
+initial certificate,at_edit,oshi_zumo,motion_portfolio,0.9757085020242915,observation,0.9254375597957972,0.9959709345816268,241,247
+active at the edit,early,oshi_zumo,motion_portfolio,1.0,observation,0.9693768527287379,1.0,241,241
+early alarm while active,after_alarm,oshi_zumo,motion_portfolio,0.91701244813278,observation,0.8437664422781103,0.963821602812371,221,241
+repair attempted,certified,oshi_zumo,motion_portfolio,0.9954954954954955,observation,0.9563630056118987,0.9999974968052333,221,222
+fresh repair proof,repaired_active,oshi_zumo,motion_portfolio,0.9819004524886877,observation,0.9313602595501698,0.9983366402547234,217,221
+active at recovery,repaired_active,oshi_zumo,motion_portfolio,0.9863636363636363,observation,0.9387822290150323,0.9992912548283235,217,220
+active at recovery,renewed_active,oshi_zumo,motion_portfolio,0.9954545454545455,observation,0.9559742765438994,0.999997474048946,219,220
+all draws,discovered,oshi_zumo,motion_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,oshi_zumo,motion_portfolio,0.96484375,actions,0.9104680355264173,0.9910980659474957,247,256
+all draws,active,oshi_zumo,motion_portfolio,0.88671875,actions,0.808946894533515,0.9415149318974553,227,256
+initial certificate,at_edit,oshi_zumo,motion_portfolio,0.9757085020242915,actions,0.9254375597957972,0.9959709345816268,241,247
+active at the edit,early,oshi_zumo,motion_portfolio,1.0,actions,0.9693768527287379,1.0,241,241
+early alarm while active,after_alarm,oshi_zumo,motion_portfolio,0.975103734439834,actions,0.9236310639207037,0.9958697782046484,235,241
+repair attempted,certified,oshi_zumo,motion_portfolio,0.9872881355932204,actions,0.9428376852840565,0.9993394945058026,233,236
+fresh repair proof,repaired_active,oshi_zumo,motion_portfolio,0.9699570815450643,actions,0.9145382106627383,0.9940482375681122,226,233
+active at recovery,repaired_active,oshi_zumo,motion_portfolio,0.9955947136563876,actions,0.9573054485794676,0.9999975519416144,226,227
+active at recovery,renewed_active,oshi_zumo,motion_portfolio,0.9911894273127754,actions,0.9485927635665227,0.9998511830594455,225,227
