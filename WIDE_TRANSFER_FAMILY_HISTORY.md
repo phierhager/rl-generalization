@@ -30,6 +30,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Structural portfolio | Jumanji FlatPack, OpenSpiel Liar's Dice, Gymnasium CarRacing | [Structural portfolio registry](WIDE_TRANSFER_STRUCTURAL_PORTFOLIO_PANEL.md) |
 | Temporal portfolio | Nonlinear quadruple-tank regulation, OpenSpiel Dots and Boxes, Jumanji Cleaner | [Temporal portfolio registry](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md) |
 | Motion portfolio | Jumanji Robot Warehouse, OpenSpiel Oshi Zumo, nonlinear orbital rendezvous | [Motion portfolio registry](WIDE_TRANSFER_MOTION_PORTFOLIO_PANEL.md) |
+| Completion portfolio | OpenSpiel Pig, Jumanji Multi Minimum Spanning Tree, hybrid microgrid dispatch | [Completion portfolio registry](WIDE_TRANSFER_COMPLETION_PORTFOLIO_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
@@ -42,3 +43,5 @@ FlatPack uses spatially interlocking pieces, distinct from the capacity constrai
 Quadruple-tank regulation introduces flow coupling and a dwell-based terminal objective. Dots and Boxes awards extra turns on scoring and requires a sequence of irreversible edge commitments. Cleaner uses the native maze generator with simultaneous agents and shared coverage goals. [Task and witness definitions](WIDE_TRANSFER_TEMPORAL_PORTFOLIO_PANEL.md)
 
 Robot Warehouse shares simultaneous agent motion with Cleaner and adds orientation, loading, and delivery dependent on latent requests. Oshi Zumo adds simultaneous actions with permanently depleted resources. The rendezvous simulator uses nonlinear rotating-frame dynamics and a single irreversible capture decision. [Task and witness definitions](WIDE_TRANSFER_MOTION_PORTFOLIO_PANEL.md)
+
+Pig uses stochastic accumulation with an irreversible banking decision that can lose the unbanked turn total. Multi Minimum Spanning Tree constructs competing connected subgraphs by claiming shared utility vertices on a generated network. The microgrid adds continuous storage with heat, a stochastic renewable supply, a delayed one-time reserve start, and terminal service obligations. [Task and witness definitions](WIDE_TRANSFER_COMPLETION_PORTFOLIO_PANEL.md)

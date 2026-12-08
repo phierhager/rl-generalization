@@ -44,20 +44,32 @@ MONITORED_PANELS = {
     "relative_feedback": ("battleship", "double_pendulum", "sudoku"),
     "structural_portfolio": ("flat_pack", "liars_dice", "car_racing"),
     "temporal_portfolio": ("quadruple_tank", "dots_and_boxes", "cleaner"),
+    "motion_portfolio": ("robot_warehouse", "oshi_zumo", "orbital_rendezvous"),
+    "completion_portfolio": ("open_spiel_pig", "multi_spanning_tree", "microgrid_dispatch"),
 }
-TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio"))
+TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio", "motion_portfolio",
+                                "completion_portfolio"))
 NATIVE_WITNESSES = {
     "live_response": "live-response-witness.csv",
     "relative_feedback": "relative-feedback-native-witness.csv",
     "structural_portfolio": "structural-portfolio-native-witness.csv",
     "temporal_portfolio": "temporal-portfolio-native-witnesses.csv",
+    "motion_portfolio": "motion-portfolio-native-witness.csv",
+    "completion_portfolio": "completion-portfolio-native-witness.csv",
 }
 PUBLIC_ORACLES = {
     ("relative_feedback", "battleship"): "battleship-public-information.csv",
     ("structural_portfolio", "liars_dice"): "structural-portfolio-liars-dice-oracle.csv",
     ("temporal_portfolio", "cleaner"): "temporal-portfolio-cleaner-oracle.csv",
     ("temporal_portfolio", "dots_and_boxes"): "temporal-portfolio-dots-and-boxes-oracle.csv",
+    ("motion_portfolio", "oshi_zumo"): "motion-portfolio-oshi-zumo-oracle.csv",
+    ("completion_portfolio", "open_spiel_pig"): "completion-portfolio-open-spiel-pig-oracle.csv",
 }
+PUBLIC_WITNESSES = {
+    ("motion_portfolio", "robot_warehouse"): ("robot-warehouse-public-information.csv", "two_available"),
+    ("motion_portfolio", "orbital_rendezvous"): ("orbital-rendezvous-public-information.csv", "inverted_transition"),
+}
+STATE_INFORMED_WITNESSES = {("completion_portfolio", "multi_spanning_tree"), ("completion_portfolio", "microgrid_dispatch")}
 MONITORED_DRAWS = 256
 NATIVE_DRAWS = 64
 ALPHA = 0.05
@@ -104,6 +116,13 @@ def monitored_sources(root):
                 native = witnesses.get(key)
                 if native is not None and public_oracle:
                     native = dict(native, value=native["expected_payout"], exact_public=True)
+                if regime == "observation" and (panel, family) in PUBLIC_WITNESSES:
+                    filename, arm = PUBLIC_WITNESSES[panel, family]
+                    with (root / filename).open(newline="") as handle:
+                        visible, = (item for item in DictReader(handle) if item["arm"] == arm and item["regime"] == regime)
+                    native = dict(visible, public_feasible=True)
+                if regime == "observation" and native is not None and (panel, family) in STATE_INFORMED_WITNESSES:
+                    native = dict(native, state_informed=True)
                 if native is None or int(native["draws"]) != NATIVE_DRAWS or not 0.25 <= float(native["value"]) <= 1.0:
                     raise ValueError(f"the independent witness is incomplete or invalid for {panel}/{family}/{regime}")
                 diagnostic = companion.get(key, native)
@@ -201,8 +220,14 @@ def report(root, output):
                 witness_lower, kind = feasible, "exact public-information value"
             else:
                 witness_lower = max(0.0, feasible - mean_radius(tail, int(witness["draws"])))
-                kind = ("bounded mean for catalogue pulse witness" if family == "bipedal_walker"
-                        else "independent bounded-mean witness lower bound")
+                if family == "bipedal_walker":
+                    kind = "bounded mean for catalogue pulse witness"
+                elif witness.get("public_feasible"):
+                    kind = "independent public-information witness lower bound"
+                elif witness.get("state_informed"):
+                    kind = "state-informed bounded-mean witness lower bound"
+                else:
+                    kind = "independent bounded-mean witness lower bound"
         elif witness is not None:
             witness_lower, kind = oracle_witness(family, regime, witness, tail, rings_failure)
         if panel == "resource_job_shop":

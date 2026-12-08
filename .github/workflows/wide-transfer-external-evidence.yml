@@ -12,6 +12,9 @@ on:
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
       - 'wide_transfer/temporal-portfolio-*-oracle.csv'
+      - 'wide_transfer/motion-portfolio-*-oracle.csv'
+      - 'wide_transfer/completion-portfolio-*-oracle.csv'
+      - 'wide_transfer/*-public-information.csv'
   workflow_dispatch:
 
 permissions:

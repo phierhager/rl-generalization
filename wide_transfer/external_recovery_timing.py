@@ -15,7 +15,8 @@ from wide_transfer.certified_feedback_switch_study import DRAWS as RELATIVE_DRAW
 from wide_transfer.external_evidence import ALPHA, MONITORED_PANELS, ROOT, TWO_RECOVERY_CLOCKS, checked_sources, mean_radius
 from wide_transfer.monitored_stage_counts import PANELS, checkpoint_changes, checkpoint_trace, verified_family
 from wide_transfer.panel import REGIMES
-from wide_transfer import relative_feedback_native_panel, structural_portfolio_panel, temporal_portfolio_panel
+from wide_transfer import (completion_portfolio_panel, motion_portfolio_panel, relative_feedback_native_panel,
+                           structural_portfolio_panel, temporal_portfolio_panel)
 
 
 STUDIES = {
@@ -27,6 +28,8 @@ STUDIES = {
     "relative_feedback": relative_feedback_native_panel,
     "structural_portfolio": structural_portfolio_panel,
     "temporal_portfolio": temporal_portfolio_panel,
+    "motion_portfolio": motion_portfolio_panel,
+    "completion_portfolio": completion_portfolio_panel,
     **{name: study for name, (study, _) in PANELS.items()},
 }
 CHECKPOINTS = (EARLY, MIDDLE, RECOVERY)

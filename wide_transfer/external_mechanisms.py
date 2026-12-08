@@ -22,6 +22,10 @@ STAGES = (
     "assignment_offered", "assignment_initial", "assignment_clock", "assignment_cutoff",
     "structural_repair_attempted", "early_structural_release",
     "window_offered", "window_initial", "window_clock", "window_final", "calibrated_before_edit",
+    "coverage_offered", "coverage_initial", "coverage_clock", "coverage_final",
+    "layout_repair_attempted", "layout_repair_certified",
+    "completion_offered", "completion_initial", "completion_clock", "completion_final",
+    "completion_repair_attempted", "completion_repair_certified",
 )
 SCORES = ("bank_value", "selected_value", "latent_decoded", "latent_probes", "delta_lower", "replan_lower",
           "context_probes", "identified_commands", "shadow_value", "shadow_protected")
