@@ -95,7 +95,7 @@ def fit(family, seed):
     return RecordedResponse.restore(RecordedResponse.capture(candidates[name][0].base).record()) if name else None
 
 
-def run(panel, family, regime, seed, switch, arm, candidate):
+def run(panel, family, regime, seed, switch, arm, candidate, *, repair=fit_offer):
     source = expose_public(construct(family, regime, switch, f"live:{seed}"))
     try:
         ledger = PayoffObserver(source)
@@ -131,7 +131,7 @@ def run(panel, family, regime, seed, switch, arm, candidate):
                     if event is None or end - world.spent < BUDGET.repair_fit + minimum:
                         break
                     repair_seed = f"live-innovation-repair:{seed}:{attempt}"
-                    release, attempt = fit_offer(world, learned, reference, repair_seed, end, BUDGET.repair_fit, attempt, release[0])
+                    release, attempt = repair(world, learned, reference, repair_seed, end, BUDGET.repair_fit, attempt, release[0])
                     repaired = True
         if source.blocked:
             raise ValueError("the live response experiment used an unavailable command")
