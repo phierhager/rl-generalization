@@ -38,6 +38,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Checked progress repair | OpenSpiel Othello, gyroscopic pointing, latent collateral allocation | [Checked progress registry](WIDE_TRANSFER_CHECKED_PROGRESS_PANEL.md) |
 | Partial response repair | OpenSpiel Oware, stochastic bistable actuation, delayed qubit preparation | [Partial response registry](WIDE_TRANSFER_PARTIAL_TRANSPORT_PANEL.md) |
 | First-disagreement evidence | OpenSpiel Hearts, stochastic excitable circuit, delayed batch inspection | [Triggered audit registry](WIDE_TRANSFER_TRIGGERED_AUDIT_PANEL.md) |
+| Raw-harm proposal screen | OpenSpiel hyper-backgammon, continuous traffic metering, sequential sealed-bid procurement | [Hazard screen registry](WIDE_TRANSFER_HAZARD_SCREEN_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
