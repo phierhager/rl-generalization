@@ -52,6 +52,38 @@ def common_frontier(alternatives, risk=.05, *, conditional=True):
     return float(answer.x[-1]), answer.x[:-1]
 
 
+def probability_matrix(likelihood, worlds):
+    """Validate a world-by-outcome probability table."""
+    likelihood = np.asarray(likelihood, dtype=float)
+    if (likelihood.ndim != 2 or likelihood.shape[0] != worlds or likelihood.shape[1] == 0
+            or not np.isfinite(likelihood).all() or np.any(likelihood < 0)
+            or not np.allclose(likelihood.sum(axis=1), 1., rtol=0, atol=1e-12)):
+        raise ValueError("provide one probability distribution over a common outcome alphabet per world")
+    return likelihood
+
+
+def history_frontier(alternatives, likelihood, risk=.05, *, conditional=True):
+    """Find the best safe decision rule for given finite protected-history laws."""
+    worlds, policies = alternatives.gain.shape
+    likelihood = probability_matrix(likelihood, worlds)
+    histories = likelihood.shape[1]
+    rows, limit = alternatives.constraints(risk, conditional)
+    associated_worlds = np.arange(len(rows)) % worlds
+    coefficients = (likelihood[associated_worlds, :, None] * rows[:, None, :]).reshape(len(rows), -1)
+    target = np.r_[np.zeros(len(rows) - worlds), alternatives.oracle_gain]
+    inequalities = hstack((csr_matrix(coefficients), csr_matrix(target[:, None])), format="csr")
+    totals = kron(eye(histories), np.ones((1, policies)), format="csr")
+    equality = hstack((totals, csr_matrix((histories, 1))), format="csr")
+    cost = np.r_[np.zeros(histories * policies), -1.]
+    answer = linprog(cost, A_ub=inequalities, b_ub=limit, A_eq=equality,
+                     b_eq=np.ones(histories), bounds=(0., 1.), method="highs")
+    if answer.status == 2:
+        return None
+    if not answer.success:
+        raise ValueError(f"could not solve the finite protected-history frontier: {answer.message}")
+    return float(answer.x[-1]), answer.x[:-1].reshape(histories, policies)
+
+
 def pair_separation(alternatives, target, risk=.05, *, conditional=True):
     """Bound the total variation needed to reach the two worlds' acceptable decisions."""
     if len(alternatives.gain) != 2 or not 0 <= target <= 1:

@@ -1,9 +1,10 @@
-from itertools import combinations
+from itertools import combinations, product
 import unittest
 
 import numpy as np
 
-from wide_transfer.decision_separation import Alternatives, common_frontier, joint_separation, pair_separation
+from wide_transfer.decision_separation import Alternatives, common_frontier, history_frontier, joint_separation, pair_separation
+from wide_transfer.protected_decision_frontier import Probe, solve
 
 
 class JointSeparationTests(unittest.TestCase):
@@ -31,6 +32,48 @@ class JointSeparationTests(unittest.TestCase):
         gain = np.array([[1., 0.], [0., 0.]])
         worlds = Alternatives(gain, np.zeros_like(gain), np.ones_like(gain), np.ones(2))
         self.assertIsNone(joint_separation(worlds, .8))
+
+    def test_observed_history_frontier_matches_exact_partial_revelation(self):
+        gain = np.c_[np.zeros(3), np.ones((3, 3)) - 2 * np.eye(3)]
+        exposure = np.broadcast_to([0, 1, 1, 1], gain.shape)
+        worlds = Alternatives(gain, gain < 0, exposure, np.ones(3))
+        for revealed in (0., .1, .7, 34 / 45, .9, 1.):
+            likelihood = np.c_[np.full(3, 1. - revealed), revealed * np.eye(3)]
+            fraction, rule = history_frontier(worlds, likelihood)
+            exact = revealed + min(1. - revealed, .15, (3 / 17) * revealed) / 3
+            self.assertAlmostEqual(fraction, exact)
+            deployed = likelihood @ rule
+            harm = (deployed * worlds.harm).sum(axis=1)
+            exposure = (deployed * worlds.exposure).sum(axis=1)
+            self.assertTrue(np.all(harm <= .05 * exposure + 1e-12))
+
+    def test_adaptive_probes_beat_every_fixed_two_probe_schedule(self):
+        gain = np.c_[np.zeros(4), 2 * np.eye(4) - np.ones((4, 4))]
+        exposed = np.broadcast_to([0, 1, 1, 1, 1], gain.shape)
+        worlds = Alternatives(gain, gain < 0, exposed, np.ones(4))
+        group = np.array([[1., 0.], [1., 0.], [0., 1.], [0., 1.]])
+        first = np.array([[1., 0.], [0., 1.], [.5, .5], [.5, .5]])
+        second = np.array([[.5, .5], [.5, .5], [1., 0.], [0., 1.]])
+        laws = (group, first, second)
+        probes = tuple(Probe(1, likelihood) for likelihood in laws)
+        self.assertAlmostEqual(solve(worlds, probes, 0).oracle_fraction, 0.)
+        result = solve(worlds, probes, 2)
+        self.assertAlmostEqual(result.oracle_fraction, 1.)
+        np.testing.assert_allclose(result.expected_probe_cost, np.full(4, 2.))
+
+        fixed = []
+        for one, two in product(laws, repeat=2):
+            law = (one[:, :, None] * two[:, None, :]).reshape(4, 4)
+            # Knowing the fixed schedule and ignoring harm only increases the bound.
+            fixed.append((law.T @ gain / 4).max(axis=1).sum())
+        self.assertAlmostEqual(max(fixed), .5)
+
+    def test_an_unneeded_probe_uses_no_budget(self):
+        gain = np.array([[0., 1.], [0., 1.]])
+        worlds = Alternatives(gain, np.zeros_like(gain), np.ones_like(gain), np.ones(2))
+        result = solve(worlds, (Probe(2, np.eye(2)),), 4)
+        self.assertAlmostEqual(result.oracle_fraction, 1.)
+        np.testing.assert_array_equal(result.expected_probe_cost, np.zeros(2))
 
 
 if __name__ == "__main__":

@@ -15,6 +15,7 @@ on:
       - 'wide_transfer/checked_progress_collateral_oracle.py'
       - 'wide_transfer/checked-progress-collateral-oracle.csv'
       - 'wide_transfer/decision_separation.py'
+      - 'wide_transfer/protected_decision_frontier.py'
       - 'wide_transfer/offline_decision_separation.py'
       - 'wide_transfer/offline-decision-separation.csv'
       - 'wide_transfer/tests/test_decision_separation.py'
