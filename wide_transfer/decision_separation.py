@@ -93,6 +93,37 @@ def history_frontier(alternatives, likelihood, risk=.05, *, conditional=True):
     return float(answer.x[-1]), answer.x[:-1].reshape(histories, policies)
 
 
+def fixed_schedule_frontier(alternatives, likelihoods, risk=.05, *, conditional=True):
+    """Allow a lottery over protected probe schedules chosen before the first observation."""
+    worlds, policies = alternatives.gain.shape
+    tables = tuple(probability_matrix(law, worlds) for law in likelihoods)
+    if not tables:
+        raise ValueError("the fixed comparison requires at least one probe schedule")
+    joint = np.concatenate(tables, axis=1)
+    histories, schedules = joint.shape[1], len(tables)
+    source = np.repeat(np.arange(schedules), [table.shape[1] for table in tables])
+    belong = csr_matrix((np.ones(histories), (np.arange(histories), source)), shape=(histories, schedules))
+    rows, limit = alternatives.constraints(risk, conditional)
+    world_index = np.arange(len(rows)) % worlds
+    coefficients = (joint[world_index, :, None] * rows[:, None, :]).reshape(len(rows), -1)
+    target = np.r_[np.zeros(len(rows) - worlds), alternatives.oracle_gain]
+    inequalities = hstack((csr_matrix(coefficients), csr_matrix((len(rows), schedules)), csr_matrix(target[:, None])), format="csr")
+    totals = kron(eye(histories), np.ones((1, policies)), format="csr")
+    conservation = hstack((totals, -belong, csr_matrix((histories, 1))), format="csr")
+    schedule_mass = csr_matrix(np.r_[np.zeros(histories * policies), np.ones(schedules), 0.][None, :])
+    equality = vstack((conservation, schedule_mass), format="csr")
+    excluded = (joint.T > 0) @ alternatives.excluded_releases(risk, conditional)
+    bounds = [(0., float(not blocked)) for blocked in excluded.ravel()] + [(0., 1.)] * (schedules + 1)
+    score = np.r_[np.zeros(histories * policies + schedules), -1.]
+    answer = linprog(score, A_ub=inequalities, b_ub=limit, A_eq=equality,
+                     b_eq=np.r_[np.zeros(histories), 1.], bounds=bounds, method="highs")
+    if answer.status == 2:
+        return None
+    if not answer.success:
+        raise ValueError(f"could not solve the randomized fixed probe frontier: {answer.message}")
+    return float(answer.x[-1])
+
+
 def pair_separation(alternatives, target, risk=.05, *, conditional=True):
     """Bound the total variation needed to reach the two worlds' acceptable decisions."""
     if len(alternatives.gain) != 2 or not 0 <= target <= 1:

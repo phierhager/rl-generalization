@@ -18,6 +18,8 @@ on:
       - 'wide_transfer/protected_decision_frontier.py'
       - 'wide_transfer/offline_decision_separation.py'
       - 'wide_transfer/offline-decision-separation.csv'
+      - 'wide_transfer/offline-joint-shift-separation.csv'
+      - 'wide_transfer/offline-joint-shift-probes.csv'
       - 'wide_transfer/offline_probe_failure_frontier.py'
       - 'wide_transfer/offline-probe-failure-frontier.csv'
       - 'wide_transfer/tests/test_decision_separation.py'
@@ -62,8 +64,13 @@ jobs:
           cmp wide_transfer/checked-progress-collateral-oracle.csv results/oracle-check/collateral.csv
       - name: Reproduce the decision separation and probe budget in the original offline tasks
         run: |
-          python -m wide_transfer.offline_decision_separation --output results/oracle-check/offline-decision-separation.csv
+          python -m wide_transfer.offline_decision_separation \
+            --output results/oracle-check/offline-decision-separation.csv \
+            --joint-output results/oracle-check/offline-joint-shift-separation.csv \
+            --adaptive-output results/oracle-check/offline-joint-shift-probes.csv
           cmp wide_transfer/offline-decision-separation.csv results/oracle-check/offline-decision-separation.csv
+          cmp wide_transfer/offline-joint-shift-separation.csv results/oracle-check/offline-joint-shift-separation.csv
+          cmp wide_transfer/offline-joint-shift-probes.csv results/oracle-check/offline-joint-shift-probes.csv
           python -m wide_transfer.offline_probe_failure_frontier --output results/oracle-check/offline-probe-failure-frontier.csv
           cmp wide_transfer/offline-probe-failure-frontier.csv results/oracle-check/offline-probe-failure-frontier.csv
           python -m unittest discover -s wide_transfer/tests -p test_decision_separation.py

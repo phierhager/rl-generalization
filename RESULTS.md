@@ -71,6 +71,12 @@ Use the same strongest command, with retention probabilities 0.975 and 0.855. An
 
 With 31 probes and an unconditional harm cap, the optimal oracle gain fraction is 5.0% with all failures irreversible, 23.7% with 90% restoration, 72.1% with 99% restoration and 82.1% with full restoration. With 64 probes the respective optima are 5.0%, 25.7%, 92.2% and 98.3%. Every finite history that can lead to a release still has positive probability in the shifted world. The separate 5% conditional harm cap therefore forces retreat in this two-world comparison. [Exact gain and harm frontiers](wide_transfer/offline-probe-failure-frontier.csv)
 
+### How much evidence distinguishes several possible command shifts?
+
+Keep the original source data law and let one of the first three alternative commands lose 0.12 retention in the target law. Recompute the original policy bank in each of the three worlds. In the dense reward task with recovery at horizons 12 and 24, every pair of worlds has a common mixture at the 80% target. The best common mixture across all three worlds earns 76.51% and 74.23% of oracle gain respectively. The required joint separation is 0.0548 and 0.0823. [Three-world policy-bank comparison](wide_transfer/offline-joint-shift-separation.csv)
+
+Supply the exact three probe likelihoods and allow independent protected target observations before choosing a policy. Four adaptive probes raise the 12-step frontier to 80.66%. Five raise the 24-step frontier to 80.01%, with zero deployment harm in the calculated optima. The best randomized fixed schedule needs four and six probes respectively. The zero-probe loss and the gains from short evidence concern the quality of the chosen policy even when every released policy in the optimum is safe. [Adaptive and fixed schedules](wide_transfer/offline-joint-shift-probes.csv) · [Budget calculation](wide_transfer/offline_decision_separation.py)
+
 ## Held-out confirmatory study
 
 GitHub Actions evaluated 36,107 policy records across 256 held-out draws in each controlled family, 16 disjoint Minari cohorts, and 448 paired mechanism cases. The run used commit `126aff0edece7e9596e522f62bf02a0497ac0c14`. Both prespecified scientific criteria fell short. [Registered protocol](CONFIRMATORY_PROTOCOL.md) · [Workflow run and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47521994546)

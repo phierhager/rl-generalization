@@ -3,7 +3,8 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.decision_separation import Alternatives, common_frontier, history_frontier, joint_separation, pair_separation
+from wide_transfer.decision_separation import (Alternatives, common_frontier, fixed_schedule_frontier, history_frontier,
+                                               joint_separation, pair_separation)
 from wide_transfer.probe_harm_frontier import optimum, stopping_rules
 from wide_transfer.protected_decision_frontier import Probe, solve
 
@@ -62,12 +63,14 @@ class JointSeparationTests(unittest.TestCase):
         self.assertAlmostEqual(result.oracle_fraction, 1.)
         np.testing.assert_allclose(result.expected_probe_cost, np.full(4, 2.))
 
-        fixed = []
+        fixed, schedules = [], []
         for one, two in product(laws, repeat=2):
             law = (one[:, :, None] * two[:, None, :]).reshape(4, 4)
+            schedules.append(law)
             # Knowing the fixed schedule and ignoring harm only increases the bound.
             fixed.append((law.T @ gain / 4).max(axis=1).sum())
         self.assertAlmostEqual(max(fixed), .5)
+        self.assertAlmostEqual(fixed_schedule_frontier(worlds, schedules), .5)
 
     def test_an_unneeded_probe_uses_no_budget(self):
         gain = np.array([[0., 1.], [0., 1.]])
