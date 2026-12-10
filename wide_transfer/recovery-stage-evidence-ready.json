@@ -1,1 +1,1 @@
-{"families":["flexible_payload_gantry"],"lock":"ff1654c99ecb043c0f2807adb27040fb44aae832bed9729b1f5305dfb6464131","panel":"adaptive_novel","workflow_run":47972329648}
+{"families": ["open_spiel_yacht"], "lock": "ff1654c99ecb043c0f2807adb27040fb44aae832bed9729b1f5305dfb6464131", "panel": "adaptive_novel", "recoveries": [{"shards": [{"family": "open_spiel_yacht", "shard": 4}], "workflow_run": 47991707454}], "workflow_run": 47972329648}

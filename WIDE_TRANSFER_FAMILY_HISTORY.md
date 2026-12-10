@@ -34,6 +34,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Adaptive structure | OpenSpiel Yacht, latent asset maintenance, flexible payload gantry | [Adaptive structure registry](WIDE_TRANSFER_ADAPTIVE_NOVEL_PANEL.md) |
 | Public response | OpenSpiel Hanabi, Lorenz synchronization, delayed parity diagnosis | [Public-response registry](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) |
 | Checked response transport | OpenSpiel Bargaining, hidden-workload cache admission, stochastic reaction–diffusion control | [Response-transport registry](WIDE_TRANSFER_TRANSPORT_RESPONSE_PANEL.md) |
+| External evidence frontier | Perishable reservation matching, stick–slip energy harvesting, delayed erasure-link control | [External evidence frontier registry](WIDE_TRANSFER_EVIDENCE_FRONTIER_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
@@ -54,3 +55,5 @@ Yacht shares stochastic dice with Pig and Liar’s Dice, with a finite scorecard
 Hanabi adds cooperative communication about privately held cards and a shared hint budget. Synchronization makes the objective follow a separately evolving chaotic process. Diagnosis makes delayed noisy experiments identify a hidden fault before a single consequential commitment. [Task and witness definitions](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md)
 
 Bargaining adds privately valued allocations and stochastic negotiation endings. Cache admission depends on persistent unobserved workloads and the consequences of eviction for future requests. Reaction–diffusion controls a spatially coupled field with local actuation and irreversible excursions. [Task and witness definitions](WIDE_TRANSFER_TRANSPORT_RESPONSE_PANEL.md)
+
+Reservation matching combines perishable online arrivals with delayed completions and irreversible use of two separate capacities. The harvester introduces stochastic contact thresholds, mechanical wear, and irreversible latching. The erasure link introduces redundant sending under a finite battery, latent channel persistence, and delayed partial receipts. [Task and witness definitions](WIDE_TRANSFER_EVIDENCE_FRONTIER_PANEL.md)
