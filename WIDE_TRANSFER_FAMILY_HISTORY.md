@@ -48,10 +48,13 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Current baseline-relative monitoring | OpenSpiel Hex, compliant clamping, delayed archival indexing | [Comparative monitoring registry](WIDE_TRANSFER_RELATIVE_MONITOR_PANEL.md) |
 | Fresh selection from retained interventions | OpenSpiel Go, photodetector exposure, deferred residual search | [Bank repair registry](WIDE_TRANSFER_BANK_REPAIR_PANEL.md) |
 | Cumulative monitoring for weak reversals | OpenSpiel 2048, buoyancy control, active sensor fusion | [Streaming comparison registry](WIDE_TRANSFER_STREAM_BANK_PANEL.md) |
+| Repeated pre-command evidence | OpenSpiel TwixT, wound-web tension, stochastic matching fund | [Guarded comparison registry](WIDE_TRANSFER_GUARDED_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
 Selection for the eleventh cycle included a source inspection of Jumanji Game2048 and the CayleyPy Pancake generators. Future work on those tasks should record that prior inspection. [Game2048 source](https://github.com/instadeepai/jumanji/blob/v1.1.1/jumanji/environments/logic/game_2048/env.py) · [CayleyPy graph definitions](https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/graphs_lib.py)
+
+Guarded-panel selection inspected native initial positions and commands in Quoridor, Crazy Eights, and Gin Rummy. Only TwixT entered that panel. The guarded interfaces add a live connector reading, nonlinear film adhesion, and deferred stochastic matching liabilities. [Guarded task specification](WIDE_TRANSFER_GUARDED_PANEL.md)
 
 Stress-repair preselection tested public references and witnesses on OpenSpiel Morpion Solitaire. The reference averaged 1.0 in the nominated goal law, with a paired headroom lower bound of −0.09939. The family supplied adapter-only observations. [Backoff registry](WIDE_TRANSFER_COMPOSITION_BACKOFF_PANEL.md)
 
