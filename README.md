@@ -67,6 +67,8 @@ The checked-progress panel tests fresh evidence for reusing a previously learned
 
 Supplying a public candidate bank recovered the 80% gain and 5% harm targets in Othello and pointing across all five laws and both clocks. The control began after withdrawal and measured how well the existing machinery could select, certify and maintain a feasible controller. [Supplied-bank control](RESULTS.md#can-a-supplied-candidate-bank-sustain-certified-recovery)
 
+Supplying successful public logs improved fitted feedback in Othello and allocation. Pointing still released no controller at either checkpoint, and no family met the logged-feedback study's registered target. [Logged-feedback control](RESULTS.md#can-successful-public-logs-supply-a-near-oracle-controller)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
