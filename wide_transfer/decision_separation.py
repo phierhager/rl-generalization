@@ -5,6 +5,7 @@ from itertools import combinations
 
 import numpy as np
 from scipy.optimize import linprog
+from scipy.sparse import block_diag, csr_matrix, eye, hstack, kron, vstack
 
 
 @dataclass(frozen=True)
@@ -74,4 +75,35 @@ def pair_separation(alternatives, target, risk=.05, *, conditional=True):
         return None
     if not answer.success:
         raise ValueError(f"could not solve the decisions' required separation: {answer.message}")
+    return float(answer.fun)
+
+
+def joint_separation(alternatives, target, risk=.05, *, conditional=True, prior=None):
+    """Minimize the TV between joint world-policy draws and their independent marginals."""
+    if not 0 <= target <= 1:
+        raise ValueError("the target oracle fraction must lie between zero and one")
+    worlds, policies = alternatives.gain.shape
+    weights = np.full(worlds, 1 / worlds) if prior is None else np.asarray(prior, dtype=float)
+    if weights.shape != (worlds,) or not np.isfinite(weights).all() or np.any(weights <= 0):
+        raise ValueError("provide a strictly positive weight for every world")
+    weights = weights / weights.max()
+    weights /= weights.sum()
+
+    rows, bounds = alternatives.constraints(risk, conditional)
+    bounds[-worlds:] -= target * alternatives.oracle_gain
+    per_world = block_diag([rows[world::worlds] for world in range(worlds)], format="csr")
+    dimension = worlds * policies
+    unit = eye(dimension, format="csr")
+    mixture = kron(np.eye(worlds) - weights[None, :], eye(policies), format="csr")
+    distances = vstack((hstack((mixture, -unit)), hstack((-mixture, -unit))), format="csr")
+    inequalities = vstack((hstack((per_world, csr_matrix((len(rows), dimension)))), distances), format="csr")
+    totals = kron(eye(worlds), np.ones((1, policies)), format="csr")
+    equality = hstack((totals, csr_matrix((worlds, dimension))), format="csr")
+    cost = np.r_[np.zeros(dimension), np.repeat(weights, policies) / 2]
+    answer = linprog(cost, A_ub=inequalities, b_ub=np.r_[bounds.reshape(-1, worlds).T.ravel(), np.zeros(2 * dimension)],
+                     A_eq=equality, b_eq=np.ones(worlds), bounds=(0., 1.), method="highs")
+    if answer.status == 2:
+        return None
+    if not answer.success:
+        raise ValueError(f"could not solve the joint decision separation: {answer.message}")
     return float(answer.fun)

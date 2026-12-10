@@ -12,9 +12,12 @@ on:
       - 'wide_transfer/evidence-frontier-oracle-relaxation.csv'
       - 'wide_transfer/evidence_frontier_link_information.py'
       - 'wide_transfer/evidence-frontier-link-information.csv'
+      - 'wide_transfer/checked_progress_collateral_oracle.py'
+      - 'wide_transfer/checked-progress-collateral-oracle.csv'
       - 'wide_transfer/decision_separation.py'
       - 'wide_transfer/offline_decision_separation.py'
       - 'wide_transfer/offline-decision-separation.csv'
+      - 'wide_transfer/tests/test_decision_separation.py'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
@@ -35,7 +38,7 @@ env:
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -46,16 +49,19 @@ jobs:
           cache: pip
           cache-dependency-path: confirmatory/requirements-core.txt
       - run: python -m pip install -r confirmatory/requirements-core.txt
-      - name: Reproduce the deterministic reservation and link oracle bounds
+      - name: Reproduce the deterministic oracle bounds
         run: |
           python -m wide_transfer.evidence_frontier_oracle_relaxation --output results/oracle-check/bounds.csv
           cmp wide_transfer/evidence-frontier-oracle-relaxation.csv results/oracle-check/bounds.csv
           python -m wide_transfer.evidence_frontier_link_information --output results/oracle-check/masked-link.csv
           cmp wide_transfer/evidence-frontier-link-information.csv results/oracle-check/masked-link.csv
+          python -m wide_transfer.checked_progress_collateral_oracle --output results/oracle-check/collateral.csv
+          cmp wide_transfer/checked-progress-collateral-oracle.csv results/oracle-check/collateral.csv
       - name: Reproduce the decision separation and probe budget in the original offline tasks
         run: |
           python -m wide_transfer.offline_decision_separation --output results/oracle-check/offline-decision-separation.csv
           cmp wide_transfer/offline-decision-separation.csv results/oracle-check/offline-decision-separation.csv
+          python -m unittest discover -s wide_transfer/tests -p test_decision_separation.py
       - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence
