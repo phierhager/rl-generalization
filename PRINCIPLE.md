@@ -535,3 +535,17 @@ The observable information can depend on which policy is used to gather it. The 
 ## Compare protected exploration with the payoff it can improve
 
 Suppose early termination pays the reference $b>0$ and completing a plan in $h$ decisions pays $1$ with probability $p$ and $b$ otherwise. A search based on discounted terminal payout compares $b$ with $\gamma^{h-1}[b+(1-b)p]$. It can prefer an early failure to a guaranteed delayed success. At $b=0.25$, $\gamma=0.95$, and $h=29$, the delayed success has discounted value $0.238$. The frozen tabular explorer chose early termination in this example after observing every transition 128 times. With gain over retreat as its exploration reward, it chose the successful continuation. The independent policy audit still compares the original paid outcomes. [Explorer](online_external_frontier.py) · [Protected development comparison](wide_transfer/progress_discovery_development.py)
+
+## Bound verified discovery by the delay between informative outcomes
+
+Consider a resettable task with $A$ commands, horizon $H$, and one profitable length-$H$ command sequence. All other payouts equal retreat. Each block ends with a public check that tells whether the commands so far match the hidden sequence. A failed check resets the task, and within a block only the decision count is visible. Include a counterpart for every sequence that gives the same checks and always pays retreat. A positive certificate valid across these worlds requires witnessing the profitable terminal outcome. A verified successful sequence can then be replayed until the law changes.
+
+Let $\ell_j$ be the length of block $j$ and $d_j=\sum_{i\leq j}\ell_i$ its ending decision. With a uniformly hidden sequence, the rank $R_j$ of its $j$-th block in any distinct search order is uniform on $1,\ldots,A^{\ell_j}$ even conditional on the earlier successful blocks. Before a successful check, each failed check excludes exactly one block word. A retry costs $d_j$ commands because the learner must reproduce the preceding prefix. Thus the optimal first verification time has distribution
+
+$$
+T=H+\sum_j d_j(R_j-1).
+$$
+
+The ranks are independent. Trying block words without replacement and continuing immediately after each success attains this time. Randomizing each order makes the distribution the same for every underlying sequence. It attains the optimal worst-case gain across the rewarding worlds while requiring validity across the constant-payoff counterparts. At cutoff $t$, the certified oracle fraction is $P(T\leq t)$. For an independent uniform clock, average this probability over its support. The calculation assumes free resets and immediate usable certificates after success. Extra verification or release delays can only reduce gain. [Exact distribution](wide_transfer/verified_discovery_bound.py)
+
+At four commands and horizon 24, a public check every two decisions retains 97.17% of oracle gain at the sampled clock. Every three decisions retains 66.49%, even though every sequence can be verified by the cutoff. With terminal-only feedback and 8,192 commands, even the final certified oracle fraction is just $341/4^{24}$. Every command path is protected in this comparison. What changes is how many decisions the learner must make before it can rule out an incorrect continuation. [Exact clock comparisons](wide_transfer/verified-discovery-bound.csv)

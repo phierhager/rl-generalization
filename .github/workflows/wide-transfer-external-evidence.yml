@@ -23,6 +23,9 @@ on:
       - 'wide_transfer/offline_probe_failure_frontier.py'
       - 'wide_transfer/offline-probe-failure-frontier.csv'
       - 'wide_transfer/tests/test_decision_separation.py'
+      - 'wide_transfer/verified_discovery_bound.py'
+      - 'wide_transfer/verified-discovery-bound.csv'
+      - 'wide_transfer/tests/test_verified_discovery_bound.py'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
@@ -74,6 +77,11 @@ jobs:
           python -m wide_transfer.offline_probe_failure_frontier --output results/oracle-check/offline-probe-failure-frontier.csv
           cmp wide_transfer/offline-probe-failure-frontier.csv results/oracle-check/offline-probe-failure-frontier.csv
           python -m unittest discover -s wide_transfer/tests -p test_decision_separation.py
+      - name: Reproduce the exact verified discovery limits
+        run: |
+          python -m wide_transfer.verified_discovery_bound --output results/oracle-check/verified-discovery.csv
+          cmp wide_transfer/verified-discovery-bound.csv results/oracle-check/verified-discovery.csv
+          python -m unittest discover -s wide_transfer/tests -p test_verified_discovery_bound.py
       - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence
