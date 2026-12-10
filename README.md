@@ -97,6 +97,8 @@ Retesting retained interventions after an alarm independently recertified 380 re
 
 Cumulative comparative evidence detected weak reversals in all three new families and passed the early repair gain gate in two. Native 2048 cleared both joint oracle targets for its available policy after the objective edit. Its gain offered at 2.5% operational assignment was +0.00633. [Frozen protocol](WIDE_TRANSFER_STREAM_BANK_FREEZE.md) · [Verified results](RESULTS.md#does-cumulative-evidence-detect-weak-reversals-early-enough-to-repair)
 
+Repeated pre-command checks passed the high-use safety and gain comparison in native TwixT and the stochastic matching fund. Five of 15 ordinary conditions passed the 80% joint target at both clocks under 95% operational assignment. The web controller failed cumulative safety after rare losses from a recertified repair. All three stale-readout controls failed that safety gate. [Frozen protocol](WIDE_TRANSFER_GUARDED_FREEZE.md) · [Verified results](RESULTS.md#can-repeated-pre-command-checks-protect-high-use-policy-improvement)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
