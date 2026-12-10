@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 from scipy.stats import binom
 
-from wide_transfer.substitution_frontier import best_count_distribution, independent_limit, simultaneous_bounds
+from wide_transfer.substitution_frontier import best_count_distribution, best_mixture, independent_limit, simultaneous_bounds
 
 
 class SubstitutionFrontierTest(unittest.TestCase):
@@ -41,6 +41,13 @@ class SubstitutionFrontierTest(unittest.TestCase):
         self.assertAlmostEqual(lower, .7)
         self.assertAlmostEqual(uncond, .05)
         self.assertAlmostEqual(cond, .05)
+
+    def test_measured_displacement_respects_joint_harm_and_exposure(self):
+        fit = best_mixture([0., .20, .10], [0., .5, .4], [0., .04, 0.], [0., .2, .8],
+                           [0., .04, 0.], .3, .05)
+        np.testing.assert_allclose(fit, [0., 4 / 7, 3 / 7])
+        self.assertLess(fit[1] * .04, .05)
+        self.assertAlmostEqual(fit[1] * .04 / (fit[1] * .2 + fit[2] * .8), .05)
 
 
 if __name__ == "__main__":

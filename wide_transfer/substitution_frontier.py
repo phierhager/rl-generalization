@@ -35,23 +35,41 @@ def independent_limit(horizon, verified, risk):
     return brentq(excess, 0., 1.)
 
 
-def best_count_distribution(gains, harm, gain_target, risk):
-    """Maximize the expected number of scheduled slots with simultaneous risk limits."""
-    gains, harm = np.asarray(gains, dtype=float), np.asarray(harm, dtype=float)
+def best_mixture(displacement, gains, harm, exposure, joint_harm, gain_target, risk):
+    """Optimize conservative displacement with gain and conditional harm limits.
+
+    Displacement, gain and exposure use simultaneous lower bounds. Harm and
+    its intersection with exposure use simultaneous upper bounds.
+    """
+    displacement, gains, harm, exposure, joint_harm = (np.asarray(values, dtype=float) for values in
+                                                       (displacement, gains, harm, exposure, joint_harm))
     if gains.ndim != 1 or not gains.size:
-        raise ValueError("provide one gain bound per substitution count")
+        raise ValueError("provide one gain bound per mixture component")
     simultaneous_bounds(np.full(len(gains), 1. / len(gains)), gains, harm)
-    if not np.isfinite(gain_target) or not 0 <= risk <= 1:
+    if (any(values.shape != gains.shape or not np.isfinite(values).all()
+            for values in (displacement, exposure, joint_harm))
+            or not np.all(displacement >= 0.) or not np.all((exposure >= 0.) & (exposure <= 1.))
+            or not np.all((joint_harm >= 0.) & (joint_harm <= 1.))
+            or not np.isfinite(gain_target) or not 0 <= risk <= 1):
         raise ValueError("gain and harm targets must be finite and feasible limits")
-    counts = np.arange(len(gains))
-    conditional = np.where(counts > 0, harm - risk, 0.)
-    fit = linprog(-counts, A_ub=[-gains, harm, conditional], b_ub=[-gain_target, risk, 0.],
+    conditional = np.minimum(harm, joint_harm) - risk * exposure
+    fit = linprog(-displacement, A_ub=[-gains, harm, conditional], b_ub=[-gain_target, risk, 0.],
                   A_eq=[np.ones(len(gains))], b_eq=[1.], bounds=(0., 1.), method="highs")
     if fit.status == 2:
         return None
     if not fit.success:
         raise ValueError(f"could not solve the substitution frontier: {fit.message}")
     return fit.x
+
+
+def best_count_distribution(gains, harm, gain_target, risk):
+    """Maximize the expected number of scheduled slots with simultaneous risk limits."""
+    gains, harm = np.asarray(gains, dtype=float), np.asarray(harm, dtype=float)
+    if gains.ndim != 1 or gains.shape != harm.shape:
+        raise ValueError("provide aligned gain and harm bounds per substitution count")
+    counts = np.arange(len(gains))
+    exposure = counts > 0
+    return best_mixture(counts, gains, harm, exposure, np.where(exposure, harm, 0.), gain_target, risk)
 
 
 def report(output):
