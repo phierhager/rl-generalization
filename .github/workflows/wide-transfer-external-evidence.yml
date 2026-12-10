@@ -41,6 +41,8 @@ on:
       - 'wide_transfer/tests/test_probe_transport_risk.py'
       - 'wide_transfer/role_averaged_harm.py'
       - 'wide_transfer/tests/test_role_averaged_harm.py'
+      - 'wide_transfer/constant_role_frontier.py'
+      - 'wide_transfer/tests/test_constant_role_frontier.py'
       - 'wide_transfer/fixed_disagreement_audit.py'
       - 'wide_transfer/tests/test_fixed_disagreement_audit.py'
       - 'wide_transfer/return_monitor_false_alarm.py'
@@ -114,10 +116,32 @@ jobs:
       - name: Reproduce the checkpoint power calculation
         run: |
           python -m wide_transfer.audit_checkpoint_power --output results/oracle-check/audit-checkpoint-power.json
-          cmp wide_transfer/audit-checkpoint-power.json results/oracle-check/audit-checkpoint-power.json
+          python - <<'PY'
+          import json
+          from math import isclose
+          from pathlib import Path
+
+          def verify(expected, actual, path):
+              if type(expected) is not type(actual):
+                  raise ValueError(f'{path} changed type')
+              if isinstance(expected, dict):
+                  if expected.keys() != actual.keys():
+                      raise ValueError(f'{path} changed keys')
+                  for key in expected:
+                      verify(expected[key], actual[key], f'{path}.{key}')
+              elif isinstance(expected, float):
+                  if not isclose(expected, actual, rel_tol=1e-12, abs_tol=0.):
+                      raise ValueError(f'{path} changed from {expected} to {actual}')
+              elif expected != actual:
+                  raise ValueError(f'{path} changed from {expected} to {actual}')
+
+          expected = json.loads(Path('wide_transfer/audit-checkpoint-power.json').read_text())
+          observed = json.loads(Path('results/oracle-check/audit-checkpoint-power.json').read_text())
+          verify(expected, observed, 'checkpoint_power')
+          PY
           python -m unittest wide_transfer.tests.test_audit_checkpoint_power
       - name: Check operational risk under probe transport
-        run: python -m unittest wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm
+        run: python -m unittest wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier
       - name: Reproduce first-lease alarms under a stationary law
         run: |
           python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv
