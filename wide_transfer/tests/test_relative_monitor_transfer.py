@@ -3,7 +3,7 @@ import unittest
 from online_study.learning import Controller, Representation
 from online_study.worlds import Outcome
 from wide_transfer.envelope_panel import Family
-from wide_transfer.relative_monitor_evaluation import EARLY_DELAY, Evaluation
+from wide_transfer.relative_monitor_evaluation import EARLY_DELAY, Evaluation, verdict
 from wide_transfer.relative_monitor_study import validate
 from wide_transfer.relative_monitor_transfer import ARMS, PAIR_BLOCK, AdvantageWatch
 from wide_transfer.tests.test_localized_repair_transfer import ThreeChanges
@@ -27,6 +27,17 @@ class AdvancingReference(ThreeChanges):
 
 
 class RelativeMonitorTests(unittest.TestCase):
+    def test_safe_withdrawal_counts_as_protection_without_exposure(self):
+        cells = [dict(qualified=True, family=family, regime="objective", arm=ARMS[1], phase=phase,
+                      paired_lower=.12, risk_upper=.04, paid_upper=.04, role_averaged_operational_harm_upper=.01,
+                      risk_pass=False, oracle_80=False, oracle_90=False, prompt_lower=.23)
+                 for family in ("first", "second") for phase in ("sampled", "final")]
+        cells.extend([dict(qualified=False, control_pass=True)] * 2)
+        outcome = verdict(cells)
+        self.assertTrue(outcome["component_pass"])
+        self.assertEqual(outcome["protective_gain_families"], 2)
+        self.assertEqual(outcome["joint_80"], 0)
+
     def test_the_same_candidate_reading_has_opposite_implications(self):
         safe, lost = AdvantageWatch(), AdvantageWatch()
         self.assertFalse(any(safe.add(.82, .65) for _ in range(PAIR_BLOCK)))

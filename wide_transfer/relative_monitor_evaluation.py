@@ -88,9 +88,16 @@ class Evaluation(RepairEvaluation):
 def verdict(cells):
     aligned = [dict(row, arm=PAIRED_ARMS[ARMS.index(row["arm"])]) if row["qualified"] else row for row in cells]
     result = paired_verdict(aligned)
-    target = [row for row in cells if row["qualified"] and row["arm"] == ARMS[1] and row["phase"] == "final"]
-    stationary = [row for row in target if row["regime"] == "stationary"]
+    target = [row for row in cells if row["qualified"] and row["arm"] == ARMS[1]]
+    final = [row for row in target if row["phase"] == "final"]
+    stationary = [row for row in final if row["regime"] == "stationary"]
     alarm_pass = sum(row["false_alarm_upper"] <= .05 for row in stationary)
-    advantages = {row["family"] for row in target if row["prompt_lower"] >= DETECTION_ADVANTAGE}
-    return dict(result, prompt_advantage_families=len(advantages), stationary_false_alarm_pass=alarm_pass,
-                passed=result["passed"] and len(advantages) >= 2 and alarm_pass == len(stationary))
+    advantages = {row["family"] for row in final if row["prompt_lower"] >= DETECTION_ADVANTAGE}
+    safer_return = {row["family"] for row in target if row["phase"] == "sampled" and row["regime"] != "stationary"
+                    and row["paired_lower"] >= .025 and max(row["risk_upper"], row["paid_upper"],
+                                                           row["role_averaged_operational_harm_upper"]) <= .05}
+    component = (len(advantages) >= 2 and len(safer_return) >= 2 and alarm_pass == len(stationary)
+                 and result["preserved_final"] == result["cells"] and result["control_pass"] == result["controls"] == 2)
+    return dict(result, prompt_advantage_families=len(advantages), protective_gain_families=len(safer_return),
+                stationary_false_alarm_pass=alarm_pass, component_pass=component,
+                passed=component and result["joint_80"] == result["cells"])
