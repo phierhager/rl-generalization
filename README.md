@@ -91,6 +91,8 @@ Localized repair recertified two retained decisions after 248 matched raw alarms
 
 Pre-action readings improved the operational mixture under two families' edited objectives and commands. Informative readings reduced exposure to raw losses in separation and recall, while stale readings failed the 5% gate in both. Zero conditions passed either joint oracle target. [Frozen protocol](WIDE_TRANSFER_RESET_ROLE_FREEZE.md) · [Verified results](RESULTS.md#can-a-pre-action-reading-increase-safe-operational-use)
 
+Comparative monitoring passed its component gate by detecting hidden objective reversals and reducing losses against the current reference in clamping and archival indexing. None of the ensuing single-policy repairs passed recertification. The joint oracle targets remain open. [Frozen protocol](WIDE_TRANSFER_RELATIVE_MONITOR_FREEZE.md) · [Verified results](RESULTS.md#can-current-reference-evidence-detect-a-hidden-reversal-of-gain)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
