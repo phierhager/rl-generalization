@@ -97,6 +97,12 @@ The queried sets are nested along each trajectory. Successive ratios of $U(S)$ t
 
 On the same 40,000-episode verification fixture, with the weights omitted and a 1% calibration error allowance, 30,000 independent calibration episodes yield a lower gain of 0.5225 and a harm upper bound of 5.28%. The 5% rule abstains. With 60,000 calibration episodes, the lower gain is 0.5335 and the harm upper bound is 4.72%. The candidate modifying the command beyond the logger registry still has a negative gain bound. [Reproducible calibration fixture](wide_transfer/tests/test_episode_mixture.py)
 
+### Certify the decision in the observed context
+
+At the first disagreement, divide the common public histories into prespecified, disjoint contexts. Write $p_s$ for the chance of reaching context $s$, $\Delta_s$ for the expected gain of the full candidate continuation there, and $h_s$ for its chance of harm. Randomized complete continuations at that decision identify both outcomes. A rule that deploys the candidate with probability $q_s$ in context $s$ has gain $\sum_s p_s q_s\Delta_s$ and displacement $\sum_s p_s q_s$. Its harm added to the reference is at most $\sum_s p_s q_s h_s$. Each request contributes to at most one context. [Contextual release rule](wide_transfer/contextual_disagreement.py)
+
+The rule admits contexts with positive lower conditional gain and evidence from both branches. Optimize their deployment probabilities using simultaneous bounds on context frequency, conditional gain, and conditional harm. The resulting policy must pass the aggregate gain and harm limits. A fixed 4,020-episode verification case certifies at least 77.83% displacement and +0.3842 gain, with upper marginal harm of 0.29%. The pooled assignment abstains. The contextual rule serves the reference where the tested candidate loses and where its continuation is missing from the log. [Verification cases](wide_transfer/tests/test_contextual_disagreement.py)
+
 ### Credit supported decisions before the first unsupported one
 
 When a candidate's later action has no logging support, rewards already earned on its supported prefix can still contribute to a certificate. Stop an auxiliary copy of the candidate before its first unsupported action or before its cumulative likelihood ratio would cross a fixed cap. Credit a valid lower bound on remaining payoff at that stopping history. This auxiliary value lower-bounds the original candidate's return by sharing all preceding outcomes.
