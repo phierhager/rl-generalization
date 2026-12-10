@@ -95,6 +95,8 @@ Conditioning on the logged decision history cancels the prediction terms. A rema
 
 In the two-stage verification case, a candidate has no complete supported trajectories because its second action is absent. Its first action earns 0.60 and remaining rewards are nonnegative. The logger's mean total payout is 0.50. With representative counts in 4,096 logged trajectories and deliberately inaccurate predictors, the procedure gives a 95% lower gain bound of 0.0538. The certificate draws its gain from the factual first-stage payments. [Reproducible fixture](wide_transfer/tests/test_prefix_return_certificate.py)
 
+The same score can use a binary terminal loss and an upper bound on the chance of loss upon stopping. In the verification case, accrued payout of 0.60 already rules out a final payout below 0.50 because remaining rewards are nonnegative. Splitting the 5% error allowance between gain and harm gives a simultaneous lower gain of 0.0451 and an upper harm probability of 2.75%. If the missing action could reverse the accrued payout, certainty of harm would be compatible with the same logged trajectories. The joint certificate depends on the conditional bound on what can still be lost. [Gain and harm checks](wide_transfer/tests/test_prefix_return_certificate.py)
+
 ## Measure and optimize the frontier
 
 1. Freeze a common candidate bank and the reference. For each policy record predicted gain, the paired error budget, and its predicted exposure to absent actions. Track support, state shift, and model and policy disagreement separately.

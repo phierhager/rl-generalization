@@ -69,16 +69,26 @@ def prefix_scores(rewards, actions, logging, policy, predictions, continuation, 
     return PrefixScores(scores, float(lower), float(upper))
 
 
-def gain_lower(candidate, reference, tail):
-    """Lower-bound a matched gain using fixed, independently assessed policies."""
-    if not 0 < tail < 1 or candidate.estimates.shape != reference.estimates.shape:
-        raise ValueError("provide paired evaluation scores and a valid error allowance")
-    values = candidate.estimates - reference.estimates
-    minimum = candidate.minimum - reference.maximum
-    span = candidate.maximum - reference.minimum - minimum
+def _score_lower(values, minimum, maximum, tail):
+    if not 0 < tail < 1:
+        raise ValueError("provide a valid error allowance")
     if len(values) < 2:
         return minimum
     log_tail = log(2 / tail)
     penalty = sqrt(2 * float(np.var(values, ddof=1)) * log_tail / len(values))
-    penalty += 7 * span * log_tail / (3 * (len(values) - 1))
+    penalty += 7 * (maximum - minimum) * log_tail / (3 * (len(values) - 1))
     return max(minimum, float(np.mean(values)) - penalty)
+
+
+def gain_lower(candidate, reference, tail):
+    """Lower-bound a matched gain using fixed, independently assessed policies."""
+    if candidate.estimates.shape != reference.estimates.shape:
+        raise ValueError("provide paired evaluation scores")
+    return _score_lower(candidate.estimates - reference.estimates, candidate.minimum - reference.maximum,
+                        candidate.maximum - reference.minimum, tail)
+
+
+def harm_upper(binary_loss, tail):
+    """Upper-bound harm from terminal loss scores with conservative stopping values."""
+    lower = _score_lower(-binary_loss.estimates, -binary_loss.maximum, -binary_loss.minimum, tail)
+    return min(1., max(0., -lower))
