@@ -1,0 +1,7 @@
+control,draws,family,minimum_final_lift,p,passes,sampled_lift,wins
+fresh_goal,32,perishable_reservation_matching,0.0,1.0,False,0.0,0
+original,32,perishable_reservation_matching,0.0,1.0,False,0.0,0
+fresh_goal,32,stick_slip_harvester,0.0,0.9999903494026512,False,0.023175491604028837,5
+original,32,stick_slip_harvester,-0.046780093647253135,0.8923364251386374,False,0.11589597735952492,13
+fresh_goal,32,delayed_erasure_link,0.0,1.0,False,0.0,0
+original,32,delayed_erasure_link,0.013916015625,0.9999999997671694,False,0.0040283203125,1
