@@ -13,6 +13,12 @@ class PairedTrajectoryCertificate:
     gain_lower: float
 
 
+@dataclass(frozen=True)
+class DisagreementBounds:
+    lower: float
+    upper: float
+
+
 def _mean_lower(values, tail):
     """Invert the fixed-sample Bernoulli KL bound for a bounded mean."""
     sample = float(np.mean(values))
@@ -59,6 +65,30 @@ def prefix_distance_upper(candidate_probabilities, reference_probabilities, beha
         raise ValueError("provide a finite overlap cap and a valid error allowance")
     matched = _overlap_score(candidate, reference, cap * behavior)
     return 1 - min(1., cap * _mean_lower(matched, tail))
+
+
+def first_disagreement_bounds(disagreement, shared_completion, behavior_probabilities, cap, tail):
+    """Bound first-disagreement probability for two fixed deterministic policies.
+
+    Replay both controllers along logged actions up to their first different
+    proposed command. Mark that event before executing the logged command at
+    that history. Mark shared completion if the log follows both controllers
+    through termination. Keep both flags false when the log leaves the shared
+    history before either event. Each weight uses only logging propensities of
+    the actions preceding the marked event, including a terminal action for
+    shared completion.
+    """
+    disagreement, shared_completion = np.asarray(disagreement), np.asarray(shared_completion)
+    behavior = np.asarray(behavior_probabilities, dtype=float)
+    if (behavior.ndim != 1 or not behavior.size or not 1 <= cap < np.inf or not 0 < tail / 2 < .5
+            or not np.all((behavior > 0) & (behavior <= 1))
+            or any(event.shape != behavior.shape or event.dtype.kind != "b" for event in (disagreement, shared_completion))
+            or np.any(disagreement & shared_completion)):
+        raise ValueError("provide exclusive logged stopping events and finite positive logging propensities")
+    weight = 1. / np.maximum(1., cap * behavior)
+    lower = min(1., cap * _mean_lower(weight * disagreement, tail / 2))
+    upper = 1 - min(1., cap * _mean_lower(weight * shared_completion, tail / 2))
+    return DisagreementBounds(lower, upper) if lower <= upper else DisagreementBounds(0., 1.)
 
 
 def certify_paired(payouts, candidate_probabilities, reference_probabilities, behavior_probabilities,

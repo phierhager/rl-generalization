@@ -4,7 +4,8 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.paired_trajectory_certificate import certify_paired, paired_harm_upper, prefix_distance_upper
+from wide_transfer.paired_trajectory_certificate import (certify_paired, first_disagreement_bounds, paired_harm_upper,
+                                                         prefix_distance_upper)
 
 
 class PairedTrajectoryCertificateTest(unittest.TestCase):
@@ -70,6 +71,20 @@ class PairedTrajectoryCertificateTest(unittest.TestCase):
     def test_checks_observed_equality_outside_activation(self):
         with self.assertRaises(ValueError):
             certify_paired([1.], [1.], [0.], [1.], 0., 1., 1., .05, activation=[False])
+
+    def test_first_disagreement_uses_only_actions_before_the_divergence(self):
+        changed = np.arange(10000) >= 9000
+        stopped_probability = np.ones(len(changed))
+        bounds = first_disagreement_bounds(changed, ~changed, stopped_probability, 1., .025)
+        self.assertLess(bounds.lower, .1)
+        self.assertGreater(bounds.lower, .09)
+        self.assertGreater(bounds.upper, .1)
+        self.assertLess(bounds.upper, .11)
+        # The logged branch after disagreement does not follow either policy.
+        signed = (~changed).astype(float)
+        score = certify_paired(np.zeros(len(changed)), signed, signed, stopped_probability,
+                               0., 1., 1., .025, bounds.upper)
+        self.assertLessEqual(score.gain_lower, 0.)
 
 
 if __name__ == "__main__":
