@@ -34,6 +34,8 @@ on:
       - 'wide_transfer/substitution_frontier.py'
       - 'wide_transfer/substitution-frontier.csv'
       - 'wide_transfer/tests/test_substitution_frontier.py'
+      - 'wide_transfer/prefix_return_certificate.py'
+      - 'wide_transfer/tests/test_prefix_return_certificate.py'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
@@ -102,6 +104,8 @@ jobs:
           python -m wide_transfer.substitution_frontier --output results/oracle-check/substitution-frontier.csv
           cmp wide_transfer/substitution-frontier.csv results/oracle-check/substitution-frontier.csv
           python -m unittest discover -s wide_transfer/tests -p test_substitution_frontier.py
+      - name: Check offline gain from supported trajectory prefixes
+        run: python -m unittest discover -s wide_transfer/tests -p test_prefix_return_certificate.py
       - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence

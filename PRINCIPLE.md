@@ -73,6 +73,28 @@ When the reset event is known, estimate the gain conditional on its occurrence. 
 
 In the verification case, both policies take the same unlogged action on 90% of resets. On the other resets the logger samples their two commands equally, with payouts one for the candidate and zero for the reference. The unlogged reward can vary throughout $[0,1]$ and the true gain stays 0.10. Bounding each policy separately permits a worst-case difference of $-0.80$ even with known factual means. From a 4,000-trajectory log with these frequencies, the paired routine gives a 95% lower gain bound of 0.0842 using the observed reset event. The reliable gain comes from their supported differences. [Reproducible fixture](wide_transfer/tests/test_paired_trajectory_certificate.py)
 
+### Credit supported decisions before the first unsupported one
+
+When a candidate's later action has no logging support, rewards already earned on its supported prefix can still contribute to a certificate. Stop an auxiliary copy of the candidate before its first unsupported action or before its cumulative likelihood ratio would cross a fixed cap. Credit a valid lower bound on remaining payoff at that stopping history. This auxiliary value lower-bounds the original candidate's return by sharing all preceding outcomes.
+
+Let $\sigma_t(a\mid h)$ be the candidate's probability of a command if it passes those checks, with omitted probability $1-\sum_a\sigma_t(a\mid h)$. Write $\ell_t(h)$ for the lower continuation bound. With any fixed, bounded predictions $\widehat Q_t(h,a)$, define
+
+$$
+\widehat V_t(h)=\sum_a\sigma_t(a\mid h)\widehat Q_t(h,a)
++\left(1-\sum_a\sigma_t(a\mid h)\right)\ell_t(h).
+$$
+
+On a logged trajectory, write $w_t$ for the product of the admitted action propensities divided by their logging propensities through decision $t$, starting with $w_{-1}=1$. The support-stopped value has unbiased score
+
+$$
+\sum_t w_{t-1}\widehat V_t(H_t)
++\sum_t w_t\left(R_t-\widehat Q_t(H_t,A_t)\right).
+$$
+
+Conditioning on the logged decision history cancels the prediction terms. A remaining weight supplies the factual reward of each supported decision, and omitted mass supplies the continuation bound. Stopping before the cap controls the weights in this identity. Use an upper continuation bound for the reference and subtract the two scores on the same independent log. Bounded-score confidence intervals then certify expected gain for the frozen pair. The calculation needs known logging propensities and valid continuation bounds. [Prefix return certificate](wide_transfer/prefix_return_certificate.py)
+
+In the two-stage verification case, a candidate has no complete supported trajectories because its second action is absent. Its first action earns 0.60 and remaining rewards are nonnegative. The logger's mean total payout is 0.50. With representative counts in 4,096 logged trajectories and deliberately inaccurate predictors, the procedure gives a 95% lower gain bound of 0.0538. The certificate draws its gain from the factual first-stage payments. [Reproducible fixture](wide_transfer/tests/test_prefix_return_certificate.py)
+
 ## Measure and optimize the frontier
 
 1. Freeze a common candidate bank and the reference. For each policy record predicted gain, the paired error budget, and its predicted exposure to absent actions. Track support, state shift, and model and policy disagreement separately.
