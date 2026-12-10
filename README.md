@@ -93,6 +93,8 @@ Pre-action readings improved the operational mixture under two families' edited 
 
 Comparative monitoring passed its component gate by detecting hidden objective reversals and reducing losses against the current reference in clamping and archival indexing. None of the ensuing single-policy repairs passed recertification. The joint oracle targets remain open. [Frozen protocol](WIDE_TRANSFER_RELATIVE_MONITOR_FREEZE.md) · [Verified results](RESULTS.md#can-current-reference-evidence-detect-a-hidden-reversal-of-gain)
 
+Retesting retained interventions after an alarm independently recertified 380 repairs in photodetector exposure and residual search. The component gate passed in both families. Go's weaker reversal triggered no alarm, and the qualification still missed both joint oracle targets. [Frozen protocol](WIDE_TRANSFER_BANK_REPAIR_FREEZE.md) · [Verified results](RESULTS.md#can-current-protected-returns-recover-gain-from-retained-interventions)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule

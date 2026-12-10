@@ -39,6 +39,8 @@ on:
       - 'wide_transfer/audit_checkpoint_power.py'
       - 'wide_transfer/audit-checkpoint-power.json'
       - 'wide_transfer/tests/test_audit_checkpoint_power.py'
+      - 'wide_transfer/oracle_gain_power.py'
+      - 'wide_transfer/tests/test_oracle_gain_power.py'
       - 'wide_transfer/probe_transport_risk.py'
       - 'wide_transfer/tests/test_probe_transport_risk.py'
       - 'wide_transfer/role_averaged_harm.py'
@@ -144,6 +146,7 @@ jobs:
           verify(expected, observed, 'checkpoint_power')
           PY
           python -m unittest wide_transfer.tests.test_audit_checkpoint_power
+          python -m unittest wide_transfer.tests.test_oracle_gain_power
       - name: Check operational risk under probe transport
         run: python -m unittest wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier
       - name: Reproduce first-lease alarms under a stationary law
