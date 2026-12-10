@@ -58,6 +58,21 @@ The gain bound concerns the whole policy. With a verified floor, a candidate can
 
 Smoothness can tighten partial-identification bounds when nearby observed decisions constrain unknown outcomes. For sequential decisions, a corresponding smoothness assumption must cover the expected payoff after a specified continuation. Safe policy improvement through baseline bootstrapping uses agreement with the baseline in uncertain decisions as a separate restriction on how a learned policy can spend its evidence. [Partial identification under smoothness](https://proceedings.mlr.press/v235/khan24b.html) · [Safe policy improvement with baseline bootstrapping](https://proceedings.mlr.press/v97/laroche19a.html)
 
+### Compare policies on the trajectory mass where they differ
+
+With a nonconstant reference, an unlogged part of its behavior can be shared by the candidate. Let $P_\pi$ and $P_b$ be their trajectory laws in the same environment, and let $D_+$ and $D_-$ be the positive and negative parts of $P_\pi-P_b$. Both parts have total mass $v=\operatorname{TV}(P_\pi,P_b)$. With payouts in $[m,M]$, write $Y=(R-m)/(M-m)$. The exact gain is
+
+$$
+\frac{J(\pi)-J(b)}{M-m}
+=\int Y\,dD_+ + \int(1-Y)\,dD_- - v.
+$$
+
+On a logged trajectory the environment's observation and payoff factors are common to both policies and the logger. The importance weights for $D_+$ and $D_-$ therefore use the positive and negative parts of the difference in action-path propensities, divided by the logging propensity. Clipping these positive weights and dropping unlogged paths only reduces the two nonnegative integrals. An upper bound on $v$ then covers the remaining uncertainty. Logged common mass gives one upper bound. A reset event outside which both policies take identical actions on every history gives another, namely the probability of that event. The equality outside the event is a property of how the policies choose actions. [Paired trajectory certificate](wide_transfer/paired_trajectory_certificate.py)
+
+When the reset event is known, estimate the gain conditional on its occurrence. The observed score uses common path mass plus the signed integrand above, with a shared propensity cap. The conditional score's mean minus one lower-bounds its normalized gain. Multiply a positive lower margin by a lower occurrence probability, or a negative margin by an upper probability. The implementation uses independent trajectories and simultaneous bounded-mean intervals. The guarantee concerns expected gain of the frozen policy pair in the law of the log. [Conditional tests](wide_transfer/tests/test_paired_trajectory_certificate.py)
+
+In the verification case, both policies take the same unlogged action on 90% of resets. On the other resets the logger samples their two commands equally, with payouts one for the candidate and zero for the reference. The unlogged reward can vary throughout $[0,1]$ and the true gain stays 0.10. Bounding each policy separately permits a worst-case difference of $-0.80$ even with known factual means. From a 4,000-trajectory log with these frequencies, the paired routine gives a 95% lower gain bound of 0.0842 using the observed reset event. The reliable gain comes from their supported differences. [Reproducible fixture](wide_transfer/tests/test_paired_trajectory_certificate.py)
+
 ## Measure and optimize the frontier
 
 1. Freeze a common candidate bank and the reference. For each policy record predicted gain, the paired error budget, and its predicted exposure to absent actions. Track support, state shift, and model and policy disagreement separately.
