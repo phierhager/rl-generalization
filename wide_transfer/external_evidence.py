@@ -49,9 +49,11 @@ MONITORED_PANELS = {
     "adaptive_novel": ("flexible_payload_gantry", "latent_asset_maintenance", "open_spiel_yacht"),
     "public_response": ("open_spiel_hanabi", "chaotic_synchronization", "delayed_diagnosis"),
     "transport_response": ("open_spiel_bargaining", "hidden_workload_cache", "reaction_diffusion_field"),
+    "evidence_frontier": ("perishable_reservation_matching", "stick_slip_harvester", "delayed_erasure_link"),
 }
 TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio", "motion_portfolio",
-                                "completion_portfolio", "adaptive_novel", "public_response", "transport_response"))
+                                "completion_portfolio", "adaptive_novel", "public_response", "transport_response",
+                                "evidence_frontier"))
 NATIVE_WITNESSES = {
     "live_response": "live-response-witness.csv",
     "relative_feedback": "relative-feedback-native-witness.csv",
@@ -62,6 +64,7 @@ NATIVE_WITNESSES = {
     "adaptive_novel": "adaptive-novel-panel-witness.csv",
     "public_response": "public-response-panel-witness.csv",
     "transport_response": "transport-response-panel-witness.csv",
+    "evidence_frontier": "evidence-frontier-panel-witness.csv",
 }
 PUBLIC_ORACLES = {
     ("relative_feedback", "battleship"): "battleship-public-information.csv",
