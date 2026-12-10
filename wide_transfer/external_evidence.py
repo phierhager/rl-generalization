@@ -50,10 +50,11 @@ MONITORED_PANELS = {
     "public_response": ("open_spiel_hanabi", "chaotic_synchronization", "delayed_diagnosis"),
     "transport_response": ("open_spiel_bargaining", "hidden_workload_cache", "reaction_diffusion_field"),
     "evidence_frontier": ("perishable_reservation_matching", "stick_slip_harvester", "delayed_erasure_link"),
+    "checked_progress": ("open_spiel_othello", "gyroscopic_pointing", "latent_collateral_allocation"),
 }
 TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio", "motion_portfolio",
                                 "completion_portfolio", "adaptive_novel", "public_response", "transport_response",
-                                "evidence_frontier"))
+                                "evidence_frontier", "checked_progress"))
 NATIVE_WITNESSES = {
     "live_response": "live-response-witness.csv",
     "relative_feedback": "relative-feedback-native-witness.csv",
@@ -65,6 +66,7 @@ NATIVE_WITNESSES = {
     "public_response": "public-response-panel-witness.csv",
     "transport_response": "transport-response-panel-witness.csv",
     "evidence_frontier": "evidence-frontier-panel-witness.csv",
+    "checked_progress": "checked-progress-panel-witness.csv",
 }
 PUBLIC_ORACLES = {
     ("relative_feedback", "battleship"): "battleship-public-information.csv",
@@ -131,6 +133,8 @@ def monitored_sources(root):
                 native = witnesses.get(key)
                 if native is not None and public_oracle:
                     native = dict(native, value=native["expected_payout"], exact_public=True)
+                if native is not None and panel == "checked_progress":
+                    native = dict(native, public_feasible=True)
                 if regime == "observation":
                     if (panel, family) in PUBLIC_WITNESSES:
                         filename, arm = PUBLIC_WITNESSES[panel, family]
