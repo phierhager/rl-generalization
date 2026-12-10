@@ -79,6 +79,15 @@ class EpisodeMixtureTest(unittest.TestCase):
                 self.assertEqual(result.probabilities[1], float(certified))
                 self.assertGreater(result.bounds[1].gain_lower, .50)
                 self.assertLess(result.bounds[2].gain_lower, 0.)
+                if certified:
+                    adjusted = calibrated_path_factors(calibration, (commands, replay, lengths),
+                                                       alpha=.01, hidden_odds_limit=1.004)
+                    guarded = select(payouts, commands, adjusted, lengths, ref, proposals, reference_harm_upper=0.,
+                                     harm_below=.25, gain_target=.35, risk_limit=.05, alpha=.04, cap=5.)
+                    bound = guarded.bounds[1]
+                    self.assertFalse(guarded.certified)
+                    self.assertLess(bound.episode_harm_upper, .05)
+                    self.assertGreater(bound.episode_harm_upper / bound.disagreement_lower, .05)
 
     def test_context_dependent_logger_can_falsely_certify_when_pooled(self):
         patterns = np.array([[0, 0], [0, 1]])
@@ -106,6 +115,22 @@ class EpisodeMixtureTest(unittest.TestCase):
         self.assertFalse(checked.certified)
         self.assertLess(checked.bounds[1].gain_lower, -.10)
         self.assertGreater(checked.bounds[1].episode_harm_upper, .50)
+
+        adjusted = calibrated_path_factors(logging, logging, alpha=.01, hidden_odds_limit=99.)
+        self.assertTrue(np.all(np.prod(adjusted, axis=1) >= np.prod(exact, axis=1)))
+        guarded = select(payouts, actions, adjusted, lengths, ref, proposals, **settings)
+        self.assertFalse(guarded.certified)
+        self.assertGreater(guarded.bounds[1].episode_harm_upper, .50)
+
+    def test_hidden_assignment_allowance_grows_nested_group_bounds(self):
+        patterns = [[0, 1], [0, 2], [3, 2]]
+        cal_actions = np.repeat([[0, 1], [0, 2], [3, 2]], [2000, 2500, 500], axis=0)
+        calibration = cal_actions, np.tile(patterns, (len(cal_actions), 1, 1)), np.full(len(cal_actions), 2)
+        evaluation = patterns, np.tile(patterns, (3, 1, 1)), np.full(3, 2)
+        nominal = calibrated_path_factors(calibration, evaluation, alpha=.01).cumprod(axis=1)
+        adjusted = calibrated_path_factors(calibration, evaluation, alpha=.01, hidden_odds_limit=2.)
+        np.testing.assert_allclose(adjusted.cumprod(axis=1), 2 * nominal / (1 + nominal))
+        self.assertTrue(np.all(adjusted <= 1.))
 
     def test_context_absent_from_calibration_uses_unit_prefix_upper_bound(self):
         patterns = np.array([[0, 0], [0, 1]])

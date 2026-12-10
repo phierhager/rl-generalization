@@ -49,7 +49,7 @@ def command_propensities(actions, policy_actions, lengths, weights):
     return propensities
 
 
-def _calibrated_factors(compatible, retained, alpha):
+def _calibrated_factors(compatible, retained, alpha, hidden_odds_limit):
     policies = retained.shape[-1]
     groups, labels = np.unique(retained.reshape(-1, policies), axis=0, return_inverse=True)
     labels = labels.reshape(retained.shape[:2])
@@ -62,28 +62,32 @@ def _calibrated_factors(compatible, retained, alpha):
         only_outside = ~compatible[:, group].any(axis=1)
         upper[index] = 1. - lower_event(int(only_outside.sum()), len(compatible), tail)
 
+    if hidden_odds_limit > 1.:
+        upper = hidden_odds_limit * upper / (1. + (hidden_odds_limit - 1.) * upper)
     previous = np.column_stack((np.full(len(retained), full_registry), labels[:, :-1]))
     return upper[labels] / upper[previous]
 
 
-def calibrated_path_factors(calibration, evaluation, *, alpha, contexts=None):
+def calibrated_path_factors(calibration, evaluation, *, alpha, contexts=None, hidden_odds_limit=1.):
     """Bound logging prefix probabilities when reset weights are missing.
 
     Each input is (actions, replayed policy actions, complete lengths). The
     registry has the same order and known deterministic policies. Unknown
     weights are shared across both logs, either globally or separately within
     the fixed reset categories in ``contexts=(calibration_ids, evaluation_ids)``.
-    Policy assignment is independent of environment randomness conditional on
-    that category. Calibration resets are independent of the evaluation log.
-    With error allowance alpha, each prefix product upper bounds its logging
-    probability. Individual factors are ratios of bounds on nested groups.
-    A category with no calibration gives probability upper bound one.
+    Conditional on latent reset conditions and the observed category, the
+    assignment odds for every surviving group may be at most
+    ``hidden_odds_limit`` times the category's marginal odds. A limit of one
+    corresponds to independent assignment. Calibration resets are independent
+    of the evaluation log. With error allowance alpha, each prefix product
+    upper bounds its logging probability. Individual factors are ratios of
+    bounds on nested groups. A category with no calibration gives upper one.
     """
     cal_actions, cal_replay, cal_lengths = _commands(*calibration)
     actions, replay, lengths = _commands(*evaluation)
     policies = cal_replay.shape[1]
-    if replay.shape[1] != policies or not 0 < alpha < 1:
-        raise ValueError("provide a shared logging registry and a valid calibration error allowance")
+    if replay.shape[1] != policies or not 0 < alpha < 1 or not 1. <= hidden_odds_limit < np.inf:
+        raise ValueError("provide a shared logging registry, an error allowance, and a finite hidden assignment odds limit")
 
     cal_active = np.arange(cal_actions.shape[1]) < cal_lengths[:, None]
     compatible = np.all((cal_replay == cal_actions[:, None, :]) | ~cal_active[:, None, :], axis=2)
@@ -94,7 +98,7 @@ def calibrated_path_factors(calibration, evaluation, *, alpha, contexts=None):
         raise ValueError("an observed trajectory has no compatible policy in the logging registry")
 
     if contexts is None:
-        return _calibrated_factors(compatible, retained, alpha)
+        return _calibrated_factors(compatible, retained, alpha, hidden_odds_limit)
 
     calibration_ids, evaluation_ids = map(np.asarray, contexts)
     if (calibration_ids.shape != (len(cal_actions),) or evaluation_ids.shape != (len(actions),)
@@ -107,5 +111,5 @@ def calibrated_path_factors(calibration, evaluation, *, alpha, contexts=None):
         local_evaluation = evaluation_ids == label
         if local_calibration.any():
             factors[local_evaluation] = _calibrated_factors(compatible[local_calibration], retained[local_evaluation],
-                                                           alpha / len(queried))
+                                                           alpha / len(queried), hidden_odds_limit)
     return factors
