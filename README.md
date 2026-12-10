@@ -89,6 +89,8 @@ The blind monitoring study detected hidden failures faster with decision-specifi
 
 Localized repair recertified two retained decisions after 248 matched raw alarms in finishing and renewable stock. The registered operational risk bounds passed in both adverse laws at 2.5% deployment assignment. Zero families cleared the paired gain threshold, and zero conditions cleared either joint oracle target at both clocks. [Frozen protocol](WIDE_TRANSFER_LOCALIZED_REPAIR_FREEZE.md) · [Verified results](RESULTS.md#does-localized-repair-preserve-useful-interventions-after-a-blind-withdrawal)
 
+Pre-action readings improved the operational mixture under two families' edited objectives and commands. Informative readings reduced exposure to raw losses in separation and recall, while stale readings failed the 5% gate in both. Zero conditions passed either joint oracle target. [Frozen protocol](WIDE_TRANSFER_RESET_ROLE_FREEZE.md) · [Verified results](RESULTS.md#can-a-pre-action-reading-increase-safe-operational-use)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
