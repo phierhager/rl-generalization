@@ -12,6 +12,9 @@ on:
       - 'wide_transfer/evidence-frontier-oracle-relaxation.csv'
       - 'wide_transfer/evidence_frontier_link_information.py'
       - 'wide_transfer/evidence-frontier-link-information.csv'
+      - 'wide_transfer/decision_separation.py'
+      - 'wide_transfer/offline_decision_separation.py'
+      - 'wide_transfer/offline-decision-separation.csv'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
@@ -49,6 +52,10 @@ jobs:
           cmp wide_transfer/evidence-frontier-oracle-relaxation.csv results/oracle-check/bounds.csv
           python -m wide_transfer.evidence_frontier_link_information --output results/oracle-check/masked-link.csv
           cmp wide_transfer/evidence-frontier-link-information.csv results/oracle-check/masked-link.csv
+      - name: Reproduce the decision separation and probe budget in the original offline tasks
+        run: |
+          python -m wide_transfer.offline_decision_separation --output results/oracle-check/offline-decision-separation.csv
+          cmp wide_transfer/offline-decision-separation.csv results/oracle-check/offline-decision-separation.csv
       - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence

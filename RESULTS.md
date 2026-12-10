@@ -57,6 +57,14 @@ Allowing the independent rule to select a different acceptable rate for each dat
 
 Both studies use controlled synthetic MDPs with known rewards and baseline dynamics. They show how structural error and interactions govern safe improvement in those settings. The confirmatory protocol specifies tests across held-out environment families and algorithms. [Initial protocol](PROTOCOL.md)
 
+## How much offline evidence do the two original worlds require?
+
+Evaluate each prefix length, deviation rate and alternative action in the original invariant world and the world with retention reduced by 0.12. Use the best member of this policy bank as the oracle in each world. With zero target observations, the protected history laws coincide. Across 16 task and horizon combinations, six have a single policy that attains the bank oracle in both worlds. In the 12-step dense task with recovery, this common policy reaches 75.6% unsupported action mass in the worse of the two worlds. In the remaining ten conditions, every shifted-world departure is harmful and the common joint gain frontier is zero. [Exact policy-bank comparison](wide_transfer/offline-decision-separation.csv) · [Reproduction](wide_transfer/offline_decision_separation.py)
+
+Those ten conditions require total variation of at least 0.80 between the protected history laws to reach 80% of oracle improvement with the joint gain and harm requirements. The affinities of the two Bernoulli transition laws give an optimistic lower bound of 19 direct target observations, even when a learner chooses which command to observe. Every finite target sample has common support across the worlds. Since every shifted-world exposure is harmful, any nonzero release probability there would violate the uniform conditional harm cap. [Decision separation](PRINCIPLE.md#measure-how-much-evidence-a-near-oracle-decision-needs)
+
+For a separate criterion that requires 80% gain in the invariant world and caps only unconditional harm in the shifted world, the required separation is 0.75 and the optimistic sample lower bound is 16. An exact likelihood-ratio test needs 31 observations from the most informative fixed command to accept with probability 0.821 in the invariant world at a 5% shifted-world false-release probability. This test uses the two specified transition laws. [Exact comparison and probe power](wide_transfer/offline-decision-separation.csv)
+
 ## Held-out confirmatory study
 
 GitHub Actions evaluated 36,107 policy records across 256 held-out draws in each controlled family, 16 disjoint Minari cohorts, and 448 paired mechanism cases. The run used commit `126aff0edece7e9596e522f62bf02a0497ac0c14`. Both prespecified scientific criteria fell short. [Registered protocol](CONFIRMATORY_PROTOCOL.md) · [Workflow run and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47521994546)

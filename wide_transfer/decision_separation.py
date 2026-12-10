@@ -29,18 +29,19 @@ class Alternatives:
         for name, value in (("gain", gain), ("harm", harm), ("exposure", exposure), ("oracle_gain", oracle)):
             object.__setattr__(self, name, value)
 
-    def constraints(self, risk):
+    def constraints(self, risk, conditional):
         if not 0 <= risk <= 1:
             raise ValueError("the harm limit must be a probability")
-        rows = np.vstack((self.harm, self.harm - risk * self.exposure, -self.gain))
-        return rows, np.r_[np.full(len(self.gain), risk), np.zeros(2 * len(self.gain))]
+        harm_rows = (self.harm, self.harm - risk * self.exposure) if conditional else (self.harm,)
+        rows = np.vstack((*harm_rows, -self.gain))
+        return rows, np.r_[np.full(len(self.gain), risk), np.zeros(len(rows) - len(self.gain))]
 
 
-def common_frontier(alternatives, risk=.05):
+def common_frontier(alternatives, risk=.05, *, conditional=True):
     """Maximize the common oracle fraction when protected evidence leaves the listed worlds possible."""
-    rows, limit = alternatives.constraints(risk)
+    rows, limit = alternatives.constraints(risk, conditional)
     worlds, policies = alternatives.gain.shape
-    fractions = np.r_[np.zeros(2 * worlds), alternatives.oracle_gain]
+    fractions = np.r_[np.zeros(len(rows) - worlds), alternatives.oracle_gain]
     answer = linprog(np.r_[np.zeros(policies), -1.], A_ub=np.c_[rows, fractions], b_ub=limit,
                      A_eq=[np.r_[np.ones(policies), 0.]], b_eq=[1.], bounds=(0., 1.), method="highs")
     if answer.status == 2:
@@ -50,11 +51,11 @@ def common_frontier(alternatives, risk=.05):
     return float(answer.x[-1]), answer.x[:-1]
 
 
-def pair_separation(alternatives, target, risk=.05):
+def pair_separation(alternatives, target, risk=.05, *, conditional=True):
     """Bound the total variation needed to reach the two worlds' acceptable decisions."""
     if len(alternatives.gain) != 2 or not 0 <= target <= 1:
         raise ValueError("compare two worlds at a gain fraction between zero and one")
-    rows, limit = alternatives.constraints(risk)
+    rows, limit = alternatives.constraints(risk, conditional)
     policies = alternatives.gain.shape[1]
     bounds = limit.copy()
     bounds[-2:] -= target * alternatives.oracle_gain
