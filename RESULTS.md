@@ -65,6 +65,12 @@ Those ten conditions require total variation of at least 0.80 between the protec
 
 For a separate criterion that requires 80% gain in the invariant world and caps only unconditional harm in the shifted world, the required separation is 0.75 and the optimistic sample lower bound is 16. An exact likelihood-ratio test needs 31 observations from the most informative fixed command to accept with probability 0.821 in the invariant world at a 5% shifted-world false-release probability. This test uses the two specified transition laws. [Exact comparison and probe power](wide_transfer/offline-decision-separation.csv)
 
+### How much of the frontier depends on a safe failed probe?
+
+Use the same strongest command, with retention probabilities 0.975 and 0.855. An audit variant restores a failed probe with a specified probability. A restored failure reveals the outcome without a paid loss. An irreversible failure ends the attempt and counts against the same 5% cap as a harmful release. Optimize the decision to continue probing or release with both laws supplied. The result is an idealized decision benchmark for assessing the value of reversibility. [Probe frontier](wide_transfer/protected_decision_frontier.py) · [Comparison settings](wide_transfer/offline_probe_failure_frontier.py)
+
+With 31 probes and an unconditional harm cap, the optimal oracle gain fraction is 5.0% with all failures irreversible, 23.7% with 90% restoration, 72.1% with 99% restoration and 82.1% with full restoration. With 64 probes the respective optima are 5.0%, 25.7%, 92.2% and 98.3%. Every finite history that can lead to a release still has positive probability in the shifted world. The separate 5% conditional harm cap therefore forces retreat in this two-world comparison. [Exact gain and harm frontiers](wide_transfer/offline-probe-failure-frontier.csv)
+
 ## Held-out confirmatory study
 
 GitHub Actions evaluated 36,107 policy records across 256 held-out draws in each controlled family, 16 disjoint Minari cohorts, and 448 paired mechanism cases. The run used commit `126aff0edece7e9596e522f62bf02a0497ac0c14`. Both prespecified scientific criteria fell short. [Registered protocol](CONFIRMATORY_PROTOCOL.md) · [Workflow run and artifacts](https://github.com/phierhager/rl-generalization/actions/runs/47521994546)

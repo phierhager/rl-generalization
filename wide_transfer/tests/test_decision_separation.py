@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 
 from wide_transfer.decision_separation import Alternatives, common_frontier, history_frontier, joint_separation, pair_separation
+from wide_transfer.probe_harm_frontier import optimum, stopping_rules
 from wide_transfer.protected_decision_frontier import Probe, solve
 
 
@@ -74,6 +75,28 @@ class JointSeparationTests(unittest.TestCase):
         result = solve(worlds, (Probe(2, np.eye(2)),), 4)
         self.assertAlmostEqual(result.oracle_fraction, 1.)
         np.testing.assert_array_equal(result.expected_probe_cost, np.zeros(2))
+
+    def test_paid_probe_and_release_harm_share_the_budget(self):
+        gain = np.array([[0., 1.], [0., -1.]])
+        worlds = Alternatives(gain, gain < 0, np.array([[0., 1.], [0., 1.]]), np.array([1., 0.]))
+        signal, hazard, budget = .05, .025, 8
+        likelihood = np.array([[signal, 0., 0., 1. - signal], [0., signal, hazard, 1. - signal - hazard]])
+        probe = Probe(1, likelihood, frozenset({2}))
+        expected = list(stopping_rules(signal, hazard, budget))
+        for conditional in (True, False):
+            result = solve(worlds, (probe,), budget, conditional=conditional)
+            self.assertAlmostEqual(result.oracle_fraction, optimum(expected, .05, conditional)['gain'])
+            self.assertEqual(result.paid_harm[0], 0.)
+            self.assertAlmostEqual(result.paid_harm[1], .05)
+
+    def test_rare_ambiguous_evidence_preserves_conditional_abstention(self):
+        gain = np.array([[0., 1.], [0., 0.]])
+        harm = np.array([[0., 0.], [0., 1.]])
+        exposure = np.broadcast_to([0., 1.], gain.shape)
+        worlds = Alternatives(gain, harm, exposure, np.array([1., 0.]))
+        likelihood = np.array([[.8, .2], [1e-12, 1. - 1e-12]])
+        self.assertEqual(history_frontier(worlds, likelihood)[0], 0.)
+        self.assertEqual(solve(worlds, (Probe(1, likelihood),), 1).oracle_fraction, 0.)
 
 
 if __name__ == "__main__":

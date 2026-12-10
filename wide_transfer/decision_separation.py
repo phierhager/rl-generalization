@@ -37,6 +37,13 @@ class Alternatives:
         rows = np.vstack((*harm_rows, -self.gain))
         return rows, np.r_[np.full(len(self.gain), risk), np.zeros(len(rows) - len(self.gain))]
 
+    def excluded_releases(self, risk, conditional):
+        """Identify releases that cannot be offset by another policy in the same world."""
+        if not conditional:
+            return np.zeros_like(self.harm, dtype=bool)
+        surplus = self.harm - risk * self.exposure
+        return (surplus > 0) & np.all(surplus >= 0, axis=1, keepdims=True)
+
 
 def common_frontier(alternatives, risk=.05, *, conditional=True):
     """Maximize the common oracle fraction when protected evidence leaves the listed worlds possible."""
@@ -75,8 +82,10 @@ def history_frontier(alternatives, likelihood, risk=.05, *, conditional=True):
     totals = kron(eye(histories), np.ones((1, policies)), format="csr")
     equality = hstack((totals, csr_matrix((histories, 1))), format="csr")
     cost = np.r_[np.zeros(histories * policies), -1.]
+    excluded = ((likelihood.T > 0).astype(int) @ alternatives.excluded_releases(risk, conditional)) > 0
+    bounds = [(0., float(not blocked)) for blocked in excluded.ravel()] + [(0., 1.)]
     answer = linprog(cost, A_ub=inequalities, b_ub=limit, A_eq=equality,
-                     b_eq=np.ones(histories), bounds=(0., 1.), method="highs")
+                     b_eq=np.ones(histories), bounds=bounds, method="highs")
     if answer.status == 2:
         return None
     if not answer.success:
