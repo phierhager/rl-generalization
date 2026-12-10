@@ -77,6 +77,8 @@ The partial response panel tested an end-to-end learner on native Oware, stochas
 
 The controlled withdrawal study compared whole returns with first-disagreement evidence on the same proposed policies in native Hearts, a stochastic excitable circuit and delayed batch inspection. Neither audit cleared the joint targets. The inspection observation edit produced a measurable point gain over the given reference, with too few deployments to establish the conditional harm bound. [Preselection freeze](WIDE_TRANSFER_TRIGGERED_AUDIT_FREEZE.md) · [Verified results](RESULTS.md#can-first-disagreement-evidence-certify-improvement-after-withdrawal)
 
+The raw-harm screening study held the audit fixed and compared selectors with identical scouting evidence in native hyper-backgammon, traffic metering and sealed-bid procurement. Proposal selection differed on 202 draws. Every candidate audit fell short of the gain threshold. [Preselection freeze](WIDE_TRANSFER_HAZARD_SCREEN_FREEZE.md) · [Verified results](RESULTS.md#does-a-raw-harm-screen-choose-better-candidates-for-the-same-audit)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
