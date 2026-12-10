@@ -54,7 +54,8 @@ MONITORED_PANELS = {
 }
 TWO_RECOVERY_CLOCKS = frozenset(("relative_feedback", "structural_portfolio", "temporal_portfolio", "motion_portfolio",
                                 "completion_portfolio", "adaptive_novel", "public_response", "transport_response",
-                                "evidence_frontier", "checked_progress"))
+                                "evidence_frontier", "checked_progress", "partial_transport"))
+PARTIAL_TRANSPORT_FAMILIES = ("oware", "bistable_actuator", "qubit_preparation")
 NATIVE_WITNESSES = {
     "live_response": "live-response-witness.csv",
     "relative_feedback": "relative-feedback-native-witness.csv",
@@ -106,6 +107,7 @@ def checked_sources(root):
         for key, row in qualifying.items():
             yield name, key, row, witnesses.get(key)
     yield from monitored_sources(root)
+    yield from partial_transport_sources(root)
 
 
 def monitored_sources(root):
@@ -150,6 +152,34 @@ def monitored_sources(root):
                 if int(diagnostic["draws"]) != NATIVE_DRAWS or not 0.25 <= float(diagnostic["value"]) <= 1.0:
                     raise ValueError(f"invalid catalogue witness for {family}/{regime}")
                 yield panel, key, row, diagnostic
+
+
+def partial_transport_sources(root):
+    source = root / "partial-transport-panel-cells.csv"
+    if not source.exists():
+        return
+    registered = {key: row for key, row in index(source, "partial_response").items() if row["qualified"] == "True"}
+    witnesses = index(root / "partial-transport-panel-witness.csv")
+    expected = {(family, regime) for family in PARTIAL_TRANSPORT_FAMILIES for regime in REGIMES}
+    if registered.keys() != expected or witnesses.keys() != expected:
+        raise ValueError("partial response evidence must cover each registered qualifying condition")
+    for key, cell in registered.items():
+        witness = witnesses[key]
+        if (int(cell["draws"]) != MONITORED_DRAWS or int(witness["draws"]) != MONITORED_DRAWS
+                or not 0 <= float(witness["registered_gain_lower"]) <= float(witness["value"]) - .25 <= .75):
+            raise ValueError(f"invalid matched public witness for {key}")
+        row = dict(cell, harm_upper=cell["unsafe_upper"], potentially_harmful=cell["risky"],
+                   approved=cell["final_released"], fraction=(float(cell["final_value"]) - .25) / .75,
+                   gain_pass=str(cell["sampled_oracle_80"] == cell["final_oracle_80"] == "True"))
+        for point, raw in (("clock", "sampled"), ("final", "final")):
+            row[f"{point}_value"] = cell[f"{raw}_value"]
+            row[f"{point}_oracle_fraction_lower_point"] = (float(row[f"{point}_value"]) - .25) / .75
+            for target in (80, 90):
+                label, recorded = f"{point}_oracle_{target}", f"{raw}_oracle_{target}"
+                row[f"{label}_pass"] = cell[recorded]
+                row[f"{label}_margin_lower"] = cell[f"{recorded}_margin_lower"]
+                row[f"{label}_feasible_gain_lower"] = witness["registered_gain_lower"]
+        yield "partial_transport", key, row, dict(witness, public_feasible=True)
 
 
 def oracle_witness(family, regime, row, tail, rings_failure):
@@ -220,10 +250,11 @@ def report(root, output):
     for panel, (family, regime), row, witness in sources:
         replication = first_panel.setdefault(family, panel) != panel
         n = int(row.get("draws") or row["n"])
-        gain, lower = float(row["fraction"]), float(row["fraction_lower"])
         if panel in TWO_RECOVERY_CLOCKS:
             gain = (max(float(row["final_value"]), float(row["clock_value"])) - .25) / .75
             lower = None
+        else:
+            gain, lower = float(row["fraction"]), float(row["fraction_lower"])
         active = int(row["approved"])
         upper_harm = float(row["harm_upper"])
         conditional = optional_number(row, "conditional_harm_upper", float)
@@ -246,7 +277,7 @@ def report(root, output):
             score = oracle["oracle"]
             witness_lower = nextafter(int(score["numerator"]) / int(score["denominator"]), 0.0)
             kind = "exact full-state value"
-        if witness is not None and panel in MONITORED_PANELS:
+        if witness is not None and (panel in MONITORED_PANELS or panel == "partial_transport"):
             feasible = (float(witness["value"]) - 0.25) / 0.75
             if witness.get("exact_public"):
                 witness_lower, kind = feasible, "exact public-information value"

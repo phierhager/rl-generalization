@@ -73,7 +73,7 @@ Allowing the learned controller to substitute actions in a quarter of the feasib
 
 Ranking single disagreements by estimated return differences fell short of the gain-lift gate against equal-rate random selection. A separate diagnostic measures the room for improvement under the payoff ceiling. [Targeted substitution results](RESULTS.md#can-return-evidence-identify-which-disagreements-to-accept)
 
-The partial response panel freezes an end-to-end learner with bounded substitutions during repair, then tests it on native Oware, stochastic bistable actuation and delayed qubit preparation. Its matched whole-response comparison uses the same exploration and audit budgets. [Preselection freeze](WIDE_TRANSFER_PARTIAL_TRANSPORT_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_PARTIAL_TRANSPORT_PANEL.md)
+The partial response panel tested an end-to-end learner on native Oware, stochastic bistable actuation and delayed qubit preparation. No condition cleared the joint gain and harm gate at both recovery clocks. Neither arm reached bounded response repair in its registered window. Stationary bistable actuation gave the strongest point gains, and both refusal controls passed. [Preselection freeze](WIDE_TRANSFER_PARTIAL_TRANSPORT_FREEZE.md) · [Held-out results](RESULTS.md#did-bounded-response-repair-transfer-with-learned-controllers)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
