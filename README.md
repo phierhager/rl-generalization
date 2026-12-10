@@ -75,6 +75,8 @@ Ranking single disagreements by estimated return differences fell short of the g
 
 The partial response panel tested an end-to-end learner on native Oware, stochastic bistable actuation and delayed qubit preparation. No condition cleared the joint gain and harm gate at both recovery clocks. Neither arm reached bounded response repair in its registered window. Stationary bistable actuation gave the strongest point gains, and both refusal controls passed. [Preselection freeze](WIDE_TRANSFER_PARTIAL_TRANSPORT_FREEZE.md) · [Held-out results](RESULTS.md#did-bounded-response-repair-transfer-with-learned-controllers)
 
+The controlled withdrawal study compared whole returns with first-disagreement evidence on the same proposed policies in native Hearts, a stochastic excitable circuit and delayed batch inspection. Neither audit cleared the joint targets. The inspection observation edit produced a measurable point gain over the given reference, with too few deployments to establish the conditional harm bound. [Preselection freeze](WIDE_TRANSFER_TRIGGERED_AUDIT_FREEZE.md) · [Verified results](RESULTS.md#can-first-disagreement-evidence-certify-improvement-after-withdrawal)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule

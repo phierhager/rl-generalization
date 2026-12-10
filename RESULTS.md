@@ -2554,6 +2554,23 @@ A diagnostic replay followed the engineering and first qualification draws in ea
 
 All ten bistable and qubit conditions met the protected harm limits. Oware's five conditions had no deployments and thus no conditional exposure estimate. There were zero paid losses across all 8,704 outcomes, with the verified payout floor applied in the qualifying trials. Both refusal controls passed in both arms with zero task commands. The experiment establishes the behavior of the learner with those simulator payout protections. [Registered verdict](wide_transfer/partial-transport-panel-verdict.json)
 
+### Can first-disagreement evidence certify improvement after withdrawal?
+
+The frozen comparison gave both rules the same post-withdrawal proposal and randomized audit in native Hearts, an excitable circuit, and delayed batch inspection. It used a supplied safe reference and a controlled withdrawal after the hidden edit. All 56 signed qualification shards verified over 4,352 draws. Four engineering archives and 304 independently replayed qualification records matched byte for byte, as did all three hosted report files. [Registration](WIDE_TRANSFER_TRIGGERED_AUDIT_PANEL.md) · [Signed source receipts](wide_transfer/triggered-audit-panel-signed-receipts.csv) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/48602240123/artifacts/16431437613)
+
+Neither rule met the joint 80% or 90% oracle and harm targets in any of the 15 conditions. Both rules cleared the 80% oracle target at both clocks in stationary and action-remapped inspection, where the given reference already captured that gain and neither rule released a change. Stationary excitable control had a demonstrated 80% shortfall at both clocks. The largest early point advantage of first-disagreement evidence over whole returns was 0.00050. Zero edited families reached the registered 0.025 paired lower bound. Final preservation passed in all 15 conditions. [Cell results](wide_transfer/triggered-audit-panel-cells.csv) · [Registered verdict](wide_transfer/triggered-audit-panel-verdict.json)
+
+| Audit and clock | Gain bound passed | Harm bounds passed | Proposal released | Largest mean realized gain over reference |
+| --- | ---: | ---: | ---: | ---: |
+| Whole returns, sampled | 195 | 1,170 | 34 | 0.00728 |
+| First disagreement, sampled | 194 | 1,167 | 34 | 0.00778 |
+| Whole returns, final | 447 | 2,183 | 150 | 0.02429 |
+| First disagreement, final | 441 | 2,170 | 145 | 0.02331 |
+
+Each audit and clock had 3,840 qualifying proposal assessments. The best realized final gain came from inspection after the observation change. The widest release there was 96 of 256 draws, below the 178 independent exposures required to establish the simultaneous 5% conditional harm bound even with zero losses. Forty of the 60 arm-condition-clock cells had zero exposures. All cells observed zero raw losses for released policies and zero paid losses during the protected trials. Both refusal controls passed with zero charged interactions. [Gate diagnostics](wide_transfer/triggered-audit-panel-gate-diagnostics.csv)
+
+The mean-only screen produced proposals with enough gain to test in several laws. In masked Hearts, the unaudited proposal gained 0.1477 over the given reference and had 13 raw losses on 256 first assessment resets. In 162 of those draws at least one of 32 independent candidate assessments fell below the floor. In masked inspection, the unaudited gain was 0.0434 and one first reset fell below the floor. The final first-disagreement gate approved 1 and 92 proposals in those two laws, respectively. These comparisons motivate fixing the audit and testing whether the same scouting data can select proposals with a better gain and raw-risk tradeoff. [Proposal diagnostics](wide_transfer/triggered-audit-panel-proposal-diagnostics.csv) · [Diagnostic code](wide_transfer/triggered_audit_diagnostics.py)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
