@@ -44,6 +44,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Stress-triggered composition repair | OpenSpiel Lines of Action, continuous optical phase alignment, replica restoration | [Backoff registry](WIDE_TRANSFER_COMPOSITION_BACKOFF_PANEL.md) |
 | Blind composition monitoring | OpenSpiel Stones and Gems, continuous stored-energy delivery, shared cargo lift | [Monitoring registry](WIDE_TRANSFER_MONITORED_COMPOSITION_PANEL.md) |
 | Localized composition repair | OpenSpiel Pentago, continuous material finishing, renewable stock commitments | [Localized repair registry](WIDE_TRANSFER_LOCALIZED_REPAIR_PANEL.md) |
+| Pre-action operational allocation | OpenSpiel Amazons, centrifugal separation, delayed latent recall | [Pre-action allocation registry](WIDE_TRANSFER_RESET_ROLE_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
