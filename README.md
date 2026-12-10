@@ -65,6 +65,8 @@ The evidence-frontier panel applies the previously frozen response-transport lea
 
 The checked-progress panel tests fresh evidence for reusing a previously learned goal after withdrawal. Othello, gyroscopic pointing and delayed allocation supplied strong feasible public witnesses. All 15 learner conditions missed the gain target at both clocks, and neither refusal control issued a task command. The stage comparisons trace reward discovery, goal validation, candidate quality and the time with a live release. [Preselection freeze](WIDE_TRANSFER_CHECKED_PROGRESS_FREEZE.md) · [Held-out results](RESULTS.md#complete-held-out-board-pointing-and-allocation-qualification)
 
+Supplying a public candidate bank recovered the 80% gain and 5% harm targets in Othello and pointing across all five laws and both clocks. The control began after withdrawal and measured how well the existing machinery could select, certify and maintain a feasible controller. [Supplied-bank control](RESULTS.md#can-a-supplied-candidate-bank-sustain-certified-recovery)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
