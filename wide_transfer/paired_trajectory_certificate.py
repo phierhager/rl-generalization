@@ -33,6 +33,34 @@ def _mean_lower(values, tail):
     return low
 
 
+def _path_probabilities(candidate, reference, behavior):
+    candidate, reference, behavior = (np.asarray(values, dtype=float) for values in (candidate, reference, behavior))
+    if (candidate.ndim != 1 or not candidate.size or candidate.shape != reference.shape or candidate.shape != behavior.shape
+            or any(not np.all((values >= 0) & (values <= 1)) for values in (candidate, reference))
+            or not np.all((behavior > 0) & (behavior <= 1))):
+        raise ValueError("provide aligned action-path probabilities with positive logging probability")
+    return candidate, reference, behavior
+
+
+def _overlap_score(candidate, reference, denominator):
+    return np.minimum(np.minimum(candidate, reference), denominator) / denominator
+
+
+def prefix_distance_upper(candidate_probabilities, reference_probabilities, behavior_probabilities, cap, tail):
+    """Bound total variation of two prefix laws from fixed-policy action propensities.
+
+    Each array contains one product of action probabilities up to the
+    specified prefix on each independent logged episode. A common conditional
+    continuation makes the result an upper bound for the full policy laws.
+    """
+    candidate, reference, behavior = _path_probabilities(candidate_probabilities, reference_probabilities,
+                                                         behavior_probabilities)
+    if not 1 <= cap < np.inf or not 0 < tail < 1:
+        raise ValueError("provide a finite overlap cap and a valid error allowance")
+    matched = _overlap_score(candidate, reference, cap * behavior)
+    return 1 - min(1., cap * _mean_lower(matched, tail))
+
+
 def certify_paired(payouts, candidate_probabilities, reference_probabilities, behavior_probabilities,
                    minimum, maximum, cap, tail, distance_upper=1.0, activation=None):
     """Bound expected gain of two fixed policies from a common independent log.
@@ -42,16 +70,14 @@ def certify_paired(payouts, candidate_probabilities, reference_probabilities, be
     bounds total variation between the policies' trajectory laws. If activation
     is given, it marks a reset event outside which the policies agree everywhere.
     """
-    payouts, candidate, reference, behavior = (np.asarray(values, dtype=float) for values in (
-        payouts, candidate_probabilities, reference_probabilities, behavior_probabilities))
-    if (payouts.ndim != 1 or payouts.size == 0
-            or any(values.shape != payouts.shape for values in (candidate, reference, behavior))):
-        raise ValueError("provide one payout and three action-path probabilities per trajectory")
+    candidate, reference, behavior = _path_probabilities(candidate_probabilities, reference_probabilities,
+                                                         behavior_probabilities)
+    payouts = np.asarray(payouts, dtype=float)
+    if payouts.shape != candidate.shape:
+        raise ValueError("provide one payout per logged trajectory")
     width = maximum - minimum
     if (not 0 < width < np.inf or not 1 <= cap < np.inf or not 0 < tail < 1 or not 0 <= distance_upper <= 1
-            or not np.all((payouts >= minimum) & (payouts <= maximum))
-            or any(not np.all((values >= 0) & (values <= 1)) for values in (candidate, reference))
-            or not np.all((behavior > 0) & (behavior <= 1))):
+            or not np.all((payouts >= minimum) & (payouts <= maximum))):
         raise ValueError("the log or certificate assumptions are outside their bounded range")
     error = tail / (2 if activation is None else 5)
     if error == 0.:
@@ -67,7 +93,7 @@ def certify_paired(payouts, candidate_probabilities, reference_probabilities, be
     normalized_payout = (payouts - minimum) / width
     clipped_denominator = cap * behavior
     signed = candidate - reference
-    matched = np.minimum(np.minimum(candidate, reference), clipped_denominator) / clipped_denominator
+    matched = _overlap_score(candidate, reference, clipped_denominator)
     relevance = np.where(signed >= 0, normalized_payout, 1 - normalized_payout)
     credit = relevance * np.minimum(np.abs(signed), clipped_denominator) / clipped_denominator
     upper = min(distance_upper, 1 - min(1.0, cap * _mean_lower(matched, error)))

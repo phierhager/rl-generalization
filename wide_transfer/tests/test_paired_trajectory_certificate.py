@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.paired_trajectory_certificate import certify_paired
+from wide_transfer.paired_trajectory_certificate import certify_paired, prefix_distance_upper
 
 
 class PairedTrajectoryCertificateTest(unittest.TestCase):
@@ -27,6 +27,24 @@ class PairedTrajectoryCertificateTest(unittest.TestCase):
         self.assertEqual(missing.gain_lower, -.25)
         identical = certify_paired([0., 0.], [0., 0.], [0., 0.], [1., 1.], 0., 1., 2., .05, 0.)
         self.assertEqual(identical.gain_lower, 0.)
+
+    def test_common_continuation_preserves_prefix_overlap_without_suffix_coverage(self):
+        # A common first command reveals which log branch is live. On 90% of
+        # paths both policies use an identical continuation absent from the log.
+        counts = [9000, 500, 500]
+        gains = np.repeat([.5, 1., 0.], counts)
+        candidate = np.repeat([0., 1., 0.], counts)
+        reference = np.repeat([0., 0., 1.], counts)
+        behavior = np.repeat([1., .5, .5], counts)
+        common = np.repeat([1., 0., 0.], counts)
+        prefix = prefix_distance_upper(candidate + common, reference + common, behavior, 1., .025)
+        direct = certify_paired(gains, candidate, reference, behavior, 0., 1., 2., .025)
+        paired = certify_paired(gains, candidate, reference, behavior, 0., 1., 2., .025, prefix)
+        self.assertLess(direct.gain_lower, 0.)
+        self.assertGreaterEqual(prefix, .1)
+        self.assertLess(prefix, .11)
+        self.assertGreater(paired.gain_lower, .06)
+        self.assertLessEqual(paired.gain_lower, .1)
 
     def test_logged_agreement_can_bound_paired_distance(self):
         unit = np.ones(4000)
