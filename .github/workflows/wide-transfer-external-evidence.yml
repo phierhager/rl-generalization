@@ -49,6 +49,8 @@ on:
       - 'wide_transfer/tests/test_constant_role_frontier.py'
       - 'wide_transfer/conditional_role_frontier.py'
       - 'wide_transfer/tests/test_conditional_role_frontier.py'
+      - 'wide_transfer/readout_timing.py'
+      - 'wide_transfer/tests/test_readout_timing.py'
       - 'wide_transfer/fixed_disagreement_audit.py'
       - 'wide_transfer/tests/test_fixed_disagreement_audit.py'
       - 'wide_transfer/return_monitor_false_alarm.py'
@@ -148,7 +150,7 @@ jobs:
           python -m unittest wide_transfer.tests.test_audit_checkpoint_power
           python -m unittest wide_transfer.tests.test_oracle_gain_power
       - name: Check operational risk under probe transport
-        run: python -m unittest wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier
+        run: python -m unittest wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier wide_transfer.tests.test_readout_timing
       - name: Reproduce first-lease alarms under a stationary law
         run: |
           python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv
