@@ -355,6 +355,20 @@ Here $H_t$ can include evaluator information when the teacher can read it. An er
 
 For two timed deviations from the same policy, write $J_{00}$ for the original return, $J_{10}$ and $J_{01}$ for the single deviations and $J_{11}$ for their joint return. The discrepancy between the true joint gain and the sum of the single gains is $J_{11}-J_{10}-J_{01}+J_{00}$. It includes changes to which histories can reach the later decision. Separate marginal certificates constrain the joint decision when an interaction bound also holds. Shared-reset experiments can estimate the interaction directly and test whether facing it changes which policy is worth certifying. [Registered joint-continuation comparison](WIDE_TRANSFER_JOINT_CONTINUATIONS.md)
 
+### Verify how many candidate decisions can be combined
+
+Fix a reference and a candidate for a horizon of $H$ decisions. Before the episode, choose a uniform subset of $k$ decision slots. Use the candidate in those slots and the reference elsewhere, with each responding to the actual resulting history. Write $J_k$ for the mean payout of this policy. Independent substitutions with probability $p$ have expected payout
+
+$$
+J(p)=\sum_{k=0}^H {H\choose k}p^k(1-p)^{H-k}J_k.
+$$
+
+Conditional on their count, independent substitutions select exactly the uniform subset above. The derivative at zero is $H(J_1-J_0)$. The second derivative is $H(H-1)(J_2-2J_1+J_0)$. Single-substitution tests measure the initial value change. Tests at larger counts measure the accumulating effect of responses to earlier substitutions. These identities include histories reached after a changed decision.
+
+Let $L_k$ be a simultaneous lower gain bound and $U_k$ an upper harm bound for each tested count. Assign the worst allowed gain and harm to untested counts. For any distribution $x$ over counts, expected gain is at least $\sum_k x_k L_k$, and harm is at most $\sum_k x_k U_k$. A 5% harm cap among episodes with any scheduled substitution is enforced by $\sum_{k\geq1}x_k U_k\leq0.05\sum_{k\geq1}x_k$. The count distribution can maximize the expected number of scheduled slots subject to both harm limits and a positive gain margin. Actual action departures also depend on agreement between the policies and when episodes terminate. [Count frontier](wide_transfer/substitution_frontier.py)
+
+In the exact 64-decision example, every one- and two-substitution policy pays one, reference pays 0.25, and larger counts can pay zero. At the 5% conditional harm limit, independent substitution certifies only 42.38% of oracle gain. Choosing exactly two uniformly positioned substitutions certifies the full gain with zero harm. The different results come from how often the schedule exceeds the tested counts. [Exact schedules](wide_transfer/substitution-frontier.csv)
+
 ## Detect departures in the consequences that support a gain
 
 For a fixed controller and a fixed continuation estimate, compare the predicted return from a supported action with the realized reward plus estimated continuation. A shortfall is relevant to improvement when the forecast action was expected to beat retreat. This yields a monitoring score even if the simulator dynamics used to construct the estimate are misspecified. The monitor needs calibration on independent trajectories under the law whose certificate it checks.
