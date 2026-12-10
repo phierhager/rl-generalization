@@ -47,6 +47,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Pre-action operational allocation | OpenSpiel Amazons, centrifugal separation, delayed latent recall | [Pre-action allocation registry](WIDE_TRANSFER_RESET_ROLE_PANEL.md) |
 | Current baseline-relative monitoring | OpenSpiel Hex, compliant clamping, delayed archival indexing | [Comparative monitoring registry](WIDE_TRANSFER_RELATIVE_MONITOR_PANEL.md) |
 | Fresh selection from retained interventions | OpenSpiel Go, photodetector exposure, deferred residual search | [Bank repair registry](WIDE_TRANSFER_BANK_REPAIR_PANEL.md) |
+| Cumulative monitoring for weak reversals | OpenSpiel 2048, buoyancy control, active sensor fusion | [Streaming comparison registry](WIDE_TRANSFER_STREAM_BANK_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
