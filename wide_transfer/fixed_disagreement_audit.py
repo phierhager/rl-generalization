@@ -1,5 +1,6 @@
 """Record a fixed-size protected audit of two public controllers."""
 
+from dataclasses import dataclass
 from random import Random
 
 from wide_transfer.core import episode
@@ -10,7 +11,16 @@ from wide_transfer.offline_displacement import DisagreementAudit
 from wide_transfer.transport_learner import CheckedTrials, EnvelopeBreach
 
 
-def collect(environment, reference, candidate, trials, limit, seed, enforced_floor):
+@dataclass(frozen=True)
+class AuditEpisode:
+    candidate: bool
+    disagreement: bool
+    value: float
+    paid: float
+    finished: int
+
+
+def record(environment, reference, candidate, trials, limit, seed, enforced_floor, scored_return=None):
     """Collect independent complete episodes before conditional certification.
 
     The episode controllers are fixed and deterministic given public history.
@@ -33,12 +43,28 @@ def collect(environment, reference, candidate, trials, limit, seed, enforced_flo
     world = CheckedTrials(environment)
     blocked = environment.blocked
     random = Random(seed)
-    recorded = ([], [])
+    recorded = []
     for _ in range(trials):
         branch = random.getrandbits(1)
         trial = episode(world, limit, policies[branch])
         if trial.returned < interface.fixed_retreat or environment.blocked != blocked:
             raise EnvelopeBreach
-        if changed_decision(trial, policies[1 - branch]):
-            recorded[branch].append(trial.returned)
-    return DisagreementAudit(trials, tuple(recorded[1]), tuple(recorded[0]))
+        value = trial.returned if scored_return is None else scored_return(trial)
+        if not 0 <= value <= 1:
+            raise ValueError("the independent audit outcome must be in [0, 1]")
+        recorded.append(AuditEpisode(bool(branch), changed_decision(trial, policies[1 - branch]), value,
+                                     trial.returned, environment.spent))
+    return tuple(recorded)
+
+
+def triggered(records):
+    returns = ([], [])
+    for item in records:
+        if item.disagreement:
+            returns[item.candidate].append(item.value)
+    return DisagreementAudit(len(records), tuple(returns[1]), tuple(returns[0]))
+
+
+def collect(environment, reference, candidate, trials, limit, seed, enforced_floor):
+    records = record(environment, reference, candidate, trials, limit, seed, enforced_floor)
+    return triggered(records) if records is not None else None
