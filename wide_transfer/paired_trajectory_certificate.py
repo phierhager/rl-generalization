@@ -91,6 +91,39 @@ def first_disagreement_bounds(disagreement, shared_completion, behavior_probabil
     return DisagreementBounds(lower, upper) if lower <= upper else DisagreementBounds(0., 1.)
 
 
+def replay_disagreement_bounds(actions, candidate, reference, logging, lengths, cap, tail):
+    """Compute the stopped bound directly on rectangular logs of deterministic commands.
+
+    Candidate and reference entries are their commands on the logged history
+    before each action. Lengths stop at actual termination or at a fixed
+    boundary after which the policies have the same continuation. Logging
+    entries are propensities of the observed actions at those histories.
+    """
+    actions, candidate, reference, logging, lengths = (np.asarray(values) for values in (
+        actions, candidate, reference, logging, lengths))
+    if (actions.ndim != 2 or not actions.size or not 1 <= cap < np.inf
+            or any(array.shape != actions.shape for array in (candidate, reference, logging))
+            or lengths.shape != (len(actions),) or lengths.dtype.kind not in "iu"
+            or not np.all((lengths >= 0) & (lengths <= actions.shape[1]))):
+        raise ValueError("provide one aligned command and propensity matrix for complete logged prefixes")
+    lengths = lengths.astype(np.intp, copy=False)
+    logging = logging.astype(float, copy=False)
+    times = np.arange(actions.shape[1])
+    active = times < lengths[:, None]
+    props = logging[active]
+    if not np.all((props > 0) & (props <= 1)):
+        raise ValueError("the logger must assign positive probability to each observed action")
+    different = candidate != reference
+    stops = active & (different | (actions != candidate))
+    stop = np.minimum(lengths, np.where(stops, times, actions.shape[1]).min(axis=1))
+    disagreement = (stop < lengths) & different[np.arange(len(actions)), np.minimum(stop, actions.shape[1] - 1)]
+    shared_completion = stop == lengths
+    logged_prefix = np.where(times < stop[:, None], logging, 1.)
+    log_probability = np.log(logged_prefix).sum(axis=1)
+    clipped_probability = np.exp(np.maximum(log_probability, -np.log(cap)))
+    return first_disagreement_bounds(disagreement, shared_completion, clipped_probability, cap, tail)
+
+
 def certify_paired(payouts, candidate_probabilities, reference_probabilities, behavior_probabilities,
                    minimum, maximum, cap, tail, distance_upper=1.0, activation=None):
     """Bound expected gain of two fixed policies from a common independent log.

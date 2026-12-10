@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from wide_transfer.paired_trajectory_certificate import (certify_paired, first_disagreement_bounds, paired_harm_upper,
-                                                         prefix_distance_upper)
+                                                         prefix_distance_upper, replay_disagreement_bounds)
 
 
 class PairedTrajectoryCertificateTest(unittest.TestCase):
@@ -85,6 +85,19 @@ class PairedTrajectoryCertificateTest(unittest.TestCase):
         score = certify_paired(np.zeros(len(changed)), signed, signed, stopped_probability,
                                0., 1., 1., .025, bounds.upper)
         self.assertLessEqual(score.gain_lower, 0.)
+
+    def test_logged_replay_ignores_commands_after_leaving_the_shared_history(self):
+        actions = np.tile([[0, 2], [0, 1], [2, 1], [0, -1]], (1000, 1))
+        candidate = np.tile([[0, 0], [0, 1], [0, 1], [0, -1]], (1000, 1))
+        reference = np.tile([[0, 1], [0, 1], [0, 0], [0, 2]], (1000, 1))
+        logging = np.tile([[.75, .001], [1., 1.], [.001, .001], [1., np.nan]], (1000, 1))
+        lengths = np.tile([2, 2, 2, 1], 1000)
+        reached = np.tile([True, False, False, False], 1000)
+        completed = np.tile([False, True, False, True], 1000)
+        stopped = np.tile([.75, 1., 1., 1.], 1000)
+        expected = first_disagreement_bounds(reached, completed, stopped, 2., .05)
+        self.assertGreater(expected.lower, .2)
+        self.assertEqual(replay_disagreement_bounds(actions, candidate, reference, logging, lengths, 2., .05), expected)
 
 
 if __name__ == "__main__":
