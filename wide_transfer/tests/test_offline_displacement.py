@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.offline_displacement import select
+from wide_transfer.offline_displacement import DisagreementAudit, select, select_triggered
 
 
 def choose(samples):
@@ -34,3 +34,17 @@ class OfflineDisplacementTests(unittest.TestCase):
         result = choose(10000)
         self.assertFalse(result.certified)
         self.assertEqual(result.probabilities, (1., 0., 0.))
+
+    def test_randomizing_after_disagreement_can_certify_with_fewer_complete_trials(self):
+        reference = (.5,) * 160
+        audits = {
+            "protected": DisagreementAudit(400, (1.,) * 160, reference),
+            "harmful": DisagreementAudit(400, (0.,) * 16 + (1.,) * 144, reference),
+        }
+        result = select_triggered(audits, reference_harm_upper=0., harm_below=.5, gain_target=.2, risk_limit=.05, alpha=.05)
+        self.assertTrue(result.certified)
+        self.assertEqual(result.probabilities, (0., 1., 0.))
+        _, protected, harmful = result.bounds
+        self.assertGreater(protected.gain_lower, .2)
+        self.assertLess(protected.episode_harm_upper / protected.disagreement_lower, .05)
+        self.assertGreater(harmful.episode_harm_upper, .05)
