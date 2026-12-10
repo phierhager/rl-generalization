@@ -1,0 +1,7 @@
+control,draws,family,lift,losses,p,passed,wins
+round_robin,16,hidden_workload_cache,0.0,0,1.0,False,0
+trigger_rate,16,hidden_workload_cache,0.0,0,1.0,False,0
+round_robin,16,open_spiel_bargaining,0.00443961024284363,2,0.03271484375,False,9
+trigger_rate,16,open_spiel_bargaining,0.03137311935424805,0,0.00048828125,True,11
+round_robin,16,reaction_diffusion_field,0.0,0,1.0,False,0
+trigger_rate,16,reaction_diffusion_field,0.0,0,1.0,False,0
