@@ -81,6 +81,8 @@ The raw-harm screening study held the audit fixed and compared selectors with id
 
 The observed-feedback panel learned one change from public observations in Clobber, thermal curing, and delayed quorum collection. At the final clock both arms passed the harm bounds in five conditions. The largest feedback gain over the given reference was 0.194 in remapped quorum collection. Neither arm cleared the joint near-oracle and harm targets at both clocks. [Preselection freeze](WIDE_TRANSFER_OBSERVED_DECISION_FREEZE.md) · [Verified results](RESULTS.md#can-one-observed-feedback-decision-improve-on-a-fixed-intervention)
 
+The composition panel cleared the final 80% gain and harm gates in stationary and masked vacuum pumping. The same composition caused raw losses in a law whose repeated-boost failure was invisible in isolated training, and the independent audit rejected those proposals. The early checkpoint's conditional-safety power was bounded above by 0.020% under the original sample allocation. [Composition results](RESULTS.md#do-independently-learned-feedback-decisions-compose-safely) · [Checkpoint power](RESULTS.md#could-the-original-early-clock-establish-conditional-safety)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
