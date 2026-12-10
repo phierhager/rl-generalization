@@ -107,3 +107,18 @@ def certify_paired(payouts, candidate_probabilities, reference_probabilities, be
         margin = cap * _mean_lower(conditional, error) - 1
         gain = min(upper, max(gain, min(margin * activation_lower, margin * activation_upper)))
     return PairedTrajectoryCertificate(lower, upper, width * gain)
+
+
+def paired_harm_upper(losses, candidate_probabilities, reference_probabilities, behavior_probabilities,
+                      reference_harm_upper, cap, tail, *, distance_upper=1.0):
+    """Bound a candidate's marginal chance of a prespecified binary loss event.
+
+    The reference risk and supplied distance bound must be valid on the joint
+    confidence event. The paired score estimates the change in marginal risk.
+    """
+    losses = np.asarray(losses, dtype=float)
+    if not 0 <= reference_harm_upper <= 1 or not np.all((losses == 0) | (losses == 1)):
+        raise ValueError("provide a valid reference risk bound and binary loss outcomes")
+    difference = certify_paired(losses, reference_probabilities, candidate_probabilities, behavior_probabilities,
+                                0., 1., cap, tail, distance_upper)
+    return min(1., max(0., reference_harm_upper - difference.gain_lower))

@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.paired_trajectory_certificate import certify_paired, prefix_distance_upper
+from wide_transfer.paired_trajectory_certificate import certify_paired, paired_harm_upper, prefix_distance_upper
 
 
 class PairedTrajectoryCertificateTest(unittest.TestCase):
@@ -45,6 +45,21 @@ class PairedTrajectoryCertificateTest(unittest.TestCase):
         self.assertLess(prefix, .11)
         self.assertGreater(paired.gain_lower, .06)
         self.assertLessEqual(paired.gain_lower, .1)
+
+    def test_shared_prefix_can_certify_gain_and_episode_harm_together(self):
+        counts = [9000, 500, 500]
+        payouts = np.repeat([.7, 1., .5], counts)
+        candidate = np.repeat([0., 1., 0.], counts)
+        reference = np.repeat([0., 0., 1.], counts)
+        behavior = np.repeat([1., .5, .5], counts)
+        common = np.repeat([1., 0., 0.], counts)
+        tail = .05 / 3
+        distance = prefix_distance_upper(candidate + common, reference + common, behavior, 1., tail)
+        gain = certify_paired(payouts, candidate, reference, behavior, 0., 1., 2., tail, distance)
+        risk = paired_harm_upper(payouts < .5, candidate, reference, behavior, 0., 2., tail, distance_upper=distance)
+        self.assertGreater(gain.gain_lower, .02)
+        self.assertLess(risk, .05)
+        self.assertGreater(risk, 0.)
 
     def test_logged_agreement_can_bound_paired_distance(self):
         unit = np.ones(4000)
