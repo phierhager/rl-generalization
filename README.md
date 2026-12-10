@@ -99,6 +99,8 @@ Cumulative comparative evidence detected weak reversals in all three new familie
 
 Repeated pre-command checks passed the high-use safety and gain comparison in native TwixT and the stochastic matching fund. Five of 15 ordinary conditions passed the 80% joint target at both clocks under 95% operational assignment. The web controller failed cumulative safety after rare losses from a recertified repair. All three stale-readout controls failed that safety gate. [Frozen protocol](WIDE_TRANSFER_GUARDED_FREEZE.md) · [Verified results](RESULTS.md#can-repeated-pre-command-checks-protect-high-use-policy-improvement)
 
+Protected repair challenges passed the joint 80% gain and harm targets in all 15 ordinary conditions at both clocks and passed 90% in 12. The challenge reduced cumulative post-repair harm in all three families at 95% operational assignment. All three decoy challenges failed safety. [Frozen protocol](WIDE_TRANSFER_REPAIR_STRESS_FREEZE.md) · [Verified results](RESULTS.md#can-protected-challenge-screening-prevent-rare-losses-after-repair)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
