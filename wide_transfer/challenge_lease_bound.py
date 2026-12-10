@@ -6,6 +6,9 @@ from math import ceil, expm1, log, log1p
 import numpy as np
 from scipy.optimize import linprog
 
+from wide_transfer.stochastic_effects import lower_event
+from wide_transfer.study import upper_binomial
+
 
 @dataclass(frozen=True)
 class ChallengeDesign:
@@ -21,22 +24,17 @@ def _strata(ordinary, modes, stratum_upper):
             or not np.isclose(ordinary.sum(), 1., rtol=0., atol=1e-12)
             or not np.allclose(modes.sum(axis=1), 1., rtol=0., atol=1e-12)):
         raise ValueError("provide consistent ordinary and protected reset probabilities over shared strata")
+    return ordinary, modes, _limits(ordinary, stratum_upper)
+
+
+def _limits(ordinary, stratum_upper):
     upper = np.ones_like(ordinary) if stratum_upper is None else np.asarray(stratum_upper, dtype=float)
     if upper.shape != ordinary.shape or not np.all((upper >= 0) & (upper <= 1)):
         raise ValueError("each independently supported stratum limit must be a probability")
-    return ordinary, modes, upper
+    return upper
 
 
-def episode_upper(ordinary, modes, counts, *, tail, stratum_upper=None):
-    """Use the registered reset mixture weights and a zero-loss protected audit.
-
-    Every row of modes gives stratum probabilities for one reset mode.
-    Counts are fixed before outcomes. All modes share the same conditional
-    policy harm law within each stratum. Stratum-specific upper bounds, if
-    supplied, need independent evidence. The result is an upper bound on
-    ordinary episode harm after zero losses across all assigned tests.
-    """
-    ordinary, modes, upper = _strata(ordinary, modes, stratum_upper)
+def _zero_loss(ordinary, modes, counts, tail, upper):
     counts = np.asarray(counts)
     if (counts.shape != (len(modes),) or counts.dtype.kind not in "iu" or np.any(counts < 0)
             or counts.sum() <= 0 or not 0 < tail < 1):
@@ -54,6 +52,39 @@ def episode_upper(ordinary, modes, counts, *, tail, stratum_upper=None):
             remaining = max(0., remaining - possible * coverage[index])
         risk += ordinary[index] * possible
     return min(1., float(risk))
+
+
+def episode_upper(ordinary, modes, counts, *, tail, stratum_upper=None):
+    """Use the registered reset mixture weights and a zero-loss protected audit.
+
+    Every row of modes gives stratum probabilities for one reset mode.
+    Counts are fixed before outcomes. All modes share the same conditional
+    policy harm law within each stratum. Stratum-specific upper bounds, if
+    supplied, need independent evidence. The result is an upper bound on
+    ordinary episode harm after zero losses across all assigned tests.
+    """
+    ordinary, modes, upper = _strata(ordinary, modes, stratum_upper)
+    return _zero_loss(ordinary, modes, counts, tail, upper)
+
+
+def calibrated_episode_upper(ordinary_counts, mode_counts, test_counts, *, mixture_tail, test_tail, stratum_upper=None):
+    """Bound reset frequencies from an independent sample of observable strata.
+
+    Use an upper bound for each ordinary frequency and a lower bound for each
+    protected frequency. The policy tests are a disjoint zero-loss audit.
+    The combined error allowance includes both supplied tails and any error
+    allowance for the optional stratum risk limits.
+    """
+    ordinary, modes = (np.asarray(value) for value in (ordinary_counts, mode_counts))
+    if (ordinary.ndim != 1 or not ordinary.size or ordinary.dtype.kind not in "iu" or np.any(ordinary < 0)
+            or ordinary.sum() <= 0 or modes.ndim != 2 or not len(modes) or modes.shape[1] != ordinary.size
+            or modes.dtype.kind not in "iu" or np.any(modes < 0) or np.any(modes.sum(axis=1) <= 0)
+            or not 0 < test_tail < 1 or not 0 < mixture_tail < 1 - test_tail):
+        raise ValueError("provide independent observable stratum counts and valid joint error allowances")
+    error = mixture_tail / (ordinary.size * (len(modes) + 1))
+    ordinary_upper = np.array([upper_binomial(int(n), int(ordinary.sum()), error) for n in ordinary])
+    modes_lower = np.array([[lower_event(int(n), int(row.sum()), error) for n in row] for row in modes])
+    return _zero_loss(ordinary_upper, modes_lower, test_counts, test_tail, _limits(ordinary_upper, stratum_upper))
 
 
 def design(ordinary, modes, risk_limit, *, tail, stratum_upper=None):

@@ -38,6 +38,8 @@ on:
       - 'wide_transfer/tests/test_contextual_disagreement.py'
       - 'wide_transfer/challenge_lease_bound.py'
       - 'wide_transfer/tests/test_challenge_lease_bound.py'
+      - 'wide_transfer/challenge_assay.py'
+      - 'wide_transfer/tests/test_challenge_assay.py'
       - 'wide_transfer/multi_command_audit.py'
       - 'wide_transfer/tests/test_multi_command_audit.py'
       - 'wide_transfer/audit_checkpoint_power.py'
@@ -124,7 +126,7 @@ jobs:
       - name: Check signed offline gain with a nonconstant reference
         run: python -m unittest discover -s wide_transfer/tests -p test_paired_trajectory_certificate.py
       - name: Check offline displacement under simultaneous gain and harm bounds
-        run: python -m unittest wide_transfer.tests.test_offline_displacement wide_transfer.tests.test_episode_mixture wide_transfer.tests.test_fixed_disagreement_audit wide_transfer.tests.test_conditional_decision_risk wide_transfer.tests.test_contextual_disagreement wide_transfer.tests.test_challenge_lease_bound wide_transfer.tests.test_multi_command_audit
+        run: python -m unittest wide_transfer.tests.test_offline_displacement wide_transfer.tests.test_episode_mixture wide_transfer.tests.test_fixed_disagreement_audit wide_transfer.tests.test_conditional_decision_risk wide_transfer.tests.test_contextual_disagreement wide_transfer.tests.test_challenge_lease_bound wide_transfer.tests.test_challenge_assay wide_transfer.tests.test_multi_command_audit
       - name: Reproduce the checkpoint power calculation
         run: |
           python -m wide_transfer.audit_checkpoint_power --output results/oracle-check/audit-checkpoint-power.json

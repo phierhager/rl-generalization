@@ -1,6 +1,6 @@
 import unittest
 
-from wide_transfer.challenge_lease_bound import design, episode_upper, lease_upper
+from wide_transfer.challenge_lease_bound import calibrated_episode_upper, design, episode_upper, lease_upper
 
 
 class ChallengeLeaseBoundTest(unittest.TestCase):
@@ -42,3 +42,15 @@ class ChallengeLeaseBoundTest(unittest.TestCase):
         blind = design([.8, .1, .1], [[.5, .5, 0.]], .02, tail=.05, stratum_upper=[0., 1., 1.])
         self.assertEqual(blind.worst_case_test_risk, 0.)
         self.assertIsNone(blind.required_trials)
+
+    def test_calibration_charges_uncertainty_in_ordinary_and_protected_frequencies(self):
+        ordinary, modes = [.994, .006], [[.994, .006], [.55, .45]]
+        upper = [0., 1.]
+        reference = episode_upper(ordinary, modes, [144, 500], tail=.04, stratum_upper=upper)
+        measured = calibrated_episode_upper([99400, 600], [[99400, 600], [5500, 4500]], [144, 500],
+                                            mixture_tail=.01, test_tail=.04, stratum_upper=upper)
+        blind = calibrated_episode_upper([99400, 600], [[1000, 0]], [1000],
+                                         mixture_tail=.01, test_tail=.04, stratum_upper=upper)
+        self.assertGreater(measured, reference)
+        self.assertLess(lease_upper(measured, 380, .95), .05)
+        self.assertGreater(lease_upper(blind, 380, .95), .80)
