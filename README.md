@@ -71,6 +71,10 @@ Supplying successful public logs improved fitted feedback in Othello and allocat
 
 Allowing the learned controller to substitute actions in a quarter of the feasible reference's decision slots recovered near-oracle gain in all five pointing laws. The same schedule family fell short of the combined gain, safety, and action-change thresholds across a second domain. [Scheduled substitution results](RESULTS.md#how-many-learned-decisions-can-replace-a-feasible-reference)
 
+Ranking single disagreements by estimated return differences fell short of the gain-lift gate against equal-rate random selection. A separate diagnostic measures the room for improvement under the payoff ceiling. [Targeted substitution results](RESULTS.md#can-return-evidence-identify-which-disagreements-to-accept)
+
+The partial response panel freezes an end-to-end learner with bounded substitutions during repair, then tests it on native Oware, stochastic bistable actuation and delayed qubit preparation. Its matched whole-response comparison uses the same exploration and audit budgets. [Preselection freeze](WIDE_TRANSFER_PARTIAL_TRANSPORT_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_PARTIAL_TRANSPORT_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
