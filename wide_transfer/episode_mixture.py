@@ -49,16 +49,35 @@ def command_propensities(actions, policy_actions, lengths, weights):
     return propensities
 
 
-def calibrated_path_factors(calibration, evaluation, *, alpha):
+def _calibrated_factors(compatible, retained, alpha):
+    policies = retained.shape[-1]
+    groups, labels = np.unique(retained.reshape(-1, policies), axis=0, return_inverse=True)
+    labels = labels.reshape(retained.shape[:2])
+    full_registry = len(groups)
+    tail = alpha / len(groups)
+    upper = np.ones(len(groups) + 1)
+    for index, group in enumerate(groups):
+        if np.all(group):
+            continue
+        only_outside = ~compatible[:, group].any(axis=1)
+        upper[index] = 1. - lower_event(int(only_outside.sum()), len(compatible), tail)
+
+    previous = np.column_stack((np.full(len(retained), full_registry), labels[:, :-1]))
+    return upper[labels] / upper[previous]
+
+
+def calibrated_path_factors(calibration, evaluation, *, alpha, contexts=None):
     """Bound logging prefix probabilities when reset weights are missing.
 
     Each input is (actions, replayed policy actions, complete lengths). The
-    registry has the same order, known deterministic policies, and shared
-    unknown assignment weights across both logs. Episode draws are independent
-    of environment randomness, and calibration resets are independent of the
-    evaluation log. With error allowance alpha, each prefix product upper
-    bounds its logging probability. Use those products for a trajectory
-    certificate. Individual factors are ratios of bounds on nested groups.
+    registry has the same order and known deterministic policies. Unknown
+    weights are shared across both logs, either globally or separately within
+    the fixed reset categories in ``contexts=(calibration_ids, evaluation_ids)``.
+    Policy assignment is independent of environment randomness conditional on
+    that category. Calibration resets are independent of the evaluation log.
+    With error allowance alpha, each prefix product upper bounds its logging
+    probability. Individual factors are ratios of bounds on nested groups.
+    A category with no calibration gives probability upper bound one.
     """
     cal_actions, cal_replay, cal_lengths = _commands(*calibration)
     actions, replay, lengths = _commands(*evaluation)
@@ -74,16 +93,19 @@ def calibrated_path_factors(calibration, evaluation, *, alpha):
     if not np.all(compatible.any(axis=1)) or not np.all(retained[:, -1].any(axis=1)):
         raise ValueError("an observed trajectory has no compatible policy in the logging registry")
 
-    groups, labels = np.unique(retained.reshape(-1, policies), axis=0, return_inverse=True)
-    labels = labels.reshape(actions.shape)
-    full_registry = len(groups)
-    tail = alpha / len(groups)
-    upper = np.ones(len(groups) + 1)
-    for index, group in enumerate(groups):
-        if np.all(group):
-            continue
-        only_outside = ~compatible[:, group].any(axis=1)
-        upper[index] = 1. - lower_event(int(only_outside.sum()), len(compatible), tail)
+    if contexts is None:
+        return _calibrated_factors(compatible, retained, alpha)
 
-    previous = np.column_stack((np.full(len(actions), full_registry), labels[:, :-1]))
-    return upper[labels] / upper[previous]
+    calibration_ids, evaluation_ids = map(np.asarray, contexts)
+    if (calibration_ids.shape != (len(cal_actions),) or evaluation_ids.shape != (len(actions),)
+            or calibration_ids.dtype.kind not in "iu" or evaluation_ids.dtype.kind not in "iu"):
+        raise ValueError("provide one integer reset category per calibration and evaluation episode")
+    queried = np.unique(evaluation_ids)
+    factors = np.ones(actions.shape)
+    for label in queried:
+        local_calibration = calibration_ids == label
+        local_evaluation = evaluation_ids == label
+        if local_calibration.any():
+            factors[local_evaluation] = _calibrated_factors(compatible[local_calibration], retained[local_evaluation],
+                                                           alpha / len(queried))
+    return factors

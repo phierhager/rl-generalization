@@ -79,3 +79,39 @@ class EpisodeMixtureTest(unittest.TestCase):
                 self.assertEqual(result.probabilities[1], float(certified))
                 self.assertGreater(result.bounds[1].gain_lower, .50)
                 self.assertLess(result.bounds[2].gain_lower, 0.)
+
+    def test_context_dependent_logger_can_falsely_certify_when_pooled(self):
+        patterns = np.array([[0, 0], [0, 1]])
+        context = np.repeat([0, 1], 40_000)
+        actions = np.repeat(np.tile(patterns, (2, 1)), [400, 39600, 39600, 400], axis=0)
+        replay = np.tile(patterns, (len(actions), 1, 1))
+        lengths = np.full(len(actions), 2)
+        logging = actions, replay, lengths
+        ref = np.zeros_like(actions)
+        payouts = np.where(actions[:, 1] == 0, .60, (context == 0).astype(float))
+        proposals = dict(candidate=ref + [0, 1])
+
+        settings = dict(reference_harm_upper=0., harm_below=.25, gain_target=.15, risk_limit=.05, alpha=.04, cap=5.)
+        pooled = calibrated_path_factors(logging, logging, alpha=.01)
+        calibrated = calibrated_path_factors(logging, logging, alpha=.01, contexts=(context, context))
+        exact = command_propensities(actions, replay, lengths, np.where(context[:, None] == 0, [.01, .99], [.99, .01]))
+        self.assertTrue(np.all(np.prod(calibrated, axis=1) >= np.prod(exact, axis=1)))
+        self.assertTrue(np.any(np.prod(pooled, axis=1) < np.prod(exact, axis=1)))
+
+        wrong = select(payouts, actions, pooled, lengths, ref, proposals, **settings)
+        checked = select(payouts, actions, calibrated, lengths, ref, proposals, **settings)
+        self.assertTrue(wrong.certified)
+        self.assertGreater(wrong.bounds[1].gain_lower, .35)
+        self.assertLess(wrong.bounds[1].episode_harm_upper, .042)
+        self.assertFalse(checked.certified)
+        self.assertLess(checked.bounds[1].gain_lower, -.10)
+        self.assertGreater(checked.bounds[1].episode_harm_upper, .50)
+
+    def test_context_absent_from_calibration_uses_unit_prefix_upper_bound(self):
+        patterns = np.array([[0, 0], [0, 1]])
+        cal = np.repeat(patterns, [40, 60], axis=0)
+        calibration = cal, np.tile(patterns, (len(cal), 1, 1)), np.full(len(cal), 2)
+        evaluation = patterns, np.tile(patterns, (2, 1, 1)), np.full(2, 2)
+        factors = calibrated_path_factors(calibration, evaluation, alpha=.01, contexts=(np.zeros(len(cal), dtype=int), [0, 1]))
+        self.assertLess(factors[0].prod(), 1.)
+        np.testing.assert_array_equal(factors[1], [1., 1.])
