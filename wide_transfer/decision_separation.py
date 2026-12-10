@@ -1,0 +1,76 @@
+"""Quantify common policy gain and necessary evidence across finite alternatives."""
+
+from dataclasses import dataclass
+from itertools import combinations
+
+import numpy as np
+from scipy.optimize import linprog
+
+
+@dataclass(frozen=True)
+class Alternatives:
+    """Rows are worlds, columns are policies chosen at deployment."""
+
+    gain: np.ndarray
+    harm: np.ndarray
+    exposure: np.ndarray
+    oracle_gain: np.ndarray
+
+    def __post_init__(self):
+        gain, harm, exposure, oracle = (np.asarray(field, dtype=float) for field in
+                                        (self.gain, self.harm, self.exposure, self.oracle_gain))
+        if (gain.ndim != 2 or min(gain.shape) == 0 or harm.shape != gain.shape or exposure.shape != gain.shape
+                or oracle.shape != (len(gain),)):
+            raise ValueError("provide aligned world-by-policy tables and one oracle gain per world")
+        if any(not np.isfinite(field).all() for field in (gain, harm, exposure, oracle)):
+            raise ValueError("the decision tables must be finite")
+        if (np.any((harm < 0) | (harm > 1)) or np.any((exposure < 0) | (exposure > 1)) or np.any(oracle < 0)):
+            raise ValueError("risk and exposure must be probabilities and oracle gains must be nonnegative")
+        for name, value in (("gain", gain), ("harm", harm), ("exposure", exposure), ("oracle_gain", oracle)):
+            object.__setattr__(self, name, value)
+
+    def constraints(self, risk):
+        if not 0 <= risk <= 1:
+            raise ValueError("the harm limit must be a probability")
+        rows = np.vstack((self.harm, self.harm - risk * self.exposure, -self.gain))
+        return rows, np.r_[np.full(len(self.gain), risk), np.zeros(2 * len(self.gain))]
+
+
+def common_frontier(alternatives, risk=.05):
+    """Maximize the common oracle fraction when protected evidence leaves the listed worlds possible."""
+    rows, limit = alternatives.constraints(risk)
+    worlds, policies = alternatives.gain.shape
+    fractions = np.r_[np.zeros(2 * worlds), alternatives.oracle_gain]
+    answer = linprog(np.r_[np.zeros(policies), -1.], A_ub=np.c_[rows, fractions], b_ub=limit,
+                     A_eq=[np.r_[np.ones(policies), 0.]], b_eq=[1.], bounds=(0., 1.), method="highs")
+    if answer.status == 2:
+        return None
+    if not answer.success:
+        raise ValueError(f"could not solve the common decision frontier: {answer.message}")
+    return float(answer.x[-1]), answer.x[:-1]
+
+
+def pair_separation(alternatives, target, risk=.05):
+    """Bound the total variation needed to reach the two worlds' acceptable decisions."""
+    if len(alternatives.gain) != 2 or not 0 <= target <= 1:
+        raise ValueError("compare two worlds at a gain fraction between zero and one")
+    rows, limit = alternatives.constraints(risk)
+    policies = alternatives.gain.shape[1]
+    bounds = limit.copy()
+    bounds[-2:] -= target * alternatives.oracle_gain
+    constraints = np.zeros((len(rows) + 2 * policies, 3 * policies))
+    for world in (0, 1):
+        columns = slice(world * policies, (world + 1) * policies)
+        constraints[world:len(rows):2, columns] = rows[world::2]
+    unit = np.eye(policies)
+    constraints[len(rows):] = np.vstack((np.hstack((unit, -unit, -unit)), np.hstack((-unit, unit, -unit))))
+    totals = np.zeros((2, 3 * policies))
+    totals[0, :policies] = totals[1, policies:2 * policies] = 1.
+    answer = linprog(np.r_[np.zeros(2 * policies), np.full(policies, .5)], A_ub=constraints,
+                     b_ub=np.r_[bounds, np.zeros(2 * policies)], A_eq=totals, b_eq=[1., 1.],
+                     bounds=(0., 1.), method="highs")
+    if answer.status == 2:
+        return None
+    if not answer.success:
+        raise ValueError(f"could not solve the decisions' required separation: {answer.message}")
+    return float(answer.fun)

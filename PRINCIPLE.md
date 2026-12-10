@@ -181,6 +181,22 @@ For a finite set of stable worlds, this gives a necessary and sufficient identif
 
 For necessity, a pair in the same group produces identical probe histories, including when a learner chooses probes adaptively. Opposite gain signs then require different answers from the same evidence. For sufficiency, choose one protected probe and event with different probabilities for each opposite-sign pair. There are finitely many such events and their minimum probability gap $\delta$ is positive. Repeat each probe $n$ times. With probability at least $1-2L\exp(-2n\delta^2/9)$, all $L$ event frequencies are within $\delta/3$ of the true model. Keep every model whose probabilities are within $\delta/3$ of the measured frequencies. All surviving models then agree on the gain sign. The result quantifies when accurate decisions are possible under a finite, current set of counterfactual alternatives. Choice of probes and representation can reduce the interaction cost of reaching that decision.
 
+## Measure how much evidence a near-oracle decision needs
+
+For a finite policy bank, let $g_M$, $h_M$, and $e_M$ be the vectors of baseline-relative gains, harm probabilities, and exposure probabilities in world $M$. A learner samples its released policy from weights $w$. Given an oracle improvement $G_M$ and harm limit $\alpha$, let $Q_M(\eta,\alpha)$ be the set of mixtures satisfying
+
+$$
+w^\top g_M\ge\eta G_M,\qquad
+w^\top h_M\le\alpha,\qquad
+w^\top h_M\le\alpha\,w^\top e_M.
+$$
+
+Worlds with identical protected history laws induce the same distribution over released policies. The desired gain and harm targets are attainable in all those worlds exactly when their sets $Q_M$ share a mixture. The maximum common oracle fraction is a linear program. For two distinguishable worlds, the total variation between their protected histories must be at least the minimum total variation between a mixture in each world's acceptable set. Sampling a policy from a history-dependent rule can only reduce total variation. The distance between those two sets is another linear program. [Decision frontier and separation](wide_transfer/decision_separation.py)
+
+For example, suppose two specialists each earn the full oracle gain in one world and retreat gain in the other, with zero harm. With identical protected histories, their best common mixture reaches half the oracle gain. An 80% target requires history distributions at least 0.60 apart in total variation. Adding a policy that safely earns 80% in both worlds reduces the required separation to zero. The important uncertainty is whether the worlds still share a decision that meets the gain and harm targets.
+
+Use exact effects or optimistic payoff and risk bounds to compute a necessary separation for a candidate bank. Use simultaneous lower gain bounds, upper harm bounds, lower exposure bounds, and upper oracle gains to certify a common decision over a checked set of alternatives. A follow-up probe can target the unresolved worlds that force the common frontier below the required gain. The value of a probe then depends on which acceptable policy sets it separates and how many charged interactions it needs. [Protected probe design](wide_transfer/gain_sign_design.py) · [Mixtures with a measured loss budget](wide_transfer/response_shadow_mixture.py)
+
 ## Transport the controller through an identified action change
 
 Let $m$ map an old action to its new ID. Suppose the old and new environments have the same reset observation law, and at every history reachable by a controller, action $a$ and its image $m(a)$ have the same conditional law for the next observation, reward and termination. Translating every issued action through $m$ and writing its old ID into the controller's history then preserves the trajectory return law. This follows by induction on the history. The claim only needs this agreement along the executed controller.
