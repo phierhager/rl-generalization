@@ -39,6 +39,8 @@ on:
       - 'wide_transfer/tests/test_audit_checkpoint_power.py'
       - 'wide_transfer/probe_transport_risk.py'
       - 'wide_transfer/tests/test_probe_transport_risk.py'
+      - 'wide_transfer/role_averaged_harm.py'
+      - 'wide_transfer/tests/test_role_averaged_harm.py'
       - 'wide_transfer/fixed_disagreement_audit.py'
       - 'wide_transfer/tests/test_fixed_disagreement_audit.py'
       - 'wide_transfer/return_monitor_false_alarm.py'
@@ -115,7 +117,7 @@ jobs:
           cmp wide_transfer/audit-checkpoint-power.json results/oracle-check/audit-checkpoint-power.json
           python -m unittest wide_transfer.tests.test_audit_checkpoint_power
       - name: Check operational risk under probe transport
-        run: python -m unittest wide_transfer.tests.test_probe_transport_risk
+        run: python -m unittest wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm
       - name: Reproduce first-lease alarms under a stationary law
         run: |
           python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv

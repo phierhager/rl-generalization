@@ -85,6 +85,8 @@ The composition panel cleared the final 80% gain and harm gates in stationary an
 
 The stress-and-backoff panel met the registered early paired gain and safety criterion in two changed-dynamics families and recertified 332 simpler policies at the final clock. Masked optical alignment cleared the joint 80% target at both clocks. The qualification fell short of the across-condition target. [Frozen protocol](WIDE_TRANSFER_COMPOSITION_BACKOFF_FREEZE.md) · [Verified results](RESULTS.md#can-a-short-stress-test-repair-unsafe-compositions)
 
+The blind monitoring study detected hidden failures faster with decision-specific probes in two held-out families. Operational raw losses fell from 408 draws to 11, while the two adverse laws missed the simultaneous operational harm bound. Two conditions cleared the joint 80% gate at both clocks. [Frozen protocol](WIDE_TRANSFER_MONITORED_COMPOSITION_FREEZE.md) · [Verified results](RESULTS.md#do-decision-specific-probes-detect-blind-changes-before-operational-harm)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
