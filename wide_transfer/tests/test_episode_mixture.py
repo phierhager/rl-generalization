@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.episode_mixture import command_propensities
+from wide_transfer.episode_mixture import calibrated_path_factors, command_propensities
 from wide_transfer.offline_displacement import select
 
 
@@ -38,3 +38,44 @@ class EpisodeMixtureTest(unittest.TestCase):
         self.assertGreater(comparison.bounds[1].gain_lower, .50)
         self.assertLess(comparison.bounds[2].gain_lower, 0.)
         self.assertGreater(comparison.bounds[3].episode_harm_upper, .5)
+
+    def test_calibrates_group_mass_without_recovering_individual_weights(self):
+        patterns = [[0, 1], [0, 2], [3, 2]]
+        cal_actions = np.repeat([[0, -1], [3, -1]], [3000, 2000], axis=0)
+        calibration = cal_actions, np.tile(patterns, (len(cal_actions), 1, 1)), np.ones(len(cal_actions), dtype=int)
+        actions = [[0, 1], [0, 2], [3, 2]]
+        evaluation = actions, np.tile(patterns, (3, 1, 1)), [2, 2, 2]
+        upper = calibrated_path_factors(calibration, evaluation, alpha=.01)
+        self.assertGreater(upper[0, 0], .60)
+        self.assertLess(upper[0, 0], .63)
+        self.assertEqual(upper[0, 0], upper[1, 0])
+        np.testing.assert_array_equal(upper[:, 1], [1., 1., 1.])
+        with self.assertRaisesRegex(ValueError, "no compatible policy"):
+            invalid = [[4, 1], [0, 2], [3, 2]], evaluation[1], evaluation[2]
+            calibrated_path_factors(calibration, invalid, alpha=.01)
+
+    def test_selects_a_contextual_policy_with_calibrated_unknown_weights(self):
+        patterns = [[0, 0], [0, 1], [0, 2]]
+        contexts = np.repeat([0, 1], 20000)
+        final = np.tile(np.repeat([0, 1, 2], [4000, 8000, 8000]), 2)
+        commands = np.column_stack([np.zeros(len(final), dtype=int), final])
+        replay = np.tile(patterns, (len(contexts), 1, 1))
+        lengths = np.full(len(final), 2)
+        exact = command_propensities(commands, replay, lengths, [.2, .4, .4])
+        payouts = np.where(final == 0, .40, (final == contexts + 1).astype(float))
+        ref = np.zeros_like(commands)
+        proposals = {"contextual": np.column_stack([ref[:, 0], contexts + 1]), "unsupported": ref + [0, 3]}
+        for repeats, certified in ((6000, False), (12000, True)):
+            with self.subTest(calibration_draws=5 * repeats):
+                cal = np.repeat(patterns, [repeats, 2 * repeats, 2 * repeats], axis=0)
+                calibration = cal, np.tile(patterns, (len(cal), 1, 1)), np.full(len(cal), 2)
+                logger = calibrated_path_factors(calibration, (commands, replay, lengths), alpha=.01)
+                error = logger.cumprod(axis=1) - exact.cumprod(axis=1)
+                self.assertGreaterEqual(error.min(), 0.)
+                self.assertLess(error.max(), .01)
+                result = select(payouts, commands, logger, lengths, ref, proposals, reference_harm_upper=0.,
+                                harm_below=.25, gain_target=.35, risk_limit=.05, alpha=.04, cap=5.)
+                self.assertEqual(result.certified, certified)
+                self.assertEqual(result.probabilities[1], float(certified))
+                self.assertGreater(result.bounds[1].gain_lower, .50)
+                self.assertLess(result.bounds[2].gain_lower, 0.)

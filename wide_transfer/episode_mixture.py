@@ -2,6 +2,19 @@
 
 import numpy as np
 
+from wide_transfer.stochastic_effects import lower_event
+
+
+def _commands(actions, policy_actions, lengths):
+    actions, policy_actions, lengths = (np.asarray(values) for values in (actions, policy_actions, lengths))
+    if (actions.ndim != 2 or not actions.size or policy_actions.ndim != 3 or not policy_actions.shape[1]
+            or (policy_actions.shape[0], policy_actions.shape[2]) != actions.shape
+            or actions.dtype.kind not in "iu" or policy_actions.dtype.kind not in "iu"
+            or lengths.shape != (len(actions),) or lengths.dtype.kind not in "iu"
+            or not np.all((0 <= lengths) & (lengths <= actions.shape[1]))):
+        raise ValueError("provide aligned fixed-policy command predictions and complete episode lengths")
+    return actions, policy_actions, lengths
+
 
 def command_propensities(actions, policy_actions, lengths, weights):
     """Reconstruct propensities on actual logged public histories.
@@ -13,14 +26,8 @@ def command_propensities(actions, policy_actions, lengths, weights):
     assignment weights may be shared or supplied separately for each reset.
     The output is suitable for a signed paired trajectory certificate.
     """
-    actions, policy_actions, lengths = (np.asarray(values) for values in (actions, policy_actions, lengths))
+    actions, policy_actions, lengths = _commands(actions, policy_actions, lengths)
     weights = np.asarray(weights, dtype=float)
-    if (actions.ndim != 2 or not actions.size or policy_actions.ndim != 3 or not policy_actions.shape[1]
-            or (policy_actions.shape[0], policy_actions.shape[2]) != actions.shape
-            or actions.dtype.kind not in "iu" or policy_actions.dtype.kind not in "iu"
-            or lengths.shape != (len(actions),) or lengths.dtype.kind not in "iu"
-            or not np.all((0 <= lengths) & (lengths <= actions.shape[1]))):
-        raise ValueError("provide aligned fixed-policy command predictions and complete episode lengths")
     if weights.shape == (policy_actions.shape[1],):
         weights = np.broadcast_to(weights, policy_actions.shape[:2])
     if (weights.shape != policy_actions.shape[:2] or not np.all((0 <= weights) & (weights <= 1))
@@ -40,3 +47,43 @@ def command_propensities(actions, policy_actions, lengths, weights):
         propensities[:, step] = retained / surviving
         surviving = retained
     return propensities
+
+
+def calibrated_path_factors(calibration, evaluation, *, alpha):
+    """Bound logging prefix probabilities when reset weights are missing.
+
+    Each input is (actions, replayed policy actions, complete lengths). The
+    registry has the same order, known deterministic policies, and shared
+    unknown assignment weights across both logs. Episode draws are independent
+    of environment randomness, and calibration resets are independent of the
+    evaluation log. With error allowance alpha, each prefix product upper
+    bounds its logging probability. Use those products for a trajectory
+    certificate. Individual factors are ratios of bounds on nested groups.
+    """
+    cal_actions, cal_replay, cal_lengths = _commands(*calibration)
+    actions, replay, lengths = _commands(*evaluation)
+    policies = cal_replay.shape[1]
+    if replay.shape[1] != policies or not 0 < alpha < 1:
+        raise ValueError("provide a shared logging registry and a valid calibration error allowance")
+
+    cal_active = np.arange(cal_actions.shape[1]) < cal_lengths[:, None]
+    compatible = np.all((cal_replay == cal_actions[:, None, :]) | ~cal_active[:, None, :], axis=2)
+    active = np.arange(actions.shape[1]) < lengths[:, None]
+    matches = (replay == actions[:, None, :]) | ~active[:, None, :]
+    retained = np.logical_and.accumulate(matches, axis=2).transpose(0, 2, 1)
+    if not np.all(compatible.any(axis=1)) or not np.all(retained[:, -1].any(axis=1)):
+        raise ValueError("an observed trajectory has no compatible policy in the logging registry")
+
+    groups, labels = np.unique(retained.reshape(-1, policies), axis=0, return_inverse=True)
+    labels = labels.reshape(actions.shape)
+    full_registry = len(groups)
+    tail = alpha / len(groups)
+    upper = np.ones(len(groups) + 1)
+    for index, group in enumerate(groups):
+        if np.all(group):
+            continue
+        only_outside = ~compatible[:, group].any(axis=1)
+        upper[index] = 1. - lower_event(int(only_outside.sum()), len(compatible), tail)
+
+    previous = np.column_stack((np.full(len(actions), full_registry), labels[:, :-1]))
+    return upper[labels] / upper[previous]
