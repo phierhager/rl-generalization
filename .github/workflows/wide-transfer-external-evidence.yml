@@ -10,6 +10,8 @@ on:
       - 'wide_transfer/external_recovery_timing.py'
       - 'wide_transfer/evidence_frontier_oracle_relaxation.py'
       - 'wide_transfer/evidence-frontier-oracle-relaxation.csv'
+      - 'wide_transfer/evidence_frontier_link_information.py'
+      - 'wide_transfer/evidence-frontier-link-information.csv'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
@@ -45,6 +47,8 @@ jobs:
         run: |
           python -m wide_transfer.evidence_frontier_oracle_relaxation --output results/oracle-check/bounds.csv
           cmp wide_transfer/evidence-frontier-oracle-relaxation.csv results/oracle-check/bounds.csv
+          python -m wide_transfer.evidence_frontier_link_information --output results/oracle-check/masked-link.csv
+          cmp wide_transfer/evidence-frontier-link-information.csv results/oracle-check/masked-link.csv
       - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence
