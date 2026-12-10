@@ -40,6 +40,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | First-disagreement evidence | OpenSpiel Hearts, stochastic excitable circuit, delayed batch inspection | [Triggered audit registry](WIDE_TRANSFER_TRIGGERED_AUDIT_PANEL.md) |
 | Raw-harm proposal screen | OpenSpiel hyper-backgammon, continuous traffic metering, sequential sealed-bid procurement | [Hazard screen registry](WIDE_TRANSFER_HAZARD_SCREEN_PANEL.md) |
 | Single observed feedback decision | OpenSpiel Clobber, thermal curing, delayed quorum collection | [Observed feedback registry](WIDE_TRANSFER_OBSERVED_DECISION_PANEL.md) |
+| Composed public feedback | OpenSpiel Breakthrough, continuous vacuum pumping, staged assembly | [Composition registry](WIDE_TRANSFER_COMPOSE_DECISIONS_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
