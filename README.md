@@ -83,6 +83,8 @@ The observed-feedback panel learned one change from public observations in Clobb
 
 The composition panel cleared the final 80% gain and harm gates in stationary and masked vacuum pumping. The same composition caused raw losses in a law whose repeated-boost failure was invisible in isolated training, and the independent audit rejected those proposals. The early checkpoint's conditional-safety power was bounded above by 0.020% under the original sample allocation. [Composition results](RESULTS.md#do-independently-learned-feedback-decisions-compose-safely) · [Checkpoint power](RESULTS.md#could-the-original-early-clock-establish-conditional-safety)
 
+The stress-and-backoff panel met the registered early paired gain and safety criterion in two changed-dynamics families and recertified 332 simpler policies at the final clock. Masked optical alignment cleared the joint 80% target at both clocks. The qualification fell short of the across-condition target. [Frozen protocol](WIDE_TRANSFER_COMPOSITION_BACKOFF_FREEZE.md) · [Verified results](RESULTS.md#can-a-short-stress-test-repair-unsafe-compositions)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
