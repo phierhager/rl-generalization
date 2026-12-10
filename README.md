@@ -69,6 +69,8 @@ Supplying a public candidate bank recovered the 80% gain and 5% harm targets in 
 
 Supplying successful public logs improved fitted feedback in Othello and allocation. Pointing still released no controller at either checkpoint, and no family met the logged-feedback study's registered target. [Logged-feedback control](RESULTS.md#can-successful-public-logs-supply-a-near-oracle-controller)
 
+Allowing the learned controller to substitute actions in a quarter of the feasible reference's decision slots recovered near-oracle gain in all five pointing laws. The same schedule family fell short of the combined gain, safety, and action-change thresholds across a second domain. [Scheduled substitution results](RESULTS.md#how-many-learned-decisions-can-replace-a-feasible-reference)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
