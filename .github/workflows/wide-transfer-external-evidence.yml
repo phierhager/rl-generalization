@@ -8,6 +8,8 @@ on:
       - 'wide_transfer/external_evidence.py'
       - 'wide_transfer/external_mechanisms.py'
       - 'wide_transfer/external_recovery_timing.py'
+      - 'wide_transfer/evidence_frontier_oracle_relaxation.py'
+      - 'wide_transfer/evidence-frontier-oracle-relaxation.csv'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
@@ -39,6 +41,10 @@ jobs:
           cache: pip
           cache-dependency-path: confirmatory/requirements-core.txt
       - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Reproduce the deterministic reservation and link oracle bounds
+        run: |
+          python -m wide_transfer.evidence_frontier_oracle_relaxation --output results/oracle-check/bounds.csv
+          cmp wide_transfer/evidence-frontier-oracle-relaxation.csv results/oracle-check/bounds.csv
       - name: Compile gain, harm, transfer stages, and recovery timing
         run: |
           python -m wide_transfer.external_evidence --output results/external-evidence
