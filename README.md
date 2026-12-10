@@ -87,6 +87,8 @@ The stress-and-backoff panel met the registered early paired gain and safety cri
 
 The blind monitoring study detected hidden failures faster with decision-specific probes in two held-out families. Operational raw losses fell from 408 draws to 11, while the two adverse laws missed the simultaneous operational harm bound. Two conditions cleared the joint 80% gate at both clocks. [Frozen protocol](WIDE_TRANSFER_MONITORED_COMPOSITION_FREEZE.md) · [Verified results](RESULTS.md#do-decision-specific-probes-detect-blind-changes-before-operational-harm)
 
+Localized repair recertified two retained decisions after 248 matched raw alarms in finishing and renewable stock. The registered operational risk bounds passed in both adverse laws at 2.5% deployment assignment. Zero families cleared the paired gain threshold, and zero conditions cleared either joint oracle target at both clocks. [Frozen protocol](WIDE_TRANSFER_LOCALIZED_REPAIR_FREEZE.md) · [Verified results](RESULTS.md#does-localized-repair-preserve-useful-interventions-after-a-blind-withdrawal)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
