@@ -5,6 +5,8 @@ on:
     branches: [codex/online-generalization-study]
     paths:
       - 'wide_transfer/evidence-frontier-report-ready.json'
+      - 'wide_transfer/evidence_frontier_report_source.py'
+      - '.github/workflows/wide-transfer-evidence-frontier-report.yml'
   workflow_dispatch:
 
 permissions:
@@ -39,12 +41,10 @@ jobs:
           with Path(environ['GITHUB_OUTPUT']).open('a') as output:
               print('run=' + str(request['source_run']), file=output)
           PY
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
-        with:
-          pattern: evidence-frontier-panel-shard-*
-          path: results/primary
-          run-id: ${{ steps.input.outputs.run }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - env:
+          SOURCE_RUN: ${{ steps.input.outputs.run }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m wide_transfer.evidence_frontier_report_source --run-id "$SOURCE_RUN" --output results/primary
       - run: |
           python -m wide_transfer.evidence_frontier_report --source results/primary --output results/complete
           cat results/complete/verdict.json >> "$GITHUB_STEP_SUMMARY"
