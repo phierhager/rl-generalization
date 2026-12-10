@@ -41,10 +41,13 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Raw-harm proposal screen | OpenSpiel hyper-backgammon, continuous traffic metering, sequential sealed-bid procurement | [Hazard screen registry](WIDE_TRANSFER_HAZARD_SCREEN_PANEL.md) |
 | Single observed feedback decision | OpenSpiel Clobber, thermal curing, delayed quorum collection | [Observed feedback registry](WIDE_TRANSFER_OBSERVED_DECISION_PANEL.md) |
 | Composed public feedback | OpenSpiel Breakthrough, continuous vacuum pumping, staged assembly | [Composition registry](WIDE_TRANSFER_COMPOSE_DECISIONS_PANEL.md) |
+| Stress-triggered composition repair | OpenSpiel Lines of Action, continuous optical phase alignment, replica restoration | [Backoff registry](WIDE_TRANSFER_COMPOSITION_BACKOFF_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
 Selection for the eleventh cycle included a source inspection of Jumanji Game2048 and the CayleyPy Pancake generators. Future work on those tasks should record that prior inspection. [Game2048 source](https://github.com/instadeepai/jumanji/blob/v1.1.1/jumanji/environments/logic/game_2048/env.py) · [CayleyPy graph definitions](https://github.com/cayleypy/cayleypy/blob/d4e42c1a998ed6e11369f3209fdc74157d8d8923/cayleypy/graphs_lib.py)
+
+Stress-repair preselection tested public references and witnesses on OpenSpiel Morpion Solitaire. The reference averaged 1.0 in the nominated goal law, with a paired headroom lower bound of −0.09939. The family supplied adapter-only observations. [Backoff registry](WIDE_TRANSFER_COMPOSITION_BACKOFF_PANEL.md)
 
 The relative feedback panel's two-link balance task shares cart-and-link mechanics with the earlier single-link balance tasks. OpenSpiel Battleship introduces hidden spatial fleets and ship-targeting actions to the earlier OpenSpiel game suites. Sudoku uses the native very-easy puzzle distribution and its irreversible digit assignments. [Task and witness definitions](WIDE_TRANSFER_RELATIVE_FEEDBACK_PANEL.md)
 
