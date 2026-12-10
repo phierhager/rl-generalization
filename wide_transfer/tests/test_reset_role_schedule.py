@@ -1,11 +1,13 @@
 import unittest
+from types import SimpleNamespace
 
 from online_study.learning import Controller, Representation
 from wide_transfer.envelope_panel import Family
 from wide_transfer.monitored_composition_transfer import LIVE_PROBABILITY
+from wide_transfer.panel import REGIMES
 from wide_transfer.reset_role_evaluation import Evaluation
 from wide_transfer.reset_role_schedule import ARMS, HIGH_PROBABILITY, HISTORY, Reading, trusted_signals
-from wide_transfer.reset_role_study import validate
+from wide_transfer.reset_role_study import matrix, validate
 from wide_transfer.tests.test_localized_repair_transfer import ThreeChanges
 
 
@@ -24,6 +26,16 @@ class MeasuredChange(ThreeChanges):
 
 
 class ResetRoleTests(unittest.TestCase):
+    def test_matrix_requires_the_registered_sixth_law(self):
+        families = {name: Family(16, qualified=name != "outside") for name in ("first", "second", "third", "outside")}
+        panel = SimpleNamespace(families=families, controls=2, regimes=lambda _: (*REGIMES, "aliased"))
+        design = SimpleNamespace(PANEL=panel, DRAWS=range(256), ENGINEERING=256,
+                                 SHARDS=dict.fromkeys(families, 16), lock=lambda: "seal")
+        self.assertEqual(len(matrix(design)["include"]), 64)
+        panel.regimes = lambda _: REGIMES
+        with self.assertRaises(ValueError):
+            matrix(design)
+
     def test_missing_and_loss_associated_evidence_are_ineligible(self):
         readings = [Reading(i, i + 1, 3, .8) for i in range(HISTORY)]
         self.assertEqual(trusted_signals(readings, .25), (3,))

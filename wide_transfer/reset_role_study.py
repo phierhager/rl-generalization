@@ -10,10 +10,28 @@ from confirmatory.study import file_hash, write_csv, write_json
 from online_study.__main__ import compressed_records
 from wide_transfer.monitored_composition_transfer import LIVE_PROBABILITY, TOTAL
 from wide_transfer.monitored_stage_counts import verified_shard
+from wide_transfer.panel import REGIMES
 from wide_transfer.reset_role_evaluation import schedule, verdict
 from wide_transfer.reset_role_schedule import ARMS, HIGH_PROBABILITY, status
-from wide_transfer.triggered_audit_study import matrix
+from wide_transfer.triggered_audit_evaluation import DRAWS_PER_CELL
 from wide_transfer.triggered_audit_transfer import PHASES
+
+
+def matrix(design):
+    """Partition the ordinary laws and the sensor-alias control for each family."""
+    design.lock()
+    panel = design.PANEL
+    qualified = [family for family, spec in panel.families.items() if spec.qualified]
+    if (len(qualified) < 3 or panel.controls < 2 or len(design.DRAWS) != DRAWS_PER_CELL
+            or design.ENGINEERING in design.DRAWS or set(design.SHARDS) != set(panel.families)
+            or any(tuple(panel.regimes(family)) != (*REGIMES, "aliased") for family in qualified)):
+        raise ValueError("require held-out families with the registered stale-reading law and disjoint engineering draws")
+    jobs = []
+    for family, count in design.SHARDS.items():
+        if count < 1 or len(design.DRAWS) % count:
+            raise ValueError("each shard count must evenly partition the frozen draws")
+        jobs.extend(dict(family=family, shard=shard) for shard in range(count))
+    return dict(include=sorted(jobs, key=lambda entry: (entry["shard"], entry["family"])))
 
 
 def validate(panel, row, identity):
