@@ -62,6 +62,16 @@ class PairedTrajectoryCertificateTest(unittest.TestCase):
         self.assertLess(risk, .05)
         self.assertGreater(risk, 0.)
 
+        behavior_upper = np.repeat([1., .55, .55], counts)
+        conservative = prefix_distance_upper(candidate + common, reference + common, behavior_upper, 1., tail)
+        conservative_gain = certify_paired(payouts, candidate, reference, behavior_upper, 0., 1., 2., tail, conservative)
+        conservative_harm = paired_harm_upper(payouts < .5, candidate, reference, behavior_upper, 0., 2., tail,
+                                            distance_upper=conservative)
+        self.assertGreater(conservative_gain.gain_lower, .01)
+        self.assertLess(conservative_gain.gain_lower, gain.gain_lower)
+        self.assertGreater(conservative_harm, risk)
+        self.assertLess(conservative_harm, .05)
+
     def test_logged_agreement_can_bound_paired_distance(self):
         unit = np.ones(4000)
         result = certify_paired(unit, unit, unit, unit, 0., 1., 1., .05)

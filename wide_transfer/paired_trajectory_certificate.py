@@ -58,6 +58,7 @@ def prefix_distance_upper(candidate_probabilities, reference_probabilities, beha
     Each array contains one product of action probabilities up to the
     specified prefix on each independent logged episode. A common conditional
     continuation makes the result an upper bound for the full policy laws.
+    Logging propensities may be replaced by simultaneous upper bounds.
     """
     candidate, reference, behavior = _path_probabilities(candidate_probabilities, reference_probabilities,
                                                          behavior_probabilities)
@@ -76,7 +77,8 @@ def first_disagreement_bounds(disagreement, shared_completion, behavior_probabil
     through termination. Keep both flags false when the log leaves the shared
     history before either event. Each weight uses only logging propensities of
     the actions preceding the marked event, including a terminal action for
-    shared completion.
+    shared completion. Simultaneous upper bounds on those logging path
+    probabilities give conservative scores.
     """
     disagreement, shared_completion = np.asarray(disagreement), np.asarray(shared_completion)
     behavior = np.asarray(behavior_probabilities, dtype=float)
@@ -132,6 +134,7 @@ def certify_paired(payouts, candidate_probabilities, reference_probabilities, be
     observed history under that policy. The optional external distance bound
     bounds total variation between the policies' trajectory laws. If activation
     is given, it marks a reset event outside which the policies agree everywhere.
+    The logging path probabilities may be simultaneous upper bounds.
     """
     candidate, reference, behavior = _path_probabilities(candidate_probabilities, reference_probabilities,
                                                          behavior_probabilities)

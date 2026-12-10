@@ -28,6 +28,8 @@ on:
       - 'wide_transfer/tests/test_verified_discovery_bound.py'
       - 'wide_transfer/paired_trajectory_certificate.py'
       - 'wide_transfer/tests/test_paired_trajectory_certificate.py'
+      - 'wide_transfer/offline_displacement.py'
+      - 'wide_transfer/tests/test_offline_displacement.py'
       - 'wide_transfer/return_monitor_false_alarm.py'
       - 'wide_transfer/return-monitor-false-alarm.csv'
       - 'wide_transfer/tests/test_return_monitor_false_alarm.py'
@@ -94,6 +96,8 @@ jobs:
           python -m unittest discover -s wide_transfer/tests -p test_verified_discovery_bound.py
       - name: Check signed offline gain with a nonconstant reference
         run: python -m unittest discover -s wide_transfer/tests -p test_paired_trajectory_certificate.py
+      - name: Check offline displacement under simultaneous gain and harm bounds
+        run: python -m unittest wide_transfer.tests.test_offline_displacement
       - name: Reproduce first-lease alarms under a stationary law
         run: |
           python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv
