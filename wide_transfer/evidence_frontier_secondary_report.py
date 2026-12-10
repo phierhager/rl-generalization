@@ -33,7 +33,9 @@ def records(source, family, seal):
                     or not row["switch"] + EARLY <= clock["time"] <= row["cutoff"]
                     or clock["policy"] != ticket_at(learned["tickets"], clock["time"])):
                 raise ValueError("a secondary comparison received an invalid recovery checkpoint")
-            summaries[key] = clock["value"], row["checkpoints"][str(RECOVERY)]["value"], row["attainable_oracle"]["lower"]
+            final = row["checkpoints"][str(RECOVERY)]
+            summaries[key] = (clock["value"], final["value"], row["attainable_oracle"]["lower"],
+                              clock["policy"] is not None, final["policy"] is not None)
     if summaries.keys() != expected:
         raise ValueError("the secondary comparison needs the complete frozen cohort")
     return summaries
