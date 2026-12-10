@@ -35,6 +35,7 @@ Determine family novelty from prior inspection of the native task mechanism. Cou
 | Public response | OpenSpiel Hanabi, Lorenz synchronization, delayed parity diagnosis | [Public-response registry](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) |
 | Checked response transport | OpenSpiel Bargaining, hidden-workload cache admission, stochastic reaction–diffusion control | [Response-transport registry](WIDE_TRANSFER_TRANSPORT_RESPONSE_PANEL.md) |
 | External evidence frontier | Perishable reservation matching, stick–slip energy harvesting, delayed erasure-link control | [External evidence frontier registry](WIDE_TRANSFER_EVIDENCE_FRONTIER_PANEL.md) |
+| Checked progress repair | OpenSpiel Othello, gyroscopic pointing, latent collateral allocation | [Checked progress registry](WIDE_TRANSFER_CHECKED_PROGRESS_PANEL.md) |
 
 The ninth panel also contains a MountainCar experiment. Its changed task protocol provides within-family transfer evidence. Swimmer6 is a new task for both frozen learners, with separate trial identities for its tenth-panel and ninth-companion cohorts. [Ninth results and correction](RESULTS.md#native-state-comparisons-for-the-ninth-panel)
 
@@ -57,3 +58,5 @@ Hanabi adds cooperative communication about privately held cards and a shared hi
 Bargaining adds privately valued allocations and stochastic negotiation endings. Cache admission depends on persistent unobserved workloads and the consequences of eviction for future requests. Reaction–diffusion controls a spatially coupled field with local actuation and irreversible excursions. [Task and witness definitions](WIDE_TRANSFER_TRANSPORT_RESPONSE_PANEL.md)
 
 Reservation matching combines perishable online arrivals with delayed completions and irreversible use of two separate capacities. The harvester introduces stochastic contact thresholds, mechanical wear, and irreversible latching. The erasure link introduces redundant sending under a finite battery, latent channel persistence, and delayed partial receipts. [Task and witness definitions](WIDE_TRANSFER_EVIDENCE_FRONTIER_PANEL.md)
+
+Othello introduces native board flips with a contextual legal-action catalogue and an opponent whose strength switches stochastically. Gyroscopic pointing tests a three-axis orientation with coupled angular velocities and finite motor momentum. Collateral allocation tests multiplicative returns, delayed settlement, and endogenous liquidation under a latent regime. Pusher-v5 was inspected during this selection and evaluated with independent witness engineering. Its single-joint command catalogue did not support the planned witness, and it has no qualification cohort. [Task and witness definitions](WIDE_TRANSFER_CHECKED_PROGRESS_PANEL.md)
