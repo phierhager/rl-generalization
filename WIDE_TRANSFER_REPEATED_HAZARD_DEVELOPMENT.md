@@ -142,3 +142,17 @@ On a disclosed cohort at shard offset 38, use 64 pressure trials to nominate a v
 | 60% | 21 / 39 of 41 | 5,088 / 2,195 |
 
 Conditioning on a first disagreement preserves the expected sign of a harm reduction and leaves unchanged-path losses in the absolute safety calculation. The controlled losses model a protected reset mode that sometimes fails independently of the proposed intervention. A mode can still hide a decision's consequences if its paths rarely reach that decision. All 246 draw outcomes reproduced exactly. [Matched verification outcomes](wide_transfer/triggered-veto-dev.csv)
+
+## Calculate the evidence needed to retain a policy
+
+Use the completed qualification's actual reset mixture weights to bound the power of a future zero-loss audit. Supply the weights to the evaluator and optimize a fixed mix of protected resets against the least detectable unsafe stratum risks. Require a 5% bound on cumulative harm at 95% operational assignment and a 0.0125 error allowance for the zero-loss test. Compare the registered advertised and full menus with a hypothetical interface that can reset separately into each of the three pressure strata. An independent guarantee for the ordinary no-pressure stratum is a stated condition of the calculation. [Reproduction](wide_transfer/repeat_assurance_test_power.py) · [Full grid](wide_transfer/repeat-assurance-test-power.csv)
+
+| Evidence design | Zero-loss resets for 100 service episodes | Zero-loss resets for 380 service episodes |
+| --- | ---: | ---: |
+| Registered full menu, ordinary dynamics, safe no-pressure stratum | 306–331 | 1,167–1,263 |
+| Registered full menu, misdirected, safe no-pressure stratum | 144–163 | 553–625 |
+| Registered full menu, aliased, safe no-pressure stratum | 8,105 | 30,799 |
+| Separate pressure strata, safe no-pressure stratum | 80–86 | 309–333 |
+| Any tested menu, risk allowed in all strata | 8,105 | 30,799 |
+
+The registered paired veto check tested whether a change reduced harm. These counts concern an absolute lease guarantee for a fixed controller. With observable and isolatable pressure, challenges concentrate evidence where raw losses remain possible. If no mode increases response pressure, the least detectable unsafe law can put losses there and ordinary resets supply the same diagnostic power. The mode mixtures and caps are evaluator inputs here. These calculations specify what a candidate-retention experiment would have to verify before deployment. [Derivation and assumptions](PRINCIPLE.md#test-the-reset-mixture-assumption-and-bound-the-remaining-risk)

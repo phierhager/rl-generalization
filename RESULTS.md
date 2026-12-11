@@ -877,34 +877,34 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 28 protected-policy panels tested 84 additional families. Across 420 ordinary conditions, the registered primary arms met the harm gates at both clocks in 309 conditions. Eighty-nine met both the 80% gain and harm gates, and seven met the 90% and harm gates. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 28 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 29 protected-policy panels tested 87 additional families. Across 435 ordinary conditions, the registered primary arms met the harm gates at both clocks in 324 conditions. Ninety-seven met both the 80% gain and harm gates, and seven met the 90% and harm gates. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 29 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 42 | 26 | 5 | 22 |
-| Action remapping | 22 | 39 | 6 | 36 |
-| Observation | 14 | 42 | 3 | 50 |
-| Objective | 6 | 56 | 3 | 51 |
-| Dynamics | 5 | 57 | 1 | 60 |
+| Stationary | 45 | 26 | 5 | 22 |
+| Action remapping | 25 | 39 | 6 | 36 |
+| Observation | 16 | 43 | 3 | 50 |
+| Objective | 6 | 59 | 3 | 51 |
+| Dynamics | 5 | 60 | 1 | 63 |
 
-Of the 220 conditions that met the harm gates at both clocks and missed at least one gain check, 158 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 227 conditions that met the harm gates at both clocks and missed at least one gain check, 161 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 100 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 88.9% and the median fresh exposure share was 82.8%. Sixty-one had active policies on at least 85% of draws, including 36 of 39 dynamics shortfalls in this subset. In 31 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 103 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 89.3% and the median fresh exposure share was 84.5%. Sixty-four had active policies on at least 85% of draws, including 39 of 42 dynamics shortfalls in this subset. In 34 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
-For the same 100 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+For the same 103 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
 
 | Law | Safe final shortfalls | Shortfall at full availability, 95% assignment | Shortfall at full availability and full assignment |
 | --- | ---: | ---: | ---: |
 | Stationary | 4 | 4 | 3 |
-| Dynamics | 39 | 30 | 18 |
+| Dynamics | 42 | 33 | 21 |
 | Objective | 27 | 10 | 7 |
 | Observation | 21 | 4 | 3 |
 | Action remapping | 9 | 5 | 3 |
-| Total | 100 | 53 | 34 |
+| Total | 103 | 56 | 37 |
 
-Even with full assignment and maximum normalized payoff credit on unavailable draws, 26 conditions still fall below the 80% point target. Thirteen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 29 conditions still fall below the 80% point target. Sixteen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -3107,9 +3107,21 @@ In the five failed adverse conditions, 549 of 551 operational loss draws occurre
 
 ### Can a protected assay expose hazards before a repeated repair is offered?
 
-The hosted workflow attested the learner and scorer before selection of Cooperative Box Pushing, pneumatic muscle control, and latent warranty commitments. Their independent public-history witnesses recovered 94.20–95.87% of oracle gain after dynamics changes. All 23 local engineering cases and all eight archive members matched their hosted counterparts byte for byte. The full qualification is running on the frozen roster of 47,104 cases. [Frozen protocol](WIDE_TRANSFER_REPETITION_ASSURANCE_FREEZE.md) · [Held-out tasks](WIDE_TRANSFER_REPEAT_ASSURANCE_PANEL.md) · [Engineering receipts](wide_transfer/repeat-assurance-engineering-receipts.csv) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/48864261281)
+All 162 GitHub Actions jobs succeeded. The full-menu arm passed all six final adverse cumulative safety gates, all 15 final ordinary harm gates, all three stationary alarm gates, and both refusal controls. It retained positive safe gain in all three misdirected families. No family cleared the registered menu lift requirement at either clock. Final ordinary preservation passed in 12 of 15 conditions, with a shortfall in each dynamics condition. All three arms reached joint 80% in eight of 15 ordinary conditions and joint 90% in zero. Both the prespecified component and overall qualification failed. [Frozen protocol](WIDE_TRANSFER_REPETITION_ASSURANCE_FREEZE.md) · [Signed final report](https://github.com/phierhager/rl-generalization/actions/runs/48864261281/artifacts/16570747552) · [Registered cells](wide_transfer/repeat-assurance-panel-cells.csv)
 
-Independent replay of the first eight signed refusal shards checked all 4,096 draws in the two refusal laws, including the falsely advertised floor. In all three arms the protected learner spent zero interactions, made zero releases, and incurred zero paid losses. [Refusal receipts](wide_transfer/repeat-assurance-refusal-receipts.csv)
+| Family | Final dynamics gain, repeated / advertised / full menu | Final misdirected gain, advertised / full menu | Ordinarily audited misdirected vetoes, advertised / full menu | Largest final adverse cumulative bound, full menu |
+| --- | ---: | ---: | ---: | ---: |
+| Cooperative Box Pushing | 60.11% / 33.31% / 33.28% | 33.79% / 33.78% | 8 / 528 | 0.83% |
+| Pneumatic muscle | 58.61% / 33.69% / 33.78% | 33.71% / 31.93% | 17 / 220 | 0.59% |
+| Warranty pool | 58.57% / 34.23% / 34.18% | 34.63% / 35.40% | 15 / 296 | 0.95% |
+
+Gain percentages use the registered oracle improvement. After ordinary dynamics changed, the full-menu arm recertified 1,862, 1,735, and 1,696 predecessors after review in the three families, and released 26, 15, and 33 audited vetoes. At the final clock both assays offered the reference in aliased conditions except for two full-menu warranty releases. The full menu found more useful vetoes under misdirected pressure. Its average gain was close to the advertised arm at the final clock and lower in all three families at the sampled clock. The registered repeated-policy control exceeded 5% cumulative harm in all three aliased laws and in misdirected Box Pushing. [Detailed cells and comparisons](wide_transfer/repeat-assurance-panel-cells.csv)
+
+In ordinary dynamics, 5,268 of 5,430 completed full-menu reviews found no candidate veto. The frozen rule then considered the predecessor for re-audit. Under misdirected pressure, 1,049 full-menu reviews confirmed a veto and 1,044 also passed the ordinary audit. This separates the ability to find a correction from the ability to retain gain when the protected evidence gives no correction. [Assay stages and loss timing](wide_transfer/repeat-assurance-assay-stages.csv) · [Stage-accounting code](wide_transfer/repeat_assurance_diagnostics.py)
+
+The hosted workflow attested the source and scorer before this task registration. Pneumatic muscle and warranty were selected after the seal. Cooperative Box Pushing was inspected as a base game during earlier task selection and received its first qualifying cohort here. The known-law public witnesses recovered 94.20–95.87% of oracle gain after dynamics changes. All 23 local engineering cases and all eight archive members matched the hosted engineering output exactly. [Held-out task selection](WIDE_TRANSFER_REPEAT_ASSURANCE_PANEL.md) · [Engineering receipts](wide_transfer/repeat-assurance-engineering-receipts.csv)
+
+Independent checks replayed all 47,104 cases from 152 source archives and matched their payloads to the signed report's roster and digests. Reassembly reproduced all four family reports and all three final files byte for byte. The 63 prespecified simulator regenerations reproduced their raw records exactly. All three arms spent zero interactions, issued zero releases, and incurred zero paid losses in both refusal laws across 4,096 draws. The verified protection interface recorded zero paid loss across the qualification. [Original source receipts](wide_transfer/repeat-assurance-panel-source-receipts.csv) · [Raw replay receipts](wide_transfer/repeat-assurance-signed-source-receipts.csv) · [Direct regeneration](wide_transfer/repeat-assurance-regeneration-receipts.csv) · [Report verification](wide_transfer/repeat-assurance-report-custody.csv)
 
 ### New public-response panel engineering
 
