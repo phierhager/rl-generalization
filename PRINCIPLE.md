@@ -113,6 +113,14 @@ The rule admits contexts with positive lower conditional gain and evidence from 
 
 Protected interaction can target an infrequent public history before spending the cost of a complete rollout. Fix the decision time and context, assign the continuation branch before a fresh reset, and follow the shared prefix to the decision. Complete the branch on matching histories and use the verified retreat on other histories. The two branch assignments share the same chance of matching because they share every earlier action. Completed outcomes therefore measure the conditional continuation comparison. The frequency and charged cost of rejected prefixes measure how much evidence the context requires. A separate complete-policy audit checks the revised decisions together. [Targeted rollouts](wide_transfer/conditional_repair.py) · [Cost and coverage diagnostic](wide_transfer/conditional_repair_diagnostics.py)
 
+For independent attempts, let $f$ be the chance of reaching the target context, $L$ the cost of a full episode, and $K$ the cost of retiring the unmatched prefix. With a full episode reserved before each attempt, the probability of collecting at least $m$ matches from remaining budget $B\ge L$ is
+
+$$
+P(B,m)= fP(B-L,m-1)+(1-f)P(B-K,m).
+$$
+
+The boundary is $P(B,0)=1$ and $P(B,m)=0$ for $B<L$ and $m>0$. At a 23% event frequency, a 45-command horizon, and a 552-interaction budget, stopping unmatched attempts yields at least four matches with probability 95.64% at command 11 and 66.71% at command 22, counting from zero. Full-length attempts give 29.04% at either decision. The same event frequency can therefore support very different continuation evidence as the informative prefix gets longer. Actual trials that end before their reserved length may give extra matches. [Exact budget calculation](wide_transfer/context_probe_budget.py) · [Reproducible cases](wide_transfer/tests/test_context_probe_budget.py)
+
 ### Credit supported decisions before the first unsupported one
 
 When a candidate's later action has no logging support, rewards already earned on its supported prefix can still contribute to a certificate. Stop an auxiliary copy of the candidate before its first unsupported action or before its cumulative likelihood ratio would cross a fixed cap. Credit a valid lower bound on remaining payoff at that stopping history. This auxiliary value lower-bounds the original candidate's return by sharing all preceding outcomes.
