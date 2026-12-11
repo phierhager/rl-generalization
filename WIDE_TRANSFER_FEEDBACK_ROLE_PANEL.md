@@ -1,0 +1,23 @@
+# Held-out test of feedback scopes across arrival times
+
+The learner, scope rule, evidence budgets, and evaluation gates were sealed and verified on GitHub Actions before inspecting these tasks. Each arm fits from the same protected trials through the scope challenge. One arm keeps the time-specific guard. The other may reuse evidence across arrival times for the same cue, command, live reading, and history of executed cue responses. Each release must pass an independent audit of the exact controller. [Prospective freeze](WIDE_TRANSFER_FEEDBACK_ROLE_FREEZE.md) · [Verified hosted source seal](https://github.com/phierhager/rl-generalization/actions/runs/48761472869/artifacts/16510537429)
+
+| Mechanism | Horizon | Dynamics and feedback |
+| --- | ---: | --- |
+| OpenSpiel Sheriff | 43 | Privately chosen cargo, successive legal offers and a final choice to inspect or accept the offer. The adapter uses native terminal returns to credit the inspection decision and varies the number of native rounds. |
+| Continuous capillary wetting | 44 | Two coupled command opportunities depend on front position and contact-angle memory. Pressure pulses act through nonlinear flow resistance and settle after the geometry has changed. |
+| Stochastic crystal growth | 45 | Facet sites have persistent latent occupation and neighbor-dependent nucleation under changing supersaturation. Seeding influences a subset of sites for several steps, with payoff evaluated at a later growth check. |
+
+The three adapters use a common protected macro-command interface and delayed terminal rewards. The Sheriff adapter uses fixed legal continuations and includes a macro that takes the larger of the two native terminal scores at a scheduled opportunity. The nominal objective can be served at the early scheduled opportunities. A dynamics edit moves part of that credit to two later, short-lived cues whose order and arrival ages vary between episodes. The wrong repeated command can cause irreversible raw loss through either of two independently stressed directions. The misdirected control stresses the first direction and preserves an additional latent fault in the second. In that control, changing between the two cue responses at the latest possible arrival can cause a raw loss even when the live cue is unchanged. [Task definitions](wide_transfer/feedback_role_tasks.py) · [Challenge routes](wide_transfer/feedback_role_panel.py)
+
+Independent fixed comparisons use 128 adapter identities per family and law, disjoint from qualification. The stationary witness must attain at least 90% of the raw oracle upper-bound gain. This leaves room for the registered 80% offer target at 95% assignment. Each law needs positive witnessed gain. The risk checks separately force each repeat fault, verify the challenge pressure probabilities, and test that the latest cue in the misdirected control can have an adverse effect. The matched dynamics replay fits both guards using the same 16 protected episodes and compares their gains on eight new resets per fit. [Fixed comparisons](wide_transfer/feedback-role-headroom.csv)
+
+| Mechanism | Stationary witness share | Matched dynamics scope lift | Separate cue lifts | Misdirected timing faults on 128 forced-risk draws |
+| --- | ---: | ---: | ---: | ---: |
+| Sheriff | 100.0% | +0.2116 | +0.1744 / +0.1744 | 23 |
+| Capillary wetting | 99.1% | +0.2127 | +0.1671 / +0.1680 | 22 |
+| Crystal growth | 97.8% | +0.2112 | +0.1689 / +0.1717 | 24 |
+
+The scope-lift lower bounds exceeded 0.137 in all three families. Removing either cue response from the same witness reduced payout under matched benign dynamics. The smallest simultaneous lower bound across the six cue contributions was 0.0967. These measurements establish headroom for the planned comparisons using fixed witnesses. [Adapter checks](wide_transfer/feedback_role_panel.py)
+
+Use paired draws 1152800 through 1154847 and engineering identity 1155199. The 144 qualifying shards and eight refusal shards cover 47,104 cases shared across the two arms. The two refusal laws omit or falsely declare a protection floor. Both arms use 67,584 interactions, the same sampled and final recovery clocks, and 95% operational assignment. The component needs a gain lift in the same two dynamics families at both clocks, positive absolute gain, broader decisions in independent assessments, and the registered harm gates. Overall qualification still requires the joint 80% and 5% gates in all fifteen ordinary conditions at both clocks. [Panel registration](wide_transfer/feedback_role_panel.py) · [Actions workflow](.github/workflows/wide-transfer-feedback-role-panel.yml)
