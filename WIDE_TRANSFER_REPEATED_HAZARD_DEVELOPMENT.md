@@ -156,3 +156,17 @@ Use the completed qualification's actual reset mixture weights to bound the powe
 | Any tested menu, risk allowed in all strata | 8,105 | 30,799 |
 
 The registered paired veto check tested whether a change reduced harm. These counts concern an absolute lease guarantee for a fixed controller. With observable and isolatable pressure, challenges concentrate evidence where raw losses remain possible. If no mode increases response pressure, the least detectable unsafe law can put losses there and ordinary resets supply the same diagnostic power. The mode mixtures and caps are evaluator inputs here. These calculations specify what a candidate-retention experiment would have to verify before deployment. [Derivation and assumptions](PRINCIPLE.md#test-the-reset-mixture-assumption-and-bound-the-remaining-risk)
+
+## Reserve protected tests and service under one interaction budget
+
+On disclosed shard offset 29, isolated and authenticated pressure retained 22 of 24 ordinary dynamics candidates at a 100-request lease. A 380-request lease exceeded the measured allowance in all 70 eligible cases. The median additional audit cost for the benign dynamics cases was 2,959 interactions. Independently checking the actual stratum caught deliberate mode misdelivery on all 70 attempted 100-request leases. The authentic 100-request audit stopped on a protected raw loss in 21 of 22 aliased cases and approved the remaining case. No service loss was observed among the approvals. The 420 outcomes reproduced byte for byte. [Procedure](wide_transfer/long_lease_retention_development.py) · [Draw records](wide_transfer/long-lease-retention-dev.csv)
+
+A separate cohort at disclosed shard offset 30 reserved two whole episodes per possible service request and 24 independent ordinary gain episodes. Both rules used pure pressure modes, a command restriction and independent gain evidence. The metered rule took the largest feasible lease up to 380. The fixed rule reserved 100 requests. Compare delivered gain over the number of pair slots remaining at the proposal, counting unserved slots at the reference. Use fresh ordinary resets and stop service on the first raw loss. [Procedure](wide_transfer/metered_retention_development.py) · [Draw records](wide_transfer/metered-retention-dev.csv)
+
+| Ordinary dynamics family | Approved, fixed / metered | Served, fixed / metered | Delivered oracle gain per available slot, fixed / metered |
+| --- | ---: | ---: | ---: |
+| Cooperative Box Pushing | 7 / 7 of 8 | 700 / 806 | 30.13% / 36.31% |
+| Pneumatic muscle | 7 / 8 of 8 | 700 / 913 | 30.71% / 42.28% |
+| Warranty pool | 8 / 8 of 8 | 800 / 900 | 37.90% / 42.73% |
+
+Both rules withheld all 21 aliased leases in this cohort. Each retained two misdirected cases. Across all assessed service, both arms observed zero raw losses. All 134 comparison records reproduced byte for byte. The development cases start with already fitted policies. The prospective workflow tests live release at the original chronological clocks, renewed monitoring, and the same comparison arm on new mechanisms. [Preselection protocol](WIDE_TRANSFER_LEASE_RETENTION_FREEZE.md)
