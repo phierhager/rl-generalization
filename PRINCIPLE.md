@@ -795,3 +795,16 @@ $$
 They occur on a positive reading at the last decision after all earlier readings are negative. At any commitment the conditional success probability is at most these odds times the conditional harm probability. Averaging gives an upper bound of 50.11% success at 5% harm with 90% sensitivity and 2% false positives over 45 decisions. The reading's timing and false-positive rate both enter the evidence needed for safe intervention.
 
 The exact safe frontier in this uniform, single-intervention case follows by pricing harm. With a uniform prior on the hidden opportunity time and constant signal rates, the count of earlier positive readings determines the total likelihood of past opportunities. At each decision compare continuing with the current chance of success minus the price times the chance of harm. Optimize this value backwards over time and positive counts. A mixture of two policies that bracket the risk budget supplies a feasible success value, and the priced optimum plus the price times the budget bounds it above. For the 45-decision example the two bounds meet at 17.78% success. An 8% false-positive rate lowers it to 3.43%. With the observation law supplied, this calculation identifies tasks where a positive signal can localize useful commands and a protective fallback for mistakes is necessary to retain substantial gain. [Exact single-intervention frontier](wide_transfer/opportunity_timing.py)
+
+## Measure the coverage retained by a fitted scope
+
+Suppose a frozen policy makes at most one new decision per episode. A public scope key occurs with probability $p_j$ and has conditional raw harm $h_j$. Each of $n$ independent fitting episodes supplies a benign observation for that key with probability $p_j(1-h_j)$ and a veto with probability $p_jh_j$. The chance that the key receives at least $r$ benign observations and no vetoes is
+
+$$
+A_j=(1-p_jh_j)^n
+P\!\left(\operatorname{Bin}\!\left(n,\frac{p_j(1-h_j)}{1-p_jh_j}\right)\ge r\right).
+$$
+
+The expected exposure after fitting is $\sum_j p_j A_j$ and the expected fresh joint harm and exposure is $\sum_j p_jh_j A_j$. These calculations describe one stable observation law and independent fitting and deployment episodes. With 16 fitting episodes, three required repetitions, and 85% total exposure with no true harm, spreading exposure evenly across two time keys retains 98.88% of the initial opportunities. Eight keys retain 23.79%, and 45 retain 0.31%. [Exact scope forecast](wide_transfer/scope_coverage_forecast.py)
+
+Precommitted groups can pool benign observations and vetoes. The formula applies to each group's total benign and adverse mass. Pooling places the same acceptance probability on keys with different conditional harm rates. In a two-key fixture with exposure probabilities 0.70 and 0.20 and respective conditional harm of 0% and 25%, keeping separate keys gives 1.41% conditional harm after averaging across fits and deployments. Pooling them gives 5.56%. A scope that generalizes across times needs evidence about consequence equivalence, as well as observations of the cue. The separate whole-policy audit measures harm under the executable guard. [Pooling calculation and tests](wide_transfer/tests/test_scope_coverage_forecast.py)
