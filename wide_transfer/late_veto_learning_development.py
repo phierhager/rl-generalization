@@ -61,19 +61,19 @@ def second_response_time(policy, trial):
     return None
 
 
-def observations(family, law, lease, seed, count, mode, veto=None, forced=None, charges=None):
+def observations(family, law, lease, seed, count, mode, veto=None, forced=None, charges=None, rates=None):
     world = design.Episodes(family, law, 0, seed)
     original = guarded_policy(DeadlineController(design.reference(world)), lease, world.interface.horizon)
     policy = original if veto is None else DeadlineController(LearnedVeto(original.base, veto))
     checked = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
-    rates = world.task.aligned
+    pressure_rates = world.task.aligned if rates is None else rates
     pressure = Random(f'veto-pressure:{seed}')
     world.set_challenge(mode == METHODS[1])
     try:
         outcomes = []
         for _ in range(count):
-            if mode == METHODS[2]:
-                world.forced = tuple(pressure.random() < value for value in rates)
+            if mode == METHODS[2] or rates is not None:
+                world.forced = tuple(pressure.random() < value for value in pressure_rates)
             else:
                 world.forced = forced
             trial = episode(checked, checked.spent + world.interface.horizon + 1, policy)

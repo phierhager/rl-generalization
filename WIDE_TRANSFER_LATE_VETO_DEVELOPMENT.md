@@ -17,3 +17,17 @@ The available challenge produced 17 fitting losses and zero losses following the
 On a different disclosed cohort of 39 approved repairs, use the same aligned simulator pressure to compare the fixed schedule with stopping nomination at the third observed late harm at a given time. An additional arm stops independent confirmation using a mixture of likelihood ratios for the signs of discordant pairs. With no benefit from the veto, the probability of an avoided harm at each discordant pair is at most one half. Each ratio therefore has conditional mean at most one. Stop for approval when the mixture crosses 20, or for futility when all remaining pairs favoring the veto would still leave it below 20. Charge each arm through the pair on which it would stop. [Stopped evidence comparison](wide_transfer/late_veto_stopping_development.py)
 
 All three schedules approved exactly the same 31 repairs, with the same independent returns and losses. Early nomination and stopped confirmation cut mean interactions by 49.78% in Crazyhouse, 47.22% in lubrication, and 50.92% in resighting. The independent forced repair assessments recorded one, six, and seven losses in those families, respectively. All 234 policy assessments matched an exact replay. This measures the experience saved after a relevant probe is available. [Verified stopping comparisons](wide_transfer/allocated-repair-stopped-veto-development.csv)
+
+## Choose among protected probe modes
+
+On 31 different disclosed approved repairs, offer three unlabeled reset modes. Both menus include ordinary resets and the originally advertised challenge. In one menu the third mode exposes the pressure that makes the later response fail. In the other it changes pressure only in the original channel. Match reset randomness for corresponding modes across menus. Compare the advertised mode alone, balanced mode visits, and adaptive allocation by either overall raw losses or raw losses on paths with a later response. Each allocation gets 96 fitting resets. A timing veto needs at least three fitting losses at the same time and independent paired confirmation. Policies are assessed under ordinary and forced pressure after the gate. [Probe mode selection](wide_transfer/late_veto_probe_selection_development.py)
+
+| Protected modes | Allocation | Validated vetoes | Forced later-response losses |
+| --- | --- | ---: | ---: |
+| Includes relevant pressure | Advertised challenge | 0 / 31 | 96 |
+| Includes relevant pressure | Balanced visits | 13 / 31 | 55 |
+| Includes relevant pressure | Adaptive, all raw losses | 22 / 31 | 12 |
+| Includes relevant pressure | Adaptive, losses after the later response | 22 / 31 | 12 |
+| Lacks relevant pressure | All four allocations | 0 / 31 each | 96 each |
+
+Adaptive allocation discovered more independently confirmed repairs when the menu exposed the relevant pressure. The two adaptive loss scores selected the same 22 vetoes on these draws. The targeted rule's ordinary dynamics gain cost ranged from 1.11 to 3.22 oracle percentage points across the families. These probes were evaluator-defined intervention modes. The learner selected between them from observed protected outcomes. [Matched draws](wide_transfer/late-veto-probe-selection-dev-draws.csv) · [Cells](wide_transfer/late-veto-probe-selection-dev-cells.csv)
