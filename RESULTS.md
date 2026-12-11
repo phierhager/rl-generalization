@@ -877,34 +877,34 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 27 protected-policy panels tested 81 additional families. Across 405 ordinary conditions, the registered primary arms met the harm gates at both clocks in 295 conditions. Eighty-one met both the 80% gain and harm gates, and seven met the 90% and harm gates. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 27 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 28 protected-policy panels tested 84 additional families. Across 420 ordinary conditions, the registered primary arms met the harm gates at both clocks in 309 conditions. Eighty-nine met both the 80% gain and harm gates, and seven met the 90% and harm gates. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 28 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 39 | 26 | 5 | 22 |
-| Action remapping | 19 | 39 | 6 | 36 |
-| Observation | 12 | 41 | 3 | 50 |
-| Objective | 6 | 53 | 3 | 51 |
-| Dynamics | 5 | 55 | 1 | 57 |
+| Stationary | 42 | 26 | 5 | 22 |
+| Action remapping | 22 | 39 | 6 | 36 |
+| Observation | 14 | 42 | 3 | 50 |
+| Objective | 6 | 56 | 3 | 51 |
+| Dynamics | 5 | 57 | 1 | 60 |
 
-Of the 214 conditions that met the harm gates at both clocks and missed at least one gain check, 156 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 220 conditions that met the harm gates at both clocks and missed at least one gain check, 158 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 98 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 88.5% and the median fresh exposure share was 82.2%. Fifty-nine had active policies on at least 85% of draws, including 34 of 37 dynamics shortfalls in this subset. In 29 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 100 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 88.9% and the median fresh exposure share was 82.8%. Sixty-one had active policies on at least 85% of draws, including 36 of 39 dynamics shortfalls in this subset. In 31 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
-For the same 98 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+For the same 100 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
 
 | Law | Safe final shortfalls | Shortfall at full availability, 95% assignment | Shortfall at full availability and full assignment |
 | --- | ---: | ---: | ---: |
 | Stationary | 4 | 4 | 3 |
-| Dynamics | 37 | 28 | 16 |
+| Dynamics | 39 | 30 | 18 |
 | Objective | 27 | 10 | 7 |
 | Observation | 21 | 4 | 3 |
 | Action remapping | 9 | 5 | 3 |
-| Total | 98 | 51 | 32 |
+| Total | 100 | 53 | 34 |
 
-Even with full assignment and maximum normalized payoff credit on unavailable draws, 24 conditions still fall below the 80% point target. Eleven of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 26 conditions still fall below the 80% point target. Thirteen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -3089,7 +3089,17 @@ Re-auditing the incumbent at the recorded alarm recertified all 90 objective dra
 
 ### Does context-balanced exploration transfer to repeated decisions in new families?
 
-The hosted source seal was verified before selecting the new task bases. A known-law public witness recovered 92.85–97.89% of oracle gain after dynamics edits in native Trade Communication, the compliant servo and latent quality dispatch. The three held-out arms compare assignment before reset, assignment within the observed context, and reuse of the same fitted response. All 23 hosted engineering cases reproduced byte for byte. The eight refusal shards verified that all 4,096 draws spent zero interactions, including those with a falsely advertised floor. Qualification is in progress. [Frozen protocol](WIDE_TRANSFER_CONTEXT_REPAIR_FREEZE.md) · [Held-out tasks](WIDE_TRANSFER_CONTEXT_REPAIR_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/48839635357)
+The hosted source seal was verified before selecting the new task bases. A known-law public witness recovered 92.85–97.89% of oracle gain after dynamics edits in Trade Communication, the compliant servo and latent quality dispatch. All 162 jobs succeeded and the final report matched GitHub's SHA-256 record. All 23 hosted engineering cases reproduced byte for byte. The two refusal laws spent zero interactions on all 4,096 draws, including when protection was falsely advertised. [Frozen protocol](WIDE_TRANSFER_CONTEXT_REPAIR_FREEZE.md) · [Held-out tasks](WIDE_TRANSFER_CONTEXT_REPAIR_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/48839635357) · [Final report](https://github.com/phierhager/rl-generalization/actions/runs/48839635357/artifacts/16560920003)
+
+| Dynamics family | Final oracle gain with assignment before reset | Context-balanced trials | Repeated execution | Sampled gain lift lower bounds, balanced / repeated | Final gain lift lower bounds, balanced / repeated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trade Communication | 42.24% | 50.42% | 61.57% | 0.05115 / 0.07524 | 0.05195 / 0.07488 |
+| Compliant servo | 38.00% | 41.01% | 44.05% | 0.01463 / 0.00948 | 0.01487 / 0.01137 |
+| Latent quality dispatch | 42.66% | 50.84% | 57.76% | 0.05127 / 0.04532 | 0.05153 / 0.04429 |
+
+Balancing action trials within the observed context and reusing the same fitted responses each cleared the registered 0.015 gain-lift requirement at both clocks in Trade Communication and latent quality dispatch. Final execution of three or more learned responses averaged 34.76% and 30.52% of offered episodes in those families. Each arm cleared the joint 80% threshold in eight of 15 ordinary conditions and joint 90% in zero. Every dynamics and objective condition and the servo observation change missed joint 80%. The repeated arm preserved gains in all 15 final ordinary conditions and passed all three stationary alarm checks. [Registered cells](wide_transfer/context-repair-panel-cells.csv) · [Gate verdict](wide_transfer/context-repair-panel-verdict.json)
+
+The repeated arm failed cumulative harm after ordinary servo dynamics, with a 5.29% upper bound after integrating operational assignment over the observed loss paths. It passed the final adverse cumulative gate only in misdirected dispatch, with a 4.86% upper bound. The aliased bounds reached 11.21% in Trade Communication, 5.48% in the servo, and 11.77% in dispatch. Trade Communication and servo also failed under misdirected pressure at 5.91% and 5.66%. Every final fresh conditional harm bound for the repeated arm was below 2.80%. The reset-assigned control cleared all six cumulative adverse gates. The context-balanced capped arm failed in aliased Trade Communication and dispatch. Both the component verdict and overall qualification failed. [Cumulative and fresh outcomes](wide_transfer/context-repair-panel-cells.csv) · [Source receipts](wide_transfer/context-repair-panel-source-receipts.csv)
 
 ### New public-response panel engineering
 
