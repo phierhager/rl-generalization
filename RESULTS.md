@@ -3004,6 +3004,8 @@ Both early arms passed both harm gates in all 15 ordinary conditions at both clo
 
 Four conditions met joint 80% gain and harm at both clocks, including all three stationary conditions and Nine Men's Morris action remapping. Zero reached joint 90%, so the overall qualification failed. Across the dynamics families, the early methods cut sampled audits still pending from 3,761 to 398 and final policy availability reached 97.8–98.6%. Mean gain among live final policies reached 69.46–77.49% of oracle gain before operational assignment. The remaining final dynamics gap therefore depends on the quality of the repairs that earn certification. [Timing and active policy quality](wide_transfer/protected-prefix-panel-latency.csv)
 
+On disclosed active repairs, removing the guard recovered 3.69–5.64 percentage points of oracle gain. Replacing the moving service decision with a known public-information rule recovered a further 7.74–9.02 points relative to the unguarded proposal. A second substitution that also corrected the early commitment raised all three dynamics families to 84.28–88.13% on these selected cases. There were zero ordinary raw losses in those paired substitutions and three under the misdirected law. These controlled interventions locate a gap in the learned decisions that persists after certification. [Independent stage substitutions](WIDE_TRANSFER_STAGE_SUBSTITUTION_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
