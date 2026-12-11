@@ -117,6 +117,8 @@ The substitute panel passed the action-remapping comparison on native Catch, con
 
 The metered-repair panel recovered more gain after objective changes in native Deep Sea, continuous wave control, and stochastic latent order execution. Wave control and order execution passed the registered paired gain comparison at both clocks. The joint 80% gain and safety target passed in three stationary conditions. [Frozen protocol](WIDE_TRANSFER_REPAIR_ADMISSION_FREEZE.md) · [Verified results](RESULTS.md#can-metered-repair-recover-gain-after-late-alarms)
 
+The event-timing panel tests whether a useful final command can be moved to a public transition while retaining its independent policy audit. It uses native Blotto, continuous granular flow, and stochastic rhythmic handoff on fresh draws. [Frozen protocol](WIDE_TRANSFER_EVENT_TIMED_FREEZE.md) · [Registered tasks](WIDE_TRANSFER_EVENT_TIMED_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
