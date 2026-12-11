@@ -16,6 +16,25 @@ class AssignmentCheck:
     two_sided: float
 
 
+def check_counts(observed, probabilities):
+    """Test independently randomized indicators with known conditional probabilities."""
+    observed, probability = (np.asarray(value) for value in (observed, probabilities))
+    if (observed.ndim != 1 or observed.dtype.kind != 'b' or probability.shape != observed.shape
+            or not np.all((0. <= probability) & (probability <= 1.))):
+        raise ValueError('provide a conditional probability for each Boolean observation')
+    seen = int(observed.sum())
+    forced = int(np.count_nonzero(probability == 1.))
+    uncertain = probability[(probability > 0.) & (probability < 1.)]
+    distribution = np.array([1.])
+    for chance in uncertain:
+        distribution = np.convolve(distribution, (1. - chance, chance))
+    threshold = seen - forced
+    lower = min(1., float(distribution[:max(threshold + 1, 0)].sum()))
+    upper = min(1., float(distribution[max(threshold, 0):].sum()))
+    return AssignmentCheck(len(observed), len(uncertain), seen, float(probability.sum()), lower, upper,
+                           min(1., 2. * min(lower, upper)))
+
+
 def check(assigned, compatible, weights, group, selected=None):
     """Test the declared randomization on observed compatible trajectories.
 
@@ -42,14 +61,4 @@ def check(assigned, compatible, weights, group, selected=None):
     total = paths @ weights
     mass = paths @ (weights * group)
     probability = np.minimum(1., mass / total)
-    seen = int(sum(group[assigned[keep]]))
-    forced = int(np.count_nonzero(probability == 1.))
-    uncertain = probability[(probability > 0.) & (probability < 1.)]
-    distribution = np.array([1.])
-    for chance in uncertain:
-        distribution = np.convolve(distribution, (1. - chance, chance))
-    threshold = seen - forced
-    lower = min(1., float(distribution[:max(threshold + 1, 0)].sum()))
-    upper = min(1., float(distribution[max(threshold, 0):].sum()))
-    return AssignmentCheck(len(paths), len(uncertain), seen, float(probability.sum()), lower, upper,
-                           min(1., 2. * min(lower, upper)))
+    return check_counts(group[assigned[keep]], probability)
