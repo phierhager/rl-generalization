@@ -170,3 +170,22 @@ A separate cohort at disclosed shard offset 30 reserved two whole episodes per p
 | Warranty pool | 8 / 8 of 8 | 800 / 900 | 37.90% / 42.73% |
 
 Both rules withheld all 21 aliased leases in this cohort. Each retained two misdirected cases. Across all assessed service, both arms observed zero raw losses. All 134 comparison records reproduced byte for byte. The development cases start with already fitted policies. The prospective workflow tests live release at the original chronological clocks, renewed monitoring, and the same comparison arm on new mechanisms. [Preselection protocol](WIDE_TRANSFER_LEASE_RETENTION_FREEZE.md)
+
+## Refit earlier decisions at observed events
+
+On 48 disjoint disclosed context-repair cases, look for changes in the public observation before the fitted repeated policy's first response. Consider only events where the incumbent still follows the reference. Compare commands at the earlier event while keeping the fitted continuation. Rebuild the original scoped guard on both policies and repeat the independent whole-policy audit on fresh streams. This tests whether changing a command at a learned event can recover gain from the early nonresponse decisions identified by the prior witness substitution. [Event refit](wide_transfer/earlier_event_refit_development.py) · [Paired outcomes](wide_transfer/earlier-event-refit-dev.csv)
+
+The revised guarded policy executed a different early command on 13 of the 48 cases. Across the six family-by-fit groups, paired point changes in offered oracle gain ranged from −0.37 to +0.79 percentage points after spending 5,313–5,675 mean extra interactions per group. No raw losses occurred in either arm's fresh assessments. All 96 outcome records reproduced byte for byte. This intervention supplies little evidence that the available earlier public events support enough new gain to close the witness gap.
+
+## Compare what the protected menus can distinguish
+
+On the completed repeated-assurance panel, match benign dynamics and adverse draws by environment family and draw. Count a pair only if the same fully scoped repeat reached complete assay fitting in both laws and for both menus. Compare the entire available protected evidence within each menu, including all fitting paths, the nominated veto, and each paired verification record. This analysis uses signed source shards. The repeated-policy arm supplies the observed operational outcomes before either menu changes the policy. [Matched evidence procedure](wide_transfer/repeat_assurance_identification.py) · [Exact counts](wide_transfer/repeat-assurance-identification.csv)
+
+| Misdirected comparison | Matched scoped candidates | Identical benign and adverse assay receipts, advertised / full menu | Identical receipts with benign gain and adverse live loss, advertised / full menu |
+| --- | ---: | ---: | ---: |
+| Cooperative Box Pushing | 546 | 471 / 34 | 25 / 1 |
+| Pneumatic muscle | 442 | 414 / 247 | 4 / 0 |
+| Warranty pool | 699 | 645 / 131 | 23 / 1 |
+| Total | 1,687 | 1,530 / 412 | 52 / 2 |
+
+Benign gain here means a final gain above 0.025, with zero benign raw losses after approval. Adverse live losses are observed in the original repeated-policy arm after recertification. The two menu columns count how often the same evidence recurs for those outcomes. The result measures observable distinctions within the matched set, while the separately registered outcomes measure the effect of either menu on operational harm and gain. Only five aliased draws across the families had the same scoped candidate with both menus. The earlier fits already differed elsewhere in this comparison. All analysis counts reproduced exactly. [Signed registered assessment](RESULTS.md#can-a-protected-assay-expose-hazards-before-a-repeated-repair-is-offered)

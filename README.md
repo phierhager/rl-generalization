@@ -22,6 +22,8 @@ In the compiled external ledger, 21 of 405 qualifying conditions meet the regist
 
 In the protected-policy studies, the registered primary arms met the 80% gain and 5% harm gates at both clocks in 97 of 435 ordinary conditions across 87 qualifying families. Seven reached joint 90%. Two families passed all five ordinary laws. All 29 studies missed at least one overall qualification requirement. The full-menu pressure assay passed all six adverse cumulative gates in its three new qualifying cohorts. It missed the comparative gain gate and lowered ordinary dynamics gain in all three families. [Protected-policy ledger](RESULTS.md#joint-targets-in-the-protected-policy-studies) · [Pressure assay results](RESULTS.md#can-a-protected-assay-expose-hazards-before-a-repeated-repair-is-offered)
 
+The metered repair lease tests whether audited repeated policies can retain more gain in an adapted native vehicle crossing, continuous aquifer management, and stochastic consensus. The hosted verification sealed the learner before these families were selected. The new panel uses a protected reset capability and independently checks the engineering fixtures before qualification. [Frozen learner and scoring](WIDE_TRANSFER_LEASE_RETENTION_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_LEASE_RETENTION_PANEL.md)
+
 Reproduce the fifth panel's source checks and run one disjoint native smoke draw with the pinned dependencies.
 
 ```bash
