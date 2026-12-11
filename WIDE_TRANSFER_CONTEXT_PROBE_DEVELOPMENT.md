@@ -37,3 +37,31 @@ Use a third set of archived draws at shard offset 32. Collect the same balanced 
 | Restless allocation | 64.71% | 72.80% | 108 / 480 |
 
 Reuse added 7.66–10.09 oracle percentage points in dynamics, with zero observed fresh harms in 1,440 assessments for each arm. All thirty policies in each arm recertified in dynamics. Across all three laws each arm approved 84 of 85 eligible candidates. Both arms recorded two fresh raw losses on the aliased fuel-cell law and four raw losses during audits across the full comparison. These selected development draws establish a measured gain from repeated use. The held-out qualification target applies to independently sampled complete learning runs, including those without a repaired policy. [Matched draw records](wide_transfer/repeated-response-dev-draws.csv) · [Cells](wide_transfer/repeated-response-dev-cells.csv)
+
+## Separate cue discovery from evidence for both responses
+
+The chronological study's original qualification artifacts record which probes reached each cue and the preceding public readings. For each of the 2,048 dynamics draws per family, recover the visits to the common readiness cue and classify them using the task's exact public signal mapping. For each signal and fitting half, count trials of the correct direction command and trials retaining the unchanged continuation. The registered fitting rule requires at least two samples on each side of a contrast in each half. Check which fitted rules assign the correct command to both signals observed in the probe log and whether the scope fit recorded both commands. [Authenticated archive analysis](wide_transfer/history_probe_support_development.py)
+
+| Dynamics family | Late cue reached | Late cue hits / trials for it | Both contexts supported in both halves | Both correct commands fitted | Both commands appear in the role scope |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Repeated native game | 2,010 / 2,048 | 77,111 / 77,115 | 119 | 72 | 72 |
+| Fuel cell hydration | 1,997 / 2,048 | 69,733 / 69,800 | 85 | 67 | 67 |
+| Restless allocation | 2,040 / 2,048 | 65,695 / 66,275 | 55 | 44 | 44 |
+
+Each of the 183 fits assigning both correct commands occurred on a draw with both contrasts supported in both fitting halves. Both commands appeared in its role scope records. The count concerns recorded permissions and fitted actions on observed histories. Full-policy execution still includes temporal vetoes and independent approval. [Original qualification archives](https://github.com/phierhager/rl-generalization/actions/runs/48815069453) · [Support cells](wide_transfer/history-probe-support-dev-cells.csv)
+
+Holding the observed cue visits and fitting halves fixed, reassign commands from independent random permutation blocks within each context. Infer the context feature from the stored passive rollouts and supply the cue already targeted by the original probe. The reallocation would fill the two direction contrasts on 558 native draws, 374 fuel-cell draws and 267 restless draws, compared with 119, 85 and 55 observed. Supplying the known public feature gives 558, 374 and 271. This reconstruction projects action counts. The original data supply the outcomes only for the commands that actually ran. [Per-family support and reallocation](wide_transfer/history-probe-support-dev-cells.csv)
+
+An exact budget calculation distinguishes gains from balancing and limits from rare contexts. For five commands, two equal-direction contexts and a 99% cue reach rate, 50 resets give 15.84% probability of filling the four comparisons across both fitting halves under pre-reset assignment and 72.76% under context assignment. Using 60 resets raises the latter probability to 94.77%. When one direction is one quarter of cue visits, 50 resets give 1.50% and 2.72%. The calculation assumes independent resets and the supplied cue frequencies. [Exact probability calculation](wide_transfer/context_overlap_budget.py) · [Budget grid](wide_transfer/context-overlap-budget-dev.csv)
+
+## Refit the moved decision with the recurring continuation in place
+
+On another disclosed cohort at shard offset 38, use the same fitted repeating response for both treatments. Search for a changed observation in the interval around the predecessor's last scheduled decision. Test each nominated earlier cue and protected command with the repeated continuation active. Require at least 0.015 gain in both fitting halves and complete raw outcomes at or above the reference floor. Test combining the best two distinct observation triggers. The chosen arrival revision and the original arrival both receive an independent scope and gain audit and 48 fresh assessments per draw. [Matched retiming replay](wide_transfer/arrival_feedback_development.py)
+
+| Dynamics family | Original arrival | Refit arrival | Revisions selected | Additional protected interactions per draw |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated native game | 62.85% | 63.43% | 1 / 10 | 8,342 |
+| Fuel cell hydration | 66.49% | 70.41% | 2 / 10 | 7,688 |
+| Restless allocation | 64.46% | 64.46% | 0 / 10 | 6,957 |
+
+The refit released all 60 eligible policies across dynamics and misdirected draws, with zero raw losses in 2,880 fresh assessments for each arm. It selected five arrival revisions across the two laws. The search spent thousands of interactions for a dynamics lift of 0–3.92 oracle percentage points. [Matched outcomes](wide_transfer/arrival-feedback-dev-draws.csv) · [Cells](wide_transfer/arrival-feedback-dev-cells.csv)
