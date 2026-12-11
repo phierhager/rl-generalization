@@ -200,3 +200,45 @@ On fresh development resets of the three disclosed repeated-response families, c
 | Repeat every fitted rule | 38.05 | 61.06% | 0 / 54 | 45 / 6,912 |
 
 Protected pressure rejected every unrestricted candidate. The same training evidence led to high point gain and no deliverable gain in that arm. Fitting consumed a mean 40,125 interactions. Mean verification charge was 4,036 interactions for the capped controller and 123 for the unrestricted controller, which encountered a raw loss early. The complete comparison contains 108 records that reproduced byte for byte. [Lease evidence requirements](PRINCIPLE.md#a-lease-has-its-own-harm-budget)
+
+## Remove recurring rules using protected evidence
+
+Two fresh disclosed comparisons tested restrictions on the same learned rules. Allowing each rule on entry to a different observed cue reduced mean changes from 38.07 to 12.90 and left candidate oracle gain at 56.37%. All 54 entry-only candidates still failed the protected audit. In a separate cohort, caps of three through nine changes gave nearly identical point gains before audit. A cap of thirteen raised certified gain from 28.18% to 30.78%, with 53 of 54 approvals and zero fresh raw losses. The uncapped candidates again all failed. [Observed-entry comparison](wide_transfer/recurrent-entry-dev.csv) · [Command-budget comparison](wide_transfer/recurrent-action-frontier-dev.csv)
+
+A third fresh cohort tested the subset of rules directly. After fitting, enumerate nonempty subsets and run eight authenticated trials in each pressure stratum. Stop screening a subset on its first raw loss. Rank the survivors by mean gain over eight separate ordinary trials and retain one candidate for a disjoint absolute lease audit. The screen charged 8,220 additional interactions on average. [Subset procedure](wide_transfer/recurrent_rule_subset_development.py) · [Paired outcomes](wide_transfer/recurrent-rule-subset-dev.csv)
+
+| Family | Mean certified oracle gain, capped / stress subset | Stress subset approvals |
+| --- | ---: | ---: |
+| Cooperative Box Pushing | 28.12% / 38.20% | 18 / 18 |
+| Pneumatic muscle | 28.26% / 37.86% | 18 / 18 |
+| Warranty pool | 28.06% / 41.37% | 18 / 18 |
+
+The chosen subsets averaged 34.47 actual changes with zero fresh raw losses on 6,912 ordinary assessments. The capped comparison observed one fresh raw loss on its 6,912 assessments. All 54 unfiltered recurrent candidates were rejected, and they averaged 37.84 changes. These trials separate the effect of choosing decision rules by authenticated protected outcomes from the effect of limiting the count of decisions. The measured gain remains well below the oracle. All three development datasets reproduced byte for byte. [Recurrent composition analysis](PRINCIPLE.md#a-lease-has-its-own-harm-budget)
+
+## Reduce the cost of finding a pressure-tested subset
+
+In a fresh disclosed cohort, a fixed budget of shared complete trajectories reduced mean screen cost from 8,101 to 5,072 interactions. A controller received evidence only when it reproduced every action from the recorded path. The screen found sufficient compatible gain and pressure evidence for eight of 54 fits, and seven passed the final independent audit. Mean certified oracle gain fell from 38.30% with direct screening to 4.77%. The cost reduction came with substantial loss of supported candidates. [Shared trajectory procedure](wide_transfer/recurrent_subset_reuse_development.py) · [Paired comparison](wide_transfer/recurrent-subset-reuse-dev.csv)
+
+On another disjoint cohort, test the largest subsets first and stop testing smaller ones once one or more survivors in that layer yield positive ordinary gain. A second version also prunes any candidate that reproduces the complete command trajectory of an already observed authenticated raw loss. Such a trajectory supplies a concrete counterexample for that candidate under the same reset mode. Every surviving candidate that enters operation still requires the original independent whole-policy lease audit. [Largest-first and failure reuse](wide_transfer/recurrent_subset_counterexample_development.py) · [Paired outcomes](wide_transfer/recurrent-subset-counterexample-dev.csv)
+
+| Screening procedure | Mean interactions | Approved leases | Mean certified oracle gain |
+| --- | ---: | ---: | ---: |
+| Enumerate every subset | 8,139 | 52 / 54 | 37.63% |
+| Largest subsets first | 2,051 | 54 / 54 | 39.36% |
+| Largest first with exact failure reuse | 2,025 | 54 / 54 | 39.36% |
+
+Failure reuse pruned ten complete candidates and selected the same controllers as largest-first direct testing. None of the three arms had a raw loss on its 6,912 fresh ordinary assessments. The comparison identifies the value of ordering the search from stronger to simpler policies on these disclosed mechanisms. Reusing an exact failure saved additional testing, while positive outcome reuse left too little compatible evidence to find deployable subsets at this budget. Both datasets reproduced byte for byte. [Decision-specific protected evidence](PRINCIPLE.md#test-the-reset-mixture-assumption-and-bound-the-remaining-risk)
+
+## Share reference evidence and shorten recurrent fitting
+
+The reference has the same return and behavior for every proposed context in this development setting. Test each changed command against that independently established reference, then fit from nested prefixes of 8, 12, 16, and 24 randomized blocks. Each arm uses the largest-first subset screen with failure reuse and receives an independent absolute pressure audit. Use fresh draw identities for all three disclosed families and their ordinary dynamics, aliased, and misdirected laws. [Shared reference procedure](wide_transfer/recurrent_shared_reference_development.py) · [Full comparison](wide_transfer/recurrent-shared-reference-dev.csv)
+
+| Reference and fitting allocation | Mean fit interactions | Approved leases | Mean certified oracle gain |
+| --- | ---: | ---: | ---: |
+| Separate reference for each key, 24 blocks | 40,126 | 53 / 54 | 38.72% |
+| Shared reference, 8 blocks | 10,559 | 54 / 54 | 38.70% |
+| Shared reference, 12 blocks | 14,782 | 54 / 54 | 39.12% |
+| Shared reference, 16 blocks | 19,006 | 54 / 54 | 39.24% |
+| Shared reference, 24 blocks | 27,452 | 53 / 54 | 38.57% |
+
+None of the arms observed a raw loss on 6,912 fresh ordinary assessments per arm. The shortest allocation used 73.7% fewer fitting interactions and retained the measured gain here. The fit prefixes share logged outcomes up to their stopping point. Every approval depends on a separate whole-policy pressure audit. All 270 comparison records reproduced byte for byte.
