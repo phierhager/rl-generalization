@@ -3123,6 +3123,20 @@ The hosted workflow attested the source and scorer before this task registration
 
 Independent checks replayed all 47,104 cases from 152 source archives and matched their payloads to the signed report's roster and digests. Reassembly reproduced all four family reports and all three final files byte for byte. The 63 prespecified simulator regenerations reproduced their raw records exactly. All three arms spent zero interactions, issued zero releases, and incurred zero paid losses in both refusal laws across 4,096 draws. The verified protection interface recorded zero paid loss across the qualification. [Original source receipts](wide_transfer/repeat-assurance-panel-source-receipts.csv) · [Raw replay receipts](wide_transfer/repeat-assurance-signed-source-receipts.csv) · [Direct regeneration](wide_transfer/repeat-assurance-regeneration-receipts.csv) · [Report verification](wide_transfer/repeat-assurance-report-custody.csv)
 
+### Can an absolute lease test retain more of the repeated policy's gain?
+
+On a separate cohort from the three disclosed families, a registered development comparison evaluated 76 fixed candidates with new protected audit and service seeds. Both treatments used the same independently justified nonpressure action restriction. The original menu used its usual reset mixtures. The isolated menu provided independently checked resets into each pressure stratum. Both required positive ordinary gain and a 5% upper harm bound for a 100-episode lease at 95% operational assignment under the declared stable law. All three dynamics comparisons passed the development gate. No aliased candidate was approved. [Registered procedure](WIDE_TRANSFER_POSITIVE_RETENTION_DEVELOPMENT.md) · [Signed report](https://github.com/phierhager/rl-generalization/actions/runs/48883137555/artifacts/16573440593)
+
+| Ordinary dynamics family | Approved, original / isolated menu | Offered oracle gain, original / isolated menu |
+| --- | ---: | ---: |
+| Cooperative Box Pushing | 0 / 9 of 9 | 0% / 69.48% |
+| Pneumatic muscle | 0 / 6 of 7 | 0% / 60.91% |
+| Warranty pool | 0 / 9 of 10 | 0% / 56.63% |
+
+The original menu exceeded the interaction allowance in 25 of 26 dynamics cases. The isolated menu reached every aliased candidate and encountered a raw loss in all 26 protected tests before deployment. The two menus retained the same two misdirected pneumatic policies. Across 28 arm-level assessed leases, covering 26 distinct approved candidates, no raw service loss was observed. These are conditional lease certificates for the supplied protection and reset contracts. The development study begins with a frozen candidate and measures approval and retention. [Full outcomes](wide_transfer/positive-retention-development-cells.csv) · [Draw records](wide_transfer/positive-retention-development-draws.csv)
+
+All four jobs succeeded. The three family files and the three final report files matched independent replays on the signed source archives byte for byte. [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/48883137555) · [Report receipts](wide_transfer/positive-retention-development-receipts.csv) · [Verdict](wide_transfer/positive-retention-development-verdict.json)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
