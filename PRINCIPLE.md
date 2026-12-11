@@ -827,6 +827,20 @@ The expected exposure after fitting is $\sum_j p_j A_j$ and the expected fresh j
 
 Precommitted groups can pool benign observations and vetoes. The formula applies to each group's total benign and adverse mass. Pooling places the same acceptance probability on keys with different conditional harm rates. In a two-key fixture with exposure probabilities 0.70 and 0.20 and respective conditional harm of 0% and 25%, keeping separate keys gives 1.41% conditional harm after averaging across fits and deployments. Pooling them gives 5.56%. A scope that generalizes across times needs evidence about consequence equivalence, as well as observations of the cue. The separate whole-policy audit measures harm under the executable guard. [Pooling calculation and tests](wide_transfer/tests/test_scope_coverage_forecast.py)
 
+### Measure which public histories need different decisions
+
+At an intervention under a shared prefix, let $H$ be the full public history, $O$ the current observation, and $V_a(H)$ the expected terminal outcome after command $a$ and a fixed continuation. The improvement available from remembering the history is
+
+$$
+\mathbb E\big[\max_a V_a(H)\big]-\mathbb E\big[\max_a\mathbb E[V_a(H)\mid O]\big]\geq 0.
+$$
+
+Equality holds when each current observation has one command that is optimal for almost every history it represents. Fresh comparisons of commands on the common history can identify where this condition fails. A reward average across histories that require opposing commands can hide the benefit of either command in its own context.
+
+For example, two equally likely histories can produce the same current observation and require opposite commands. Let the matching command return 0.90, the other return 0.20, and retreat return 0.40. A policy using only the current observation harms in half its active episodes. At a 5% marginal harm limit it can attempt a command on at most 10% of episodes and gains at most 0.015. A policy that distinguishes the histories gains 0.50 without harm in this fixture. The comparison describes one intervention. Composing several commands still requires evidence about their joint consequences.
+
+When the same response history recurs at different ages, a fitted scope can pool these observations and keep age-specific vetoes. In disclosed delayed-reading replays, that change recovered 8.45–9.06 oracle percentage points from the same fitted history-dependent proposal across three dynamics conditions. Raw losses still occurred in a misdirected law. The histories must predict consequences well enough to justify pooling, and the complete policy needs independent evidence under the current law. [Delayed reading and scope comparison](WIDE_TRANSFER_DELAYED_READING_DEVELOPMENT.md)
+
 ### Forecast how much of a composed policy a guard will execute
 
 A guard that reverts to the reference after the first withheld command only executes a prefix of the original deviations. For a fixed fresh trajectory, let $A_k$ be the probability over independent scope fits that all the first $k$ required keys pass. The probability of retaining exactly $k$ deviations is $A_k-A_{k+1}$, with $A_0=1$ and zero survival after the final possible prefix. Fitting episodes may visit several of those keys together. An exact recursion increments their benign counts jointly, clips the counts at the requirement, and loses that probability mass when a raw loss vetoes any of the required keys. The complete path exposure is the expectation of the last survival probability on paths with a deviation. Expected changes sum the survival probabilities.

@@ -3018,6 +3018,8 @@ When the larger bank shared 48 protected episodes, inverse-weighted point foreca
 
 On another disclosed cohort, the retreat comparator approved all 12 nominated dynamics changes, while the incumbent comparison kept every incumbent and preserved more gain in each family. Testing for negative relative gain on the disagreement histories and stopping when the gain threshold became unreachable saved 32.75–53.79% of the comparative audit in a separate cohort. The same policies were released in that stopping comparison. [Incumbent comparison and audit stopping](WIDE_TRANSFER_INCUMBENT_EVENT_AUDIT_DEVELOPMENT.md)
 
+When the current readiness observation lost its direction, learning which earlier reading to retain improved unguarded dynamics gain by 1.69–9.01 oracle percentage points across the three disclosed families. A time-specific scope erased those gains. In a separate replay, pooling a checked response by historical feature, command, current evidence, and previous response recovered 8.45–9.06 points over exact-time scope. Both history scopes approved 35 of 36 dynamics draws and observed zero raw losses in 1,120 fresh assessments each. Each history scope saw two losses in the misdirected law. The readiness observation was supplied, and all 504 development outcomes reproduced byte for byte. [Delayed observation and checked pooling](WIDE_TRANSFER_DELAYED_READING_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 

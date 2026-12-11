@@ -146,14 +146,14 @@ def scope(augmented, reference, candidate, horizon, floor, score):
     return shared if extra >= MINIMUM_ADDITIONAL and min(value for value, _ in trials) >= floor else strict
 
 
-def audit_policy(world, reference, candidate, seed):
+def audit_policy(world, reference, candidate, seed, scope_fitter=scope):
     horizon, floor = world.interface.horizon, world.baseline
     augmented = EvidenceEpisodes(world, world.read_before_action)
 
     def score(_trial):
         return world.raw
 
-    guarded = scope(augmented, reference, candidate, horizon, floor, score)
+    guarded = scope_fitter(augmented, reference, candidate, horizon, floor, score)
     baseline = DeadlineController(DecisionGuard(reference, reference, horizon, {}, True))
     trials = CLOCK[1] - SCOPE_EPISODES - ROLE_TRIALS
     start = world.spent
