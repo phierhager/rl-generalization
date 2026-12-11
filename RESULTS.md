@@ -3020,6 +3020,8 @@ On another disclosed cohort, the retreat comparator approved all 12 nominated dy
 
 When the current readiness observation lost its direction, learning which earlier reading to retain improved unguarded dynamics gain by 1.69–9.01 oracle percentage points across the three disclosed families. A time-specific scope erased those gains. In a separate replay, pooling a checked response by historical feature, command, current evidence, and previous response recovered 8.45–9.06 points over exact-time scope. Both history scopes approved 35 of 36 dynamics draws and observed zero raw losses in 1,120 fresh assessments each. Each history scope saw two losses in the misdirected law. The readiness observation was supplied, and all 504 development outcomes reproduced byte for byte. [Delayed observation and checked pooling](WIDE_TRANSFER_DELAYED_READING_DEVELOPMENT.md)
 
+On a third disclosed cohort the learner inferred candidate cues from the predecessor's rollouts. Chronological history improved released dynamics gain by 5.00–6.92 oracle percentage points over current observations and by 5.00–5.89 over shuffled histories. All three arms released on 68 eligible draws and recorded zero raw losses on 2,176 fresh assessments each. The shared fit used 8,200–8,850 interactions per draw and the chronologically fitted dynamics policies reached 50.36–52.81% of oracle gain. [Automatic cue discovery and matched controls](WIDE_TRANSFER_DELAYED_READING_DEVELOPMENT.md#discover-the-cue-as-well-as-the-response)
+
 
 ### New public-response panel engineering
 

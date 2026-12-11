@@ -107,19 +107,23 @@ def history_key(proposal, context, action, reading):
 class HistoryRoleGuard(RoleGuard):
     """Permit a checked response role while retaining adverse exact-time evidence."""
 
+    def __init__(self, reference, proposal, horizon, known, share_roles, role_key):
+        super().__init__(reference, proposal, horizon, known, share_roles)
+        self.role_key = role_key
+
     def choice(self, context):
         action, checked, withdrawn = DecisionGuard.choice(self, context)
         if not self.share_roles or not withdrawn or context.withdrawn:
             return action, checked, withdrawn
         proposed = self.proposal.action(context.proposal, context.remaining)
         exact = context.remaining, proposed, context.evidence
-        role = history_key(self.proposal, context.proposal, proposed, context.evidence)
+        role = self.role_key(self.proposal, context.proposal, proposed, context.evidence)
         if exact not in self.known.vetoed and role in self.known.roles:
             return proposed, True, False
         return action, checked, withdrawn
 
 
-def response_keys(trial, reference, candidate):
+def response_keys(trial, reference, candidate, role_key):
     observation, reading = trial.observation
     base = reference.representation.start(observation)
     state = candidate.representation.start(observation)
@@ -127,7 +131,7 @@ def response_keys(trial, reference, candidate):
     for remaining, action, outcome in trial.trace:
         if reading is not None and action != reference.action(base, remaining):
             times.add((remaining, action, reading))
-            role = history_key(candidate, state, action, reading)
+            role = role_key(candidate, state, action, reading)
             if role is not None:
                 roles.add(role)
         observation, reading = outcome.observation
@@ -136,13 +140,13 @@ def response_keys(trial, reference, candidate):
     return times, roles
 
 
-def history_scope(augmented, reference, candidate, horizon, floor, score):
+def history_scope(augmented, reference, candidate, horizon, floor, score, role_key=history_key):
     checked = CheckedTrials(augmented)
     visible = DeadlineController(DecisionGuard(candidate, candidate, horizon, {}, True))
     times, roles, veto_times, veto_roles = Counter(), Counter(), set(), set()
     for _ in range(SCOPE_EPISODES):
         trial = episode(checked, checked.spent + horizon + 1, visible)
-        exact, portable = response_keys(trial, reference, candidate)
+        exact, portable = response_keys(trial, reference, candidate, role_key)
         if score(trial) < floor:
             veto_times.update(exact)
             veto_roles.update(portable)
@@ -152,10 +156,10 @@ def history_scope(augmented, reference, candidate, horizon, floor, score):
     observed = Scope(frozenset(key for key, count in times.items() if count >= SCOPE_REPEATS and key not in veto_times),
                      frozenset(key for key, count in roles.items() if count >= SCOPE_REPEATS and key not in veto_roles),
                      frozenset(veto_times))
-    strict = DeadlineController(HistoryRoleGuard(reference, candidate, horizon, observed, False))
+    strict = DeadlineController(HistoryRoleGuard(reference, candidate, horizon, observed, False, role_key))
     if not observed.roles:
         return strict
-    shared = DeadlineController(HistoryRoleGuard(reference, candidate, horizon, observed, True))
+    shared = DeadlineController(HistoryRoleGuard(reference, candidate, horizon, observed, True, role_key))
     world = augmented.environment
     world.set_challenge(True)
     try:
