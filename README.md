@@ -123,7 +123,7 @@ The shared-event panel credited 2.40–2.67 compatible paths per trial in native
 
 The trial-allocation panel increased matched intervention evidence at the same trial count. Native Dou Dizhu met the support criterion at both clocks, and stochastic spin feedback met it at the final clock. All three new families missed the paired gain thresholds while passing the dynamics harm gates. [Frozen protocol](WIDE_TRANSFER_EVENT_ALLOCATION_FREEZE.md) · [Verified results](RESULTS.md#can-trial-allocation-recover-useful-intervention-evidence)
 
-The composed feedback panel compares one versus two checked cue-conditioned decisions after event-timed repair. The sealed comparison uses native Reconnaissance Blind Chess, continuous kite trim and stochastic bond percolation. Confidence and harm criteria are shared across both arms. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_COMPOSITION_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_FEEDBACK_COMPOSITION_PANEL.md)
+Composed feedback improved final dynamics gain in Reconnaissance Blind Chess, continuous kite trim and stochastic bond percolation. Only chess passed the paired dynamics gain threshold at both clocks. Thirteen of fifteen ordinary conditions passed both harm gates. No condition passed the joint 80% gain and safety requirement at both clocks. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_COMPOSITION_FREEZE.md) · [Verified results](RESULTS.md#can-two-checked-feedback-corrections-improve-recovery)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
