@@ -764,3 +764,13 @@ $$
 The ranks are independent. Trying block words without replacement and continuing immediately after each success attains this time. Randomizing each order makes the distribution the same for every underlying sequence. It attains the optimal worst-case gain across the rewarding worlds while requiring validity across the constant-payoff counterparts. At cutoff $t$, the certified oracle fraction is $P(T\leq t)$. For an independent uniform clock, average this probability over its support. The calculation assumes free resets and immediate usable certificates after success. Extra verification or release delays can only reduce gain. [Exact distribution](wide_transfer/verified_discovery_bound.py)
 
 At four commands and horizon 24, a public check every two decisions retains 97.17% of oracle gain at the sampled clock. Every three decisions retains 66.49%, even though every sequence can be verified by the cutoff. With terminal-only feedback and 8,192 commands, even the final certified oracle fraction is just $341/4^{24}$. Every command path is protected in this comparison. What changes is how many decisions the learner must make before it can rule out an incorrect continuation. [Exact clock comparisons](wide_transfer/verified-discovery-bound.csv)
+
+## Plan conditional safety power from exposed draws
+
+Let $e$ be the probability that one independent assessment draw produces a changed decision and $r$ the harm probability conditional on that exposure. In $N$ draws the exposure count $M$ has law $operatorname{Bin}(N,e)$. Conditional on $M=m$, the harmful count has law $operatorname{Bin}(m,r)$. For a one-sided exact bound with per-cell error $alpha$ and limit $q$, let $k_m$ be the largest count whose binomial cumulative probability at $q$ is at most $alpha$. The chance of clearing the bound is
+
+$$
+sum_{m=1}^{N} P(M=m) P(operatorname{Bin}(m,r)le k_m).
+$$
+
+Zero harmful exposures still require at least $lceillog(alpha)/log(1-q)ceil$ changed draws. The substitute panel required 201 for this gate. In the sampled ranking objective condition, 146 of 1,024 draws exposed a changed decision. If that exposure rate held on new independent draws, the chance of clearing the gate with 1,024 draws would be about $1.6	imes10^{-6}$ even at zero true harm. At 1% true conditional harm the same exposure rate gives 29.5% power with 2,048 draws and 95.3% with 4,096. At 2.5% true harm the respective powers are 1.1% and 11.9%. These are prospective scenarios at a fixed exposure rate. The measured gate and its verdict use the original registered counts. [Exact power calculation](wide_transfer/exposure_harm_power.py) · [Verified assessment](RESULTS.md#can-a-protected-substitute-improve-local-recourse)
