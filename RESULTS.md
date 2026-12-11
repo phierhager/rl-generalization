@@ -3040,6 +3040,8 @@ Adaptive assignment cut the number of sampled dynamics advances still in audit f
 
 On the same archived role-blind paths, reducing operational assignment to 75% after recertification brought the worst cumulative upper bound to 4.92% across the assignment grid. At that rate the three stationary conditions retained final point gain above 80%, and the three dynamics conditions reached 51.49–56.93%. Using 75% throughout also cleared the cumulative bound and left every final ordinary point gain below 80%. The comparison holds policies and their learning traces fixed. [Independently reproduced service frontier](WIDE_TRANSFER_OPERATIONAL_RATE_DEVELOPMENT.md)
 
+On disclosed approved repairs with two response rules, 157 raw losses occurred in 1,008 protected misdirected resets that forced repair pressure alone. Shared role permission admitted 98 harmful trajectories and exact-time permission admitted 59. Restricting a second response to times no later than its last checked instance removed 32 harms at a cost of 0.89–1.86 oracle percentage points in ordinary dynamics. The available challenge left the estimated late-loss rates unchanged. Reweighting with pressure aligned to the second response raised the projected chance of finding a late failure in 384 independent candidate episodes from 12.0–15.3% to 91.7–100.0%. [Scope and challenge diagnosis](WIDE_TRANSFER_SECOND_RESPONSE_SCOPE_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
