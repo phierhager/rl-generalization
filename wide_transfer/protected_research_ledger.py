@@ -1,0 +1,105 @@
+"""Compile both recovery clocks from the completed protected-policy panels."""
+
+import argparse
+from collections import Counter
+from csv import DictReader
+from itertools import product
+from pathlib import Path
+
+from confirmatory.study import file_hash, read_json, write_csv, write_json
+from wide_transfer.panel import REGIMES
+from wide_transfer.triggered_audit_transfer import PHASES
+
+
+PANELS = (
+    ('triggered-audit', 'first_disagreement', 'post-withdrawal audit'),
+    ('hazard-screen', 'raw_harm_screen', 'post-withdrawal audit'),
+    ('observed-decision', 'observed_feedback', 'post-withdrawal audit'),
+    ('compose-decisions', 'composed_feedback', 'post-withdrawal audit'),
+    ('composition-backoff', 'stress_test_backoff', 'post-withdrawal audit'),
+    ('monitored-composition', 'decision_probe', 'monitored available policy'),
+    ('localized-repair', 'localized_repair', 'monitored available policy'),
+    ('reset-role', 'reset_evidence', 'operational mixture'),
+    ('relative-monitor', 'relative_watch', 'monitored available policy'),
+    ('bank-repair', 'bank_after_reversal', 'monitored available policy'),
+    ('stream-bank', 'streams', 'monitored available policy'),
+    ('guarded', 'repeated_check', 'operational mixture'),
+    ('repair-validation', 'validated_challenge', 'operational mixture'),
+    ('scope-monitor', 'calibrated_withdrawals', 'operational mixture'),
+    ('conditional-repair', 'conditional_repair', 'operational mixture'),
+    ('relevant-challenge', 'relevant_control', 'operational mixture'),
+    ('local-repeat', 'local_recourse', 'operational mixture'),
+    ('recourse-substitute', 'fitted_substitute', 'operational mixture'),
+)
+TARGETS = (80, 90)
+FLAGS = ('risk_pass', 'oracle_80', 'oracle_90')
+
+
+def panel_rows(root, name, arm, comparison):
+    cells = root / f'{name}-panel-cells.csv'
+    digest = file_hash(cells)
+    with cells.open(encoding='utf-8', newline='') as stream:
+        eligible = [row for row in DictReader(stream) if row['qualified'] == 'True'
+                    and row['arm'] == arm and row['regime'] in REGIMES]
+    index = {(row['family'], row['regime'], row['phase']): row for row in eligible}
+    families = tuple(sorted({row['family'] for row in eligible}))
+    if len(families) != 3 or len(index) != len(eligible) or set(index) != set(product(families, REGIMES, PHASES)):
+        raise ValueError(f'{name} must supply every ordinary law at both registered clocks')
+    rows = []
+    for family, law in product(families, REGIMES):
+        row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison=comparison,
+                   source=cells.name, source_sha256=digest)
+        draw_counts = set()
+        for phase in PHASES:
+            cell = index[family, law, phase]
+            draw_counts.add(int(cell['draws']))
+            if any(cell[flag] not in ('True', 'False') for flag in FLAGS):
+                raise ValueError(f'{name} did not publish every gain and safety decision')
+            row.update({f'{phase}_{flag}': cell[flag] == 'True' for flag in FLAGS})
+        if min(draw_counts) <= 0 or len(draw_counts) != 1:
+            raise ValueError(f'{name} changed its evaluation roster between clocks')
+        row['draws'] = draw_counts.pop()
+        for target in TARGETS:
+            row[f'joint_{target}'] = all(row[f'{phase}_risk_pass'] and row[f'{phase}_oracle_{target}'] for phase in PHASES)
+        rows.append(row)
+    verdict = read_json(root / f'{name}-panel-verdict.json')
+    if any(sum(row[f'joint_{target}'] for row in rows) != verdict[f'joint_{target}'] for target in TARGETS):
+        raise ValueError(f'{name} does not reproduce the registered joint verdict')
+    return rows, verdict['passed']
+
+
+def counts(rows):
+    out = dict(conditions=len(rows), families=len({row['family'] for row in rows}),
+               both_clock_harm=sum(all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in rows))
+    for target in TARGETS:
+        groups = Counter(row['family'] for row in rows if row[f'joint_{target}'])
+        out[f'joint_{target}'] = sum(groups.values())
+        out[f'families_any_joint_{target}'] = len(groups)
+        out[f'families_all_joint_{target}'] = sum(count == len(REGIMES) for count in groups.values())
+    return out
+
+
+def report(root, output):
+    rows, qualifications = [], {}
+    for name, arm, comparison in PANELS:
+        study, passed = panel_rows(root, name, arm, comparison)
+        rows.extend(study)
+        qualifications[name] = passed
+    if len({(row['family'], row['regime']) for row in rows}) != len(rows):
+        raise ValueError('the ledger requires one first assessment per family and law')
+    summary = dict(**counts(rows), studies=len(PANELS), overall_qualifications=sum(qualifications.values()),
+                   by_law={law: counts([row for row in rows if row['regime'] == law]) for law in REGIMES},
+                   by_comparison={comparison: counts([row for row in rows if row['comparison'] == comparison])
+                                  for comparison in sorted({row['comparison'] for row in rows})},
+                   by_study={name: counts([row for row in rows if row['panel'] == name]) for name in qualifications})
+    output.mkdir(parents=True, exist_ok=True)
+    write_csv(output / 'protected-research-ledger.csv', rows)
+    write_json(output / 'protected-research-ledger.json', summary)
+    return summary
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True, type=Path)
+    args = parser.parse_args()
+    report(Path(__file__).resolve().parent, args.output)
