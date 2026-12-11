@@ -40,8 +40,10 @@ on:
       - 'wide_transfer/tests/test_challenge_lease_bound.py'
       - 'wide_transfer/challenge_assay.py'
       - 'wide_transfer/challenge_scope_bound.py'
+      - 'wide_transfer/family_transfer_bound.py'
       - 'wide_transfer/tests/test_challenge_assay.py'
       - 'wide_transfer/tests/test_challenge_scope_bound.py'
+      - 'wide_transfer/tests/test_family_transfer_bound.py'
       - 'wide_transfer/multi_command_audit.py'
       - 'wide_transfer/tests/test_multi_command_audit.py'
       - 'wide_transfer/audit_checkpoint_power.py'
@@ -159,6 +161,8 @@ jobs:
           python -m unittest wide_transfer.tests.test_oracle_gain_power
       - name: Check operational risk under probe transport
         run: python -m unittest wide_transfer.tests.test_challenge_scope_bound wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier wide_transfer.tests.test_readout_timing
+      - name: Check transfer estimates using whole families
+        run: python -m unittest wide_transfer.tests.test_family_transfer_bound
       - name: Reproduce first-lease alarms under a stationary law
         run: |
           python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv
