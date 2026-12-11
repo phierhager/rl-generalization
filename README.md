@@ -121,6 +121,8 @@ The event-timing panel improved early dynamics recovery in native Blotto, contin
 
 The shared-event panel credited 2.40–2.67 compatible paths per trial in native crowd modelling, continuous shear mixing and latent scene handoff. More banks included the fixed witness marker, and fewer fits executed its decision at least three times. The shared arm released fewer event policies and missed the dynamics gain gate in all three families. [Frozen protocol](WIDE_TRANSFER_SHARED_EVENT_FREEZE.md) · [Verified results](RESULTS.md#can-a-shared-trajectory-log-improve-timing-selection)
 
+The trial-allocation panel tests whether spending the same number of trials on candidates with incomplete intervention evidence improves certified decisions. It compares three logging rules on native Dou Dizhu, a continuous torsional drive and stochastic spin feedback. [Frozen protocol](WIDE_TRANSFER_EVENT_ALLOCATION_FREEZE.md) · [Registered tasks](WIDE_TRANSFER_EVENT_ALLOCATION_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
