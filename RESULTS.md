@@ -869,21 +869,21 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The twenty-four subsequent protected-policy panels tested 72 additional families. Across 360 ordinary conditions, the registered primary arms met the harm gates at both clocks in 250 conditions. Sixty-one met both the 80% gain and harm gates, and seven met the 90% and harm gates. The 80% counts by law were 30 stationary, 12 action remapping, eight observation, six objective, and five dynamics, out of 72 each. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All twenty-four primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 25 subsequent protected-policy panels tested 75 additional families. Across 375 ordinary conditions, the registered primary arms met the harm gates at both clocks in 265 conditions. Sixty-five met both the 80% gain and harm gates, and seven met the 90% and harm gates. The 80% counts by law were 33 stationary, 13 action remapping, eight observation, six objective, and five dynamics, out of 75 each. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 25 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 30 | 26 | 5 | 22 |
-| Action remapping | 12 | 37 | 6 | 35 |
-| Observation | 8 | 36 | 3 | 48 |
-| Objective | 6 | 44 | 3 | 46 |
-| Dynamics | 5 | 46 | 1 | 49 |
+| Stationary | 33 | 26 | 5 | 22 |
+| Action remapping | 13 | 39 | 6 | 36 |
+| Observation | 8 | 39 | 3 | 50 |
+| Objective | 6 | 47 | 3 | 49 |
+| Dynamics | 5 | 49 | 1 | 51 |
 
-Of the 189 conditions that met the harm gates at both clocks and missed at least one gain check, 140 had a measured shortfall from the feasible witness. Ten additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 200 conditions that met the harm gates at both clocks and missed at least one gain check, 148 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 88 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 86.0% and the median fresh exposure share was 81.5%. Forty-nine had active policies on at least 85% of draws, including 27 of 30 dynamics shortfalls in this subset. In 22 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 90 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 86.1% and the median fresh exposure share was 81.5%. Fifty-one had active policies on at least 85% of draws, including 28 of 31 dynamics shortfalls in this subset. In 23 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -2987,6 +2987,22 @@ Single-rule screening logs left 89.71–96.73% of the composed witness's traject
 On 132 disclosed dynamics repairs, increasing candidate assignment after the gain test cleared reduced median audit time by 33.2–33.3% and kept every certificate. With weaker gains, fixed 80% assignment lost 22 certificates that the adaptive assignment retained. In the forced misdirected law, stopping for evidence of excessive harm reduced the adaptive audit's protected raw losses from 3,701 to 1,697. A separate 1,024-reset assessment per policy placed all 24 certified policies within both harm limits and all 101 above-limit policies went uncertified. Three other policies remained unresolved and uncertified. [Audit allocation replay and stress tests](WIDE_TRANSFER_AUDIT_ASSIGNMENT_DEVELOPMENT.md)
 
 Across six disclosed families, adaptive auditing and wider feedback screening together raised sampled dynamics point oracle gain by 3.90–9.48 percentage points. All 96 combined repairs were active at the sampled clock, compared with 90 under balanced auditing and the original screen. The combined method had one raw operational loss in misdirected bond percolation and zero paid losses. None of the six dynamics point gains reached 80%. [Matched full-cycle development](WIDE_TRANSFER_AUDIT_ASSIGNMENT_DEVELOPMENT.md#replay-a-complete-repair-cycle)
+
+### Does earlier certification preserve gain and detect stale observations?
+
+The hosted source seal was verified before inspecting native Nine Men's Morris, shaded photovoltaic strings, and correlated block retention. All 157 original source jobs succeeded. The 156 original archives passed digest and roster checks. The independent report replayed all 47,104 qualification cases, and 23 engineering cases and 1,415 independently regenerated cases matched the hosted bytes. The hosted family reports were still running when the independently verified result was recorded. [Frozen protocol](WIDE_TRANSFER_PROTECTED_PREFIX_FREEZE.md) · [Task registry](WIDE_TRANSFER_PROTECTED_PREFIX_PANEL.md) · [Original workflow](https://github.com/phierhager/rl-generalization/actions/runs/48775307459) · [Signed source receipts](wide_transfer/protected-prefix-panel-signed-source-receipts.csv)
+
+| Dynamics family | Sampled point oracle share, fixed / earlier | Final point oracle share, fixed / earlier | Sampled paired gain lower | Stale detection, calibrated / common rate |
+| --- | ---: | ---: | ---: | ---: |
+| Nine Men's Morris | 39.74% / 71.53% | 62.75% / 72.00% | 0.20830 | 75.62% / 89.28% |
+| Shaded photovoltaics | 12.51% / 57.60% | 42.08% / 65.09% | 0.30922 | 76.60% / 91.12% |
+| Correlated retention | 18.08% / 64.45% | 58.58% / 69.37% | 0.31737 | 77.88% / 89.41% |
+
+All three families passed the registered sampled dynamics and stale-readout detection gates, so the component passed. On the matched stale streams the simultaneous lower bounds on detection lift were 8.71–11.34 percentage points. The largest stable-stream false-alarm upper bound was 0.38%. The two early arms had identical checkpoint outcomes in the ordinary and adverse laws. The isolated readout edit supplied the contrast between monitoring rules. [Registered cells](wide_transfer/protected-prefix-panel-cells.csv) · [Verdict](wide_transfer/protected-prefix-panel-verdict.json)
+
+Both early arms passed both harm gates in all 15 ordinary conditions at both clocks. The fixed arm passed 11. Its other four sampled cells had zero fresh raw losses and only 150–187 exposed draws, leaving conditional raw harm upper bounds of 5.56–6.88%. The combined arm passed all final gain-preservation, stationary false-alarm, and adverse gates. Its largest ordinary exposure-conditional raw harm upper bound was 0.95%. Its largest ordinary and adverse cumulative raw-harm upper bounds were 1.91% and 3.18%. Both refusal controls declined every one of their 2,048 draws. Zero paid losses were recorded. [Safety and exposure](wide_transfer/protected-prefix-panel-cells.csv) · [Signed engineering receipts](wide_transfer/protected-prefix-panel-signed-engineering-receipts.csv)
+
+Four conditions met joint 80% gain and harm at both clocks, including all three stationary conditions and Nine Men's Morris action remapping. Zero reached joint 90%, so the overall qualification failed. Across the dynamics families, the early methods cut sampled audits still pending from 3,761 to 398 and final policy availability reached 97.8–98.6%. Mean gain among live final policies reached 69.46–77.49% of oracle gain before operational assignment. The remaining final dynamics gap therefore depends on the quality of the repairs that earn certification. [Timing and active policy quality](wide_transfer/protected-prefix-panel-latency.csv)
 
 
 ### New public-response panel engineering
