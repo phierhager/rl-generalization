@@ -65,3 +65,14 @@ In a separate disclosed cohort at offset 37, freeze the same veto across selecti
 | Common loss after the shared prefix | 0 / 26 | 16 / 26 | 21 / 26 | 1,147 / 669 / 616 |
 
 When the covarying loss was present, all fixed verifications selected the advertised mode and had zero favorable discordant pairs. Adaptive verification used an average 4,364 interactions and balanced verification 6,225. Fixed verification spent 8,069 and confirmed no veto on this condition. With the original modes, fixed verification used 2,592 interactions on average and confirmed every eligible veto. A separate 27-draw comparison with diffuse common loss changed the selected fixed mode in only one draw and provided no adaptive confirmation advantage. These are controlled changes to the protected assay outcome, with the candidate and ordinary assessment law held fixed. [Shared-prefix assessments](wide_transfer/prefix-verification-dev-draws.csv) · [Original and diffuse-loss comparison](wide_transfer/misdirected-verification-dev-draws.csv)
+
+## Compare fresh-request and cumulative gates across completed panels
+
+Seventeen completed operational panels report all five comparably scored harm bounds for their primary arms. Compare the two fresh-request bounds with the two cumulative operational loss bounds for each family and law at the original sampled and final clocks. The fifth bound covers paid loss. All five comparisons reproduce the registered harm verdict in every included cell. There are 51 families and 702 cells across the two clocks. [Reproduction](wide_transfer/lease_safety_comparison.py) · [Source hashes and paired decisions](wide_transfer/lease-safety-comparison.csv)
+
+| Conditions | Total | Fresh-request checks pass at both clocks | Fresh passes both and cumulative fails | All harm bounds pass at both clocks |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary | 255 | 245 | 3 | 242 |
+| Adverse | 96 | 51 | 12 | 39 |
+
+Every discrepancy appears at the final clock. Six occur under aliased pressure and six under misdirected pressure. The ordinary cases include one stationary condition and two dynamics changes. Among the discordant cases, the median gap between the largest cumulative bound and the largest fresh bound is 4.41 percentage points for ordinary laws and 10.31 for adverse laws. The direct cumulative bound alone flags all twelve adverse discrepancies. One ordinary condition and both adverse conditions that otherwise clear the 80% gain and fresh safety gates at both clocks fail the cumulative check. The counts use previously reported confidence bounds and overlapping development choices, so they describe these panels. [Registered panel ledger](wide_transfer/protected_research_ledger.py) · [Safety summary](wide_transfer/lease-safety-comparison.json)
