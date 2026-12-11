@@ -847,3 +847,16 @@ Its conditional mean is $\eta_i[J(\pi_j)-J(b)-\delta]$. Complete paths shared wi
 Scale each score to $[-1,1]$. Under the corresponding nonpositive conditional mean, products of $1+\lambda Z_i$ have initial value one and form nonnegative supermartingales for fixed $0<\lambda<1$. Average products over the frozen betting fractions. Release a candidate only after all three processes have crossed $K/\alpha$ for $K$ nonreference candidates. A candidate that fails any gain or harm target has a nonpositive-mean process for that target, so the probability of ever releasing any such candidate is at most $\alpha$ under the logging assumptions. The bound applies to the environment law generating the log. Reuse after a change requires fresh evidence about that law.
 
 In a verification fixture, a logger varied its reset weights based on the preceding assignment. The candidate met the 5% harm limit and the minimum gain of 0.05 after 224 trials. Under a law with positive mean gain and 20% harm on changed decisions, the candidate stayed ineligible. Shared paths alone supplied zero evidence for the paired gain and conditional harm tests. [Anytime certificate](wide_transfer/adaptive_trajectory_certificate.py) · [Verification cases](wide_transfer/tests/test_adaptive_trajectory_certificate.py)
+
+## Bound how many decisions a trial budget can support
+
+Before a reset, a logger chooses one candidate rule. On a realized prefix $h$, its first changed command credits the set $S_k(h)$ of rules that make the same change. If it executes no change, the set is empty. For threshold $r$, clip each candidate's accumulated count $m_j$ at $r$. With a specified independent prefix law, the best expected number reaching the threshold in $s$ remaining trials is
+
+$$
+V_s(m)=\max_k \mathbb E_h\!\left[V_{s-1}\big(\min\{r,m+\mathbf 1_{S_k(h)}\}\big)\right],
+\qquad V_0(m)=\sum_j\mathbf 1\{m_j=r\}.
+$$
+
+For a fixed uniform exploration share $\gamma$, replace the maximum by $\gamma$ times the mean across loggers plus $1-\gamma$ times the maximum. This gives the best adaptive allocation that retains that share. If $q_{jk}=\Pr_h(j\in S_k(h))$, a simpler upper bound is $s\max_k\sum_j q_{jk}/r$, capped at the bank size. This follows by counting every actual changed-decision credit. A large number of matched paths without a changed command supplies no credits for this calculation.
+
+With three distinct decisions, three trials, and a three-match threshold, uniform logging supports an expected 0.111 candidates. Optimal allocation with a 50% uniform share supports 0.444, and full allocation to one rule supports one. In a six-rule overlapping fixture with 18 trials, uniform logging supports 3.70 candidates on average. The prospective one-step allocation supports 4.65, the best allocation at the same uniform share supports 4.71, and the unconstrained optimum supports 5.33. The calculation measures feasibility under its supplied prefix law. Full-policy audits determine whether those supported decisions earn gain safely. [Exact trial allocation](wide_transfer/matched_trial_budget.py) · [Verification cases](wide_transfer/tests/test_matched_trial_budget.py)

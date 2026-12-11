@@ -12,8 +12,9 @@ from wide_transfer import event_allocation_panel as panel
 from wide_transfer.envelope_learner import DeadlineController
 from wide_transfer.event_allocation_evaluation import ARMS, CONTROLS, TREATMENT
 from wide_transfer.event_allocation_study import matrix, roster
+from wide_transfer.event_timed_diagnostics import classify_marker
 from wide_transfer.event_timed_repair import MINIMUM_OCCURRENCES
-from wide_transfer.event_trial_allocation import overlap
+from wide_transfer.event_trial_allocation import mass, overlap
 from wide_transfer.guarded_transfer import OPERATIONAL
 from wide_transfer.matched_assignment_test import check_sequential
 from wide_transfer.monitored_stage_counts import verified_shard
@@ -38,6 +39,12 @@ def forecast_counts(evidence, prior, family, arm, counts, assignments):
         counts['fits'] += 1
         probabilities = overlap(policies, evidence['paths'], horizon)[witness]
         counts['fits_with_no_forecast_match'] += max(probabilities) == 0.
+        for path in evidence['paths']:
+            counts[classify_marker(policies[witness].base, path, horizon)] += 1
+        n = len(evidence['log'])
+        for name, probability in (('direct_only', probabilities[witness]), ('uniform', mean(probabilities))):
+            counts[f'three_match_probability_{name}_total'] += sum(
+                mass(n, hits, probability) for hits in range(MINIMUM_OCCURRENCES, n + 1))
     arrivals = tuple(kind == 'enter' for kind, _ in patterns)
     baseline = mean(evidence['baseline'])
     executed = 0
@@ -159,7 +166,9 @@ def summarize(source, output):
             calibration.append(dict(family=family, arm=arm, **counts,
                                     witness_brier=counts['brier_total'] / counts['trials'],
                                     average_available_ess=counts['available_effective_count'] / counts['fits'],
-                                    average_changed_ess=counts['changed_effective_count'] / counts['fits']))
+                                    average_changed_ess=counts['changed_effective_count'] / counts['fits'],
+                                    direct_three_match_forecast=counts['three_match_probability_direct_only_total'] / counts['fits'],
+                                    uniform_three_match_forecast=counts['three_match_probability_uniform_total'] / counts['fits']))
     write_csv(output / 'witness-match-forecast.csv', calibration)
     checks = []
     family_count = sum(spec.qualified for spec in panel.FAMILIES.values())
