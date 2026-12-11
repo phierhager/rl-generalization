@@ -138,6 +138,10 @@ The audit approved the native survival model in 15 of 16 held-out Minari cohorts
 
 Across all three families the native blend reached 0.1616 Brier, 0.0871 absolute calibration bias, and 0.0014 mean absolute frontier error, compared with 0.3194, 0.2053, and 0.0160 for the joint-margin classifier on the same candidates. It forecast 10.22% mass for branching nominal search, against 9.70% observed. The stronger per-family Brier criterion fell short in damped control and Minari. The evidence supports the preregistered aggregate prediction and controlled frontier-extension targets, with different calibration quality across model classes. [Research principle](PRINCIPLE.md)
 
+### Applying the forecasts at the release threshold
+
+Replaying the archived candidate forecasts at the 5% harm and 0.005 gain thresholds found 301 harmful damped-control candidates among 828 eligible under the signed audit. Maximizing predicted displacement within each case produced 58 harmful choices in 127 cases, despite mean forecast harm of 4.18%. Calibrating the maximum normalized error per development dataset retained branching gains. In damped control under the signed-audit center, the transferred bound covered measured gains on 21.09% of datasets, while the native-coordinate bound abstained on all damped-control cases. The native-coordinate bound selected nine Minari cases, with one harmful outcome. These disclosed replays locate a failure in transferring the decision threshold from the calibration families. [Calibration at deployment](OFFLINE_DEPLOYMENT_TAIL_DEVELOPMENT.md)
+
 ## Controlled online generalization
 
 The registered study completed all 48 shards locally on frozen implementation `1ad183f`. It scored 256 independent draws in each of six family and horizon cells. Matched scenarios and controls produced 12,288 interaction runs. The GitHub Actions smoke workflow passed on the same implementation. [Registered protocol](ONLINE_PROTOCOL.md) · [GitHub Actions smoke run](https://github.com/phierhager/rl-generalization/actions/runs/47630167834)
