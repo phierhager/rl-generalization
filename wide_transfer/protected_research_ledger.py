@@ -35,7 +35,7 @@ PANELS = (
     ('shared-event', 'shared_event_log', 'operational mixture'),
 )
 TARGETS = (80, 90)
-FLAGS = ('risk_pass', 'oracle_80', 'oracle_90')
+FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
 
 
 def panel_rows(root, name, arm, comparison):
@@ -76,7 +76,17 @@ def counts(rows):
                both_clock_harm=sum(all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in rows))
     for target in TARGETS:
         groups = Counter(row['family'] for row in rows if row[f'joint_{target}'])
-        out[f'joint_{target}'] = sum(groups.values())
+        joint = sum(groups.values())
+        gain = sum(all(row[f'{phase}_oracle_{target}'] for phase in PHASES) for row in rows)
+        shortfall = [row for row in rows if any(row[f'{phase}_oracle_{target}_shortfall'] for phase in PHASES)]
+        out[f'joint_{target}'] = joint
+        out[f'gain_only_{target}'] = gain - joint
+        out[f'harm_only_{target}'] = out['both_clock_harm'] - joint
+        out[f'feasible_witness_shortfall_{target}'] = len(shortfall)
+        out[f'feasible_witness_shortfall_with_harm_pass_{target}'] = sum(
+            all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in shortfall)
+        out[f'final_only_joint_{target}'] = sum(
+            row['final_risk_pass'] and row[f'final_oracle_{target}'] and not row[f'joint_{target}'] for row in rows)
         out[f'families_any_joint_{target}'] = len(groups)
         out[f'families_all_joint_{target}'] = sum(count == len(REGIMES) for count in groups.values())
     return out

@@ -871,6 +871,18 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 The twenty-one subsequent protected-policy panels tested 63 additional families. Across 315 ordinary conditions, the registered primary arms met the harm gates at both clocks in 212 conditions. Fifty-six met both the 80% gain and harm gates, and seven met the 90% and harm gates. The 80% counts by law were 25 stationary, 12 action remapping, eight observation, six objective, and five dynamics, out of 63 each. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All twenty-one primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
+The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
+
+| Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 25 | 22 | 5 | 18 |
+| Action remapping | 12 | 32 | 6 | 26 |
+| Observation | 8 | 27 | 3 | 39 |
+| Objective | 6 | 38 | 3 | 37 |
+| Dynamics | 5 | 37 | 1 | 40 |
+
+Of the 156 conditions that met the harm gates at both clocks and missed at least one gain check, 107 had a measured shortfall from the feasible witness. Eight additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
 ### Which stages transfer across completed families?
