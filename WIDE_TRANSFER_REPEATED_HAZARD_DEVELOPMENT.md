@@ -104,3 +104,15 @@ The coverage rule changed four nominations, all in misdirected conditions. In th
 At disclosed shard offset 40, cross the nomination and continuation rules on another disjoint cohort. Run a fresh paired test for each executable policy and assess it on independent resets. Keeping the original precision nomination and rechecking added 1.44 oracle points under ordinary dynamics with misdirected fits. Combining coverage and rechecking added 1.28 points relative to precision with permanent withdrawal, from 58.08% to 59.36%. Coverage reduced forced-response losses from 34 to 22 on 2,560 resets per variant and confirmed 20 of 20 misdirected vetoes compared with 19 for precision. The nomination changed on two draws, both in latent quality dispatch. [Combined outcomes](wide_transfer/veto-coverage-composition-dev.csv)
 
 The two nominations coincided on all 22 aliased draws. Rechecking raised their dynamics gain from 24.47% to 26.41%. Rechecking added gain in every family under each adverse fit law. It made no change to the measured fresh ordinary or forced loss counts for either nomination rule. All four variants observed zero losses under ordinary adverse resets and ordinary dynamics, each with 5,376 resets per variant. All 504 draw outcomes reproduced exactly. [Combined independent assessments](wide_transfer/veto-coverage-composition-dev.csv)
+
+## Exclude unchanged decisions from the comparative harm test
+
+On a disclosed cohort at shard offset 38, use 64 pressure trials to nominate a veto. After nomination, randomly execute the incumbent or revised controller on each of at most 192 fresh pressure resets. Both tests read the same outcomes and have the same evidence boundary. One uses every raw loss in the comparative test. The other uses losses only if the policies would make different decisions on the recorded episode. The experiment verifies first-disagreement reachability on separately seeded matches. The nominal test has no additional losses. Two controlled variants add an artificial terminal loss with probability 25% or 60% only on episodes where both policies take the same actions. [Development procedure](wide_transfer/context_veto_triggered_development.py) · [Evidence calculation](PRINCIPLE.md#separate-losses-that-occur-without-a-changed-decision)
+
+| Added loss probability on unchanged episodes | Confirmed, all outcomes / first disagreement | Mean validation interactions, all outcomes / first disagreement |
+| --- | ---: | ---: |
+| 0% | 37 / 39 of 41 | 2,440 / 2,195 |
+| 25% | 26 / 39 of 41 | 4,236 / 2,195 |
+| 60% | 21 / 39 of 41 | 5,088 / 2,195 |
+
+Conditioning on a first disagreement preserves the expected sign of a harm reduction and leaves unchanged-path losses in the absolute safety calculation. The controlled losses model a protected reset mode that sometimes fails independently of the proposed intervention. A mode can still hide a decision's consequences if its paths rarely reach that decision. All 246 draw outcomes reproduced exactly. [Matched verification outcomes](wide_transfer/triggered-veto-dev.csv)

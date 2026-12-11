@@ -56,18 +56,20 @@ def measure(family, law, seed, ticket, mode, resets, rule, treatment):
             if not trial.trace or not trial.trace[-1][2].done or trial.returned < floor or world.blocked:
                 raise ValueError('assessment requires complete protected outcomes')
             state = policy.representation.start(trial.observation)
-            first_veto, later_commands = None, 0
+            reached, first_veto, later_commands = False, None, 0
             for remaining, action, outcome in trial.trace:
                 if action != policy.action(state, remaining):
                     raise ValueError('the trace must execute the independently assessed controller')
                 candidate, _, scope_exit = HistoryRoleGuard.choice(policy.base, state)
                 if first_veto is not None and signature(policy.base, state, action) is not None:
                     later_commands += 1
-                if (rule is not None and first_veto is None and remaining > 1 and not scope_exit and action != candidate
+                if (rule is not None and remaining > 1 and not scope_exit
                         and matches(signature(policy.base, state, candidate), rule)):
-                    first_veto = remaining, action
+                    reached = True
+                    if first_veto is None and action != candidate:
+                        first_veto = remaining, action
                 state = policy.representation.advance(state, action, outcome.observation)
-            results.append(dict(raw=world.raw, harm=world.raw < floor, cost=checked.spent,
+            results.append(dict(raw=world.raw, harm=world.raw < floor, cost=checked.spent, reached=reached,
                                 first_veto=first_veto, subsequent=later_commands))
         return results
     finally:
