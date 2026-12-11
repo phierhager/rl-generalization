@@ -1,0 +1,54 @@
+# Identify hazards that appear when a repair executes repeatedly
+
+The held-out context panel found gains from balancing action trials and reusing responses in two of three new families. Five adverse conditions missed the final cumulative harm gate. The following diagnostics use the registered loss times and independent protected resets in the disclosed families. [Held-out results](RESULTS.md#does-context-balanced-exploration-transfer-to-repeated-decisions-in-new-families)
+
+## Locate the failure stage
+
+All 126 registered direct loss and harmful-withdrawal counts reproduced from the signed trajectories. In the five failed adverse conditions, 549 of the 551 final operational loss draws occurred after recertification. In ordinary servo dynamics, 59 of 60 occurred after recertification. The first policy that was active when the environment changed contributed the remaining three loss draws. [Loss timing](wide_transfer/context-repair-panel-loss-timing.csv)
+
+| Dynamics family | Support for both response directions, reset-assigned | Support for both directions, context-balanced | Both directions correctly fitted and scoped, context-balanced |
+| --- | ---: | ---: | ---: |
+| Trade Communication | 273 / 2,048 | 1,298 / 2,048 | 1,018 / 2,048 |
+| Compliant servo | 193 / 2,048 | 585 / 2,048 | 347 / 2,048 |
+| Latent quality dispatch | 245 / 2,048 | 1,048 / 2,048 | 914 / 2,048 |
+
+The protected fits needed two complete comparisons per command and direction in each fitting half. The repeat and capped balanced arms had identical fitting receipts. All correctly fitted two-direction rules passed scope in both arms. The remaining differences in execution and loss arose after fitting. [Full decision-evidence counts](wide_transfer/context-repair-panel-decision-evidence.csv)
+
+## Test whether the advertised probe reaches the hazardous decision
+
+At disclosed shard offset 29, select a paired final candidate only when the capped and repeated arms both have a live context ticket and share its fitted program. Assess each ticket on 64 fresh resets under each of four protected modes, with matched seeds. The evaluator supplies ordinary resets, the advertised challenge, isolated control pressure, and isolated response pressure. The existing learner sees the ordinary and advertised modes in the registered study. [Protected comparison](wide_transfer/context_pressure_development.py)
+
+| Condition and deployment rule | Ordinary raw losses | Advertised challenge | Control pressure | Response pressure |
+| --- | ---: | ---: | ---: | ---: |
+| Aliased, capped | 0 / 1,344 | 0 / 1,344 | 0 / 1,344 | 299 / 1,344 |
+| Aliased, repeated | 1 / 1,344 | 1 / 1,344 | 0 / 1,344 | 714 / 1,344 |
+| Misdirected, capped | 0 / 2,240 | 0 / 2,240 | 0 / 2,240 | 0 / 2,240 |
+| Misdirected, repeated | 0 / 2,240 | 0 / 2,240 | 0 / 2,240 | 280 / 2,240 |
+
+Ordinary dynamics produced one raw loss for repeated deployment on 2,240 independent assessments. The advertised and response-pressure modes exposed 55 and 101 losses on three of the same 35 dynamics draws. The capped arm had zero losses in all four dynamics modes. All 728 matched assessments and 72 summaries reproduced byte for byte. [Matched assessments](wide_transfer/context-pressure-dev-draws.csv) · [Family summaries](wide_transfer/context-pressure-dev-cells.csv)
+
+## Check a narrow veto before changing the protected policy
+
+On a disjoint cohort at shard offset 31, fit a veto using 64 complete protected trials of the repeated policy. Use only information available before an intervention, including remaining horizon, lag of its public antecedent, and whether the same response followed the previous cue. Nominate a rule after observing at least three losses on matching paths. Confirm its effect on full raw outcomes with fresh matched pairs and a sequential sign test. A veto preserves commands already executed and follows the reference from the withheld command onward. Test the advertised mode and response-pressure mode separately. [Veto fitting and checks](wide_transfer/context_veto_development.py) · [Executable veto](wide_transfer/repeated_veto.py)
+
+| Adverse fit law | Draws | Vetoes confirmed under advertised / response pressure | Forced response losses before / after the confirmed vetoes |
+| --- | ---: | ---: | ---: |
+| Aliased | 18 | 0 / 18 | 934 / 0 |
+| Misdirected | 20 | 0 / 17 | 353 / 97 |
+
+The response-pressure comparison confirmed a veto on 35 of 38 draws and reduced forced losses from 1,287 to 97 on 3,648 independent assessments per arm. Ordinary adverse raw losses fell from three to zero in the same number of assessments. Applied under ordinary dynamics, the misdirected fits lost 2.48–3.64 oracle percentage points and the aliased fits lost 8.60–14.04 points across families. The mean protected fit and validation charge ranged from 3,345 to 6,650 interactions. The mode in this comparison was chosen by the evaluator. All 228 draw records and 36 summaries reproduced exactly. [Matched veto outcomes](wide_transfer/context-veto-dev-draws.csv) · [Family summaries](wide_transfer/context-veto-dev-cells.csv)
+
+## Discover which protected reset mode provides evidence
+
+On a further disjoint cohort at shard offset 34, give the learner three protected modes. Both menus include ordinary resets and the advertised challenge. One third mode isolates response pressure. The other isolates control pressure. Compare balanced and adaptive mode allocation using 64 fitting trials and fresh independent veto confirmation. The adaptive rule initially surveys every mode and then prioritizes those that produce raw losses after recorded response decisions. The same seeds supply corresponding streams to each comparison. [Unlabeled mode experiment](wide_transfer/adaptive_context_veto_development.py)
+
+| Offered menu | Balanced confirmed draws | Adaptive confirmed draws | Forced losses after balanced / adaptive selection |
+| --- | ---: | ---: | ---: |
+| Includes response pressure | 28 / 34 | 26 / 34 | 847 / 817 of 3,264 |
+| Includes control pressure as the third mode | 0 / 34 | 1 / 34 | 1,346 / 1,330 of 3,264 |
+
+The response-pressure menu produced one ordinary adverse loss per allocation on 3,264 fresh assessments. The control-pressure menu produced four per allocation. Adaptive sampling found more informative fitting losses and confirmed fewer vetoes than balanced sampling on this cohort. Both allocation methods depended on the menu exposing the relevant failure. All 272 matched outcomes and 48 summaries reproduced exactly. [Matched policy assessments](wide_transfer/adaptive-context-veto-dev-draws.csv) · [Mode summaries](wide_transfer/adaptive-context-veto-dev-cells.csv)
+
+## Measure the cost of lowering deployment exposure alone
+
+Hold the registered repeated policies, learning traces, and monitoring decisions fixed. Integrate the probability that any recorded raw loss would be assigned to operation. Reproduce all 42 original cumulative bounds and oracle gain shares at 95% assignment, then allocate the same overall error allowance across the assignment grid. Preserving 95% assignment on the incumbent and reducing it to 35% on the repaired lease clears the cumulative safety bound in every tested cell. The largest upper bound is 4.46%. At 40% after repair the largest bound is 5.10%. At 35% after repair the three dynamics gains fall to 16.23–22.68% of oracle improvement, and only the three stationary point gains remain above 80%. [Reweighting code](wide_transfer/context_lease_rate_development.py) · [Matched assignment grid](wide_transfer/context-lease-rate-dev.csv)

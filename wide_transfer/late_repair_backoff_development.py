@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
+from random import Random
 from statistics import mean
 
 from confirmatory.study import read_json, write_csv
@@ -12,16 +13,18 @@ from wide_transfer import history_repair_panel as design
 from wide_transfer.anticipatory_probe_development import ASSESSMENTS, assessment
 from wide_transfer.context_balanced_probes import protected_trial
 from wide_transfer.context_repair_diagnostics import registered_cases
+from wide_transfer.decision_guard import DecisionGuard, EvidenceEpisodes
 from wide_transfer.decision_history import METHODS, probe_actions
 from wide_transfer.disagreement_event_development import audit_policy
 from wide_transfer.envelope_learner import DeadlineController
 from wide_transfer.event_timed_repair import compile_program
 from wide_transfer.feedback_role_guard import ROLE_TRIALS
-from wide_transfer.guarded_transfer import SCOPE_EPISODES
+from wide_transfer.guarded_transfer import OPERATIONAL, SCOPE_EPISODES
 from wide_transfer.history_qualification import history_scope
 from wide_transfer.history_repair_study import matrix, tuples
 from wide_transfer.monitored_composition_evaluation import live_at
 from wide_transfer.monitored_composition_transfer import TOTAL
+from wide_transfer.relative_monitor_transfer import monitor_pair
 from wide_transfer.transport_learner import CheckedTrials, Translated
 from wide_transfer.triggered_audit_transfer import CLOCK, PHASES
 
@@ -86,7 +89,30 @@ def choose(family, law, seed, incumbent, program, interface, available):
     return incumbent, None, charged
 
 
-def evaluate(row, *, rescue=False):
+def follow_lease(family, law, seed, reference, policy, allowance):
+    """Charge complete monitoring pairs up to the remaining clock or first raw loss."""
+    world = design.Episodes(family, law, 0, f'lease:{seed}')
+    try:
+        horizon, floor = world.interface.horizon, world.baseline
+        checked = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
+        fallback = DeadlineController(DecisionGuard(reference, reference, horizon, {}, True))
+        roles, order = Random(f'lease-role:{seed}'), Random(f'lease-order:{seed}')
+        pairs = live_episodes = 0
+        while world.spent + 2 * (horizon + 1) <= allowance:
+            live = roles.random() < OPERATIONAL
+            _, value, _, _ = monitor_pair(checked, fallback, policy, order.getrandbits(1), lambda _: world.raw, floor)
+            pairs += 1
+            live_episodes += live
+            if world.blocked:
+                raise ValueError('monitoring attempted an action outside the protection interface')
+            if value < floor:
+                return pairs, live_episodes, 1, int(live)
+        return pairs, live_episodes, 0, 0
+    finally:
+        world.close()
+
+
+def evaluate(row, *, rescue=False, following_lease=False):
     family, law, draw = (row[key] for key in ('family', 'regime', 'draw'))
     ticket = recent_ticket(row)
     ledger = row['arms'][METHODS[-1]]
@@ -122,6 +148,8 @@ def evaluate(row, *, rescue=False):
             if finish > TOTAL:
                 raise ValueError('the short repair exceeded its charged interaction allowance')
             gain, raw_losses = assessment(family, law, f'assess:{seed}', guarded, True, width)
+        retain = following_lease and name == 'reaudit_after_exhaustion' and approved
+        lease = follow_lease(family, law, seed, reference, guarded, TOTAL - finish) if retain else (0, 0, 0, 0)
         for phase, clock in zip(PHASES, row['clocks'], strict=True):
             released = approved and finish <= clock
             results.append(dict(family=family, law=law, draw=draw, arm=name, phase=phase, start=beginning,
@@ -129,6 +157,9 @@ def evaluate(row, *, rescue=False):
                                 audit_losses=audit_losses, approved=approved, released=released,
                                 mapping=mapping if name == 'screen_one_remapping' else None,
                                 offered_gain=gain if released else 0., fresh_raw_losses=raw_losses if released else 0))
+            if following_lease:
+                results[-1].update(zip(('lease_pairs', 'lease_operational_episodes', 'lease_raw_loss',
+                                       'lease_operational_raw_loss'), lease, strict=True))
     return results
 
 
@@ -148,9 +179,10 @@ def cohort(cache, rank):
                 eligible[law] += 1
 
 
-def report(cache, output, rank, rescue):
+def report(cache, output, rank, rescue, following_lease=False):
     with ProcessPoolExecutor(max_workers=2) as pool:
-        rows = [row for bundle in pool.map(partial(evaluate, rescue=rescue), cohort(cache, rank), chunksize=1) for row in bundle]
+        run = partial(evaluate, rescue=rescue or following_lease, following_lease=following_lease)
+        rows = [row for bundle in pool.map(run, cohort(cache, rank), chunksize=1) for row in bundle]
     groups = defaultdict(list)
     for row in rows:
         groups[row['family'], row['law'], row['phase'], row['arm']].append(row)
@@ -162,6 +194,9 @@ def report(cache, output, rank, rescue):
                           gain=mean(row['offered_gain'] for row in sample),
                           raw_losses=sum(row['fresh_raw_losses'] for row in sample),
                           screen_interactions=mean(row['screen_interactions'] for row in sample)))
+        if following_lease:
+            cells[-1].update({key: sum(row[key] for row in sample) for key in
+                              ('lease_pairs', 'lease_operational_episodes', 'lease_raw_loss', 'lease_operational_raw_loss')})
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / 'draws.csv', rows)
     write_csv(output / 'cells.csv', cells)
@@ -173,4 +208,5 @@ if __name__ == '__main__':
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--rank', type=int, default=0)
     parser.add_argument('--rescue', action='store_true')
+    parser.add_argument('--following-lease', action='store_true')
     report(**vars(parser.parse_args()))
