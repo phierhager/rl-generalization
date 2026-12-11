@@ -76,3 +76,14 @@ Seventeen completed operational panels report all five comparably scored harm bo
 | Adverse | 96 | 51 | 12 | 39 |
 
 Every discrepancy appears at the final clock. Six occur under aliased pressure and six under misdirected pressure. The ordinary cases include one stationary condition and two dynamics changes. Among the discordant cases, the median gap between the largest cumulative bound and the largest fresh bound is 4.41 percentage points for ordinary laws and 10.31 for adverse laws. The direct cumulative bound alone flags all twelve adverse discrepancies. One ordinary condition and both adverse conditions that otherwise clear the 80% gain and fresh safety gates at both clocks fail the cumulative check. The counts use previously reported confidence bounds and overlapping development choices, so they describe these panels. [Registered panel ledger](wide_transfer/protected_research_ledger.py) · [Safety summary](wide_transfer/lease-safety-comparison.json)
+
+## Recheck scope after withholding a command
+
+On a disjoint disclosed cohort at shard offset 42, fit the same veto from 64 forced-response episodes for two treatments. Both follow the reference at a vetoed decision. One follows the reference for the rest of the episode. The other checks its original scope and the veto again at later decisions using the history that actually occurred. An ordinary scope exit still withdraws the policy. Verify each rule against the unmodified controller with up to 96 protected pairs. Use independent reset identities for each pair and 128 further episodes for each assessment. When the comparison fails to validate a veto, assess the original controller as the diagnostic control. [Development procedure](wide_transfer/repeated_veto_reentry_development.py)
+
+| Law used to fit the veto | Confirmed in each variant | Dynamics gain, original / withdraw / recheck | Forced-pressure raw losses, original / withdraw / recheck |
+| --- | ---: | ---: | ---: |
+| Aliased | 19 / 20 | 33.93% / 23.41% / 25.53% | 1,223 / 11 / 11 of 2,560 |
+| Misdirected | 19 / 21 | 62.02% / 58.04% / 58.85% | 721 / 162 / 162 of 2,688 |
+
+Continuing to check recovered 2.12 and 0.81 oracle percentage points under ordinary dynamics and executed 446 and 182 later scoped changes after a veto. In 5,248 independent ordinary adverse assessments per variant, each veto treatment recorded zero raw losses. The original controller recorded four. The forced-mode losses after veto include losses on the unmodified controller when verification failed. The experiment measures whole-episode gains and fresh harm. A separate service evaluation is required to estimate cumulative harm during operation. [Paired draw outcomes](wide_transfer/veto-reentry-dev-draws.csv) · [Family summaries](wide_transfer/veto-reentry-dev-cells.csv)

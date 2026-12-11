@@ -13,6 +13,7 @@ from wide_transfer.triggered_audit_transfer import PHASES
 
 LIMIT = .05
 BOUNDS = ('fresh_harm_upper', 'conditional_upper', 'paid_upper', 'direct_loss_upper', 'integrated_upper')
+THROUGH = 'context-repair'
 
 
 def classify(cell):
@@ -35,7 +36,8 @@ def classify(cell):
 
 def detail(root):
     scopes, results = [], []
-    for panel, arm, interpretation in PANELS:
+    cutoff = next(index for index, (panel, _, _) in enumerate(PANELS) if panel == THROUGH)
+    for panel, arm, interpretation in PANELS[:cutoff + 1]:
         if interpretation != 'operational mixture':
             continue
         path = root / f'{panel}-panel-cells.csv'
