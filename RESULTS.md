@@ -3016,6 +3016,8 @@ On another disclosed cohort, a larger bank with cue-specific moving commands rea
 
 When the larger bank shared 48 protected episodes, inverse-weighted point forecasts for the selected dynamics changes were +0.25 to +0.33 raw return. The same changes averaged −0.08 to −0.02 on independent assessments. Centering on prior incumbent-compatible observations avoided most of the loss from selection and changed one of 59 eligible dynamics repairs under the centered lower score. A second cohort's logging allocation raised the minimum probability of discovered command paths to 8.84–9.25%. At the same budget it kept the incumbent in all 59 dynamics repairs. [Shared evidence and optimization results](WIDE_TRANSFER_SHARED_EVENT_BANK_DEVELOPMENT.md)
 
+On another disclosed cohort, the retreat comparator approved all 12 nominated dynamics changes, while the incumbent comparison kept every incumbent and preserved more gain in each family. Testing for negative relative gain on the disagreement histories and stopping when the gain threshold became unreachable saved 32.75–53.79% of the comparative audit in a separate cohort. The same policies were released in that stopping comparison. [Incumbent comparison and audit stopping](WIDE_TRANSFER_INCUMBENT_EVENT_AUDIT_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
