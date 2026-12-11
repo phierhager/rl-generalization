@@ -111,6 +111,8 @@ The decision-matched challenge panel covered native Tiny Bridge, continuous gas 
 
 The local recourse panel recovered 44.6% to 49.0% of oracle gain under misdirected challenges on native Lewis signaling, viscoelastic pressing, and reinforced urn sampling. It passed the recovery and remapping comparisons in all three families. Two ordinary conditions met the joint 80% gain and safety gates at both clocks. [Frozen protocol](WIDE_TRANSFER_LOCAL_REPEAT_FREEZE.md) · [Verified results](RESULTS.md#can-local-recourse-keep-useful-decisions-after-incomplete-challenge-evidence)
 
+The substitute panel learns alternate commands from protected trials that reach the actual recourse history. It uses the same verified controller and evaluation rules on native Catch, continuous biomass competition, and stochastic streaming ranks. [Frozen protocol](WIDE_TRANSFER_RECOURSE_SUBSTITUTE_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_RECOURSE_SUBSTITUTE_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
