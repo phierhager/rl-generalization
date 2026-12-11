@@ -24,6 +24,8 @@ In the protected-policy studies, the registered primary arms met the 80% gain an
 
 The metered repair lease improved recovery gain in saltwater intrusion and passed neither joint oracle target in any of its fifteen ordinary conditions. Initial-policy losses after the dynamics change exceeded the cumulative harm limit. No raw losses occurred during the subsequently retained aquifer requests. Vehicle crossing issued no initial certificates, and stochastic consensus produced no fitted repeated repair in changed dynamics. [Frozen learner and scoring](WIDE_TRANSFER_LEASE_RETENTION_FREEZE.md) · [Recovered held-out results](RESULTS.md#do-metered-repair-leases-transfer-to-a-new-policy-class-challenge)
 
+The recurrent option qualification tests context-free and contextual repeated controllers with independent leases and renewal during service. Its learner and scorer were sealed before selecting native pipe flight, continuous reactor recycle, and stochastic mosaic deposition. Fixed public witnesses recover at least 94.41% of oracle gain in all 15 ordinary conditions. [Preselection freeze](WIDE_TRANSFER_RECURRENT_OPTION_FREEZE.md) · [Held-out registration](WIDE_TRANSFER_RECURRENT_OPTION_PANEL.md)
+
 Reproduce the fifth panel's source checks and run one disjoint native smoke draw with the pinned dependencies.
 
 ```bash
