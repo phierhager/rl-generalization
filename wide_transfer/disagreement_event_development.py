@@ -146,8 +146,11 @@ def scope(augmented, reference, candidate, horizon, floor, score):
     return shared if extra >= MINIMUM_ADDITIONAL and min(value for value, _ in trials) >= floor else strict
 
 
-def audit_policy(world, reference, candidate, seed, scope_fitter=scope):
+def audit_policy(world, reference, candidate, seed, scope_fitter=scope, *, allowance=CLOCK[1]):
     horizon, floor = world.interface.horizon, world.baseline
+    trials = allowance - SCOPE_EPISODES - ROLE_TRIALS
+    if trials <= 0:
+        raise ValueError('reserve complete scope fitting and at least one independent trial')
     augmented = EvidenceEpisodes(world, world.read_before_action)
 
     def score(_trial):
@@ -155,7 +158,6 @@ def audit_policy(world, reference, candidate, seed, scope_fitter=scope):
 
     guarded = scope_fitter(augmented, reference, candidate, horizon, floor, score)
     baseline = DeadlineController(DecisionGuard(reference, reference, horizon, {}, True))
-    trials = CLOCK[1] - SCOPE_EPISODES - ROLE_TRIALS
     start = world.spent
     limit = start + trials * (horizon + 1)
     audit = collect(augmented, baseline, guarded, trials, limit, seed, floor, AUDIT_TAIL, ALLOCATIONS[2], score,

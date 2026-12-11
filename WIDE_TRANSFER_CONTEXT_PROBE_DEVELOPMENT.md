@@ -113,3 +113,15 @@ On a different disclosed cohort at shard offset 39, compare the same shortlisted
 | Restless allocation | 59.08% | 67.00% | 65.24% | 18 |
 
 All 30 dynamics draws recertified in the three listed arms, with zero raw losses in 1,440 fresh assessments per arm. The waiting rule gained 1.82 and 4.89 points over the first-visit shortlist in the native and fuel-cell families and lost 1.76 points in restless allocation. It recorded two fresh raw losses under the misdirected challenge law, compared with one for the first-visit shortlist and zero for the all-command fit. [Matched draws](wide_transfer/context-waiting-dev-draws.csv) · [Cells](wide_transfer/context-waiting-dev-cells.csv)
+
+## Short re-audits on draws with exhausted fit budgets
+
+Take the first eligible draw per original shard and law for which the chronological-history learner exhausted its fitting budget after an alarm. Reconstruct the original incumbent. At the time of that alarm, compare re-auditing the incumbent with screening a single command remapping in two small fitting halves and then independently auditing the nominated policy. The screen chooses among the protected commands and requires positive lift in each half. Use the same scope and gain and harm audit rules. The replay charges all screening and audit interactions to the original clock and assesses accepted policies on fresh resets in the changed law. The eligible draws in this comparison came from objective and observation changes. [Short repair replay](wide_transfer/late_repair_backoff_development.py)
+
+| Family | Objective gain, re-audit / remap | Observation gain, re-audit / remap | Objective releases, re-audit / remap |
+| --- | ---: | ---: | ---: |
+| Repeated native game | 63.07% / 82.23% | 47.94% / 78.95% | 22 / 22 of 22 |
+| Fuel cell hydration | 56.10% / 72.28% | 39.46% / 57.77% | 20 / 20 of 20 |
+| Restless allocation | 50.47% / 57.95% | 35.85% / 62.99% | 48 / 44 of 48 |
+
+The shorter re-audit released an incumbent on all 90 objective draws and 82 of the 99 observation draws. The command screen cost 1,032–1,080 additional interactions per draw across the cells. Re-audited incumbents incurred zero raw losses in 4,128 fresh assessments. The screened arm incurred four raw losses in 4,416 assessments, all on the restless objective law. Both clock summaries and all 756 draw records reproduced exactly in a second replay. The gain estimates use the selected subset of draws where the original fitting attempt exhausted its allowance. [Paired draw assessments](wide_transfer/late-repair-backoff-dev-draws.csv) · [Clock comparisons](wide_transfer/late-repair-backoff-dev-cells.csv)
