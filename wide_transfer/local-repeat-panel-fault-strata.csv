@@ -1,0 +1,7 @@
+approved,arm,both_faults,control_fault,distinct,family,neither,regime,repair_fault,repair_fault_recourse
+881,local_recourse,0.011953745743473326,0.011953745743473326,51,native_signaling,0.0,misdirected,0.0,0.7808598183881952
+68,whole_rejection,0.01332720588235294,0.01332720588235294,22,native_signaling,0.0,misdirected,0.0,0.0
+942,local_recourse,0.0037154989384288748,0.0037154989384288748,48,reinforced_urn,0.0,misdirected,0.0,0.6877653927813163
+132,whole_rejection,0.007102272727272727,0.007102272727272727,23,reinforced_urn,0.0,misdirected,0.0,0.0
+912,local_recourse,0.002261513157894737,0.002261513157894737,45,viscoelastic_press,0.0,misdirected,0.0,0.7506167763157895
+110,whole_rejection,0.0017045454545454545,0.0017045454545454545,20,viscoelastic_press,0.0,misdirected,0.0,0.0

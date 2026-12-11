@@ -109,7 +109,7 @@ The conditional repair panel tested minority-history probes in Havannah, electro
 
 The decision-matched challenge panel covered native Tiny Bridge, continuous gas absorption, and delayed stochastic grammar. Checking challenge evidence for the commands a candidate repeats brought all three misdirected controls below the 5% harm limit. Most revised decisions abstained. The resulting arm met the joint 80% gain and safety target in three of fifteen ordinary conditions at both clocks. [Frozen protocol](WIDE_TRANSFER_RELEVANT_CHALLENGE_FREEZE.md) · [Verified results](RESULTS.md#does-a-decision-matched-challenge-preserve-gain-while-preventing-harm)
 
-The local recourse panel compares rejecting a whole repair with using the reference at an unsupported repeated command. It tests the same rule on native Lewis signaling, continuous viscoelastic pressing, and a stochastic reinforced urn. [Frozen protocol](WIDE_TRANSFER_LOCAL_REPEAT_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_LOCAL_REPEAT_PANEL.md)
+The local recourse panel recovered 44.6% to 49.0% of oracle gain under misdirected challenges on native Lewis signaling, viscoelastic pressing, and reinforced urn sampling. It passed the recovery and remapping comparisons in all three families. Two ordinary conditions met the joint 80% gain and safety gates at both clocks. [Frozen protocol](WIDE_TRANSFER_LOCAL_REPEAT_FREEZE.md) · [Verified results](RESULTS.md#can-local-recourse-keep-useful-decisions-after-incomplete-challenge-evidence)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
