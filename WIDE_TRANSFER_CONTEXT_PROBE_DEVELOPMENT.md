@@ -125,3 +125,17 @@ Take the first eligible draw per original shard and law for which the chronologi
 | Restless allocation | 50.47% / 57.95% | 35.85% / 62.99% | 48 / 44 of 48 |
 
 The shorter re-audit released an incumbent on all 90 objective draws and 82 of the 99 observation draws. The command screen cost 1,032–1,080 additional interactions per draw across the cells. Re-audited incumbents incurred zero raw losses in 4,128 fresh assessments. The screened arm incurred four raw losses in 4,416 assessments, all on the restless objective law. Both clock summaries and all 756 draw records reproduced exactly in a second replay. The gain estimates use the selected subset of draws where the original fitting attempt exhausted its allowance. [Paired draw assessments](wide_transfer/late-repair-backoff-dev-draws.csv) · [Clock comparisons](wide_transfer/late-repair-backoff-dev-cells.csv)
+
+Take the second eligible draw per shard and law to test an action the learner could trigger after observing the fitting deadline. Start the incumbent re-audit at the recorded exhaustion time with its actual remaining reserve. Keep the independent scope, gain and harm tests from the alarm-time comparison. On this disjoint cohort, the deferred re-audit matched the alarm-time approvals on all 134 draws at the final clock. It released all 62 objective draws and 63 of 72 observation draws, with zero raw losses in 3,000 fresh assessments. One observation draw released between the two clocks. The deferred audit recovered 52.84–63.20% of objective gain across the three families. A second replay reproduced all 804 draw records and both clock summaries exactly. [Reserve assessments](wide_transfer/late-repair-reserve-dev-draws.csv) · [Reserve clock comparisons](wide_transfer/late-repair-reserve-dev-cells.csv)
+
+## Match fitting interventions to repeated policy execution
+
+On a disjoint disclosed cohort at shard offset 37, use the same predecessor policies, passive discovery, context rule, command catalogue, and planned reset count. The original fit tests a command once. The second fit tests the chosen command on that visit and on any later occurrence of the same context in the episode. Both arms fit from complete outcomes and deploy responses repeatedly when the whole-policy scope and independent gain and harm audit approve. Score the proposals on separate resets. [Protected fitting procedure](wide_transfer/repeated_probe_development.py)
+
+| Dynamics family | Gain after one-use fit | Gain after repeated fit | Draws with a different fitted rule |
+| --- | ---: | ---: | ---: |
+| Repeated native game | 69.90% | 74.17% | 2 of 10 |
+| Fuel cell hydration | 70.16% | 73.95% | 2 of 10 |
+| Restless allocation | 69.36% | 69.36% | 0 of 10 |
+
+Each arm recertified all 30 dynamics draws and recorded zero raw losses in 1,440 fresh dynamics assessments. All adverse gains and losses were identical across arms. Each recorded one raw loss in the aliased restless family. Repetition in fitting changed the selected rule in four of 85 eligible draws and the final offer improved on those four. An independent rerun reproduced all 170 draw records and the family summaries exactly. [Matched draw records](wide_transfer/repeated-probe-dev-draws.csv) · [Family summaries](wide_transfer/repeated-probe-dev-cells.csv)

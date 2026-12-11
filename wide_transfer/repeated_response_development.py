@@ -107,13 +107,13 @@ def evaluate(source):
     return rows
 
 
-def cases(source):
+def cases(source, cohort=32):
     seal = design.lock()
     for family, spec in design.FAMILIES.items():
         if not spec.qualified:
             continue
         for shard in range(SHARDS):
-            target = design.DRAWS[shard + 32 * design.SHARDS[family]]
+            target = design.DRAWS[shard + cohort * design.SHARDS[family]]
             expected = set(roster(design, family, shard))
             _, rows = verified_shard(source / f'{family}-{shard}.jsonl.gz', seal)
             for row in rows:
