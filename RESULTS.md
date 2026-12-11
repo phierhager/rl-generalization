@@ -2980,6 +2980,10 @@ At the sampled dynamics clock, 1,195 Sheriff draws, 1,420 wetting draws, and 1,5
 
 On disclosed active repairs, replacing the learned feedback rules with the fixed witness rules recovered 6.09–10.69 percentage points of oracle gain over the unscoped policy. Removing scope alone recovered 1.40–3.27 points. Across all active dynamics draws, the fitter chose both witness commands in 96.1–98.1% of cases where it nominated both cues. The largest loss of later rules occurred during cue nomination. These diagnostic substitutions used the evaluator's witness and did not issue releases. [Independent protected replay and proposal coverage](WIDE_TRANSFER_REPAIR_QUALITY_DEVELOPMENT.md)
 
+Both witness cues were observed at least three times in 4,558 of 4,577 active dynamics repairs with a feedback screen. Lowering the frequency threshold admitted no additional pairs to the two-cue shortlist. On disclosed predecessors, a wider four-cue screen improved final dynamics gain by 0.67–2.12 percentage points and reduced fitting cost. Using a smaller bank when the original full reserve was unavailable separately recovered up to 2.92 points. These pilots used the same independent prefix audit in both arms. [Nomination diagnosis and protected pilots](WIDE_TRANSFER_REPAIR_QUALITY_DEVELOPMENT.md)
+
+The original single-rule screening log left 94.66–96.73% of the composed witness's trajectories outside support in fresh assessments of 69 disclosed dynamics predecessors. In matched forced-risk resets, 19,870 of 19,872 logger trials were identical between the benign and misdirected worlds. Composed raw harm under that stress reached 15.06–18.36% in the misdirected law, compared with 0–0.43% in the benign law. A stopped prefix replay measures the payoff and risk contributions the logged mixture leaves unidentified. [Offline path support](WIDE_TRANSFER_REPAIR_QUALITY_DEVELOPMENT.md#measure-which-counterfactual-paths-the-offline-log-leaves-unresolved)
+
 
 ### New public-response panel engineering
 
