@@ -1,7 +1,7 @@
 from unittest import TestCase
 
 from wide_transfer.fixed_disagreement_audit import AuditEpisode
-from wide_transfer.protected_prefix_evidence import audit_prefix, event_upper
+from wide_transfer.protected_prefix_evidence import PrefixGate, audit_prefix, event_upper
 
 
 FLOOR, TAIL = .25, .0125
@@ -18,6 +18,9 @@ class ProtectedPrefixEvidenceTests(TestCase):
         self.assertIsNotNone(crossing)
         self.assertIsNone(audit_prefix(episodes[:crossing - 1], FLOOR, TAIL).joint)
         self.assertEqual(audit_prefix(episodes[:crossing], FLOOR, TAIL).joint, crossing)
+        gate = PrefixGate(FLOOR, TAIL)
+        streamed = next(row.finished for row in episodes if gate.add(row))
+        self.assertEqual(streamed, crossing)
 
     def test_conditional_risk_can_block_an_unconditionally_safe_gain(self):
         episodes = []
