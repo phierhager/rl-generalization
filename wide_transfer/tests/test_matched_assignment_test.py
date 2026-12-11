@@ -2,7 +2,7 @@ import unittest
 
 from scipy.stats import binom
 
-from wide_transfer.matched_assignment_test import check, check_sequential
+from wide_transfer.matched_assignment_test import check, check_sequential, selected_loss_power
 
 
 class MatchedAssignmentTest(unittest.TestCase):
@@ -45,3 +45,10 @@ class MatchedAssignmentTest(unittest.TestCase):
         self.assertEqual(result.informative_draws, 0)
         self.assertIsNone(result.first_rejection)
         self.assertAlmostEqual(result.max_log_e, 0.)
+
+    def test_loss_subset_power_uses_jointly_compatible_and_adverse_trials(self):
+        self.assertEqual(selected_loss_power(120, 0., 0., .1), 0.)
+        self.assertEqual(selected_loss_power(120, .6, 0., 0.), 0.)
+        # With .05/6 testing error, eight losses from the same label suffice.
+        self.assertAlmostEqual(selected_loss_power(128, .6, 0., .1, alpha=.05 / 6.),
+                               binom.sf(7, 128, .03))

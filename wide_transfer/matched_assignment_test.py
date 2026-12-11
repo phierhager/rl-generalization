@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from math import log
 
 import numpy as np
+from scipy.stats import binom
 
 from online_study.learning import BET_FRACTIONS
 
@@ -101,3 +102,25 @@ def check(assigned, compatible, weights, group, selected=None):
     mass = paths @ (weights * group)
     probability = np.minimum(1., mass / total)
     return check_counts(group[assigned[keep]], probability)
+
+
+def selected_loss_power(draws, shared, first_risk, second_risk, *, alpha=.05):
+    """Exact power for a fixed equal-weight, label-blind loss-subset check.
+
+    Each draw has probability shared of following the same command path
+    under either label. On those paths the two label-specific loss risks
+    are held fixed and resets are independent.
+    """
+    if (type(draws) is not int or draws < 1 or not 0. <= shared <= 1.
+            or not 0. <= first_risk <= 1. or not 0. <= second_risk <= 1. or not 0. < alpha < 1.):
+        raise ValueError('provide a positive trial count and valid selection and loss probabilities')
+    if shared == 0. or first_risk + second_risk == 0.:
+        return 0.
+    selected_probability = shared * (first_risk + second_risk) / 2.
+    selected_label_probability = second_risk / (first_risk + second_risk)
+    selected = np.arange(draws + 1)
+    cutoff = binom.ppf(alpha / 2., selected, .5).astype(int)
+    cutoff -= binom.cdf(cutoff, selected, .5) > alpha / 2.
+    rejection = (binom.cdf(cutoff, selected, selected_label_probability)
+                 + binom.sf(selected - cutoff - 1, selected, selected_label_probability))
+    return float(binom.pmf(selected, draws, selected_probability) @ rejection)
