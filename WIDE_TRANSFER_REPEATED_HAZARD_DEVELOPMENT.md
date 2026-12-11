@@ -14,6 +14,16 @@ All 126 registered direct loss and harmful-withdrawal counts reproduced from the
 
 The protected fits needed two complete comparisons per command and direction in each fitting half. The repeat and capped balanced arms had identical fitting receipts. All correctly fitted two-direction rules passed scope in both arms. The remaining differences in execution and loss arose after fitting. [Full decision-evidence counts](wide_transfer/context-repair-panel-decision-evidence.csv)
 
+Group the paired final dynamics assessments by whether their shared fit mapped both observed directions correctly. Match the full-cohort registered mean payout in all six arm-family cells before comparing those groups. The correctly fitted group gained 12.15–17.18 oracle percentage points from repeated execution. The simultaneous paired lower bounds ranged from 11.17 to 16.20 points. The other group gained 0.16–5.19 points, with a positive lower bound in Trade Communication and dispatch. [Paired fit analysis](wide_transfer/context_fit_quality_development.py) · [Conditional gain calculations](wide_transfer/context-fit-quality-dev.csv)
+
+| Both directions fitted | Paired draws | Capped share of oracle upper-bound gain | Repeated share | Repeated share projected at full assignment |
+| --- | ---: | ---: | ---: | ---: |
+| Trade Communication | 1,018 | 58.04% | 75.21% | 79.17% |
+| Compliant servo | 347 | 56.47% | 73.64% | 77.52% |
+| Latent quality dispatch | 914 | 61.25% | 73.39% | 77.25% |
+
+The last column scales the point gains from 95% assignment to full assignment while retaining the assessed policies. Correct fit is an observed training outcome. The group comparison measures the value of reusing responses on those draws. It leaves the causal effect of improving the fit on other draws unresolved. [Matched source and assumptions](wide_transfer/context-fit-quality-dev.csv)
+
 ## Test whether the advertised probe reaches the hazardous decision
 
 At disclosed shard offset 29, select a paired final candidate only when the capped and repeated arms both have a live context ticket and share its fitted program. Assess each ticket on 64 fresh resets under each of four protected modes, with matched seeds. The evaluator supplies ordinary resets, the advertised challenge, isolated control pressure, and isolated response pressure. The existing learner sees the ordinary and advertised modes in the registered study. [Protected comparison](wide_transfer/context_pressure_development.py)
