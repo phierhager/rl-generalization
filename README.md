@@ -103,6 +103,8 @@ Protected repair challenges passed the joint 80% gain and harm targets in all 15
 
 Independent positive-control confirmation withheld repair in all 4,608 inert-decoy draws and cleared all decoy and ordinary harm gates in three new task families. Fourteen of fifteen ordinary conditions met the joint 80% target at both clocks, and six met 90%. The estuary objective gain and two stationary alarm bounds missed their gates. [Frozen protocol](WIDE_TRANSFER_REPAIR_VALIDATION_FREEZE.md) · [Verified results](RESULTS.md#can-independent-confirmation-reject-an-inert-repair-challenge)
 
+Calibrating the normal withdrawal rate from the protected audit cleared all three stationary false-alarm and timely-detection gates. Approved repairs survived the aligned and misdirected fault comparisons, including their separate forced-stratum replays. Nine of fifteen ordinary conditions cleared joint 80% and safety at both clocks. The largest measured remaining gap came from active guarded policy quality. [Frozen protocol](WIDE_TRANSFER_SCOPE_MONITOR_FREEZE.md) · [Verified results](RESULTS.md#does-the-protected-audit-calibrate-the-scope-monitor)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
