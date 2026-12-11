@@ -93,6 +93,10 @@ The joint-margin predictor improved the family-weighted Brier score to 0.3739, c
 
 The mechanism controls still found sizeable errors. Under the continuous dynamics shift, extending a fixed policy prefix from one to 16 steps increased mean return overestimation from +0.052 to +0.229. Under the paired branching dynamics shift, increasing search from one candidate to 32 added +0.596 optimism over the first candidate. The spacing result applies to the registered candidate family and search procedure. [Full report tables](https://github.com/phierhager/rl-generalization/actions/runs/47521994546/artifacts/15933951853)
 
+## Which offline trajectories resolve a delayed loss?
+
+Two controlled loggers share identical action frequencies at every decision time. One demonstrates repeated use of the candidate's higher-credit command. The other repeats only the lower-credit command and supplies identical logs in worlds where the candidate gains 0.30 or loses 0.05. With direct complete trajectories, the joint gain and harm audit has 90% power in the invariant world at 825 logged episodes when one in ten episodes follows the candidate, or 8,301 when one in a hundred does. An alternative world with 12% harm and positive expected gain passes the exact joint audit with probability below 0.0031% at those budgets. [Controlled offline calculation](OFFLINE_DEPLOYMENT_TAIL_DEVELOPMENT.md#does-marginal-action-coverage-identify-policy-safety)
+
 ## Candidate-level error budget
 
 The paired error budget met the preregistered prediction criterion on fresh held-out draws. It forecast 10.41% unsupported mass for branching nominal search and 9.05% for the joint model rule. The observed point frontiers were 9.87% and 8.71%. The three legacy predictors and the coherent-only ablation forecast zero. [Protocol](CERTIFICATE_PROTOCOL.md) · [Workflow and verified report](https://github.com/phierhager/rl-generalization/actions/runs/47524824900)
@@ -888,6 +892,19 @@ The gain and harm gates produce different patterns across the five laws. The thr
 Of the 214 conditions that met the harm gates at both clocks and missed at least one gain check, 156 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
 Among 98 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 88.5% and the median fresh exposure share was 82.2%. Fifty-nine had active policies on at least 85% of draws, including 34 of 37 dynamics shortfalls in this subset. In 29 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+
+For the same 98 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+
+| Law | Safe final shortfalls | Shortfall at full availability, 95% assignment | Shortfall at full availability and full assignment |
+| --- | ---: | ---: | ---: |
+| Stationary | 4 | 4 | 3 |
+| Dynamics | 37 | 28 | 16 |
+| Objective | 27 | 10 | 7 |
+| Observation | 21 | 4 | 3 |
+| Action remapping | 9 | 5 | 3 |
+| Total | 98 | 51 | 32 |
+
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 24 conditions still fall below the 80% point target. Eleven of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 

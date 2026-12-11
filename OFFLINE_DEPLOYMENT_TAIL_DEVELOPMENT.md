@@ -28,3 +28,21 @@ The rank construction can cover the recorded gain of a new candidate bank when i
 | Native-coordinate blend, Minari pendulum | 81.25% | 1 / 9 | 0.79% |
 
 The nomination-based allowance covered 15.63% of damped-control datasets on the signed-audit run. Every source-by-source estimate for targets outside Minari became infinite because only four public datasets were available for calibration. The branching development errors after centering were near zero under the exact model class. Those calibration errors were too small to cover the signed-audit discrepancies in damped control. A transferred allowance requires evidence about the calibration law in the decision-relevant directions of a new family.
+
+## Does marginal action coverage identify policy safety?
+
+Consider a two-command task with a fixed horizon and a public per-action credit. The reference alternates the commands, randomizing the first command, and returns 0.50. Always using the higher-credit command returns 0.80 in the invariant world. In a second world, two consecutive uses of that command can trigger a delayed deduction of 0.35. When the deduction is certain, the candidate returns 0.45. When it occurs on 12% of episodes, the candidate has expected gain 0.258 and harm probability 12%. The alternating reference and the single-command comparison that keeps taking the lower-credit command produce identical logs in all worlds. [Controlled calculation](wide_transfer/conditional_logging_gap.py)
+
+Compare two logging schemes with identical action frequencies at every decision time. At a chosen rate $r$, the first uses the lower-credit command throughout on $2r$ of episodes and alternates on the rest. The second uses the higher-credit command throughout on $r$ of episodes, the lower-credit command throughout on $3r$, and alternates on the rest. Both have higher-credit command frequency $0.5-r$. Only the second supplies complete trajectories for the candidate. At zero relevant probe rate, its conditional action is unsupported at every decision after the first under the alternating log.
+
+On the matching trajectories, require an exact one-sided harm upper bound of at most 5% and a bounded-mean lower gain bound of at least 0.005. Each test gets half of a 5% error budget. The audit uses observed complete returns and compares with the reference payout of 0.50. With no observed harm, 72 matching trajectories meet both criteria in this fixture. [Exact audit power](wide_transfer/conditional-logging-gap-dev.csv)
+
+| Rate of relevant logged trajectories | Total episodes for 90% joint audit power in the invariant world |
+| --- | ---: |
+| 0% | No finite sample |
+| 1% | 8,301 |
+| 5% | 1,656 |
+| 10% | 825 |
+| 25% | 326 |
+
+At those sample sizes, the audit's probability of releasing the policy with 12% harm is below 0.0031% in each nonzero-rate comparison. It never releases the policy in the deterministic loss world. The relevant trials cover the same temporal action pattern the deployed policy would use. Observing both actions individually, or observing repeats of the other command, leaves the delayed loss unidentified. [Reproducible calculation and horizon sweep](wide_transfer/conditional-logging-gap-dev.csv)

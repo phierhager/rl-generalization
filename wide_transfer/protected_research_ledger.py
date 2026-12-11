@@ -70,11 +70,19 @@ def panel_rows(root, name, arm, comparison):
             if phase == 'final' and comparison == 'operational mixture' and cell.get('fresh_exposed'):
                 draws = int(cell['draws'])
                 active = int(cell['active']) / draws
+                gain = float(cell['offered_gain'])
+                feasible = float(cell['witness']) - float(cell['reference'])
                 row['final_active_share'] = active
                 row['final_exposed_share'] = int(cell['fresh_exposed']) / draws
-                target = .80 * (float(cell['witness']) - float(cell['reference']))
-                upper_gain = float(cell['offered_gain']) + OPERATIONAL * (1. - active)
+                target = .80 * feasible
+                upper_gain = gain + OPERATIONAL * (1. - active)
                 row['final_80_point_deficit_after_full_inactive_credit'] = target - upper_gain
+                if active > 0. and feasible > 0.:
+                    row['final_feasible_gain_share'] = gain / feasible
+                    row['final_gain_share_if_all_available'] = gain / (active * feasible)
+                    row['final_gain_share_if_all_available_and_assigned'] = gain / (OPERATIONAL * active * feasible)
+                    row['final_80_point_deficit_after_full_assignment_and_inactive_credit'] = (
+                        target - gain / OPERATIONAL - (1. - active))
         if min(draw_counts) <= 0 or len(draw_counts) != 1:
             raise ValueError(f'{name} changed its evaluation roster between clocks')
         row['draws'] = draw_counts.pop()
@@ -108,6 +116,7 @@ def counts(rows):
     final_shortfalls = [row for row in rows if 'final_active_share' in row and row['final_oracle_80_shortfall']
                         and all(row[f'{phase}_risk_pass'] for phase in PHASES)]
     if final_shortfalls:
+        complete = [row for row in final_shortfalls if 'final_gain_share_if_all_available' in row]
         out['safe_operational_final_shortfalls'] = dict(
             conditions=len(final_shortfalls),
             median_active_share=median(row['final_active_share'] for row in final_shortfalls),
@@ -115,7 +124,18 @@ def counts(rows):
             active_share_at_least_85=sum(row['final_active_share'] >= .85 for row in final_shortfalls),
             point_deficit_after_full_inactive_credit=sum(
                 row['final_80_point_deficit_after_full_inactive_credit'] > 0. for row in final_shortfalls),
+            active_quality_conditions=len(complete),
+            point_deficit_at_full_availability=sum(row['final_gain_share_if_all_available'] < .80 for row in complete),
+            point_deficit_at_full_availability_and_assignment=sum(
+                row['final_gain_share_if_all_available_and_assigned'] < .80 for row in complete),
+            point_deficit_after_full_assignment_and_inactive_credit=sum(
+                row['final_80_point_deficit_after_full_assignment_and_inactive_credit'] > 0. for row in complete),
         )
+        if complete:
+            out['safe_operational_final_shortfalls'].update(
+                median_gain_share=median(row['final_feasible_gain_share'] for row in complete),
+                median_gain_share_if_all_available=median(row['final_gain_share_if_all_available'] for row in complete),
+            )
     return out
 
 

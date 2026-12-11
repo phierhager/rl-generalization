@@ -35,7 +35,7 @@ def mark_complete(counts, actions, minimum):
     return np.where(full >= minimum, 1., np.where(full == minimum - 1, chance, 0.))
 
 
-def at_context(actions, repeats, minimum, rates):
+def at_context(actions, repeats, minimum, rates, *, context_sizes=None):
     """One fitting half, with a random command permutation per observed context."""
     validate(actions, repeats, minimum, rates)
     left, right = rates
@@ -44,14 +44,18 @@ def at_context(actions, repeats, minimum, rates):
     total = actions * repeats
     counts = np.arange(total + 1)
     mass = binom.pmf(counts, total, left)
-    meets = mark_complete(counts, actions, minimum)
+    left_size, right_size = context_sizes if context_sizes is not None else (actions, actions)
+    if not 2 <= min(left_size, right_size) <= max(left_size, right_size) <= actions:
+        raise ValueError('each context requires the reference and its candidate command')
+    meets_left = mark_complete(counts, left_size, minimum)
+    meets_right = mark_complete(counts, right_size, minimum)
     conditional = right / (1. - left)
     chance = 0.
-    for left_count in np.flatnonzero(meets * mass):
+    for left_count in np.flatnonzero(meets_left * mass):
         remaining = total - left_count
         right_counts = counts[:remaining + 1]
-        right_coverage = binom.pmf(right_counts, remaining, conditional) @ meets[:remaining + 1]
-        chance += mass[left_count] * meets[left_count] * right_coverage
+        right_coverage = binom.pmf(right_counts, remaining, conditional) @ meets_right[:remaining + 1]
+        chance += mass[left_count] * meets_left[left_count] * right_coverage
     return float(chance)
 
 
@@ -62,10 +66,12 @@ def report(output):
         for repeats in (3, 4, 5, 6, 8, 10, 12, 16, 20, 24):
             reset_probability = at_reset(actions, repeats, 2, rates)
             context_probability = at_context(actions, repeats, 2, rates)
+            known_shortlist = at_context(actions, repeats, 2, rates, context_sizes=(2, 2))
             rows.append(dict(actions=actions, cue_rate=hit_rate, minority_given_cue=left_given_hit, repeats_per_half=repeats,
                              protected_resets=2 * actions * repeats,
                              reset_assigned_both_halves=reset_probability ** 2,
-                             context_assigned_both_halves=context_probability ** 2))
+                             context_assigned_both_halves=context_probability ** 2,
+                             known_shortlist_both_halves=known_shortlist ** 2))
     write_csv(output, rows)
 
 

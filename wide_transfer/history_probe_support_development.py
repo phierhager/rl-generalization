@@ -15,7 +15,7 @@ import json
 from confirmatory.study import file_hash, read_json, write_csv
 from wide_transfer import history_repair_panel as design
 from wide_transfer.context_balanced_probes import Assignment, anticipation
-from wide_transfer.decision_history import METHODS, feature_bank
+from wide_transfer.decision_history import METHODS, discover, feature_bank
 from wide_transfer.envelope_learner import DeadlineController
 from wide_transfer.event_timed_repair import compile_program
 from wide_transfer.feedback_composition import cutoff
@@ -61,6 +61,7 @@ def case(row, reference):
                passive_ready=False, targeted=False, reached=False, both_pulses=False,
                one_fold_overlap=False, two_fold_overlap=False, both_folds_both_pulses=False,
                balanced_known_feature_overlap=False, balanced_inferred_feature_overlap=False,
+               ranked_cue=False, balanced_ranked_cue_overlap=False,
                ready_rule=False, two_correct_commands=False, checked_both_commands=False,
                late_candidate_trials=0, late_probe_hits=0, ready_rule_hits=0,
                active=ledger['scores']['final']['active'],
@@ -102,10 +103,16 @@ def case(row, reference):
         commands = (None, *sorted(action for action in actions if action is not None))
         parent = tuples(repair['parent'])
         base = compile_program(reference, parent, task.horizon) if parent is not None else reference
-        _, expected = anticipation(tuples(log['discovery']), base, task.horizon, cutoff(parent) if parent else 0, (ready,))
+        discovery = tuples(log['discovery'])
+        start = cutoff(parent) if parent else 0
+        cues, _ = discover(discovery, base, start, len(attempts))
+        ranked, _ = anticipation(discovery, base, task.horizon, start, cues)
+        _, expected = anticipation(discovery, base, task.horizon, start, (ready,))
         seed = f'history-support:{family}:{law}:{draw}'
         raw['balanced_known_feature_overlap'] = balanced_overlap(visits, required, ready, commands, {ready: set(pulses)}, seed)
         raw['balanced_inferred_feature_overlap'] = balanced_overlap(visits, required, ready, commands, expected, seed)
+        raw['ranked_cue'] = ready in ranked
+        raw['balanced_ranked_cue_overlap'] = raw['ranked_cue'] and raw['balanced_inferred_feature_overlap']
 
     candidate = repair['candidate']
     if candidate is None:
