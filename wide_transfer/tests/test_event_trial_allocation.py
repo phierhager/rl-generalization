@@ -1,9 +1,13 @@
 import unittest
+from types import SimpleNamespace
 
 from wide_transfer.envelope_learner import DeadlineController
+from wide_transfer.event_allocation_evaluation import DRAWS, ENGINEERING, QUALIFICATION_SHARDS, REFUSAL_SHARDS
+from wide_transfer.event_allocation_study import matrix, roster
 from wide_transfer.event_timed_repair import EVENT, compile_program
 from wide_transfer.event_trial_allocation import EventLog, allocation, collect
 from wide_transfer.repair_admission import RepairWindow
+from wide_transfer.scope_monitor_evaluation import LAWS
 from wide_transfer.shared_event_log import LOGGED_EPISODES, logger_bank
 from wide_transfer.tests.test_event_timed_repair import DelayedPayout, Reference
 from wide_transfer.transport_learner import CheckedTrials
@@ -47,3 +51,21 @@ class EventTrialAllocationTests(unittest.TestCase):
         forged = [(assigned, (weights[0] + 1, *weights[1:]), path, value), *result['log'][1:]]
         with self.assertRaisesRegex(ValueError, 'frozen event allocation'):
             EventLog(policies, paths, self.horizon, seed).replay(forged)
+
+    def test_registered_2048_draws_partition_into_unequal_shards(self):
+        families = {name: SimpleNamespace(qualified=(name != 'refused')) for name in ('a', 'b', 'c', 'refused')}
+        shards = {name: QUALIFICATION_SHARDS if spec.qualified else REFUSAL_SHARDS for name, spec in families.items()}
+
+        def regimes(name):
+            return ('absent', 'misdeclared') if name == 'refused' else LAWS
+
+        panel = SimpleNamespace(families=families, regimes=regimes, controls=2)
+        design = SimpleNamespace(PANEL=panel, SHARDS=shards, DRAWS=DRAWS, ENGINEERING=ENGINEERING,
+                                 lock=lambda: 'fixture', regimes=regimes)
+        jobs = matrix(design)['include']
+        self.assertEqual(len(jobs), 152)
+        draws = [draw for job in jobs if job['family'] == 'a'
+                 for _, law, draw in roster(design, 'a', job['shard']) if law == 'dynamics']
+        self.assertEqual(sorted(draws), list(DRAWS))
+        self.assertEqual(len(DRAWS[0::QUALIFICATION_SHARDS]), 43)
+        self.assertEqual(len(DRAWS[QUALIFICATION_SHARDS - 1::QUALIFICATION_SHARDS]), 42)

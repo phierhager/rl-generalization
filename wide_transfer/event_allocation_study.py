@@ -10,7 +10,9 @@ from confirmatory.study import file_hash, write_csv, write_json
 from online_study.__main__ import compressed_records
 from wide_transfer.conditional_repair_study import ARMS as CONTEXT_ARMS, check_context
 from wide_transfer.envelope_learner import DeadlineController
-from wide_transfer.event_allocation_evaluation import ARMS, CONTROLS, TREATMENT, verdict
+from wide_transfer.event_allocation_evaluation import (
+    ARMS, CONTROLS, DRAWS, ENGINEERING, QUALIFICATION_SHARDS, REFUSAL_SHARDS, TREATMENT, verdict,
+)
 from wide_transfer.event_timed_repair import (
     ARMS as EVENT_ARMS, CHALLENGE_EPISODES, DISCOVERY_EPISODES, RESERVE, SCREEN_EPISODES, search_window, select,
 )
@@ -24,10 +26,25 @@ from wide_transfer.recourse_substitute_study import check_substitute
 from wide_transfer.repair_admission import ARMS as ADMISSION_ARMS
 from wide_transfer.repair_admission_study import check_budget
 from wide_transfer.repair_validation_study import normalized
-from wide_transfer.scope_monitor_study import ARMS as SCOPE_ARMS, check_audit, check_scope, matrix
+from wide_transfer.scope_monitor_evaluation import LAWS
+from wide_transfer.scope_monitor_study import ARMS as SCOPE_ARMS, check_audit, check_scope
 from wide_transfer.shared_event_log import best, logger_bank
 from wide_transfer.shared_event_study import validate as validate_controls
 from wide_transfer.triggered_audit_transfer import PHASES
+
+
+def matrix(design):
+    design.lock()
+    panel = design.PANEL
+    eligible = [family for family, spec in panel.families.items() if spec.qualified]
+    partitions = {family: QUALIFICATION_SHARDS if spec.qualified else REFUSAL_SHARDS
+                  for family, spec in panel.families.items()}
+    if (len(eligible) != 3 or panel.controls != 2 or tuple(design.DRAWS) != DRAWS
+            or design.ENGINEERING != ENGINEERING or design.SHARDS != partitions
+            or any(tuple(panel.regimes(family)) != LAWS for family in eligible)):
+        raise ValueError('the qualification needs the sealed draws, laws and shard counts')
+    jobs = [dict(family=family, shard=index) for family, count in partitions.items() for index in range(count)]
+    return dict(include=sorted(jobs, key=lambda job: (job['shard'], job['family'])))
 
 
 def check_log(panel, record, identity, seed, spec, active):
