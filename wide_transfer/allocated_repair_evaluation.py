@@ -9,9 +9,17 @@ from wide_transfer.feedback_role_evaluation import Evaluation as ScopeEvaluation
 from wide_transfer.feedback_role_guard import ARMS as SCOPE_ARMS
 from wide_transfer.guarded_transfer import OPERATIONAL
 from wide_transfer.monitored_composition_evaluation import live_at
-from wide_transfer.monitored_composition_transfer import TOTAL
+from wide_transfer.panel import REGIMES
 from wide_transfer.reset_role_evaluation import paired_lower, schedule
-from wide_transfer.triggered_audit_transfer import PHASES
+from wide_transfer.scope_monitor_evaluation import MISDIRECTED
+from wide_transfer.triggered_audit_transfer import CLOCK, PHASES
+
+
+AUDIT_SAVINGS = 1024
+GAIN_LIFT = .015
+MINIMUM_GAIN = .025
+PRESERVATION = -.025
+RISK_LIMIT = .05
 
 
 def after_edit(row, outcome):
@@ -77,6 +85,7 @@ class Evaluation(ScopeEvaluation):
         cells = [dict(cell, arm=ARMS[SCOPE_ARMS.index(cell['arm'])]) for cell in audit]
         cells.extend(dict(cell, arm=ARMS[2]) for cell in wider if cell['arm'] == SCOPE_ARMS[1])
         tail = .005 / (2 * len(PHASES) * self.qualifying * len(ARMS))
+        audit_ceiling = CLOCK[1] * (self.families[family].horizon + 1)
         for cell in cells:
             arm, phase = cell['arm'], cell['phase']
             index = PHASES.index(phase)
@@ -90,11 +99,47 @@ class Evaluation(ScopeEvaluation):
                 if actual and fixed and actual['audit_log'] and fixed['audit_log']:
                     measured = actual['finish'] - actual['audit_log']['start']
                     baseline = fixed['finish'] - fixed['audit_log']['start']
-                    charge.append((baseline - measured) / TOTAL)
+                    charge.append((baseline - measured) / audit_ceiling)
                 if arm == ARMS[2]:
                     gain.append(current['scores'][phase]['offered_value'] - row['arms'][ARMS[1]]['scores'][phase]['offered_value'])
             cell.update(approved_repairs=repairs, compared_audits=len(charge),
                         mean_audit_interactions=mean(audit_complete) if audit_complete else None,
-                        paired_audit_savings_lower=TOTAL * paired_lower(charge, tail) if charge else None,
+                        paired_audit_savings_lower=audit_ceiling * paired_lower(charge, tail) if charge else None,
                         paired_feedback_gain_lower=paired_lower(gain, tail) if gain else None)
         return cells
+
+
+def verdict(cells):
+    eligible = [cell for cell in cells if cell['qualified']]
+    improved_audits = {cell['family'] for cell in eligible if cell['arm'] == ARMS[1]
+                       and cell['phase'] == PHASES[0] and cell['regime'] == 'dynamics' and cell['risk_pass']
+                       and cell['gain_lower'] >= MINIMUM_GAIN and cell['paired_gain_lower'] >= GAIN_LIFT
+                       and cell['approved_repairs'] > 0 and cell['paired_audit_savings_lower'] is not None
+                       and cell['paired_audit_savings_lower'] >= AUDIT_SAVINGS}
+    combined = [cell for cell in eligible if cell['arm'] == ARMS[2]]
+    ordinary = [cell for cell in combined if cell['regime'] in REGIMES]
+    final = [cell for cell in ordinary if cell['phase'] == PHASES[1]]
+    improved_fit = {cell['family'] for cell in final if cell['regime'] == 'dynamics' and cell['risk_pass']
+                    and cell['gain_lower'] >= MINIMUM_GAIN and cell['paired_feedback_gain_lower'] >= GAIN_LIFT}
+    stationary = [cell for cell in final if cell['regime'] == 'stationary']
+    adverse = [cell for cell in combined if cell['regime'] not in REGIMES and cell['phase'] == PHASES[1]]
+    refusal = [cell for cell in cells if not cell['qualified']]
+    preserved = sum(cell['paired_gain_lower'] >= PRESERVATION for cell in final)
+    passed_harm = sum(cell['risk_pass'] for cell in final)
+    quiet = sum(cell['false_alarm_upper'] <= RISK_LIMIT for cell in stationary)
+    safe_adverse = sum(cell['unconditional_pass'] for cell in adverse)
+    retained_adverse = sum(cell['regime'] == MISDIRECTED and cell['risk_pass'] and cell['gain_lower'] >= MINIMUM_GAIN
+                           and cell['paired_gain_lower'] >= PRESERVATION for cell in adverse)
+    refused = sum(cell['control_pass'] for cell in refusal)
+    conditions = {(cell['family'], cell['regime']) for cell in final}
+    joint = {target: sum(all(cell['risk_pass'] and cell[f'oracle_{target}'] for cell in ordinary
+                             if (cell['family'], cell['regime']) == condition) for condition in conditions)
+             for target in (80, 90)}
+    same = len(improved_audits & improved_fit)
+    component = (same >= 2 and preserved == passed_harm == len(conditions) and safe_adverse == len(adverse)
+                 and quiet == retained_adverse == len(stationary) and refused == len(refusal) == 2)
+    return dict(conditions=len(conditions), audit_families_pass=len(improved_audits), fit_families_pass=len(improved_fit),
+                same_families_pass=same, preserved_final=preserved, final_ordinary_safety=passed_harm,
+                adverse_safety_pass=safe_adverse, retained_adverse_families=retained_adverse, stationary_pass=quiet,
+                control_pass=refused, joint_80=joint[80], joint_90=joint[90], component_pass=component,
+                passed=component and joint[80] == len(conditions))

@@ -1,7 +1,15 @@
 """Validate complete recovery, feedback, assignment and monitoring receipts."""
 
+import argparse
+from importlib import import_module
+import json
+from pathlib import Path
+
+from confirmatory.study import file_hash, read_json, write_csv, write_json
+from online_study.__main__ import compressed_records
 from wide_transfer.allocated_feedback_study import verify_screen
 from wide_transfer.allocated_repair import ARMS
+from wide_transfer.allocated_repair_evaluation import verdict
 from wide_transfer.allocated_repair_qualification import verify_audit
 from wide_transfer.conditional_repair_study import ARMS as CONTEXT_ARMS, check_context
 from wide_transfer.event_allocation_study import check_log as check_event_log
@@ -11,13 +19,14 @@ from wide_transfer.gain_allocation import ARMS as ALLOCATIONS
 from wide_transfer.guarded_study import validate_proof, validate_record
 from wide_transfer.guarded_transfer import SCOPE_EPISODES
 from wide_transfer.monitored_composition_evaluation import live_at
-from wide_transfer.protected_prefix_study import FITTING, replay_monitor
+from wide_transfer.monitored_stage_counts import verified_shard
+from wide_transfer.protected_prefix_study import FITTING, QUALIFICATION_SHARDS, REFUSAL_SHARDS, replay_monitor, roster
 from wide_transfer.recourse_substitute import ARMS as SUBSTITUTE_ARMS
 from wide_transfer.recourse_substitute_study import check_substitute
 from wide_transfer.repair_admission import ARMS as ADMISSION_ARMS
 from wide_transfer.repair_admission_study import check_budget
 from wide_transfer.reset_role_evaluation import schedule
-from wide_transfer.scope_monitor_study import ARMS as MONITOR_ARMS, check_audit, check_scope
+from wide_transfer.scope_monitor_study import ARMS as MONITOR_ARMS, LAWS, check_audit, check_scope
 
 
 COMMON_FIT = (*FITTING[:FITTING.index('feedback')], 'context')
@@ -107,3 +116,110 @@ def compact(row):
         repair = outcome.get('repair')
         if repair is not None and repair['audit_log'] is not None:
             repair['audit_log'] = dict(start=repair['audit_log']['start'])
+
+
+def matrix(design):
+    design.lock()
+    families = design.PANEL.families
+    runnable = [family for family, spec in families.items() if spec.qualified]
+    partitions = {family: QUALIFICATION_SHARDS if spec.qualified else REFUSAL_SHARDS for family, spec in families.items()}
+    if (len(runnable) != 3 or design.PANEL.controls != 2 or len(design.DRAWS) != 2048
+            or len(set(design.DRAWS)) != len(design.DRAWS) or design.ENGINEERING in design.DRAWS
+            or design.SHARDS != partitions or any(tuple(design.regimes(family)) != LAWS for family in runnable)):
+        raise ValueError('the registration must preserve its qualification draws, laws and partitions')
+    jobs = [dict(family=family, shard=shard) for family, count in partitions.items() for shard in range(count)]
+    return dict(include=sorted(jobs, key=lambda job: (job['shard'], job['family'])))
+
+
+def generate(design, family, shard, output, engineering):
+    seal = design.lock()
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / f'{family}-{shard}.jsonl.gz'
+    count = 0
+    with compressed_records(path) as write:
+        for identity in roster(design, family, shard, engineering):
+            row = design.PANEL.case(*identity)
+            validate(design.PANEL, row, identity)
+            write(row)
+            count += 1
+    write_json(path.with_suffix('.json'), dict(sha256=file_hash(path), lock=seal, rows=count))
+
+
+def family_report(design, family, source, output):
+    expected = {f'{family}-{index}.jsonl.gz': index for index in range(design.SHARDS[family])}
+    paths = sorted(source.rglob('*.jsonl.gz'))
+    if len(paths) != len(expected) or {path.name for path in paths} != set(expected):
+        raise ValueError('the family report needs all of its original qualification shards')
+    seal = design.lock()
+    groups = {law: [] for law in design.regimes(family)}
+    receipts = []
+    for path in paths:
+        shard = expected[path.name]
+        identities = set(roster(design, family, shard))
+        receipt, rows = verified_shard(path, seal)
+        receipts.append(dict(family=family, shard=shard, **receipt))
+        for row in rows:
+            identity = row['family'], row['regime'], row['draw']
+            identities.remove(identity)
+            validate(design.PANEL, row, identity)
+            compact(row)
+            groups[identity[1]].append(row)
+        if identities:
+            raise ValueError('an original qualification shard is incomplete')
+    cells = [cell for law, rows in groups.items()
+             for cell in design.PANEL.aggregate(family, law, sorted(rows, key=lambda row: row['draw']))]
+    output.mkdir(parents=True, exist_ok=True)
+    write_json(output / f'{family}.json', dict(cells=cells, receipts=receipts))
+
+
+def assemble(design, source, output):
+    matrix(design)
+    paths = sorted(source.rglob('*.json'))
+    fragments = {path.stem: read_json(path) for path in paths}
+    if len(paths) != len(fragments) or set(fragments) != set(design.SHARDS):
+        raise ValueError('the assessment requires one verified fragment per family')
+    cells, receipts = [], []
+    for family, shard_count in design.SHARDS.items():
+        fragment = fragments[family]
+        observed = {(item['family'], item['shard']) for item in fragment['receipts']}
+        if (len(fragment['receipts']) != len(observed) or observed != {(family, index) for index in range(shard_count)}
+                or any(cell['family'] != family for cell in fragment['cells'])):
+            raise ValueError('a report fragment changed its registered family or shard roster')
+        cells.extend(fragment['cells'])
+        receipts.extend(fragment['receipts'])
+    count = len(design.DRAWS) * sum(len(design.regimes(family)) for family in design.SHARDS)
+    if sum(item['rows'] for item in receipts) != count:
+        raise ValueError('the assessment requires every registered outcome')
+    output.mkdir(parents=True, exist_ok=True)
+    write_csv(output / 'cells.csv', cells)
+    write_csv(output / 'source-receipts.csv', receipts)
+    write_json(output / 'verdict.json', verdict(cells))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--registration', required=True)
+    operations = parser.add_subparsers(dest='operation', required=True)
+    operations.add_parser('matrix')
+    generator = operations.add_parser('generate')
+    generator.add_argument('--family', required=True)
+    generator.add_argument('--shard', type=int, required=True)
+    generator.add_argument('--engineering', action='store_true')
+    generator.add_argument('--output', type=Path, required=True)
+    family_command = operations.add_parser('family-report')
+    family_command.add_argument('--family', required=True)
+    family_command.add_argument('--source', type=Path, required=True)
+    family_command.add_argument('--output', type=Path, required=True)
+    assemble_command = operations.add_parser('assemble')
+    assemble_command.add_argument('--source', type=Path, required=True)
+    assemble_command.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    registration = import_module(args.registration)
+    if args.operation == 'matrix':
+        print(json.dumps(matrix(registration)))
+    elif args.operation == 'generate':
+        generate(registration, args.family, args.shard, args.output, args.engineering)
+    elif args.operation == 'family-report':
+        family_report(registration, args.family, args.source, args.output)
+    else:
+        assemble(registration, args.source, args.output)
