@@ -43,6 +43,7 @@ PANELS = (
     ('history-repair', 'observed_history', 'operational mixture'),
     ('context-repair', 'repeat_context', 'operational mixture'),
     ('repeat-assurance', 'probe_menu_assay', 'operational mixture'),
+    ('lease-retention', 'metered_lease_retention', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
