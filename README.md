@@ -105,6 +105,8 @@ Independent positive-control confirmation withheld repair in all 4,608 inert-dec
 
 Calibrating the normal withdrawal rate from the protected audit cleared all three stationary false-alarm and timely-detection gates. Approved repairs survived the aligned and misdirected fault comparisons, including their separate forced-stratum replays. Nine of fifteen ordinary conditions cleared joint 80% and safety at both clocks. The largest measured remaining gap came from active guarded policy quality. [Frozen protocol](WIDE_TRANSFER_SCOPE_MONITOR_FREEZE.md) · [Verified results](RESULTS.md#does-the-protected-audit-calibrate-the-scope-monitor)
 
+The conditional repair panel tested minority-history probes in Havannah, electrothermal switching and spectral sorting. Seven of fifteen ordinary conditions cleared joint 80% gain and safety at both clocks. Zero families achieved the preregistered gain lift. The stress screen rarely retained promoted context revisions, and all three misdirected challenges exceeded the harm limit after the learner confirmed a positive control. Forced-stratum replays identify the missed fault in each family. [Frozen protocol](WIDE_TRANSFER_CONDITIONAL_REPAIR_FREEZE.md) · [Verified results](RESULTS.md#do-protected-context-probes-improve-a-complete-repair)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule

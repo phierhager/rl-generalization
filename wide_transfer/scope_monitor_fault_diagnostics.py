@@ -27,9 +27,9 @@ STRATA = tuple(product((False, True), repeat=2))
 LAWS = ('dynamics', ALIAS, MISDIRECTED)
 
 
-def registered_repairs(source):
-    seal = panel.lock()
-    jobs = matrix(panel)['include']
+def registered_repairs(source, design, arms):
+    seal = design.lock()
+    jobs = matrix(design)['include']
     expected = {f"{job['family']}-{job['shard']}.jsonl.gz" for job in jobs}
     files = sorted(source.rglob('*.jsonl.gz'))
     if len(files) != len(expected) or {path.name for path in files} != expected:
@@ -43,10 +43,10 @@ def registered_repairs(source):
             if law not in LAWS:
                 continue
             identity = family, law, draw
-            if identity in seen or draw not in panel.DRAWS:
+            if identity in seen or draw not in design.DRAWS:
                 raise ValueError('a diagnostic outcome was repeated or outside the registration')
             seen.add(identity)
-            for arm in ARMS:
+            for arm in arms:
                 record = row['arms'][arm]
                 repair = record['repair']
                 if not (repair and repair['approved'] and row['switch'] <= repair['start'] <= repair['finish'] <= row['clocks'][-1]):
@@ -54,23 +54,23 @@ def registered_repairs(source):
                 plan, scope = live_at(record['timeline'], repair['finish'])
                 lease = normalized(plan), tuple((time, action, tuple(cues)) for time, action, cues in scope)
                 counts[family, law, arm][lease] += 1
-    roster = set(product((f for f, spec in panel.FAMILIES.items() if spec.qualified), LAWS, panel.DRAWS))
+    roster = set(product((f for f, spec in design.FAMILIES.items() if spec.qualified), LAWS, design.DRAWS))
     if seen != roster:
         raise ValueError('the qualification has an incomplete set of fault comparisons')
     return counts
 
 
-def measured_strata(family, lease):
-    task = panel.MECHANISMS[family]
+def measured_strata(family, lease, design=panel, guard=GUARD):
+    task = design.MECHANISMS[family]
     measured = []
     for stratum in STRATA:
         harmed = withdrawals = 0
         for index in range(RESETS):
-            world = panel.Episodes(family, 'dynamics', 0, f'scope-fault-diagnostic:{family}:{index}')
+            world = design.Episodes(family, 'dynamics', 0, f'scope-fault-diagnostic:{family}:{index}')
             world.forced = stratum
             try:
-                reference = DeadlineController(panel.reference(world))
-                candidate = guarded_policy(reference, lease, task.horizon, GUARD)
+                reference = DeadlineController(design.reference(world))
+                candidate = guarded_policy(reference, lease, task.horizon, guard)
                 guarded = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
                 trial = episode(guarded, task.horizon + 1, candidate)
                 if world.blocked or not world.baseline <= trial.returned <= task.ceiling + 1e-12:
@@ -87,20 +87,20 @@ def mixture(rates):
     return [prod(rate if active else 1. - rate for rate, active in zip(rates, stratum, strict=True)) for stratum in STRATA]
 
 
-def summarize(source, output):
-    counts = registered_repairs(source)
+def summarize(source, output, design=panel, arms=ARMS, guard=GUARD):
+    counts = registered_repairs(source, design, arms)
     by_policy = {}
     rows = []
-    for family, spec in panel.FAMILIES.items():
+    for family, spec in design.FAMILIES.items():
         if not spec.qualified:
             continue
-        task = panel.MECHANISMS[family]
-        for law, arm in product(LAWS, ARMS):
+        task = design.MECHANISMS[family]
+        for law, arm in product(LAWS, arms):
             leases = counts[family, law, arm]
             for lease in leases:
                 key = family, lease
                 if key not in by_policy:
-                    by_policy[key] = measured_strata(family, lease)
+                    by_policy[key] = measured_strata(family, lease, design, guard)
             approved = sum(leases.values())
             risks, exits = [], []
             for index in range(len(STRATA)):
