@@ -41,9 +41,11 @@ on:
       - 'wide_transfer/challenge_assay.py'
       - 'wide_transfer/challenge_scope_bound.py'
       - 'wide_transfer/family_transfer_bound.py'
+      - 'wide_transfer/common_prefix_model_error.py'
       - 'wide_transfer/tests/test_challenge_assay.py'
       - 'wide_transfer/tests/test_challenge_scope_bound.py'
       - 'wide_transfer/tests/test_family_transfer_bound.py'
+      - 'wide_transfer/tests/test_common_prefix_model_error.py'
       - 'wide_transfer/multi_command_audit.py'
       - 'wide_transfer/tests/test_multi_command_audit.py'
       - 'wide_transfer/audit_checkpoint_power.py'
@@ -128,7 +130,7 @@ jobs:
           cmp wide_transfer/verified-discovery-bound.csv results/oracle-check/verified-discovery.csv
           python -m unittest discover -s wide_transfer/tests -p test_verified_discovery_bound.py
       - name: Check signed offline gain with a nonconstant reference
-        run: python -m unittest discover -s wide_transfer/tests -p test_paired_trajectory_certificate.py
+        run: python -m unittest wide_transfer.tests.test_paired_trajectory_certificate wide_transfer.tests.test_common_prefix_model_error
       - name: Check offline displacement under simultaneous gain and harm bounds
         run: python -m unittest wide_transfer.tests.test_offline_displacement wide_transfer.tests.test_episode_mixture wide_transfer.tests.test_fixed_disagreement_audit wide_transfer.tests.test_conditional_decision_risk wide_transfer.tests.test_contextual_disagreement wide_transfer.tests.test_challenge_lease_bound wide_transfer.tests.test_challenge_assay wide_transfer.tests.test_multi_command_audit
       - name: Reproduce the checkpoint power calculation

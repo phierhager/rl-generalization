@@ -22,6 +22,16 @@ $$
 
 This follows by expanding the Bellman recursion at each time and telescoping under the competing model. Subtract the corresponding correction for $b$ to obtain the error in gain. At first order, replace the competing occupancies by nominal occupancies. The result is a paired derivative $W$ against model perturbations. Common errors can cancel, and a transition error matters when its possible successor states have different remaining values. For a finite joint model set, the time-dependent response beyond first order can be computed exactly for every model. [Paired projection protocol](CERTIFICATE_PROTOCOL.md)
 
+Before the first action disagreement, both policies visit the same history within each model. Write $\Delta_M(h)=V_M^\pi(h)-V_M^b(h)$ for the continuation contrast. Wherever the policies choose the same command, their immediate rewards cancel and the next public history has one shared transition law. Let $T$ be the first disagreement along this common process and take $T=H$ if the policies never disagree. Telescoping under the comparison model gives
+
+$$
+G_M-G_{\widehat M}
+=\mathbb E_M\!\left[\sum_{t<T}(P_M-P_{\widehat M})\Delta_{\widehat M}(H_t,a_t)
++\mathbf 1_{T<H}\big(\Delta_M(H_T)-\Delta_{\widehat M}(H_T)\big)\right].
+$$
+
+Here the kernel difference acts on the contrast at the next public history. Each shared-prefix term is bounded by the local total variation error times the range of that contrast. The boundary term covers the fully composed continuations after disagreement. In a two-step case, shifting 80% of prefix transition mass leaves gain unchanged when both successor contrasts are 0.60. When the two contrasts differ by 0.50, the same shift can change gain by 0.40 before the policies take different actions. A certificate using this decomposition needs bounds on prefix reach, contrast ranges, and the continuation error on the candidate's decision histories. [Exact decomposition](wide_transfer/common_prefix_model_error.py) · [Verification cases](wide_transfer/tests/test_common_prefix_model_error.py)
+
 For example, suppose a linear model perturbation $\delta$ satisfies $\lVert X\delta\rVert_2\leq\rho$ on observed features. If the paired derivative $W$ is orthogonal to the nullspace of $X$, the first-order error is bounded by
 
 $$
