@@ -228,6 +228,18 @@ At a fixed checkpoint, let $g\in[0,1]$ be the gain normalized by the reward ceil
 
 In Graph Coloring after a command remap, identified translations were live on 243 of 256 draws. Those live policies earned about 61.35% of the oracle gain, yielding 58.23% across all draws. Under stochastic substitution, 147 repairs passed a fresh gain audit and each lost its first lease after a prediction guard. A development rule that retained protected terminal payouts in the renewal evidence recovered three of four fresh certificates at the final checkpoint and zero at the independently sampled clock. The observed effect locates a cost in evidence handling and a remaining cost in the time needed to complete repair. [Held-out Graph Coloring](RESULTS.md#complete-held-out-graph-coloring-checkpoint) · [Repair withdrawal evidence](wide_transfer/graph-coloring-repair-exits.csv) · [Paired time comparison](wide_transfer/paid-failure-renewal-graph-dev.csv)
 
+### The candidate class can rule out near-oracle gain before learning
+
+Suppose the initial controller can change at most $k$ reference decisions per episode. If each change contributes at most $w$ units of accumulated progress and the terminal gain reaches its ceiling at progress $T$, then the initial controller captures at most $\min(1,kw/T)$ of the payoff ceiling above the reference. This bound grants the fitter perfect knowledge of the best commands and outcomes. Under a stationary false-alarm limit $f$, granting the entire ceiling gain after every alarm bounds the offered gain at either clock by
+
+$$
+\rho G_{\max}\left[(1-f)\min(1,kw/T)+f\right],
+$$
+
+where $\rho$ is the operational assignment and $G_{\max}$ is the ceiling gain. Divide by an independently bounded feasible gain to compare with the oracle. More accurate observation or certification cannot overcome this limitation while deployment stays in the same policy class.
+
+The initial composition class in the metered lease panel can complete at most three native crossing commitments. A crossing contributes at most one unit, with twenty needed for ceiling gain. In the aquifer at most $2(0.91)(0.69)$ water units enter the delayed flow per changed decision. The positive filter has unit total weight and the stationary denominator is 15.5. At 95% operational assignment and a 5% stationary false-alarm limit, the two resulting bounds are 23.51% and 32.01% of the oracle gain using the independent witness lower bounds. Permitting 80% requires capacity for at least thirteen and nine changed commands, respectively. These are consequences of the sealed source and engineering witness files, computed before reading the learner qualification. They motivate testing learned repeated feedback during the initial offer as well as in repair. [Bound calculation](wide_transfer/lease_retention_action_ceiling.py) · [Proof inputs and numerical bounds](wide_transfer/lease-retention-action-ceilings.csv)
+
 ## Protected interaction has to separate opposite gain signs
 
 Consider two worlds with the same fallback and a single alternative that improves on fallback in one world and causes harm in the other. In the improving world, attaining 80% of oracle gain requires using the alternative with probability at least 0.80. In the harmful world, a 5% per-draw harm budget limits its use to probability at most 0.05. Before acting, the learner therefore needs history distributions whose total variation distance is at least 0.75. An exact tie in those distributions persists through every observation-based decision, regardless of how the learner represents or plans in the environment.

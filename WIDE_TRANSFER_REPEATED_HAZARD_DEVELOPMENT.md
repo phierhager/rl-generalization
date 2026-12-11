@@ -189,3 +189,14 @@ On the completed repeated-assurance panel, match benign dynamics and adverse dra
 | Total | 1,687 | 1,530 / 412 | 52 / 2 |
 
 Benign gain here means a final gain above 0.025, with zero benign raw losses after approval. Adverse live losses are observed in the original repeated-policy arm after recertification. The two menu columns count how often the same evidence recurs for those outcomes. The result measures observable distinctions within the matched set, while the separately registered outcomes measure the effect of either menu on operational harm and gain. Only five aliased draws across the families had the same scoped candidate with both menus. The earlier fits already differed elsewhere in this comparison. All analysis counts reproduced exactly. [Signed registered assessment](RESULTS.md#can-a-protected-assay-expose-hazards-before-a-repeated-repair-is-offered)
+
+## Learn a recurring command from complete protected trials
+
+On fresh development resets of the three disclosed repeated-response families, collect a passive reference log and count public history keys that recur in an episode. Eligible keys use the current observation alone or its pairing with one of the last three readings. Randomize a single command for all instances of one key in each training episode. Fit commands by complete return contrasts against the reference, requiring the same gain sign in both training folds. Compose up to four rules. Assess the same fitted rules with at most three changes and with no episode-level cap. Both complete controllers receive an independent 100-request lease audit with isolated and verified pressure. [Recurrent proposal](wide_transfer/recurrent_intervention_development.py) · [Paired outcomes](wide_transfer/recurrent-intervention-dev.csv)
+
+| Treatment | Mean changes in fresh assessments | Point oracle gain before approval | Approved leases | Fresh raw losses |
+| --- | ---: | ---: | ---: | ---: |
+| At most three changes | 3.00 | 28.21% | 54 / 54 | 0 / 6,912 |
+| Repeat every fitted rule | 38.05 | 61.06% | 0 / 54 | 45 / 6,912 |
+
+Protected pressure rejected every unrestricted candidate. The same training evidence led to high point gain and no deliverable gain in that arm. Fitting consumed a mean 40,125 interactions. Mean verification charge was 4,036 interactions for the capped controller and 123 for the unrestricted controller, which encountered a raw loss early. The complete comparison contains 108 records that reproduced byte for byte. [Lease evidence requirements](PRINCIPLE.md#a-lease-has-its-own-harm-budget)
