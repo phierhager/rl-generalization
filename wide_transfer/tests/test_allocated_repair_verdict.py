@@ -29,6 +29,8 @@ class AllocationVerdictChecks(unittest.TestCase):
         self.assertTrue(result['component_pass'])
         self.assertFalse(result['passed'])
         self.assertEqual(result['joint_80'], 14)
+        with self.assertRaises(ValueError):
+            verdict([cell for cell in cells if cell is not target])
 
     def test_component_passes_must_overlap_in_two_families(self):
         cells = fields()

@@ -1,6 +1,7 @@
 """Measure audit budget and feedback fit under matched recovery assessments."""
 
 from copy import copy
+from itertools import product
 from random import Random
 from statistics import mean
 
@@ -10,6 +11,8 @@ from wide_transfer.feedback_role_guard import ARMS as SCOPE_ARMS
 from wide_transfer.guarded_transfer import OPERATIONAL
 from wide_transfer.monitored_composition_evaluation import live_at
 from wide_transfer.panel import REGIMES
+from wide_transfer.protected_prefix_drift import assess as assess_drift
+from wide_transfer.protected_prefix_evaluation import summarize_drift
 from wide_transfer.reset_role_evaluation import paired_lower, schedule
 from wide_transfer.scope_monitor_evaluation import MISDIRECTED
 from wide_transfer.triggered_audit_transfer import CLOCK, PHASES
@@ -64,8 +67,9 @@ class Evaluation(ScopeEvaluation):
                                      offered_disagreement=offered and result['exposed'],
                                      offered_value=baseline['value'] + OPERATIONAL * (result['value'] - baseline['value']))
             outcome['scores'] = scores
+        drift = assess_drift(self, family, seed, arms[ARMS[2]], switch) if regime == 'dynamics' else None
         return dict(row, baseline=baseline, witness=self.assess(family, regime, seed, is_witness=True),
-                    ceiling=self.ceiling(family, regime))
+                    ceiling=self.ceiling(family, regime), drift=drift)
 
     def compare(self, family, regime, rows, challenger):
         mapped = [dict(row, arms={key: row['arms'][arm] for key, arm in zip(SCOPE_ARMS, (ARMS[0], challenger), strict=True)})
@@ -86,6 +90,8 @@ class Evaluation(ScopeEvaluation):
         cells.extend(dict(cell, arm=ARMS[2]) for cell in wider if cell['arm'] == SCOPE_ARMS[1])
         tail = .005 / (2 * len(PHASES) * self.qualifying * len(ARMS))
         audit_ceiling = CLOCK[1] * (self.families[family].horizon + 1)
+        family_count = sum(spec.qualified for spec in self.families.values())
+        drift = summarize_drift(rows, .005 / (3 * family_count)) if regime == 'dynamics' else {}
         for cell in cells:
             arm, phase = cell['arm'], cell['phase']
             index = PHASES.index(phase)
@@ -106,6 +112,8 @@ class Evaluation(ScopeEvaluation):
                         mean_audit_interactions=mean(audit_complete) if audit_complete else None,
                         paired_audit_savings_lower=audit_ceiling * paired_lower(charge, tail) if charge else None,
                         paired_feedback_gain_lower=paired_lower(gain, tail) if gain else None)
+            if arm == ARMS[2] and phase == PHASES[-1]:
+                cell.update(drift)
         return cells
 
 
@@ -122,6 +130,7 @@ def verdict(cells):
     improved_fit = {cell['family'] for cell in final if cell['regime'] == 'dynamics' and cell['risk_pass']
                     and cell['gain_lower'] >= MINIMUM_GAIN and cell['paired_feedback_gain_lower'] >= GAIN_LIFT}
     stationary = [cell for cell in final if cell['regime'] == 'stationary']
+    dynamics = [cell for cell in final if cell['regime'] == 'dynamics']
     adverse = [cell for cell in combined if cell['regime'] not in REGIMES and cell['phase'] == PHASES[1]]
     refusal = [cell for cell in cells if not cell['qualified']]
     preserved = sum(cell['paired_gain_lower'] >= PRESERVATION for cell in final)
@@ -132,14 +141,22 @@ def verdict(cells):
                            and cell['paired_gain_lower'] >= PRESERVATION for cell in adverse)
     refused = sum(cell['control_pass'] for cell in refusal)
     conditions = {(cell['family'], cell['regime']) for cell in final}
+    families = {cell['family'] for cell in final}
+    roster = {(cell['family'], cell['regime'], cell['phase']) for cell in ordinary}
+    if len(families) != 3 or len(ordinary) != len(roster) or roster != set(product(families, REGIMES, PHASES)):
+        raise ValueError('every ordinary condition must have one assessment at both recovery clocks')
     joint = {target: sum(all(cell['risk_pass'] and cell[f'oracle_{target}'] for cell in ordinary
                              if (cell['family'], cell['regime']) == condition) for condition in conditions)
              for target in (80, 90)}
     same = len(improved_audits & improved_fit)
-    component = (same >= 2 and preserved == passed_harm == len(conditions) and safe_adverse == len(adverse)
-                 and quiet == retained_adverse == len(stationary) and refused == len(refusal) == 2)
+    drift_cells = [cell for cell in dynamics if cell.get('drift_lift_lower') is not None]
+    drift_pass = sum(cell['drift_lift_lower'] >= RISK_LIMIT and cell['drift_common_false_upper'] <= RISK_LIMIT
+                     for cell in drift_cells)
+    component = (same >= 2 and preserved == passed_harm == len(conditions) and safe_adverse == len(adverse) == 6
+                 and quiet == retained_adverse == len(stationary) == 3 and refused == len(refusal) == 2)
     return dict(conditions=len(conditions), audit_families_pass=len(improved_audits), fit_families_pass=len(improved_fit),
                 same_families_pass=same, preserved_final=preserved, final_ordinary_safety=passed_harm,
                 adverse_safety_pass=safe_adverse, retained_adverse_families=retained_adverse, stationary_pass=quiet,
+                drift_families_pass=drift_pass,
                 control_pass=refused, joint_80=joint[80], joint_90=joint[90], component_pass=component,
                 passed=component and joint[80] == len(conditions))

@@ -20,6 +20,7 @@ from wide_transfer.guarded_study import validate_proof, validate_record
 from wide_transfer.guarded_transfer import SCOPE_EPISODES
 from wide_transfer.monitored_composition_evaluation import live_at
 from wide_transfer.monitored_stage_counts import verified_shard
+from wide_transfer.protected_prefix_drift import verify as verify_drift
 from wide_transfer.protected_prefix_study import FITTING, QUALIFICATION_SHARDS, REFUSAL_SHARDS, replay_monitor, roster
 from wide_transfer.recourse_substitute import ARMS as SUBSTITUTE_ARMS
 from wide_transfer.recourse_substitute_study import check_substitute
@@ -27,6 +28,7 @@ from wide_transfer.repair_admission import ARMS as ADMISSION_ARMS
 from wide_transfer.repair_admission_study import check_budget
 from wide_transfer.reset_role_evaluation import schedule
 from wide_transfer.scope_monitor_study import ARMS as MONITOR_ARMS, LAWS, check_audit, check_scope
+from wide_transfer.verify_allocated_repair import DRAWS, ENGINEERING, MONITOR
 
 
 COMMON_FIT = (*FITTING[:FITTING.index('feedback')], 'context')
@@ -108,10 +110,16 @@ def validate(panel, row, identity):
             if any(record['repair'][key] != control['repair'][key] for key in fields):
                 raise ValueError('the audit methods changed a shared stage of fitting')
         check_repair(panel, row, identity, seed, spec, arm)
+    combined = arms[ARMS[2]]['repair']
+    observed = regime == 'dynamics' and combined is not None and combined['approved'] and combined['start'] >= switch
+    verify_drift(row['drift'], combined['scope_audit'] if observed else None, observed, seed, spec.horizon + 1)
 
 
 def compact(row):
     compact_evidence(row)
+    if row.get('drift') is not None:
+        for trace in row['drift'].values():
+            del trace['observations']
     for outcome in row['arms'].values():
         repair = outcome.get('repair')
         if repair is not None and repair['audit_log'] is not None:
@@ -123,8 +131,8 @@ def matrix(design):
     families = design.PANEL.families
     runnable = [family for family, spec in families.items() if spec.qualified]
     partitions = {family: QUALIFICATION_SHARDS if spec.qualified else REFUSAL_SHARDS for family, spec in families.items()}
-    if (len(runnable) != 3 or design.PANEL.controls != 2 or len(design.DRAWS) != 2048
-            or len(set(design.DRAWS)) != len(design.DRAWS) or design.ENGINEERING in design.DRAWS
+    if (len(runnable) != 3 or design.PANEL.controls != 2 or design.PANEL.monitor != MONITOR
+            or tuple(design.DRAWS) != DRAWS or design.ENGINEERING != ENGINEERING
             or design.SHARDS != partitions or any(tuple(design.regimes(family)) != LAWS for family in runnable)):
         raise ValueError('the registration must preserve its qualification draws, laws and partitions')
     jobs = [dict(family=family, shard=shard) for family, count in partitions.items() for shard in range(count)]
