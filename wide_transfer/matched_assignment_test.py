@@ -1,8 +1,11 @@
 """Check a randomized policy label conditional on the commands it executed."""
 
 from dataclasses import dataclass
+from math import log
 
 import numpy as np
+
+from online_study.learning import BET_FRACTIONS
 
 
 @dataclass(frozen=True)
@@ -14,6 +17,42 @@ class AssignmentCheck:
     lower_tail: float
     upper_tail: float
     two_sided: float
+
+
+@dataclass(frozen=True)
+class SequentialAssignmentCheck:
+    draws: int
+    informative_draws: int
+    observed: int
+    expected: float
+    first_rejection: int | None
+    max_log_e: float
+
+
+def check_sequential(observed, probabilities, selected=None, *, alpha=.05):
+    """Check conditional label probabilities when later weights can depend on earlier labels.
+
+    Probabilities may depend on the previous trials and on the current
+    trajectory under the common-outcome law. The selection mask may depend
+    on the current trajectory, with the current label withheld.
+    """
+    observed, probabilities = (np.asarray(value) for value in (observed, probabilities))
+    if (observed.ndim != 1 or observed.dtype.kind != 'b' or probabilities.shape != observed.shape
+            or not np.all((0. <= probabilities) & (probabilities <= 1.))
+            or not 0. < alpha < 1.):
+        raise ValueError('provide one valid conditional probability per observed Boolean label')
+    kept = np.ones(len(observed), dtype=bool) if selected is None else np.asarray(selected)
+    if kept.shape != observed.shape or kept.dtype.kind != 'b':
+        raise ValueError('provide a label-blind mask for the recorded trials')
+    informative = kept & (probabilities > 0.) & (probabilities < 1.)
+    center = (observed - probabilities) * kept
+    bets = np.concatenate((BET_FRACTIONS, -BET_FRACTIONS))
+    products = np.cumsum(np.log1p(center[:, None] * bets), axis=0)
+    levels = np.logaddexp.reduce(products, axis=1) - log(len(bets))
+    crossing = np.flatnonzero(levels >= -log(alpha))
+    first = int(crossing[0]) + 1 if crossing.size else None
+    return SequentialAssignmentCheck(int(kept.sum()), int(informative.sum()), int(observed[kept].sum()),
+                                     float(probabilities[kept].sum()), first, float(max(levels, default=0.)))
 
 
 def check_counts(observed, probabilities):

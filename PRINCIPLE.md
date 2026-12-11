@@ -828,3 +828,22 @@ p_i=\frac{\sum_{j\in S_i\cap A} w_j}{\sum_{j\in S_i} w_j}.
 $$
 
 On independent trials, the conditional assigned-label count has the distribution of a sum of independent Bernoulli variables with probabilities $p_i$. Select a group and an outcome subset without using the realized labels, for example the trajectories with a raw loss. An exact conditional test of the count can detect inconsistent logging or an outcome effect that a common command path fails to capture. If only one label can reproduce each trajectory, the conditional count is fixed and there is no evidence for this test. In a fixture with two equally likely labels and 20 jointly compatible adverse outcomes, all adverse outcomes assigned to one label give a two-sided bound of $2/2^{20}$. The test checks this particular sharing assumption on represented trajectories. A separate independent policy audit determines whether release meets the gain and harm gates. [Exact conditional test](wide_transfer/matched_assignment_test.py) · [Verification cases](wide_transfer/tests/test_matched_assignment_test.py)
+
+With adaptive logging, condition each trial on its previous history and on the current trajectory before revealing the assigned label. Under the common-outcome law, the conditional group probability remains $p_i$, now with the weights recorded before that reset. For a mask $M_i$ using the current trajectory with its label withheld, use the score $Z_i=M_i(\mathbf 1\{j_i\in A\}-p_i)$. Its conditional mean is zero. Products of $1+\lambda Z_i$ give an anytime check. Use both signs of the betting fraction to detect either excess or deficient label assignment. This checks a concrete consequence of the sharing assumption on the paths that the adaptive logger sees. [Sequential conditional test](wide_transfer/matched_assignment_test.py)
+
+## Certify a fixed bank under adaptive logging weights
+
+Fix a bank of deterministic policies, including the reference, before logging. At each reset, choose positive weights $w_{ij}$ using earlier trials. For the recorded trajectory, let $I_j$ indicate that policy $j$ reproduces its full commands and $p_i=\sum_j w_{ij}I_j$. Under a stable environment law common to those compatible policies, division by $p_i$ recovers the expectation under each policy. The current trajectory may be arbitrarily long and have hidden state.
+
+For normalized payout $Y_i$, a fixed common center $c$, and minimum gain $\delta$, a score for policy $j$ is
+
+$$
+\eta_i\!\left[\frac{(I_j-I_b)(Y_i-c)}{p_i}-\delta\right],
+\qquad \eta_i=\min(w_{ij},w_{ib}).
+$$
+
+Its conditional mean is $\eta_i[J(\pi_j)-J(b)-\delta]$. Complete paths shared with the reference contribute zero to the payoff contrast. The minimum assignment weight bounds the magnitude of the weighted term because any path where the policies differ matches one of them. For the raw-loss indicator $L_i$ and harm target $q$, use $w_{ij}I_j(q-L_i)/p_i$. Multiply that score by $1-I_b$ for the loss test conditional on changed decisions. The conditional means are the weighted safety margins for all episodes and for episodes where the reference would take a different command. The latter score has mean zero if there are no such episodes.
+
+Scale each score to $[-1,1]$. Under the corresponding nonpositive conditional mean, products of $1+\lambda Z_i$ have initial value one and form nonnegative supermartingales for fixed $0<\lambda<1$. Average products over the frozen betting fractions. Release a candidate only after all three processes have crossed $K/\alpha$ for $K$ nonreference candidates. A candidate that fails any gain or harm target has a nonpositive-mean process for that target, so the probability of ever releasing any such candidate is at most $\alpha$ under the logging assumptions. The bound applies to the environment law generating the log. Reuse after a change requires fresh evidence about that law.
+
+In a verification fixture, a logger varied its reset weights based on the preceding assignment. The candidate met the 5% harm limit and the minimum gain of 0.05 after 224 trials. Under a law with positive mean gain and 20% harm on changed decisions, the candidate stayed ineligible. Shared paths alone supplied zero evidence for the paired gain and conditional harm tests. [Anytime certificate](wide_transfer/adaptive_trajectory_certificate.py) · [Verification cases](wide_transfer/tests/test_adaptive_trajectory_certificate.py)

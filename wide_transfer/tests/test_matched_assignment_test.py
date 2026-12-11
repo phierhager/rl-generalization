@@ -2,7 +2,7 @@ import unittest
 
 from scipy.stats import binom
 
-from wide_transfer.matched_assignment_test import check
+from wide_transfer.matched_assignment_test import check, check_sequential
 
 
 class MatchedAssignmentTest(unittest.TestCase):
@@ -29,3 +29,19 @@ class MatchedAssignmentTest(unittest.TestCase):
     def test_invalid_logged_policy_label_cannot_pass(self):
         with self.assertRaisesRegex(ValueError, 'conflicts'):
             check([1], [[True, False]], [.5, .5], [False, True])
+
+    def test_sequential_rejection_with_weights_based_on_earlier_labels(self):
+        observed = [False, True] * 30
+        earlier = [False, *observed[:-1]]
+        probabilities = [.65 if prior else .35 for prior in earlier]
+        low_outcome = [False, True] * 30
+        result = check_sequential(observed, probabilities, low_outcome, alpha=.01)
+        self.assertEqual(result.informative_draws, 30)
+        self.assertIsNotNone(result.first_rejection)
+        self.assertLess(result.first_rejection, 60)
+
+    def test_deterministic_conditional_labels_supply_no_sequential_evidence(self):
+        result = check_sequential([True, False] * 20, [1., 0.] * 20)
+        self.assertEqual(result.informative_draws, 0)
+        self.assertIsNone(result.first_rejection)
+        self.assertAlmostEqual(result.max_log_e, 0.)
