@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from wide_transfer.common_prefix_model_error import decompose
+from wide_transfer.common_prefix_model_error import decompose, gain_interval
 
 
 class CommonPrefixErrorTest(unittest.TestCase):
@@ -49,3 +49,19 @@ class CommonPrefixErrorTest(unittest.TestCase):
         delta = result.comparison_gain - result.nominal_gain
         self.assertAlmostEqual(delta, result.prefix_error + result.continuation_error)
         self.assertLessEqual(abs(delta), result.prefix_upper + result.continuation_upper + 1e-12)
+
+    def test_reach_uncertainty_propagates_only_boundary_gain(self):
+        transitions = np.tile((.55, .45), (2, 2, 2, 1))
+        radii = np.full((2, 2, 2), .20)
+        boundary = np.array([[[0., 0.], [0., 0.]], [[.4, .6], [-.1, .2]]])
+        lower, upper = gain_interval(transitions, radii, ((0, 0), (1, 1)), ((0, 0), (0, 0)),
+                                     (1., 0.), boundary)
+        self.assertAlmostEqual(lower, .075)
+        self.assertAlmostEqual(upper, .50)
+
+    def test_no_disagreement_has_no_uncertainty_in_gain(self):
+        transitions = np.tile((.55, .45), (2, 2, 2, 1))
+        radii = np.ones((2, 2, 2))
+        boundary = np.tile((-1., 1.), (2, 2, 1))
+        policy = ((0, 0), (1, 1))
+        self.assertEqual(gain_interval(transitions, radii, policy, policy, (1., 0.), boundary), (0., 0.))
