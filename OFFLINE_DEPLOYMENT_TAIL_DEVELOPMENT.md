@@ -46,3 +46,15 @@ On the matching trajectories, require an exact one-sided harm upper bound of at 
 | 25% | 326 |
 
 At those sample sizes, the audit's probability of releasing the policy with 12% harm is below 0.0031% in each nonzero-rate comparison. It never releases the policy in the deterministic loss world. The relevant trials cover the same temporal action pattern the deployed policy would use. Observing both actions individually, or observing repeats of the other command, leaves the delayed loss unidentified. [Reproducible calculation and horizon sweep](wide_transfer/conditional-logging-gap-dev.csv)
+
+## Measure missing support in logs that randomized single decisions
+
+Restrict the available log to the passive and randomized fitting trials before the repeated-context study's whole-policy audit. On a disclosed cohort with live capped and repeating policies sharing the same fit, replay every logged command against its predecessor policy. All 8,300 fitting paths in the comparison changed at most one command. On independent assessments, measure paths where the released policy departs from the same predecessor at least twice. Such paths have zero probability under the fitted logging scheme. [Archived path and independent replay](wide_transfer/offline_repeated_path_support.py)
+
+| Law | Matched policy pairs | Out-of-support reuse paths | Repeating policies improving over the predecessor | Repeating policies with positive pessimistic gain in the diagnostic |
+| --- | ---: | ---: | ---: | ---: |
+| Dynamics | 28 | 1,063 / 1,792 | 21 | 0 |
+| Aliased | 19 | 877 / 1,216 | 19 | 3 |
+| Misdirected | 28 | 901 / 1,792 | 21 | 0 |
+
+For the pessimistic comparison, give the offline evaluator the measured candidate frequencies, the predecessor's measured value, and the returns of every path with at most one deviation. Allow the remaining terminal returns to range from zero to one. An alternative payoff law can place losses entirely on those unsupported paths while preserving all single-intervention logs. The measured unsupported mass exceeded 5% on 25 of 28 ordinary dynamics draws for repeating policies and 18 of 28 for capped policies. The three observed aliased raw losses in the repeating arm all occurred on unsupported paths. The comparison uses independently measured point frequencies and illustrates the information added by whole-policy intervention evidence. All 150 paired draw outputs and 18 numerical summaries reproduced while verifying the logged paths. [Paired path support](wide_transfer/offline-repeated-path-support-dev-draws.csv) · [Family summaries](wide_transfer/offline-repeated-path-support-dev-cells.csv)
