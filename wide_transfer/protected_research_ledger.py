@@ -31,6 +31,7 @@ PANELS = (
     ('local-repeat', 'local_recourse', 'operational mixture'),
     ('recourse-substitute', 'fitted_substitute', 'operational mixture'),
     ('repair-admission', 'metered_reserve', 'operational mixture'),
+    ('event-timed', 'event_timed_repair', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90')
