@@ -1,6 +1,7 @@
 """Learn which earlier observations anticipate a decision and balance its probes."""
 
 import argparse
+from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
