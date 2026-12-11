@@ -19,9 +19,11 @@ class QuotaAudit:
     incumbent: tuple[float, ...]
     complete: bool
     interactions: int
+    reference_exposure: tuple[tuple[bool, ...], tuple[bool, ...]] | None = None
 
 
-def record(environment, incumbent, candidate, resets, counts, limit, seed, enforced_floor, scored_return=None):
+def record(environment, incumbent, candidate, resets, counts, limit, seed, enforced_floor, scored_return=None,
+           *, reference=None):
     """Reserve a fixed number of resets before collecting randomized outcomes.
 
     The counts are for incumbent and candidate outcomes, in that order. The
@@ -39,7 +41,9 @@ def record(environment, incumbent, candidate, resets, counts, limit, seed, enfor
         return None
     policies = tuple(policy if isinstance(policy, DeadlineController) else DeadlineController(policy)
                      for policy in (incumbent, candidate))
-    if any(policy.fallback != interface.fallback for policy in policies):
+    if reference is not None and not isinstance(reference, DeadlineController):
+        reference = DeadlineController(reference)
+    if any(policy.fallback != interface.fallback for policy in (*policies, reference) if policy is not None):
         raise ValueError('both policies must use the independently verified retreat')
     order = [0] * counts[0] + [1] * counts[1]
     Random(seed).shuffle(order)
@@ -48,6 +52,7 @@ def record(environment, incumbent, candidate, resets, counts, limit, seed, enfor
     world = CheckedTrials(environment)
     blocked = environment.blocked
     shared, changed = [], ([], [])
+    reference_exposure = ([], []) if reference is not None else None
     disagreements = 0
     for _ in range(resets):
         branch = 0 if next_branch is None else next_branch
@@ -62,8 +67,13 @@ def record(environment, incumbent, candidate, resets, counts, limit, seed, enfor
             disagreements += 1
             if next_branch is not None:
                 changed[branch].append(value)
+                if reference_exposure is not None and branch:
+                    reference_exposure[1].append(changed_decision(trial, reference))
                 next_branch = next(needed, None)
         else:
             shared.append(value)
+            if reference_exposure is not None:
+                reference_exposure[0].append(changed_decision(trial, reference))
     return QuotaAudit(resets, disagreements, tuple(shared), tuple(changed[1]), tuple(changed[0]),
-                      next_branch is None, environment.spent - start)
+                      next_branch is None, environment.spent - start,
+                      tuple(map(tuple, reference_exposure)) if reference_exposure is not None else None)
