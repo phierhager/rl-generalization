@@ -107,6 +107,8 @@ Calibrating the normal withdrawal rate from the protected audit cleared all thre
 
 The conditional repair panel tested minority-history probes in Havannah, electrothermal switching and spectral sorting. Seven of fifteen ordinary conditions cleared joint 80% gain and safety at both clocks. Zero families achieved the preregistered gain lift. The stress screen rarely retained promoted context revisions, and all three misdirected challenges exceeded the harm limit after the learner confirmed a positive control. Forced-stratum replays identify the missed fault in each family. [Frozen protocol](WIDE_TRANSFER_CONDITIONAL_REPAIR_FREEZE.md) · [Verified results](RESULTS.md#do-protected-context-probes-improve-a-complete-repair)
 
+The decision-matched challenge panel compares the original release rule, a complete repair that preserves fitted feedback, and a rule that uses only challenge confirmations relevant to the commands the candidate repeats. The frozen comparison uses native Tiny Bridge, continuous gas absorption, and delayed stochastic grammar. [Frozen protocol](WIDE_TRANSFER_RELEVANT_CHALLENGE_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_RELEVANT_CHALLENGE_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
