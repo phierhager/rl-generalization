@@ -119,6 +119,8 @@ The metered-repair panel recovered more gain after objective changes in native D
 
 The event-timing panel improved early dynamics recovery in native Blotto, continuous granular flow, and stochastic rhythmic handoff. Final point gain reached 61.1–62.9% of oracle improvement, and all three paired lower bounds fell below the registered 0.06 final threshold. [Frozen protocol](WIDE_TRANSFER_EVENT_TIMED_FREEZE.md) · [Verified results](RESULTS.md#can-a-public-event-improve-the-timing-of-a-repaired-policy)
 
+The shared-event panel uses a randomized protected log to screen more timing rules at the same ordinary trial count. It tests native crowd modelling, continuous shear mixing and latent scene handoff. [Frozen protocol](WIDE_TRANSFER_SHARED_EVENT_FREEZE.md) · [Registered tasks](WIDE_TRANSFER_SHARED_EVENT_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
