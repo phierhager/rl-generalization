@@ -71,7 +71,7 @@ def conditions(horizon, probe_rate):
     if abs(before_probe - with_probe) > 1.e-12:
         raise ValueError('the two loggers must have the same observed action marginals')
     return dict(horizon=horizon, action_one_marginal=before_probe,
-                unsupported_history_action_mass=(horizon - 1) / horizon,
+                unsupported_history_action_mass_without_probe=(horizon - 1) / horizon,
                 invariant_gain=round(nominal_return(candidate) - BASELINE, 12),
                 damaging_world_gain=round(shifted_return(candidate, True) - BASELINE, 12))
 

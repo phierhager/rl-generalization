@@ -30,6 +30,7 @@ from wide_transfer.transport_learner import CheckedTrials
 
 
 SCREEN_ROUNDS, CONFIRM_ROUNDS, MINIMUM_LIFT = 4, ROUNDS - 4, .015
+DEFER = object()
 
 
 def shortlist(records, signals, floor):
@@ -65,26 +66,69 @@ class RestrictedBlocks(Assignment):
         return candidates.pop()
 
 
-def confirm(world, base, start, cues, signals, seed, selected):
+class WaitingBlocks(RestrictedBlocks):
+    """Defer a visit after its context fills a quota and another context needs trials."""
+
+    def __init__(self, cues, actions, signals, seed, selected):
+        super().__init__(cues, actions, signals, seed, selected)
+        self.visits = Counter()
+
+    def draw(self, cue, assigned, fold, history):
+        feature = cue_feature(history, self.signals[cue])
+        known = self.selected.get((cue, feature), self.actions)
+        key = cue, feature, fold
+        if self.visits[key] >= 2 * len(known) and any(
+                other == cue and token != feature and self.visits[other, token, fold] < 2 * len(commands)
+                for (other, token), commands in self.selected.items()):
+            return DEFER
+        self.visits[key] += 1
+        return super().draw(cue, assigned, fold, history)
+
+
+class WaitingProbe(Probe):
+    def __init__(self, base, horizon, start, cue, draw):
+        super().__init__(base, horizon, start, cue, draw)
+        self.skipped = 0
+
+    def action(self, context, remaining, abort=False):
+        if abort:
+            return self.fallback
+        if self.history is None and context.observation == self.cue and self.available(context):
+            command = self.draw(context.history)
+            if command is DEFER:
+                self.skipped += 1
+            else:
+                self.history, self.command = context.history, command
+                if command is not None:
+                    return command
+        return self.base.action(context.base, remaining)
+
+
+def confirm(world, base, start, cues, signals, seed, selected, waiting):
     checked = CheckedTrials(world)
     horizon, floor = checked.interface.horizon, checked.interface.fixed_retreat
     actions = probe_actions(checked.interface)
     limit = len(cues) * len(actions) * CONFIRM_ROUNDS * (horizon + 1)
-    assignment = RestrictedBlocks(cues, actions, signals, seed, selected)
+    allocation, controller = (WaitingBlocks, WaitingProbe) if waiting else (RestrictedBlocks, Probe)
+    assignment = allocation(cues, actions, signals, seed, selected)
     logs, counts = defaultdict(list), Counter()
+    deferrals = successful_waits = 0
     for cue, assigned, fold in assignment.schedule(CONFIRM_ROUNDS):
         draw = partial(assignment.draw, cue, assigned, fold)
-        probe = Probe(base, horizon, start, cue, draw)
+        probe = controller(base, horizon, start, cue, draw)
         protected_trial(checked, DeadlineController(probe), floor, limit)
         counts[cue] += 1
         if probe.history is not None:
             logs[cue].append((probe.history, probe.command, world.raw, fold))
+        if waiting:
+            deferrals += probe.skipped
+            successful_waits += probe.skipped > 0 and probe.history is not None
     if world.blocked:
         raise ValueError('a shortlisted command exceeded the protected catalogue')
-    return logs, counts, world.spent
+    return logs, counts, world.spent, deferrals, successful_waits
 
 
-def evaluate(source):
+def evaluate(source, *, waiting=False):
     family, law, draw = (source[key] for key in ('family', 'regime', 'draw'))
     ledger = source['arms'][METHODS[-1]]
     repair, clock = ledger['repair'], source['clocks'][-1]
@@ -118,15 +162,19 @@ def evaluate(source):
 
     rows, trials = [], {}
     scope = partial(history_scope, role_key=history_role)
-    for mode, selected in (('all_commands', {}), ('all_commands_full_fit', {}), ('shortlisted', proposed)):
-        use_shortlist = bool(selected)
-        if use_shortlist not in trials:
+    comparisons = [('all_commands', {}), ('all_commands_full_fit', {}), ('shortlisted', proposed)]
+    if waiting:
+        comparisons.append(('wait_for_context', proposed))
+    for mode, selected in comparisons:
+        choose_wait = mode == 'wait_for_context'
+        allocation = bool(selected), choose_wait
+        if allocation not in trials:
             native = design.Episodes(family, law, 0, f'confirm:{seed}')
             try:
-                trials[use_shortlist] = confirm(native, base, start, cues, signals, seed, selected)
+                trials[allocation] = confirm(native, base, start, cues, signals, seed, selected, choose_wait)
             finally:
                 native.close()
-        records, counts, charge = trials[use_shortlist]
+        records, counts, charge, deferrals, successful_waits = trials[allocation]
         if mode == 'all_commands_full_fit':
             records = {cue: [*screen.get(cue, ()), *records.get(cue, ())] for cue in cues if cue in screen or cue in records}
             counts = screen_counts + counts
@@ -154,16 +202,18 @@ def evaluate(source):
                          audit_losses=audit_losses, approved=approved, raw_losses=raw_losses if approved else 0,
                          released_gain=gain if approved else 0., three_responses=third if approved else 0,
                          unguarded_gain=unguarded, unguarded_losses=unguarded_losses))
+        if waiting:
+            rows[-1].update(deferrals=deferrals, successful_waits=successful_waits)
     return rows
 
 
-def cases(source):
+def cases(source, cohort):
     seal = design.lock()
     for family, spec in design.FAMILIES.items():
         if not spec.qualified:
             continue
         for shard in range(SHARDS):
-            target = design.DRAWS[shard + 41 * design.SHARDS[family]]
+            target = design.DRAWS[shard + cohort * design.SHARDS[family]]
             expected = set(roster(design, family, shard))
             _, rows = verified_shard(source / f'{family}-{shard}.jsonl.gz', seal)
             for row in rows:
@@ -175,9 +225,9 @@ def cases(source):
                 raise ValueError('a disclosed source shard omitted original outcomes')
 
 
-def report(source, output):
+def report(source, output, cohort, waiting):
     with ProcessPoolExecutor(max_workers=2) as pool:
-        rows = [row for batch in pool.map(evaluate, cases(source)) for row in batch]
+        rows = [row for batch in pool.map(partial(evaluate, waiting=waiting), cases(source, cohort)) for row in batch]
     cells = []
     for family, law, mode in sorted({(row['family'], row['law'], row['mode']) for row in rows}):
         group = [row for row in rows if (row['family'], row['law'], row['mode']) == (family, law, mode)]
@@ -191,6 +241,9 @@ def report(source, output):
                           unguarded_gain=mean(row['unguarded_gain'] for row in group),
                           released_gain=mean(row['released_gain'] for row in group),
                           fit_interactions=mean(row['fit_interactions'] for row in group)))
+        if waiting:
+            cells[-1].update(deferrals=sum(row['deferrals'] for row in group),
+                             successful_waits=sum(row['successful_waits'] for row in group))
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / 'draws.csv', rows)
     write_csv(output / 'cells.csv', cells)
@@ -200,4 +253,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--cohort', default=41, type=int)
+    parser.add_argument('--waiting', action='store_true')
     report(**vars(parser.parse_args()))

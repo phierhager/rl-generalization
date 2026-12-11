@@ -1,165 +1,268 @@
-"""Test learned memory of persistent action effects with the same exploration data."""
+"""Compare observation steps and event histories when a public warning arrives earlier."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from functools import partial
+from itertools import groupby
 from pathlib import Path
 from statistics import mean
 
-import numpy as np
-
 from confirmatory.study import write_csv
-from online_study.learning import Controller, Representation
-from wide_transfer.core import episode, select
-from wide_transfer.envelope_audit_development import normalized_audit
+from wide_transfer import history_repair_panel as design
+from wide_transfer.anticipatory_probe_development import SHARDS
+from wide_transfer.context_balanced_probes import DISCOVERY_RESETS, ROUNDS, Assignment, cue_feature, protected_trial
+from wide_transfer.decision_history import METHODS, discover, earlier, estimate, history_role, no_memory, probe_actions
+from wide_transfer.disagreement_event_development import audit_policy
 from wide_transfer.envelope_learner import DeadlineController
-from wide_transfer.evidence_budget import BUDGET
-from wide_transfer.factored_development import Example, Readouts, ReturnPolicy, fit_value
-from wide_transfer.typed_portfolio import PortfolioFit
+from wide_transfer.event_timed_repair import compile_program
+from wide_transfer.feedback_composition import cutoff, restore_trial, trace_record
+from wide_transfer.history_qualification import history_scope
+from wide_transfer.history_repair_study import tuples
+from wide_transfer.history_repair_tasks import command_for
+from wide_transfer.monitored_composition_evaluation import live_at
+from wide_transfer.monitored_stage_counts import verified_shard
+from wide_transfer.protected_prefix_study import roster
+from wide_transfer.repeated_response import RepeatedResponsePolicy
+from wide_transfer.repeated_response_development import ASSESSMENTS, assess
+from wide_transfer.transport_learner import CheckedTrials
 
 
-DRAWS = range(790000, 790016)
-ARMS = ("typed", "current", "initial_cue", "event_memory")
+MODES = ('three_steps', 'six_steps', 'three_events')
+SHIFT, LAW = 3, 'dynamics'
 
 
-def event(before, action, after):
-    positions = np.flatnonzero(before != after)
-    if not 0 < len(positions) <= 8:
-        return None
-    effect = sorted((int(before[i]), int(after[i])) for i in positions)
-    return action, tuple(effect)
+class SignalEpisodes(design.Episodes):
+    """Shift the public warning within the current inter-response interval."""
+
+    def __init__(self, family, law, switch, seed, *, extended):
+        super().__init__(family, law, switch, seed)
+        self.extended = extended
+        self.lags = []
+
+    def reset(self):
+        initial = super().reset()
+        if self.extended:
+            previous = self.task.slots[1]
+            pulses = {}
+            for age, (_, direction, lag) in self.task.responses.items():
+                first = max(previous + 1, age - lag - SHIFT)
+                time = next(t for t in range(first, age) if t != self.task.arrival)
+                pulses[time] = self.task.pulse_tokens[direction]
+                self.lags.append(age - time)
+                previous = age
+            self.task.pulses = pulses
+        else:
+            self.lags.extend(lag for _, _, lag in self.task.responses.values())
+        return initial
 
 
-def learn_events(trials, world):
-    counts = defaultdict(list)
-    total, successes = 0, 0
-    for trial in trials:
-        if not trial.trace or not trial.trace[-1][2].done:
-            continue
-        readouts = world.logs[trial.start]
-        seen = {event(readouts[index][1], action, readouts[index + 1][1])
-                for index, (_, action, outcome) in enumerate(trial.trace) if not outcome.done}
-        succeeded = trial.returned > world.baseline
-        total += 1
-        successes += succeeded
-        for observed in seen - {None}:
-            counts[observed].append(succeeded)
-    prior = (successes + 1) / (total + 2)
-
-    def importance(key):
-        outcomes = counts[key]
-        rate = (sum(outcomes) + 1) / (len(outcomes) + 2)
-        return abs(rate - prior) * len(outcomes) ** 0.5
-
-    ranked = sorted((key for key, outcomes in counts.items() if len(outcomes) >= 3),
-                    key=lambda key: (-importance(key), key))
-    return {key: index for index, key in enumerate(ranked[:12])}
+class History(RepeatedResponsePolicy):
+    def advance(self, context, action, observation):
+        state = super().advance(context, action, observation)
+        return replace(state, history=(*context.history, context.observation))
 
 
-def add_memory(readout, mode, initial, seen):
-    token, raw = readout
-    if mode == "event_memory":
-        return token, np.concatenate((raw, seen))
-    if mode == "initial_cue":
-        return token, np.concatenate((raw, initial))
-    return readout
+class Probe(History):
+    def __init__(self, base, horizon, start, cue, draw):
+        super().__init__(base, horizon, start, {})
+        self.cue, self.draw = cue, draw
+        self.history = self.command = None
+
+    def action(self, context, remaining, abort=False):
+        if abort:
+            return self.fallback
+        if self.history is None and context.observation == self.cue and self.available(context):
+            self.history = context.history
+            self.command = self.draw(context.history)
+            if self.command is not None:
+                return self.command
+        return self.base.action(context.base, remaining)
 
 
-def train_examples(trials, world, mode, events):
+def readings(history, mode):
+    if mode == MODES[-1]:
+        return tuple(token for token, _run in groupby(history))[-3:]
+    width = 3 if mode == MODES[0] else 6
+    return history[-width:]
+
+
+def antecedents(passive, base, horizon, start, cues, mode):
+    events = defaultdict(list)
+    observer = History(base, horizon, start, {})
+    for saved in passive:
+        trial = restore_trial(saved)
+        state = observer.start(trial.observation)
+        for _, command, outcome in trial.trace:
+            if start <= state.age < horizon - 1 and state.history:
+                cue = state.observation if observer.available(state) else None
+                events[cue].append(set(readings(state.history, mode)))
+            state = observer.advance(state, command, outcome.observation)
+    result = {}
+    for cue in cues:
+        positive = events[cue]
+        negative = [history for other, visits in events.items() if other != cue for history in visits]
+        hit = Counter(token for history in positive for token in history)
+        miss = Counter(token for history in negative for token in history)
+        values = {}
+        for token, count in hit.items():
+            rate = (count + .5) / (len(positive) + 1)
+            background = (miss[token] + .5) / (len(negative) + 1)
+            if count >= 3 and rate >= 2.5 * background:
+                values[token] = rate - background
+        result[cue] = frozenset(sorted(values, key=lambda token: (-values[token], token))[:2])
+    return result
+
+
+class ExtendedAllocation(Assignment):
+    def draw(self, cue, assigned, fold, history):
+        return super().draw(cue, assigned, fold, readings(history, MODES[1]))
+
+
+def sample(world, base, start, cues, signals, seed):
+    checked = CheckedTrials(world)
+    horizon, floor = checked.interface.horizon, checked.interface.fixed_retreat
+    commands = probe_actions(checked.interface)
+    limit = len(cues) * len(commands) * ROUNDS * (horizon + 1)
+    assignment = ExtendedAllocation(cues, commands, signals, seed, True)
+    logs, counts = defaultdict(list), Counter()
+    for cue, assigned, fold in assignment.schedule(ROUNDS):
+        draw = partial(assignment.draw, cue, assigned, fold)
+        probe = Probe(base, horizon, start, cue, draw)
+        protected_trial(checked, DeadlineController(probe), floor, limit)
+        counts[cue] += 1
+        if probe.history is not None:
+            logs[cue].append((probe.history, probe.command, world.raw, fold))
+    if world.blocked:
+        raise ValueError('a delayed readout probe exceeded the protected command catalogue')
+    return logs, counts, world.spent
+
+
+def transformed_feature(history, mode, feature):
+    return feature(readings(history, mode))
+
+
+def fit(records, counts, signals, floor, mode):
+    candidates = []
+    for cue, rows in records.items():
+        width = 6 if mode == MODES[1] else 3
+        features = (no_memory, partial(cue_feature, tokens=signals[cue]),
+                    *(partial(earlier, lag=lag) for lag in range(1, width + 1)))
+        scored = []
+        for feature in features:
+            rule = partial(transformed_feature, mode=mode, feature=feature)
+            value, commands = estimate(rows, rule, floor)
+            if commands:
+                scored.append((value / counts[cue], cue, rule, commands))
+        if scored:
+            candidates.append(max(scored, key=lambda row: row[0]))
+    return {cue: (rule, commands) for _, cue, rule, commands in sorted(candidates, key=lambda item: (-item[0], item[1]))[:2]}
+
+
+def evaluate(source):
+    family, draw = source['family'], source['draw']
+    ledger = source['arms'][METHODS[-1]]
+    repair, clock = ledger['repair'], source['clocks'][-1]
+    if not (repair and repair['parent'] and repair['approved'] and source['switch'] <= repair['start'] <= repair['finish'] <= clock
+            and live_at(ledger['timeline'], clock) == live_at(ledger['timeline'], repair['finish'])):
+        return []
+    parent = tuples(repair['parent'])
+    seed = f'event-memory:{family}:{draw}'
+    width = source['ceiling'] - source['baseline']['value']
     rows = []
-    for trial in trials:
-        if not trial.trace or not trial.trace[-1][2].done:
-            continue
-        readouts = world.logs[trial.start]
-        initial = readouts[0][1]
-        seen = np.zeros(len(events), dtype=np.int64)
-        weight = len(trial.trace) ** -0.5
-        for index, (remaining, action, outcome) in enumerate(trial.trace):
-            if action != world.interface.fallback:
-                observation = add_memory(readouts[index], mode, initial, seen)
-                rows.append(Example((*observation, remaining), action, trial.returned, weight, None, outcome.reward))
-            if not outcome.done:
-                key = event(readouts[index][1], action, readouts[index + 1][1])
-                if key in events:
-                    seen[events[key]] = 1
+    for extended in (False, True):
+        make = partial(SignalEpisodes, extended=extended)
+        world = make(family, LAW, 0, f'discover:{seed}')
+        try:
+            horizon, floor = world.interface.horizon, world.baseline
+            reference = DeadlineController(design.reference(world))
+            base = compile_program(reference, parent, horizon)
+            start = cutoff(parent)
+            checked = CheckedTrials(world)
+            discovery = []
+            for _ in range(DISCOVERY_RESETS):
+                trial = protected_trial(checked, base, floor, DISCOVERY_RESETS * (horizon + 1))
+                discovery.append(trace_record(trial, world.raw))
+            cues, _ = discover(discovery, base, start, 2)
+            signals = {mode: antecedents(discovery, base, horizon, start, cues, mode) for mode in MODES}
+            discovery_cost = world.spent
+        finally:
+            world.close()
+        world = make(family, LAW, 0, f'fit:{seed}')
+        try:
+            records, counts, charge = sample(world, base, start, cues, signals[MODES[1]], seed)
+            longer_lags = sum(lag > 3 for lag in world.lags)
+            all_lags = len(world.lags)
+            ready = world.task.ready_token
+            required = {pulse: command_for(index) for index, pulse in enumerate(world.task.pulse_tokens)}
+        finally:
+            world.close()
+        scope = partial(history_scope, role_key=history_role)
+        for mode in MODES:
+            rules = fit(records, counts, signals[mode], floor, mode)
+            found = set()
+            if ready in rules:
+                feature, commands = rules[ready]
+                for history, _, _, _ in records.get(ready, ()):
+                    pulse = cue_feature(history, required)
+                    if pulse is not None and commands.get(feature(history)) == required[pulse]:
+                        found.add(pulse)
+            policy = DeadlineController(History(base, horizon, start, rules))
+            audit = make(family, LAW, 0, f'audit:{seed}')
+            try:
+                guarded, approved, _, audit_charge, audit_losses = audit_policy(audit, reference, policy, seed, scope)
+            finally:
+                audit.close()
+            gain, losses, third = assess(family, LAW, f'assess:{seed}', guarded, True, width, make=make)
+            rows.append(dict(family=family, draw=draw, extended=extended, mode=mode, reported_both=found == set(required),
+                             fit_interactions=discovery_cost + charge, longer_lags=longer_lags, all_lags=all_lags,
+                             audit_interactions=audit_charge, audit_losses=audit_losses, approved=approved,
+                             released_gain=gain if approved else 0., released_losses=losses if approved else 0,
+                             three_responses=third if approved else 0))
     return rows
 
 
-class MemoryReadouts(Readouts):
-    def __init__(self, mode, events, seed):
-        super().__init__("doorkey", seed)
-        self.memory_mode = mode
-        self.events = events
-
-    def reset(self):
-        token = super().reset()
-        self.initial_readout = self.raw = self.current[1]
-        self.seen = np.zeros(len(self.events), dtype=np.int64)
-        self.current = add_memory(self.current, self.memory_mode, self.initial_readout, self.seen)
-        return token
-
-    def step(self, action):
-        executed, outcome = super().step(action)
-        if executed != self.interface.fallback:
-            raw = self.current[1]
-            key = event(self.raw, executed, raw)
-            if key in self.events:
-                self.seen[self.events[key]] = 1
-            self.raw = raw
-            self.current = add_memory(self.current, self.memory_mode, self.initial_readout, self.seen)
-        return executed, outcome
+def cases(source):
+    lock = design.lock()
+    for family, spec in design.FAMILIES.items():
+        if not spec.qualified:
+            continue
+        for shard in range(SHARDS):
+            target = design.DRAWS[shard + 40 * design.SHARDS[family]]
+            expected = set(roster(design, family, shard))
+            _, rows = verified_shard(source / f'{family}-{shard}.jsonl.gz', lock)
+            for row in rows:
+                identity = row['family'], row['regime'], row['draw']
+                expected.remove(identity)
+                if identity[1:] == (LAW, target):
+                    yield row
+            if expected:
+                raise ValueError('a disclosed source shard omitted original outcomes')
 
 
-def case(draw):
-    seed = f"event-memory:doorkey:{draw}"
-    world = Readouts("doorkey", f"training:{seed}", capture=True)
-    reference = Controller(Representation(), world.interface.fallback)
-    try:
-        baseline = episode(world, 2, reference).returned
-        model = PortfolioFit(world.interface, seed, baseline)
-        model.advance(world, BUDGET.fit, effort=BUDGET.fit - world.spent)
-        events = learn_events(model.trials, world)
-        typed = {name: DeadlineController(policy) for name, policy in model.bank().items()}
-        models = {arm: fit_value(train_examples(model.trials, world, arm, events), world.interface, True)
-                  for arm in ARMS[1:]}
-    finally:
-        world.close()
-
-    for arm in ARMS:
-        check = MemoryReadouts(arm, events, f"checking:{seed}")
-        try:
-            candidates = typed if arm == "typed" else {arm: DeadlineController(ReturnPolicy(check, models[arm]))}
-            name, _ = select(check, candidates, BUDGET.screen)
-            proof = normalized_audit(check, candidates[name], reference, BUDGET.initial - BUDGET.fit, 1, 0.0)
-        finally:
-            check.close()
-        validation = MemoryReadouts(arm, events, f"validation:{seed}")
-        try:
-            candidate = typed[name] if arm == "typed" else DeadlineController(ReturnPolicy(validation, models[arm]))
-            horizon = validation.interface.horizon
-            value = mean(episode(validation, validation.spent + horizon + 1, candidate).returned for _ in range(32))
-        finally:
-            validation.close()
-        approved = proof["reason"] == "gain"
-        yield dict(draw=draw, arm=arm, vocabulary=len(events), approved=approved, value=value,
-                   gain=(value - baseline) / (1 - baseline) if approved else 0.0)
-
-
-def develop(shard, output):
-    rows = [row for draw in DRAWS[shard::2] for row in case(draw)]
+def report(source, output):
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        rows = [row for batch in pool.map(evaluate, cases(source)) for row in batch]
+    cells = []
+    for family, extended, mode in sorted({(row['family'], row['extended'], row['mode']) for row in rows}):
+        group = [row for row in rows if (row['family'], row['extended'], row['mode']) == (family, extended, mode)]
+        cells.append(dict(family=family, extended=extended, mode=mode, draws=len(group),
+                          approvals=sum(row['approved'] for row in group),
+                          both_directions=sum(row['reported_both'] for row in group),
+                          lags_beyond_three=sum(row['longer_lags'] for row in group),
+                          lags=sum(row['all_lags'] for row in group),
+                          fresh_released=ASSESSMENTS * sum(row['approved'] for row in group),
+                          raw_losses=sum(row['released_losses'] for row in group),
+                          audit_losses=sum(row['audit_losses'] for row in group),
+                          released_gain=mean(row['released_gain'] for row in group)))
     output.mkdir(parents=True, exist_ok=True)
-    write_csv(output / "draws.csv", rows)
-    summary = []
-    for arm in ARMS:
-        group = [row for row in rows if row["arm"] == arm]
-        summary.append(dict(arm=arm, draws=len(group), approved=sum(row["approved"] for row in group),
-                            value=mean(row["value"] for row in group), gain=mean(row["gain"] for row in group),
-                            vocabulary=mean(row["vocabulary"] for row in group)))
-    write_csv(output / "event-memory.csv", summary)
+    write_csv(output / 'draws.csv', rows)
+    write_csv(output / 'cells.csv', cells)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shard", type=int, choices=range(2), required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    develop(args.shard, args.output)
+    parser.add_argument('--source', required=True, type=Path)
+    parser.add_argument('--output', required=True, type=Path)
+    report(**vars(parser.parse_args()))

@@ -77,3 +77,39 @@ Use a disjoint disclosed cohort at shard offset 41. Collect four shared balanced
 | Restless allocation | 35.08% | 62.11% | 59.46% | 6 / 4 of 10 |
 
 Every dynamics policy in the full-fit and shortlisted arms released. The shortlist added 2.80 oracle percentage points in the native game and 7.06 in fuel hydration, and lost 2.65 in restless allocation. Its realized dynamics fit cost was 62–89 interactions higher with the same planned reset allowance. In 1,440 fresh dynamics assessments per arm, the full-fit control recorded one raw loss and the shortlist recorded two. Both arms recorded two fresh losses across all assessed laws. The gain advantage against the full-data control varied by family. [Matched draws](wide_transfer/context-shortlist-dev-draws.csv) · [Cells](wide_transfer/context-shortlist-dev-cells.csv)
+
+## Separate alarm timing from post-repair gain
+
+At the final clock, classify each draw in the fully verified chronological-history panel by its recorded alarm, repair admission, audit and release state. Measure the gain over retreat among active repaired controllers at the registered assignment rate. The gain columns describe the draws that reached a live repair. [Recovery trace analysis](wide_transfer/recovery_status_development.py)
+
+| Family | Dynamics median alarm delay | Dynamics gain when repaired | Objective median alarm delay | Objective gain when repaired | Objective repairs active |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Repeated native game | 487 | 42.98% | 3,256 | 82.76% | 1,869 / 2,048 |
+| Fuel cell hydration | 492 | 44.58% | 3,408 | 82.16% | 1,861 / 2,048 |
+| Restless allocation | 516 | 45.23% | 3,174 | 81.08% | 1,659 / 2,048 |
+
+The recorded first alarm arrived within 1,536 interactions on 2,041–2,047 dynamics draws per family. At the final clock each dynamics family had a live repair on at least 2,035 draws. Only 42–58 objective draws per family registered an alarm within 1,536 interactions. In the restless objective law, 12 draws lacked the minimum reserve when their alarm arrived and 224 exhausted the fitting allowance before entering a new audit. [Clock and admission counts](wide_transfer/history-recovery-dev-timing.csv) · [Stage-specific gain](wide_transfer/history-recovery-dev-gain-by-stage.csv)
+
+## Compare event history with fixed-step memory under longer warning delays
+
+Use ten further disclosed identities per family at shard offset 40. Shift each directional warning up to three decisions earlier inside its inter-response interval. Keep the underlying schedules, outcomes and action interfaces. Collect shared protected action comparisons for each timing condition. Compare the last three raw observations, the last six observations, and the last three changes in observation value. Each representation learns candidate antecedent readings from the same passive trajectories and fits actions from the same intervention outcomes. The repeated policies receive independent whole-policy audits. [Warning-delay comparison](wide_transfer/event_memory_development.py)
+
+| Family with earlier warnings | Three raw steps | Six raw steps | Three observed events |
+| --- | ---: | ---: | ---: |
+| Repeated native game | 47.50% | 48.25% | 47.50% |
+| Fuel cell hydration | 43.26% | 43.21% | 49.04% |
+| Restless allocation | 47.57% | 48.26% | 52.76% |
+
+Earlier-warning rollouts put 65.3–83.6% of warning-to-response lags beyond three steps, depending on family. Event history recovered 5.19–5.78 oracle percentage points over the three-step representation in the two numerical families and tied it in the native game. Under the original warning schedule all three families remained below 59% under each representation. The extended native condition recorded two raw losses for event history in 480 fresh assessments, and the other extended families recorded zero. [Matched timing cells](wide_transfer/event-memory-dev-cells.csv) · [Draw records](wide_transfer/event-memory-dev-draws.csv)
+
+## Use later cue visits to fill underrepresented contexts
+
+On a different disclosed cohort at shard offset 39, compare the same shortlisted confirmation with a rule that can wait within an episode. Once the current context has two completed command blocks in its fitting half, the rule can retain the predecessor's action and wait for a later cue visit in an underfilled shortlisted context. It still changes at most one command per fitting episode. Fit from the same planned reset allowance, and audit and score the complete repeated policy independently. [Context waiting comparison](wide_transfer/context_shortlist_development.py)
+
+| Dynamics family | Full fit, all commands | Shortlist at first visit | Shortlist with waiting | Trials redirected to a later visit |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated native game | 56.56% | 66.50% | 68.32% | 24 |
+| Fuel cell hydration | 62.81% | 70.21% | 75.10% | 16 |
+| Restless allocation | 59.08% | 67.00% | 65.24% | 18 |
+
+All 30 dynamics draws recertified in the three listed arms, with zero raw losses in 1,440 fresh assessments per arm. The waiting rule gained 1.82 and 4.89 points over the first-visit shortlist in the native and fuel-cell families and lost 1.76 points in restless allocation. It recorded two fresh raw losses under the misdirected challenge law, compared with one for the first-visit shortlist and zero for the all-command fit. [Matched draws](wide_transfer/context-waiting-dev-draws.csv) · [Cells](wide_transfer/context-waiting-dev-cells.csv)

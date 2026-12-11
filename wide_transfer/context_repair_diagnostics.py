@@ -97,7 +97,7 @@ def case(row):
         yield result
 
 
-def verified_rows(family, shard, metadata):
+def registered_cases(panel, methods, family, shard, metadata):
     source = Path(metadata['path'])
     if source.stat().st_size != metadata['bytes'] or file_hash(source) != metadata['sha256']:
         raise ValueError('the source archive failed its published SHA-256 check')
@@ -107,9 +107,9 @@ def verified_rows(family, shard, metadata):
             raise ValueError('the source archive changed its registered data members')
         payload = zipped.read(f'{base}.gz')
         receipt = json.loads(zipped.read(f'{base}.json'))
-    if receipt['sha256'] != sha256(payload).hexdigest() or receipt['lock'] != design.lock():
+    if receipt['sha256'] != sha256(payload).hexdigest() or receipt['lock'] != panel.lock():
         raise ValueError('the diagnostic needs the original registered payload')
-    missing = set(roster(design, family, shard))
+    missing = set(roster(panel, family, shard))
     if len(missing) != receipt['rows']:
         raise ValueError('the original archive receipt changed its sample count')
     with gzip.open(BytesIO(payload), 'rt', encoding='utf-8') as stream:
@@ -117,18 +117,17 @@ def verified_rows(family, shard, metadata):
             row = json.loads(line)
             identity = row['family'], row['regime'], row['draw']
             missing.remove(identity)
-            seed = f'{design.NAMESPACE}:{family}:{row["draw"]}'
+            seed = f'{panel.NAMESPACE}:{family}:{row["draw"]}'
             edit, clocks = schedule(seed)
-            if row['switch'] != edit or tuple(row['clocks']) != clocks or set(row['arms']) != set(ARMS):
+            if row['switch'] != edit or tuple(row['clocks']) != clocks or set(row['arms']) != set(methods):
                 raise ValueError('a recorded case changed its comparison or clocks')
-            if identity[1] in LAWS:
-                yield from case(row)
+            yield row
     if missing:
         raise ValueError('the diagnostic omitted registered draws')
 
 
 def examine(work):
-    return list(verified_rows(*work))
+    return [result for row in registered_cases(design, ARMS, *work) if row['regime'] in LAWS for result in case(row)]
 
 
 def report(cache, output, workers):

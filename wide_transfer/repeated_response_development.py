@@ -33,8 +33,8 @@ ASSESSMENTS = 48
 MODES = {'once_per_role': ResponsePolicy, 'reuse_role': RepeatedResponsePolicy}
 
 
-def assess(family, law, seed, policy, guarded, width):
-    world = design.Episodes(family, law, 0, seed)
+def assess(family, law, seed, policy, guarded, width, *, make=design.Episodes):
+    world = make(family, law, 0, seed)
     try:
         environment = EvidenceEpisodes(world, world.read_before_action) if guarded else world
         checked = CheckedTrials(environment)
