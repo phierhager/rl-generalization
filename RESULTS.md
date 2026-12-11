@@ -3006,6 +3006,8 @@ Four conditions met joint 80% gain and harm at both clocks, including all three 
 
 On disclosed active repairs, removing the guard recovered 3.69–5.64 percentage points of oracle gain. Replacing the moving service decision with a known public-information rule recovered a further 7.74–9.02 points relative to the unguarded proposal. A second substitution that also corrected the early commitment raised all three dynamics families to 84.28–88.13% on these selected cases. There were zero ordinary raw losses in those paired substitutions and three under the misdirected law. These controlled interventions locate a gap in the learned decisions that persists after certification. [Independent stage substitutions](WIDE_TRANSFER_STAGE_SUBSTITUTION_DEVELOPMENT.md)
 
+On a disjoint set of disclosed repairs, using the first disagreement to rank event proposals yielded the same audited outcomes as comparing whole returns. Both rankings changed the selected event decision in 23 of 138 eligible repairs. Each changed dynamics gain by less than one oracle percentage point in every family. [Matched ranking comparison](WIDE_TRANSFER_DISAGREEMENT_EVENT_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
