@@ -3008,6 +3008,8 @@ On disclosed active repairs, removing the guard recovered 3.69–5.64 percentage
 
 On a disjoint set of disclosed repairs, using the first disagreement to rank event proposals yielded the same audited outcomes as comparing whole returns. Both rankings changed the selected event decision in 23 of 138 eligible repairs. Each changed dynamics gain by less than one oracle percentage point in every family. [Matched ranking comparison](WIDE_TRANSFER_DISAGREEMENT_EVENT_DEVELOPMENT.md)
 
+On another disclosed cohort, a larger bank with cue-specific moving commands reached 85.28%, 76.19%, and 80.54% oracle gain for the three dynamics families on protected replay. Spreading 24 training resets across every candidate took about 1,400–1,600 resets per selected repair. The comparison measures how much a richer policy class can gain when it has substantially more evidence. [Event bank comparison](WIDE_TRANSFER_EVENT_BANK_QUALITY_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 

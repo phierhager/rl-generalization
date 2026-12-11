@@ -146,28 +146,33 @@ def scope(augmented, reference, candidate, horizon, floor, score):
     return shared if extra >= MINIMUM_ADDITIONAL and min(value for value, _ in trials) >= floor else strict
 
 
+def audit_policy(world, reference, candidate, seed):
+    horizon, floor = world.interface.horizon, world.baseline
+    augmented = EvidenceEpisodes(world, world.read_before_action)
+
+    def score(_trial):
+        return world.raw
+
+    guarded = scope(augmented, reference, candidate, horizon, floor, score)
+    baseline = DeadlineController(DecisionGuard(reference, reference, horizon, {}, True))
+    trials = CLOCK[1] - SCOPE_EPISODES - ROLE_TRIALS
+    start = world.spent
+    limit = start + trials * (horizon + 1)
+    audit = collect(augmented, baseline, guarded, trials, limit, seed, floor, AUDIT_TAIL, ALLOCATIONS[2], score,
+                    reject_unsafe=True)
+    if audit is None:
+        raise ValueError('the independent reassessment omitted its original audit allowance')
+    verify(audit, trials, seed, floor, AUDIT_TAIL, ALLOCATIONS[2], reject_unsafe=True)
+    return guarded, audit.approved, len(audit.episodes), world.spent - start, sum(item.value < floor for item in audit.episodes)
+
+
 def certify(family, law, seed, parent, proposal, alternative):
     world = design.Episodes(family, law, 0, f'event-audit:{seed}')
     try:
-        horizon, floor = world.interface.horizon, world.baseline
+        horizon = world.interface.horizon
         reference = DeadlineController(design.reference(world))
         candidate = restore_feedback(event_policy(reference, parent, horizon, alternative), proposal, horizon)
-        augmented = EvidenceEpisodes(world, world.read_before_action)
-
-        def score(_trial):
-            return world.raw
-
-        guarded = scope(augmented, reference, candidate, horizon, floor, score)
-        baseline = DeadlineController(DecisionGuard(reference, reference, horizon, {}, True))
-        trials = CLOCK[1] - SCOPE_EPISODES - ROLE_TRIALS
-        start = world.spent
-        limit = start + trials * (horizon + 1)
-        audit = collect(augmented, baseline, guarded, trials, limit, seed, floor, AUDIT_TAIL, ALLOCATIONS[2], score,
-                        reject_unsafe=True)
-        if audit is None:
-            raise ValueError('the independent reassessment omitted its original audit allowance')
-        verify(audit, trials, seed, floor, AUDIT_TAIL, ALLOCATIONS[2], reject_unsafe=True)
-        return guarded, audit.approved, len(audit.episodes), world.spent - start, sum(item.value < floor for item in audit.episodes)
+        return audit_policy(world, reference, candidate, seed)
     finally:
         world.close()
 
