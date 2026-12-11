@@ -3091,6 +3091,8 @@ Re-auditing the incumbent at the recorded alarm recertified all 90 objective dra
 
 The hosted source seal was verified before selecting the new task bases. A known-law public witness recovered 92.85–97.89% of oracle gain after dynamics edits in Trade Communication, the compliant servo and latent quality dispatch. All 162 jobs succeeded and the final report matched GitHub's SHA-256 record. All 23 hosted engineering cases reproduced byte for byte. The two refusal laws spent zero interactions on all 4,096 draws, including when protection was falsely advertised. [Frozen protocol](WIDE_TRANSFER_CONTEXT_REPAIR_FREEZE.md) · [Held-out tasks](WIDE_TRANSFER_CONTEXT_REPAIR_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/48839635357) · [Final report](https://github.com/phierhager/rl-generalization/actions/runs/48839635357/artifacts/16560920003)
 
+Independent raw replay verified all 47,104 original cases and found zero paid losses. An independent scoring pass reproduced all four hosted family reports and all three final files byte for byte. Complete regeneration matched 63 qualifying cases across every law and family on sampled shards. [Signed source receipts](wide_transfer/context-repair-panel-signed-source-receipts.csv) · [Regeneration receipts](wide_transfer/context-repair-panel-regeneration-receipts.csv)
+
 | Dynamics family | Final oracle gain with assignment before reset | Context-balanced trials | Repeated execution | Sampled gain lift lower bounds, balanced / repeated | Final gain lift lower bounds, balanced / repeated |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Trade Communication | 42.24% | 50.42% | 61.57% | 0.05115 / 0.07524 | 0.05195 / 0.07488 |
