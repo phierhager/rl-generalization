@@ -127,6 +127,8 @@ Composed feedback improved final dynamics gain in Reconnaissance Blind Chess, co
 
 Checked cue roles improved dynamics recovery at both clocks in native Sheriff and continuous wetting and at the final clock in stochastic crystal growth. All three stationary conditions cleared the joint 80% gain and harm gates. The across-condition qualification remains open. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_ROLE_FREEZE.md) · [Verified results](RESULTS.md#do-checked-cue-roles-transfer-across-arrival-times)
 
+The early repair panel compares a fixed audit, a sequential audit, and the same sequential audit with a different post-repair monitor. Native Nine Men’s Morris, shaded photovoltaic strings, and correlated retention supply the held-out mechanisms. [Frozen protocol](WIDE_TRANSFER_PROTECTED_PREFIX_FREEZE.md) · [Held-out registration](WIDE_TRANSFER_PROTECTED_PREFIX_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
