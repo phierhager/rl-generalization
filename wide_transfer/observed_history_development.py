@@ -1,11 +1,9 @@
 """Discover a decision cue and relevant public history in protected replays."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
 from functools import partial
-from itertools import product
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -13,183 +11,16 @@ from statistics import mean
 from confirmatory.study import write_csv
 from wide_transfer import protected_prefix_panel as design
 from wide_transfer.delayed_reading_development import (
-    LAWS, MEMORY, PULSES, SHARDS, Episodes, assess, history_scope, hold_reference,
+    LAWS, PULSES, SHARDS, Episodes, assess, history_scope, hold_reference,
 )
+from wide_transfer.decision_history import METHODS, ResponsePolicy, collect, fit, history_role
 from wide_transfer.disagreement_event_development import audit_policy, event_policy
 from wide_transfer.envelope_learner import DeadlineController
-from wide_transfer.feedback_composition import DISCOVERY, MAX_COMMANDS, MIN_GAIN, cutoff, resolved, trace_record
-from wide_transfer.feedback_cue_ranking import observed_entries
+from wide_transfer.feedback_composition import cutoff
 from wide_transfer.monitored_composition_evaluation import live_at
 from wide_transfer.monitored_stage_counts import verified_shard
 from wide_transfer.protected_prefix_study import roster
 from wide_transfer.protected_prefix_transfer import ARMS
-from wide_transfer.relative_monitor_transfer import checked_return
-from wide_transfer.transport_learner import CheckedTrials
-
-
-METHODS = ('current_observation', 'shuffled_history', 'observed_history')
-MAX_CUES, ROUNDS, MAX_RESPONSES = 4, 10, 2
-
-
-@dataclass(frozen=True)
-class Context:
-    base: object
-    age: int
-    observation: int
-    history: tuple
-    enacted: frozenset
-    last_command: int | None
-
-
-class ResponsePolicy:
-    """Use the incumbent until an observed entry supplies a fitted decision."""
-
-    def __init__(self, base, horizon, start, rules):
-        self.base, self.horizon, self.first, self.rules = base, horizon, start, rules
-        self.fallback, self.representation = base.fallback, self
-        self.guards, self.table = {}, {}
-
-    def start(self, observation):
-        return Context(self.base.representation.start(observation), 0, observation, (), frozenset(), None)
-
-    def available(self, context):
-        return (self.first <= context.age < self.horizon - 1 and bool(context.history)
-                and context.observation != context.history[-1] and resolved(self.base, context.base, context.age))
-
-    def decision(self, context):
-        rule = self.rules.get(context.observation)
-        if rule is None or not self.available(context) or len(context.enacted) >= MAX_RESPONSES:
-            return None
-        feature, commands = rule
-        key = context.observation, feature(context.history)
-        command = commands.get(key[1])
-        if key not in context.enacted and command is not None:
-            return key, command
-        return None
-
-    def action(self, context, remaining, abort=False):
-        if abort:
-            return self.fallback
-        decision = self.decision(context)
-        return self.base.action(context.base, remaining) if decision is None else decision[1]
-
-    def advance(self, context, command, observation):
-        decision = self.decision(context)
-        changed = decision is not None and command == decision[1]
-        return Context(self.base.representation.advance(context.base, command, observation), context.age + 1,
-                       observation, (*context.history, context.observation)[-MEMORY:],
-                       context.enacted | {decision[0]} if changed else context.enacted,
-                       command if changed else context.last_command)
-
-
-def no_memory(_history):
-    return None
-
-
-def history_role(proposal, context, action, evidence):
-    decision = proposal.base.decision(context)
-    if decision is not None and decision[1] == action:
-        return decision[0], action, evidence, context.last_command
-    return None
-
-
-def earlier(history, lag):
-    return history[-lag] if len(history) >= lag else None
-
-
-def uncommon(history, frequencies):
-    return min(history, key=lambda token: (frequencies[token], token)) if history else None
-
-
-def first_history(policy, trial, cue):
-    context = policy.start(trial.observation)
-    for _, action, outcome in trial.trace:
-        if context.observation == cue and policy.available(context):
-            return context.history
-        context = policy.advance(context, action, outcome.observation)
-    return None
-
-
-def collect(world, base, start, seed, score):
-    checked, horizon, floor = CheckedTrials(world), world.interface.horizon, world.baseline
-    initial = tuple(trace_record(*checked_return(checked, base, floor, score, True)) for _ in range(DISCOVERY))
-    counts, rank = observed_entries(initial, base, start)
-    cues = tuple(cue for cue in rank if counts[cue] >= 3)[:MAX_CUES]
-    frequencies = Counter(token for observation, trace, _ in initial for token in (observation, *(step[2][0] for step in trace)))
-    actions = (None, *sorted(set(world.interface.protected) - {world.interface.fallback})[:MAX_COMMANDS])
-    encoded = {}
-    for cue, action in product(cues, actions):
-        rules = {} if action is None else {cue: (no_memory, {None: action})}
-        encoded[cue, action] = ResponsePolicy(base, horizon, start, rules)
-    records, attempts = defaultdict(list), Counter()
-    rng = Random(f'observed-history:{seed}')
-    cells = list(encoded)
-    for round_index in range(ROUNDS):
-        rng.shuffle(cells)
-        for cue, action in cells:
-            policy = encoded[cue, action]
-            trial, value = checked_return(checked, DeadlineController(policy), floor, score, True)
-            history = first_history(policy, trial, cue)
-            attempts[cue] += 1
-            if history is not None:
-                records[cue].append((history, action, value, round_index % 2))
-    return records, attempts, frequencies, world.spent
-
-
-def estimate(records, feature, floor):
-    groups = defaultdict(lambda: defaultdict(lambda: ([], [])))
-    for history, action, gain, fold in records:
-        groups[feature(history)][action][fold].append(gain)
-    value, commands = 0., {}
-    for role, by_action in groups.items():
-        baseline = by_action.get(None, ((), ()))
-        if min(map(len, baseline)) < 2:
-            continue
-        gains = {}
-        for action, samples in by_action.items():
-            if action is None or min(map(len, samples)) < 2 or min(map(min, samples)) < floor:
-                continue
-            gain = min(mean(left) - mean(right) for left, right in zip(samples, baseline, strict=True))
-            if gain > MIN_GAIN:
-                gains[action] = gain
-        if gains:
-            action = max(sorted(gains), key=gains.get)
-            commands[role] = action
-            value += gains[action] * sum(sum(map(len, samples)) for samples in by_action.values())
-    return value, commands
-
-
-def shuffle(records, rng):
-    output = []
-    for fold in (0, 1):
-        group = [row for row in records if row[3] == fold]
-        histories = [row[0] for row in group]
-        rng.shuffle(histories)
-        output.extend((history, *row[1:]) for history, row in zip(histories, group, strict=True))
-    return output
-
-
-def fit(records, counts, frequencies, floor, seed, method):
-    features = [('current', no_memory)]
-    if method != METHODS[0]:
-        features.extend((f'lag_{lag}', partial(earlier, lag=lag)) for lag in range(1, MEMORY + 1))
-        features.append(('uncommon', partial(uncommon, frequencies=frequencies)))
-    candidates = []
-    rng = Random(f'observed-history-shuffle:{seed}')
-    for cue, samples in records.items():
-        if method == METHODS[1]:
-            samples = shuffle(samples, rng)
-        scored = []
-        for name, feature in features:
-            value, commands = estimate(samples, feature, floor)
-            if commands:
-                scored.append((value / counts[cue], name, feature, commands))
-        if scored:
-            value, name, feature, commands = max(scored, key=lambda item: item[0])
-            candidates.append((value, cue, name, feature, commands))
-    best = sorted(candidates, key=lambda item: (-item[0], item[1]))[:MAX_CUES // 2]
-    return ({cue: (feature, commands) for _, cue, _, feature, commands in best},
-            tuple((cue, name, len(commands)) for _, cue, name, _, commands in best))
 
 
 def evaluate(row):
