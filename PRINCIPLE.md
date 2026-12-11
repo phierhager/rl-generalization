@@ -334,6 +334,8 @@ Let $\theta$ be the true fraction of families meeting all requirements and $q$ t
 
 At a 5% inner false confirmation limit and a 5% outer error allowance, 15 of 15 confirmed families suffice for an 80% population claim. Thirty-one of 31 suffice for a 90% population claim. These percentages refer to how many families meet their complete prespecified within-family objective. Three of three confirmations under the same design support only a 33.52% lower population fraction. Panels chosen for particular mechanisms supply evidence about those tasks. [Exact planning checks](wide_transfer/tests/test_family_transfer_bound.py)
 
+Power also depends on confirming families that truly meet the objective. If the true pass fraction is 95% and each truly passing family confirms with probability at least 95%, the confirmation rate is at least 90.25%. At the same error allowances, a 93-family assessment has 80.64% power to establish the 80% population target. It needs at least 82 confirmations. The null confirmation rate for the 90% claim can be 90.5%, above the worst-case 90.25% confirmation rate under the design alternative. This is a reason to estimate within-family assessment power before spending more on family recruitment. [Power calculation](wide_transfer/family_transfer_bound.py)
+
 ## Measure how much evidence a near-oracle decision needs
 
 For a finite policy bank, let $g_M$, $h_M$, and $e_M$ be the vectors of baseline-relative gains, harm probabilities, and exposure probabilities in world $M$. A learner samples its released policy from weights $w$. Given an oracle improvement $G_M$ and harm limit $\alpha$, let $Q_M(\eta,\alpha)$ be the set of mixtures satisfying

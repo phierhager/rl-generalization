@@ -2,6 +2,8 @@
 
 from math import ceil, log, log1p
 
+from scipy.stats import binom
+
 from wide_transfer.stochastic_effects import lower_event
 
 
@@ -27,3 +29,15 @@ def all_confirmed_draws(target, *, false_confirmation, tail):
     gap = (1. - false_confirmation) * (1. - target)
     log_cutoff = log1p(-gap) if gap <= .5 else log(false_confirmation + (1. - false_confirmation) * target)
     return ceil(log(tail) / log_cutoff)
+
+
+def confirmation_power(sampled, target, true_rate, sensitivity, *, false_confirmation, tail):
+    """Plan conservative power given true transfer and true-family confirmation rates."""
+    if (type(sampled) is not int or sampled < 1 or not 0. < target < 1.
+            or not 0. <= true_rate <= 1. or not 0. <= sensitivity <= 1.
+            or not 0. <= false_confirmation < 1. or not 0. < tail < 1.):
+        raise ValueError('provide the declared family population rates and a fixed cohort size')
+    null_rate = target + (1. - target) * false_confirmation
+    cutoff = int(binom.isf(tail, sampled, null_rate)) + 1
+    alternative_rate = true_rate * sensitivity
+    return cutoff, float(binom.sf(cutoff - 1, sampled, alternative_rate))

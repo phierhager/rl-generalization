@@ -2,7 +2,7 @@ import unittest
 
 from scipy.stats import binom
 
-from wide_transfer.family_transfer_bound import all_confirmed_draws, family_pass_lower
+from wide_transfer.family_transfer_bound import all_confirmed_draws, confirmation_power, family_pass_lower
 
 
 class FamilyTransferBoundTest(unittest.TestCase):
@@ -29,3 +29,11 @@ class FamilyTransferBoundTest(unittest.TestCase):
             family_pass_lower(4, 3, false_confirmation=.05, tail=.05)
         with self.assertRaises(ValueError):
             all_confirmed_draws(.8, false_confirmation=1., tail=.05)
+
+    def test_plan_for_imperfect_confirmation_of_truly_successful_families(self):
+        settings = dict(false_confirmation=.05, tail=.05)
+        cutoff, power = confirmation_power(93, .8, .95, .95, **settings)
+        self.assertEqual(cutoff, 82)
+        self.assertAlmostEqual(power, .8064379431)
+        self.assertTrue(all(confirmation_power(size, .8, .95, .95, **settings)[1] < .8 for size in range(1, 93)))
+        self.assertLessEqual(confirmation_power(200, .9, .95, .95, **settings)[1], .05)
