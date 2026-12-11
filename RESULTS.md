@@ -3010,6 +3010,8 @@ On a disjoint set of disclosed repairs, using the first disagreement to rank eve
 
 On another disclosed cohort, a larger bank with cue-specific moving commands reached 85.28%, 76.19%, and 80.54% oracle gain for the three dynamics families on protected replay. Spreading 24 training resets across every candidate took about 1,400–1,600 resets per selected repair. The comparison measures how much a richer policy class can gain when it has substantially more evidence. [Event bank comparison](WIDE_TRANSFER_EVENT_BANK_QUALITY_DEVELOPMENT.md)
 
+When the larger bank shared 48 protected episodes, inverse-weighted point forecasts for the selected dynamics changes were +0.25 to +0.33 raw return. The same changes averaged −0.08 to −0.02 on independent assessments. Centering on prior incumbent-compatible observations avoided most of the loss from selection and changed one of 59 eligible dynamics repairs under the centered lower score. A second cohort's logging allocation raised the minimum probability of discovered command paths to 8.84–9.25%. At the same budget it kept the incumbent in all 59 dynamics repairs. [Shared evidence and optimization results](WIDE_TRANSFER_SHARED_EVENT_BANK_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
