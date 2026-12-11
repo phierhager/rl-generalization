@@ -113,6 +113,8 @@ The local recourse panel recovered 44.6% to 49.0% of oracle gain under misdirect
 
 The substitute panel passed the action-remapping comparison on native Catch, continuous biomass competition, and stochastic streaming ranks. Final point gain rose from 55.0–68.1% to 75.9–81.9% of oracle improvement. Three of fifteen ordinary conditions met the joint 80% gain and safety target at both clocks, all stationary. [Frozen protocol](WIDE_TRANSFER_RECOURSE_SUBSTITUTE_FREEZE.md) · [Verified results](RESULTS.md#can-a-protected-substitute-improve-local-recourse)
 
+The metered-repair panel tests whether charging each completed fitting episode can recover gain after late alarms while preserving the independent audit. The new mechanisms are native Deep Sea, continuous wave control, and stochastic latent order execution. [Frozen protocol](WIDE_TRANSFER_REPAIR_ADMISSION_FREEZE.md) · [Held-out registry](WIDE_TRANSFER_REPAIR_ADMISSION_PANEL.md)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
