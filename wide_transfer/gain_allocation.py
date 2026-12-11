@@ -154,3 +154,29 @@ def collect(environment, reference, candidate, trials, limit, seed, floor, alpha
             break
     return AuditTrace(tuple(samples), tuple(probabilities), approved and not rejected, rejected,
                       first_gain, first_harm, gate.certificate())
+
+
+def verify(trace, trials, seed, floor, alpha, arm, *, reject_unsafe=False):
+    """Rebuild assignments, stopping decisions, and the certificate from one audit."""
+    if not 0 < len(trace.episodes) <= trials or len(trace.episodes) != len(trace.probabilities):
+        raise ValueError('the receipt must cover exactly the metered audit episodes')
+    gate = AllocatedGate(floor, alpha, arm, reject_unsafe=reject_unsafe)
+    assignment = Random(seed)
+    approved, rejected, first_gain, first_harm = False, False, None, None
+    for index, (sample, probability) in enumerate(zip(trace.episodes, trace.probabilities, strict=True), 1):
+        if (not floor <= sample.paid <= 1. or type(sample.candidate) is not bool or type(sample.disagreement) is not bool
+                or sample.candidate != (assignment.random() < probability)):
+            raise ValueError('the receipt changed its protection or randomized assignment')
+        approved = gate.add(sample, probability)
+        rejected = gate.rejected()
+        if (approved or rejected) and index != len(trace.episodes):
+            raise ValueError('the receipt kept collecting after an audit decision')
+        if first_gain is None and gate.approve(gate.gain_wealth):
+            first_gain = sample.finished
+        if first_harm is None and all(gate.approve(wealth) for wealth in (gate.harm_wealth, gate.exposed_wealth)):
+            first_harm = sample.finished
+    decision = approved and not rejected, rejected, first_gain, first_harm
+    recorded = trace.approved, trace.rejected, trace.first_gain, trace.first_harm
+    if ((not approved and not rejected and len(trace.episodes) != trials) or decision != recorded
+            or gate.certificate() != trace.proof):
+        raise ValueError('the audit did not reproduce its stop or evidence bounds')

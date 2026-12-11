@@ -13,7 +13,7 @@ from wide_transfer.decision_guard import EvidenceEpisodes
 from wide_transfer.envelope_learner import DeadlineController
 from wide_transfer.feedback_role_guard import ARMS as SCOPE_ARMS, guarded_policy
 from wide_transfer.feedback_role_study import normalized_lease
-from wide_transfer.gain_allocation import ARMS, collect
+from wide_transfer.gain_allocation import ARMS, collect, verify
 from wide_transfer.protected_prefix_evidence import audit_prefix
 from wide_transfer.protected_prefix_repair import AUDIT_TAIL
 from wide_transfer.protected_repair_quality_development import source_cases
@@ -36,10 +36,12 @@ def run(family, law, seed, lease, maximum, arm, stress, reject_unsafe):
             raw = design.raw_return(world, trial)
             return floor + .2 * (raw - floor) if stress == STRESSES[1] else raw
 
-        audit = collect(augmented, baseline, tested, maximum, maximum * (horizon + 1), f'allocate-assignment:{seed}',
+        audit_seed = f'allocate-assignment:{seed}'
+        audit = collect(augmented, baseline, tested, maximum, maximum * (horizon + 1), audit_seed,
                         floor, AUDIT_TAIL, arm, score, reject_unsafe=reject_unsafe)
         if audit is None:
             raise ValueError('the protected comparison did not preserve its original audit reserve')
+        verify(audit, maximum, audit_seed, floor, AUDIT_TAIL, arm, reject_unsafe=reject_unsafe)
         if arm == ARMS[0] and not audit.rejected:
             prefix = audit_prefix(audit.episodes, floor, AUDIT_TAIL)
             if prefix.joint != (world.spent if audit.approved else None):

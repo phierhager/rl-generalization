@@ -13,6 +13,13 @@ def comparison_reserve(count):
     return (1 + count) * COMPARISON + count * CHALLENGE
 
 
+def discovery_budget(budget, commands):
+    limits = {count: budget - comparison_reserve(count) - MIN_MATCHES * (1 + count * commands)
+              for count in range(1, MAX_CUES + 1)}
+    capacity = max((count for count, limit in limits.items() if limit >= DISCOVERY), default=0)
+    return capacity, min(2 * DISCOVERY, limits[capacity]) if capacity else 0
+
+
 def compare_corrections(window, reference, parent, start, corrections, seed, floor, score):
     if not corrections:
         return [], []
@@ -41,12 +48,7 @@ def collect(window, reference, parent, seed, floor, score):
         return None
     start, before = cutoff(parent), window.spent
     budget = min(RESERVE, (window.deadline - before) // window.cap)
-    sizes = tuple(range(1, MAX_CUES + 1))
-    discovery_caps = {
-        count: budget - comparison_reserve(count) - MIN_MATCHES * (1 + count * len(commands))
-        for count in sizes
-    }
-    capacity = max((count for count in sizes if discovery_caps[count] >= DISCOVERY), default=0)
+    capacity, limit = discovery_budget(budget, len(commands))
     if not capacity:
         return None
 
@@ -57,7 +59,6 @@ def collect(window, reference, parent, seed, floor, score):
     base = compile_program(reference, parent, horizon)
     discovery = [observe(base) for _ in range(DISCOVERY)]
     cues = nominate(discovery, base, start)[:capacity]
-    limit = min(2 * DISCOVERY, discovery_caps[capacity])
     while len(cues) < capacity and len(discovery) < limit:
         discovery.append(observe(base))
         cues = nominate(discovery, base, start)[:capacity]

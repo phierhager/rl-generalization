@@ -40,6 +40,21 @@ def combined_estimates(first, second, indices, first_count, second_count):
                              for rank, index in enumerate(indices)))
 
 
+def candidate_bank(reference, parent, horizon, start, base, discovery, commands):
+    observed, rank = observed_entries(discovery, base, start)
+    cues = tuple(cue for cue in rank if observed[cue] >= MIN_MATCHES)[:SEARCH_CUES]
+    bank, options = [base], []
+    paths = tuple(restore_trial(record) for record in discovery)
+    for cue in cues:
+        for command in commands:
+            option = cue, command
+            policy = compile_program(reference, append(parent, start, (option,)), horizon)
+            if any(not follows(policy, path) for path in paths):
+                options.append(option)
+                bank.append(policy)
+    return cues, tuple(options), tuple(bank)
+
+
 def collect(window, reference, parent, seed, floor, score):
     horizon = window.interface.horizon
     if parent is None or cutoff(parent) >= horizon - 1 or window.spent + RESERVE * window.cap > window.deadline:
@@ -56,18 +71,8 @@ def collect(window, reference, parent, seed, floor, score):
 
     base = compile_program(reference, parent, horizon)
     discovery = tuple(observe(base) for _ in range(DISCOVERY))
-    observed, rank = observed_entries(discovery, base, start)
-    cues = tuple(cue for cue in rank if observed[cue] >= MIN_MATCHES)[:SEARCH_CUES]
     commands = sorted(set(window.interface.protected) - {window.interface.fallback})[:MAX_COMMANDS]
-    bank, options = [base], []
-    paths = tuple(restore_trial(record) for record in discovery)
-    for cue in cues:
-        for command in commands:
-            option = cue, command
-            policy = compile_program(reference, append(parent, start, (option,)), horizon)
-            if any(not follows(policy, path) for path in paths):
-                options.append(option)
-                bank.append(policy)
+    cues, options, bank = candidate_bank(reference, parent, horizon, start, base, discovery, commands)
 
     center = mean(record[-1] for record in discovery)
     reserve = MIN_MATCHES * (MAX_CUES + 1)
@@ -83,6 +88,6 @@ def collect(window, reference, parent, seed, floor, score):
     estimates = combined_estimates(first, second, indices, len(broad), len(concentrated)) if favored else second
     corrections = choose(tuple(options[index] for index in favored), estimates, floor)
     comparison, challenge = compare_corrections(window, reference, parent, start, corrections, seed, floor, score)
-    return dict(start=start, discovery=discovery, cues=cues, options=tuple(options), wide_log=broad, first=first,
+    return dict(start=start, discovery=discovery, cues=cues, options=options, wide_log=broad, first=first,
                 shortlist=favored, focused_log=concentrated, estimates=estimates, corrections=corrections,
                 comparison=comparison, challenge=challenge, interactions=window.spent - before)
