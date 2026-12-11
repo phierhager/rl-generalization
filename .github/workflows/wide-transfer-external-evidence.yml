@@ -44,12 +44,14 @@ on:
       - 'wide_transfer/common_prefix_model_error.py'
       - 'wide_transfer/context_probe_budget.py'
       - 'wide_transfer/protected_screen_bias.py'
+      - 'wide_transfer/constant_role_tails.py'
       - 'wide_transfer/tests/test_challenge_assay.py'
       - 'wide_transfer/tests/test_challenge_scope_bound.py'
       - 'wide_transfer/tests/test_family_transfer_bound.py'
       - 'wide_transfer/tests/test_common_prefix_model_error.py'
       - 'wide_transfer/tests/test_context_probe_budget.py'
       - 'wide_transfer/tests/test_protected_screen_bias.py'
+      - 'wide_transfer/tests/test_constant_role_tails.py'
       - 'wide_transfer/multi_command_audit.py'
       - 'wide_transfer/tests/test_multi_command_audit.py'
       - 'wide_transfer/audit_checkpoint_power.py'
@@ -166,7 +168,7 @@ jobs:
           python -m unittest wide_transfer.tests.test_audit_checkpoint_power
           python -m unittest wide_transfer.tests.test_oracle_gain_power
       - name: Check operational risk under probe transport
-        run: python -m unittest wide_transfer.tests.test_challenge_scope_bound wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier wide_transfer.tests.test_readout_timing
+        run: python -m unittest wide_transfer.tests.test_challenge_scope_bound wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier wide_transfer.tests.test_constant_role_tails wide_transfer.tests.test_readout_timing
       - name: Check transfer estimates using whole families
         run: python -m unittest wide_transfer.tests.test_family_transfer_bound
       - name: Check interaction costs for protected matched trials
