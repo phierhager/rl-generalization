@@ -24,6 +24,16 @@ Group the paired final dynamics assessments by whether their shared fit mapped b
 
 The last column scales the point gains from 95% assignment to full assignment while retaining the assessed policies. Correct fit is an observed training outcome. The group comparison measures the value of reusing responses on those draws. It leaves the causal effect of improving the fit on other draws unresolved. [Matched source and assumptions](wide_transfer/context-fit-quality-dev.csv)
 
+To localize the remaining gain, choose 12 active repaired draws per fit group and family from a separate pool of disclosed identities. On 48 fresh matched resets per draw, let the evaluator replace the learned actions with the known-law public witness at the task's response cue, everywhere else, or at both. Each policy sees the actual history created by the spliced controller. Measure the original guarded policy separately. The substitutions characterize headroom with information supplied to the evaluator. [Matched substitution code](wide_transfer/context_response_splice_development.py)
+
+| Both directions fitted | Original guarded | Original unguarded | Replace response decisions | Replace other decisions | Full witness |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trade Communication | 74.67% | 79.30% | 80.75% | 90.98% | 92.92% |
+| Compliant servo | 75.21% | 78.34% | 79.74% | 89.23% | 91.59% |
+| Latent quality dispatch | 72.09% | 78.46% | 78.78% | 88.19% | 88.54% |
+
+Among correctly fitted draws, replacing the remaining decisions increased gain by 9.73–11.68 points over the unguarded policy. Replacing only the response decisions added 0.32–1.45 points. In the other fit group, replacing responses supplied 23.56–33.70 points. There were zero raw losses in 3,456 fresh dynamics assessments per variant. All 360 draw outcomes reproduced exactly. These comparisons use a known-law witness on selected draws. The gain of a learned repair and its lifetime safety require their own measurements. [Paired substitution outcomes](wide_transfer/context-response-splice-dev.csv)
+
 ## Test whether the advertised probe reaches the hazardous decision
 
 At disclosed shard offset 29, select a paired final candidate only when the capped and repeated arms both have a live context ticket and share its fitted program. Assess each ticket on 64 fresh resets under each of four protected modes, with matched seeds. The evaluator supplies ordinary resets, the advertised challenge, isolated control pressure, and isolated response pressure. The existing learner sees the ordinary and advertised modes in the registered study. [Protected comparison](wide_transfer/context_pressure_development.py)
