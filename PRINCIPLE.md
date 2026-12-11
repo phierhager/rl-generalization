@@ -767,10 +767,29 @@ At four commands and horizon 24, a public check every two decisions retains 97.1
 
 ## Plan conditional safety power from exposed draws
 
-Let $e$ be the probability that one independent assessment draw produces a changed decision and $r$ the harm probability conditional on that exposure. In $N$ draws the exposure count $M$ has law $operatorname{Bin}(N,e)$. Conditional on $M=m$, the harmful count has law $operatorname{Bin}(m,r)$. For a one-sided exact bound with per-cell error $alpha$ and limit $q$, let $k_m$ be the largest count whose binomial cumulative probability at $q$ is at most $alpha$. The chance of clearing the bound is
+Let $e$ be the probability that one independent assessment draw produces a changed decision and $r$ the harm probability conditional on that exposure. In $N$ draws the exposure count $M$ has law $\operatorname{Bin}(N,e)$. Conditional on $M=m$, the harmful count has law $\operatorname{Bin}(m,r)$. For a one-sided exact bound with per-cell error $\alpha$ and limit $q$, let $k_m$ be the largest count whose binomial cumulative probability at $q$ is at most $\alpha$. The chance of clearing the bound is
 
 $$
-sum_{m=1}^{N} P(M=m) P(operatorname{Bin}(m,r)le k_m).
+\sum_{m=1}^{N} P(M=m)\ P(\operatorname{Bin}(m,r)\le k_m).
 $$
 
-Zero harmful exposures still require at least $lceillog(alpha)/log(1-q)ceil$ changed draws. The substitute panel required 201 for this gate. In the sampled ranking objective condition, 146 of 1,024 draws exposed a changed decision. If that exposure rate held on new independent draws, the chance of clearing the gate with 1,024 draws would be about $1.6	imes10^{-6}$ even at zero true harm. At 1% true conditional harm the same exposure rate gives 29.5% power with 2,048 draws and 95.3% with 4,096. At 2.5% true harm the respective powers are 1.1% and 11.9%. These are prospective scenarios at a fixed exposure rate. The measured gate and its verdict use the original registered counts. [Exact power calculation](wide_transfer/exposure_harm_power.py) · [Verified assessment](RESULTS.md#can-a-protected-substitute-improve-local-recourse)
+Zero harmful exposures still require at least $\lceil\log(\alpha)/\log(1-q)\rceil$ changed draws. The substitute panel required 201 for this gate. In the sampled ranking objective condition, 146 of 1,024 draws exposed a changed decision. If that exposure rate held on new independent draws, the chance of clearing the gate with 1,024 draws would be about $1.6\times10^{-6}$ even at zero true harm. At 1% true conditional harm the same exposure rate gives 29.5% power with 2,048 draws and 95.3% with 4,096. At 2.5% true harm the respective powers are 1.1% and 11.9%. These are prospective scenarios at a fixed exposure rate. The measured gate and its verdict use the original registered counts. [Exact power calculation](wide_transfer/exposure_harm_power.py) · [Verified assessment](RESULTS.md#can-a-protected-substitute-improve-local-recourse)
+
+## Measure whether observations locate the decision that matters
+
+Suppose exactly one decision time $T$ permits a gain and its prior masses are $w_t$. A fixed schedule of up to $k$ interventions reaches it with probability at most the sum of the $k$ largest masses. Now let $Y_t$ be a binary reading with law $g$ at $T$ and $f$ elsewhere, with independent readings conditional on $T$. Interventions produce no additional feedback before the horizon. The maximum chance of making the useful intervention can be computed backwards. With $k$ interventions left, write $V_t(k)$ for the value weighted by the remaining prior masses. The two choices after a reading are to save the intervention or use it.
+
+$$
+V_t(k)=\sum_{y=0}^1
+\max\!\left\{f(y)V_{t+1}(k),\ w_t g(y)+f(y)V_{t+1}(k-1)\right\}.
+$$
+
+The value is zero after the deadline or with no interventions left. For any future opportunity time, current readings have the same law $f$, so a realized prefix supplies a common likelihood factor on all future gain terms. The immediate gain term uses $g$. This yields the recursion without estimating a posterior for past opportunities. With 45 uniformly possible times, two scheduled interventions cover 4.44%. Two interventions based on readings with 90% sensitivity and 2% false positives can cover 82.69%. At 8% false positives the coverage is 46.56%. These values assume that a mistimed command leaves the task and its later readings intact. [Exact opportunity calculation](wide_transfer/opportunity_timing.py)
+
+When a wrong intervention always causes harm and only one is allowed, the largest probability of a correct intervention under these readings is limited further by the posterior odds at commitment. With uniform timing and $0<f(1)<g(1)<1$, the largest possible odds after any prefix are
+
+$$
+\frac{g(1)/f(1)}{(H-1)\,g(0)/f(0)}.
+$$
+
+They occur on a positive reading at the last decision after all earlier readings are negative. At any commitment the conditional success probability is at most these odds times the conditional harm probability. Averaging gives an upper bound of 50.11% success at 5% harm with 90% sensitivity and 2% false positives over 45 decisions. The reading's timing and false-positive rate both enter the evidence needed for safe intervention.
