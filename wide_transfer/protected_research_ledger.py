@@ -39,6 +39,7 @@ PANELS = (
     ('feedback-composition', 'composed_followup', 'operational mixture'),
     ('feedback-role', 'cue_role_scope', 'operational mixture'),
     ('protected-prefix', 'prefix_audit_common_rate', 'operational mixture'),
+    ('allocated-repair', 'adaptive_audit_and_wider_screen', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
