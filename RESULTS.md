@@ -3038,6 +3038,8 @@ The combined arm preserved final gains and passed both ordinary harm gates in al
 
 Adaptive assignment cut the number of sampled dynamics advances still in audit from 459 to four across the three families. Across all active combined-arm policies at the cutoff, conditional point gain reached 69.33–77.50% of oracle improvement before operational assignment. The broader screen increased mean execution of both later responses among active policies from 54.61–69.76% to 65.40–76.23%. Stale-observation detection passed all three comparisons, with lift lower bounds of 7.90–16.15 percentage points and stable false-alarm upper bounds below 0.38%. The remaining dynamics gain shortfall is present among active policies after the audit has finished. [Decision and audit timing](wide_transfer/allocated-repair-panel-latency.csv)
 
+On the same archived role-blind paths, reducing operational assignment to 75% after recertification brought the worst cumulative upper bound to 4.92% across the assignment grid. At that rate the three stationary conditions retained final point gain above 80%, and the three dynamics conditions reached 51.49–56.93%. Using 75% throughout also cleared the cumulative bound and left every final ordinary point gain below 80%. The comparison holds policies and their learning traces fixed. [Independently reproduced service frontier](WIDE_TRANSFER_OPERATIONAL_RATE_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
