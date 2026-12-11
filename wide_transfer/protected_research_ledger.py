@@ -37,6 +37,7 @@ PANELS = (
     ('shared-event', 'shared_event_log', 'operational mixture'),
     ('event-allocation', 'allocated_event_trials', 'operational mixture'),
     ('feedback-composition', 'composed_followup', 'operational mixture'),
+    ('feedback-role', 'cue_role_scope', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')

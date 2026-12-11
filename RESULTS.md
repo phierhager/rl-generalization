@@ -869,21 +869,21 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The twenty-three subsequent protected-policy panels tested 69 additional families. Across 345 ordinary conditions, the registered primary arms met the harm gates at both clocks in 240 conditions. Fifty-eight met both the 80% gain and harm gates, and seven met the 90% and harm gates. The 80% counts by law were 27 stationary, 12 action remapping, eight observation, six objective, and five dynamics, out of 69 each. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All twenty-three primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The twenty-four subsequent protected-policy panels tested 72 additional families. Across 360 ordinary conditions, the registered primary arms met the harm gates at both clocks in 250 conditions. Sixty-one met both the 80% gain and harm gates, and seven met the 90% and harm gates. The 80% counts by law were 30 stationary, 12 action remapping, eight observation, six objective, and five dynamics, out of 72 each. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All twenty-four primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 27 | 26 | 5 | 22 |
-| Action remapping | 12 | 36 | 6 | 32 |
-| Observation | 8 | 33 | 3 | 45 |
-| Objective | 6 | 44 | 3 | 43 |
-| Dynamics | 5 | 43 | 1 | 46 |
+| Stationary | 30 | 26 | 5 | 22 |
+| Action remapping | 12 | 37 | 6 | 35 |
+| Observation | 8 | 36 | 3 | 48 |
+| Objective | 6 | 44 | 3 | 46 |
+| Dynamics | 5 | 46 | 1 | 49 |
 
-Of the 182 conditions that met the harm gates at both clocks and missed at least one gain check, 133 had a measured shortfall from the feasible witness. Ten additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 189 conditions that met the harm gates at both clocks and missed at least one gain check, 140 had a measured shortfall from the feasible witness. Ten additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 81 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 89.2% and the median fresh exposure share was 83.1%. Forty-eight had active policies on at least 85% of draws, including 26 of 27 dynamics shortfalls in this subset. In 22 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 88 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 86.0% and the median fresh exposure share was 81.5%. Forty-nine had active policies on at least 85% of draws, including 27 of 30 dynamics shortfalls in this subset. In 22 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -2961,6 +2961,22 @@ At the sampled dynamics clock, 784 chess draws, 1,392 kite draws and 1,499 perco
 The final active-policy fractions reached 87.45%, 86.04% and 66.89% in chess, kite and percolation. Conditional on an active policy, their point gain shares were 64.47%, 63.38% and 60.56%. The learner's composed choices selected both fixed-witness cue commands on 1,537 of 1,561 chess proposals, 1,526 of 1,557 kite proposals and 969 of 993 percolation proposals. On the draws with a composed choice, independent assessments executed both responses on 47.55%, 49.15% and 52.11% of requests before the operational assignment factor. The next scope comparison tests how much of that execution loss can be recovered across variable arrival times. Earlier availability also depends on the time needed for fitting and independent certification. [Cue and execution measurements](wide_transfer/feedback-composition-panel-stages.csv) · [Independent scope replay](WIDE_TRANSFER_FEEDBACK_SCOPE_REPLAY.md)
 
 In a replay of 72 disclosed dynamics draws, a sequential audit crossed the positive-gain and both harm thresholds by the sampled clock in 70 cases, compared with 29 original passes. Reserving a further 32 episodes for monitor calibration left 64 possible early passes. In a closed-loop replay across this panel and the earlier trial-allocation panel, earlier certification raised sampled dynamics gain in all six families. Spin feedback incurred one raw operational loss in dynamics and one in the misdirected law at the final clock, with 24 draws per condition. The revised calibration calculation uses the original return-monitor error allowance of 0.0025. [Protected prefix replay](WIDE_TRANSFER_PROTECTED_PREFIX_REPLAY.md) · [Closed-loop pilot](wide_transfer/protected-prefix-closed-loop.csv)
+
+### Do checked cue roles transfer across arrival times?
+
+The learner seal was independently verified before inspecting native Sheriff, continuous capillary wetting, and stochastic crystal growth. All 157 design, engineering and qualification jobs succeeded. The 156 original source archives matched their GitHub digests, and the independent rebuild replayed all 47,104 qualification cases. All 23 engineering cases and 1,415 regenerated qualification cases matched the originals byte for byte. The hosted report was still running when the independent results were recorded. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_ROLE_FREEZE.md) · [Task registry](WIDE_TRANSFER_FEEDBACK_ROLE_PANEL.md) · [Original workflow](https://github.com/phierhager/rl-generalization/actions/runs/48763387740) · [Signed source receipts](wide_transfer/feedback-role-panel-signed-source-receipts.csv)
+
+| Dynamics change | Sampled paired gain lower | Final paired gain lower | Final oracle gain share, time / cue scope | Final broader scopes certified |
+| --- | ---: | ---: | ---: | ---: |
+| Sheriff | 0.05383 | 0.13642 | 43.98% / 63.55% | 1,580 |
+| Capillary wetting | 0.03374 | 0.12635 | 39.89% / 58.08% | 1,568 |
+| Crystal growth | 0.02130 | 0.08906 | 28.99% / 42.30% | 1,078 |
+
+Sheriff and wetting passed the gain, fresh execution, and harm checks at both clocks. Crystal growth passed at the final clock. The component passed all final gain-preservation checks, stationary false-alarm checks, refusal controls, and adverse unconditional harm checks. All three misdirected conditions passed the final gain, preservation, and full safety checks. The largest cumulative raw-harm upper bounds were 1.56% in ordinary conditions and 1.49% in adverse conditions. Zero paid losses occurred. [Registered verdict](wide_transfer/feedback-role-panel-verdict.json) · [Registered cells](wide_transfer/feedback-role-panel-cells.csv)
+
+Both arms passed the safety gates in all 15 ordinary conditions at the final clock and in 10 at both clocks. The early objective changes in all three families and the early action remappings in wetting and crystal growth had zero fresh harms. Only 138–199 draws exposed a changed decision in each of those conditions, leaving conditional upper bounds of 5.04–7.18%. The three stationary conditions met the joint 80% target at both clocks. Zero conditions met the joint 90% target. [Exposure and harm bounds](wide_transfer/feedback-role-panel-cells.csv)
+
+At the sampled dynamics clock, 1,195 Sheriff draws, 1,420 wetting draws, and 1,517 crystal growth draws had finished fitting and were still in the reserved scope and audit stage. A policy attaining the payoff ceiling on every active draw could have offered at most 36.00%, 26.77%, and 21.52% of oracle gain at that clock. At the final clock, the active policies' mean gain was 78.42%, 73.35%, and 70.57% of the oracle upper-bound gain before the assignment factor. Earlier release and better active policies both remain important to close the gap. [Recovery timing](wide_transfer/feedback-role-panel-latency.csv) · [Scope and execution](wide_transfer/feedback-role-panel-scope.csv)
 
 
 ### New public-response panel engineering

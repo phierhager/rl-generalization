@@ -125,7 +125,7 @@ The trial-allocation panel increased matched intervention evidence at the same t
 
 Composed feedback improved final dynamics gain in Reconnaissance Blind Chess, continuous kite trim and stochastic bond percolation. Only chess passed the paired dynamics gain threshold at both clocks. Thirteen of fifteen ordinary conditions passed both harm gates. No condition passed the joint 80% gain and safety requirement at both clocks. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_COMPOSITION_FREEZE.md) · [Verified results](RESULTS.md#can-two-checked-feedback-corrections-improve-recovery)
 
-The feedback-scope panel tests whether the same checked response can be reused at new arrival times in native Sheriff, continuous wetting, and stochastic crystal growth. A misdirected challenge tests a later cue whose consequence depends on timing and the earlier command. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_ROLE_FREEZE.md) · [Task registry](WIDE_TRANSFER_FEEDBACK_ROLE_PANEL.md)
+Checked cue roles improved dynamics recovery at both clocks in native Sheriff and continuous wetting and at the final clock in stochastic crystal growth. All three stationary conditions cleared the joint 80% gain and harm gates. The across-condition qualification remains open. [Frozen protocol](WIDE_TRANSFER_FEEDBACK_ROLE_FREEZE.md) · [Verified results](RESULTS.md#do-checked-cue-roles-transfer-across-arrival-times)
 
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
