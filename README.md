@@ -101,6 +101,8 @@ Repeated pre-command checks passed the high-use safety and gain comparison in na
 
 Protected repair challenges passed the joint 80% gain and harm targets in all 15 ordinary conditions at both clocks and passed 90% in 12. The challenge reduced cumulative post-repair harm in all three families at 95% operational assignment. All three decoy challenges failed safety. [Frozen protocol](WIDE_TRANSFER_REPAIR_STRESS_FREEZE.md) · [Verified results](RESULTS.md#can-protected-challenge-screening-prevent-rare-losses-after-repair)
 
+Independent positive-control confirmation withheld repair in all 4,608 inert-decoy draws and cleared all decoy and ordinary harm gates in three new task families. Fourteen of fifteen ordinary conditions met the joint 80% target at both clocks, and six met 90%. The estuary objective gain and two stationary alarm bounds missed their gates. [Frozen protocol](WIDE_TRANSFER_REPAIR_VALIDATION_FREEZE.md) · [Verified results](RESULTS.md#can-independent-confirmation-reject-an-inert-repair-challenge)
+
 The family history records prior native tasks and within-family replications so each new registration can be checked against earlier work. [Family history](WIDE_TRANSFER_FAMILY_HISTORY.md)
 
 ## Decision rule
