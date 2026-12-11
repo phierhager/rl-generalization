@@ -43,11 +43,13 @@ on:
       - 'wide_transfer/family_transfer_bound.py'
       - 'wide_transfer/common_prefix_model_error.py'
       - 'wide_transfer/context_probe_budget.py'
+      - 'wide_transfer/protected_screen_bias.py'
       - 'wide_transfer/tests/test_challenge_assay.py'
       - 'wide_transfer/tests/test_challenge_scope_bound.py'
       - 'wide_transfer/tests/test_family_transfer_bound.py'
       - 'wide_transfer/tests/test_common_prefix_model_error.py'
       - 'wide_transfer/tests/test_context_probe_budget.py'
+      - 'wide_transfer/tests/test_protected_screen_bias.py'
       - 'wide_transfer/multi_command_audit.py'
       - 'wide_transfer/tests/test_multi_command_audit.py'
       - 'wide_transfer/audit_checkpoint_power.py'
@@ -168,7 +170,7 @@ jobs:
       - name: Check transfer estimates using whole families
         run: python -m unittest wide_transfer.tests.test_family_transfer_bound
       - name: Check interaction costs for protected matched trials
-        run: python -m unittest wide_transfer.tests.test_context_probe_budget
+        run: python -m unittest wide_transfer.tests.test_context_probe_budget wide_transfer.tests.test_protected_screen_bias
       - name: Reproduce first-lease alarms under a stationary law
         run: |
           python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv
