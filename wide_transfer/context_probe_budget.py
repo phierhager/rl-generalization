@@ -9,6 +9,13 @@ class ProbeBudget:
     enough_matches: float
 
 
+def balanced_requirements(branches, trials_each):
+    """Return matches needed for the first and last reference–alternative comparisons."""
+    if type(branches) is not int or branches < 2 or type(trials_each) is not int or trials_each < 1:
+        raise ValueError('provide a reference, at least one alternative, and a positive branch count')
+    return (trials_each - 1) * branches + 2, trials_each * branches
+
+
 def evaluate(horizon, age, frequency, budget, required_matches, *, stop_unmatched=True):
     """Use independent attempts with full-length matched episodes and fixed costs."""
     if (type(horizon) is not int or type(age) is not int or not 0 <= age < horizon - 1

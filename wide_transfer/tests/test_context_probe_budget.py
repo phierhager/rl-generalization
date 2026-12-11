@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from wide_transfer.context_probe_budget import evaluate
+from wide_transfer.context_probe_budget import balanced_requirements, evaluate
 
 
 class ContextProbeBudgetTests(unittest.TestCase):
@@ -24,3 +24,11 @@ class ContextProbeBudgetTests(unittest.TestCase):
         self.assertEqual(evaluate(14, 3, 1., 44, 3).enough_matches, 0.)
         self.assertEqual(evaluate(14, 3, 1., 45, 3).enough_matches, 1.)
         self.assertEqual(evaluate(14, 3, 0., 100, 1).expected_matches, 0.)
+
+    def test_balancing_more_branches_reduces_pair_coverage_for_a_rare_event(self):
+        self.assertEqual(balanced_requirements(2, 3), (6, 6))
+        self.assertEqual(balanced_requirements(4, 3), (10, 12))
+        first = [evaluate(45, 22, .23, 18 * 46, balanced_requirements(branches, 3)[0]).enough_matches for branches in (2, 4)]
+        self.assertAlmostEqual(first[0], .68601, places=5)
+        self.assertAlmostEqual(first[1], .04311, places=5)
+        self.assertAlmostEqual(evaluate(45, 22, .7, 18 * 46, 10).enough_matches, .99955, places=5)
