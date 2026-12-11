@@ -882,6 +882,12 @@ Scale each score to $[-1,1]$. Under the corresponding nonpositive conditional me
 
 In a verification fixture, a logger varied its reset weights based on the preceding assignment. The candidate met the 5% harm limit and the minimum gain of 0.05 after 224 trials. Under a law with positive mean gain and 20% harm on changed decisions, the candidate stayed ineligible. Shared paths alone supplied zero evidence for the paired gain and conditional harm tests. [Anytime certificate](wide_transfer/adaptive_trajectory_certificate.py) · [Verification cases](wide_transfer/tests/test_adaptive_trajectory_certificate.py)
 
+### Convert exposed safety evidence to a recovery clock
+
+For fixed independently reset controllers, let $d$ be the probability of reaching a first disagreement and $p$ the candidate assignment probability. Among $n$ complete fair or fixed-probability audit episodes, the number of candidate episodes that provide conditional harm evidence has distribution $\mathrm{Binomial}(n,pd)$. When those episodes have zero raw harm, a risk bet with fraction $f$ grows by $1+fr/(1-r)$ at each such episode for target risk $r$. The largest factor is $1/(1-r)$. At $r=0.05$ and error allowance 0.0125, even that single bet needs 86 exposed episodes. The mixture used in the disclosed timing replay needs 100.
+
+The binomial tail at 100 exposed episodes gives the chance of enough conditional safety evidence by a fixed reset count in the loss-free case. The charged cost per complete episode converts this count to an interaction budget. Gain and unconditional risk can impose further limits. Exposure-conditional safety crossed last or tied for last in all 213 stable composed-feedback audits. A change that selects good returns and reaches more consequential disagreements can improve both the gain and the usable evidence per interaction. [Protected prefix replay](WIDE_TRANSFER_PROTECTED_PREFIX_REPLAY.md)
+
 ## Bound how many decisions a trial budget can support
 
 Before a reset, a logger chooses one candidate rule. On a realized prefix $h$, its first changed command credits the set $S_k(h)$ of rules that make the same change. If it executes no change, the set is empty. For threshold $r$, clip each candidate's accumulated count $m_j$ at $r$. With a specified independent prefix law, the best expected number reaching the threshold in $s$ remaining trials is
