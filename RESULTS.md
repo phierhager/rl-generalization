@@ -2978,6 +2978,8 @@ Both arms passed the safety gates in all 15 ordinary conditions at the final clo
 
 At the sampled dynamics clock, 1,195 Sheriff draws, 1,420 wetting draws, and 1,517 crystal growth draws had finished fitting and were still in the reserved scope and audit stage. A policy attaining the payoff ceiling on every active draw could have offered at most 36.00%, 26.77%, and 21.52% of oracle gain at that clock. At the final clock, the active policies' mean gain was 78.42%, 73.35%, and 70.57% of the oracle upper-bound gain before the assignment factor. Earlier release and better active policies both remain important to close the gap. [Recovery timing](wide_transfer/feedback-role-panel-latency.csv) · [Scope and execution](wide_transfer/feedback-role-panel-scope.csv)
 
+On disclosed active repairs, replacing the learned feedback rules with the fixed witness rules recovered 6.09–10.69 percentage points of oracle gain over the unscoped policy. Removing scope alone recovered 1.40–3.27 points. Across all active dynamics draws, the fitter chose both witness commands in 96.1–98.1% of cases where it nominated both cues. The largest loss of later rules occurred during cue nomination. These diagnostic substitutions used the evaluator's witness and did not issue releases. [Independent protected replay and proposal coverage](WIDE_TRANSFER_REPAIR_QUALITY_DEVELOPMENT.md)
+
 
 ### New public-response panel engineering
 
