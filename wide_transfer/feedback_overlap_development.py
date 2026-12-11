@@ -2,21 +2,27 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 from statistics import mean
 
 from confirmatory.study import write_csv
 from online_study.learning import signature
-from wide_transfer import feedback_role_panel as design
+from wide_transfer import feedback_composition_panel, feedback_role_panel
 from wide_transfer.core import episode
 from wide_transfer.envelope_learner import DeadlineController
-from wide_transfer.feedback_composition import append, compile_program, restore_trial, trace_record
-from wide_transfer.feedback_composition_study import normalized_program
-from wide_transfer.feedback_role_guard import ARMS
-from wide_transfer.protected_repair_quality_development import RESETS, source_cases
+from wide_transfer.feedback_composition import ARMS as COMPOSITION_ARMS, append, compile_program, restore_trial, trace_record
+from wide_transfer.feedback_composition_study import normalized_program, roster
+from wide_transfer.feedback_role_guard import ARMS as ROLE_ARMS
+from wide_transfer.monitored_stage_counts import verified_shard
+from wide_transfer.protected_repair_quality_development import RESETS
 from wide_transfer.scope_monitor_tasks import REVERSE, SECURE
 from wide_transfer.trajectory_screen_development import follows
 from wide_transfer.transport_learner import CheckedTrials
+
+
+PANELS = {'cue_role': (feedback_role_panel, ROLE_ARMS[1]),
+          'composition': (feedback_composition_panel, COMPOSITION_ARMS[1])}
 
 
 def commands(policy, trial):
@@ -56,7 +62,7 @@ def logged_components(log, bank, target, floor):
     return dict(credited_return=mean(gains), credited_harm=mean(losses), unsupported=mean(missing))
 
 
-def simulate(family, law, seed, policy, forced=None):
+def simulate(design, family, law, seed, policy, forced=None):
     world = design.Episodes(family, law, 0, seed)
     world.forced = forced
     try:
@@ -73,9 +79,10 @@ def simulate(family, law, seed, policy, forced=None):
         world.close()
 
 
-def compare(row):
+def compare(row, panel):
+    design, arm = PANELS[panel]
     family, draw = row['family'], row['draw']
-    repair = row['arms'][ARMS[1]]['repair']
+    repair = row['arms'][arm]['repair']
     if repair is None or repair['start'] < row['switch'] or repair['feedback'] is None:
         return ()
     log = repair['feedback']
@@ -100,15 +107,15 @@ def compare(row):
     matches = 0
     for index, policy in enumerate(bank):
         reset = f'{seed}:single:{index}'
-        nominal, altered = (simulate(family, law, reset, policy, (False, True))
+        nominal, altered = (simulate(design, family, law, reset, policy, (False, True))
                             for law in ('dynamics', 'misdirected'))
         matches += sum(left == right for left, right in zip(nominal, altered, strict=True))
     results = []
     for label, rules in (('first', best[:1]), ('second', best[1:]), ('both', best)):
         policy = with_rules(rules)
         partial = logged_components(archive, bank, policy, floor)
-        ordinary = simulate(family, 'dynamics', f'{seed}:ordinary', policy)
-        nominal, altered = (simulate(family, law, f'{seed}:comparison', policy, (False, True))
+        ordinary = simulate(design, family, 'dynamics', f'{seed}:ordinary', policy)
+        nominal, altered = (simulate(design, family, law, f'{seed}:comparison', policy, (False, True))
                             for law in ('dynamics', 'misdirected'))
         outcomes = [stopped_overlap(restore_trial(record), bank, policy)[0] for record in ordinary]
         if 'mismatch' in outcomes:
@@ -127,7 +134,24 @@ def compare(row):
     return results
 
 
-def summarize(rows):
+def dynamics_cases(design, directory, count):
+    seal = design.lock()
+    for family, spec in design.FAMILIES.items():
+        if not spec.qualified:
+            continue
+        for index in range(count):
+            expected = set(roster(design, family, index))
+            _, rows = verified_shard(directory / f'{family}-{index}.jsonl.gz', seal)
+            for row in rows:
+                identity = row['family'], row['regime'], row['draw']
+                expected.remove(identity)
+                if identity[1:] == ('dynamics', design.DRAWS[index]):
+                    yield row
+            if expected:
+                raise ValueError('the support diagnosis requires each original complete shard')
+
+
+def summarize(design, rows):
     for family, spec in design.FAMILIES.items():
         if not spec.qualified:
             continue
@@ -144,12 +168,15 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--count', type=int, default=24)
     parser.add_argument('--workers', type=int, default=2)
+    parser.add_argument('--panel', choices=PANELS, default='cue_role')
     args = parser.parse_args()
     if not 1 <= args.count <= 48:
         raise ValueError('select a positive count in the first strided block')
-    selected = (row for row in source_cases(args.source, args.count) if row['regime'] == 'dynamics')
+    design, _ = PANELS[args.panel]
+    selected = dynamics_cases(design, args.source, args.count)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        rows = [item for compared in pool.map(compare, selected, chunksize=2) for item in compared]
+        rows = [item for compared in pool.map(partial(compare, panel=args.panel), selected, chunksize=2)
+                for item in compared]
     args.output.mkdir(parents=True, exist_ok=True)
     write_csv(args.output / 'rows.csv', rows)
-    write_csv(args.output / 'cells.csv', list(summarize(rows)))
+    write_csv(args.output / 'cells.csv', list(summarize(design, rows)))
