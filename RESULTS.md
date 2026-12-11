@@ -883,6 +883,8 @@ The gain and harm gates produce different patterns across the five laws. The thr
 
 Of the 156 conditions that met the harm gates at both clocks and missed at least one gain check, 107 had a measured shortfall from the feasible witness. Eight additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
+Among 58 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 90.0% and the median fresh exposure share was 85.3%. Thirty-six had active policies on at least 85% of draws, including all 21 dynamics shortfalls in this subset. In eight conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
 ### Which stages transfer across completed families?

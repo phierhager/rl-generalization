@@ -5,8 +5,10 @@ from collections import Counter
 from csv import DictReader
 from itertools import product
 from pathlib import Path
+from statistics import median
 
 from confirmatory.study import file_hash, read_json, write_csv, write_json
+from wide_transfer.guarded_transfer import OPERATIONAL
 from wide_transfer.panel import REGIMES
 from wide_transfer.triggered_audit_transfer import PHASES
 
@@ -59,6 +61,14 @@ def panel_rows(root, name, arm, comparison):
             if any(cell[flag] not in ('True', 'False') for flag in FLAGS):
                 raise ValueError(f'{name} did not publish every gain and safety decision')
             row.update({f'{phase}_{flag}': cell[flag] == 'True' for flag in FLAGS})
+            if phase == 'final' and comparison == 'operational mixture' and cell.get('fresh_exposed'):
+                draws = int(cell['draws'])
+                active = int(cell['active']) / draws
+                row['final_active_share'] = active
+                row['final_exposed_share'] = int(cell['fresh_exposed']) / draws
+                target = .80 * (float(cell['witness']) - float(cell['reference']))
+                upper_gain = float(cell['offered_gain']) + OPERATIONAL * (1. - active)
+                row['final_80_point_deficit_after_full_inactive_credit'] = target - upper_gain
         if min(draw_counts) <= 0 or len(draw_counts) != 1:
             raise ValueError(f'{name} changed its evaluation roster between clocks')
         row['draws'] = draw_counts.pop()
@@ -89,6 +99,17 @@ def counts(rows):
             row['final_risk_pass'] and row[f'final_oracle_{target}'] and not row[f'joint_{target}'] for row in rows)
         out[f'families_any_joint_{target}'] = len(groups)
         out[f'families_all_joint_{target}'] = sum(count == len(REGIMES) for count in groups.values())
+    final_shortfalls = [row for row in rows if 'final_active_share' in row and row['final_oracle_80_shortfall']
+                        and all(row[f'{phase}_risk_pass'] for phase in PHASES)]
+    if final_shortfalls:
+        out['safe_operational_final_shortfalls'] = dict(
+            conditions=len(final_shortfalls),
+            median_active_share=median(row['final_active_share'] for row in final_shortfalls),
+            median_exposed_share=median(row['final_exposed_share'] for row in final_shortfalls),
+            active_share_at_least_85=sum(row['final_active_share'] >= .85 for row in final_shortfalls),
+            point_deficit_after_full_inactive_credit=sum(
+                row['final_80_point_deficit_after_full_inactive_credit'] > 0. for row in final_shortfalls),
+        )
     return out
 
 
