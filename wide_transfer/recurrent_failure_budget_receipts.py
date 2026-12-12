@@ -8,11 +8,12 @@ from online_split_audit import log_evidence, lower_mean
 from wide_transfer.guarded_transfer import OPERATIONAL
 from wide_transfer.history_repair_study import tuples
 from wide_transfer.monitored_composition_evaluation import live_at
-from wide_transfer.monitored_composition_transfer import TOTAL
+from wide_transfer.monitored_composition_transfer import MONITOR_TAIL, TOTAL
 from wide_transfer.recurrent_failure_budget_development import pressure
 from wide_transfer.recurrent_option_learning import pressures
 from wide_transfer.recurrent_option_online import ATTEMPTS, GAIN_RESERVE, TAIL
 from wide_transfer.recurrent_pressure_admission_development import RESET_REPEATS
+from wide_transfer.recurrent_service_online import LeaseMonitor
 
 
 def verify_admission(audit, capability, floor, cap, seed):
@@ -73,26 +74,37 @@ def verify(receipt, capability, floor, cap, seed, risks, after_loss):
     times = [time for time, _, _ in launches]
     if times != sorted(set(times)) or len(launches) != sum(attempt['approved'] for attempt in attempts):
         raise ValueError('each positively audited policy must launch exactly once')
+    for time, attempt, _ in launches:
+        entry = attempts[attempt]
+        if not entry['approved'] or entry['finish'] != time or tuples(live_at(held, time)) != tuples(entry['rules']):
+            raise ValueError('a launch must use the audited policy at its recorded release clock')
     catalogue = capability.catalogue
     plan = pressure(catalogue)
     role = Random(f'recurrent-online-role:{seed}')
     order = Random(f'recurrent-online-order:{seed}')
     draw_mode = Random(f'recurrent-service-pressure:{seed}')
-    raw, operating, seen = [], [], set()
-    alarms = set(map(tuple, receipt['alarms']))
+    raw, operating, alarms = [], [], []
+    seen = set()
+    declared_alarms = list(map(tuple, receipt['alarms']))
     outcomes = {row[0]: row for row in receipt['monitored']}
     if len(outcomes) != len(receipt['monitored']):
         raise ValueError('a service request can contain at most one candidate outcome')
     previous = 0
+    lease = -1
     permanently_withdrawn = False
     for start, end, offered, mode, checks in requests:
         index = bisect_right(times, start)-1
         if index < 0 or permanently_withdrawn or not previous <= start < end <= receipt['spent'] or end-start > 2*cap:
             raise ValueError('each service request requires a live lease and one metered protected pair')
         launch, attempt, _ = launches[index]
-        rules = attempts[attempt]['rules']
+        entry = attempts[attempt]
+        rules = entry['rules']
         if not rules or attempts[attempt]['finish'] != launch or tuples(live_at(held, start)) != tuples(rules):
             raise ValueError('the service request must use its audited policy')
+        if index != lease:
+            ordinary = [value for selected, value, _, _ in entry['audit']['entry_evidence'] if selected == catalogue.ordinary]
+            monitor = LeaseMonitor(lower_mean(ordinary, MONITOR_TAIL), floor, True)
+            lease = index
         interval = len(raw) if after_loss else attempt
         if interval >= len(risks):
             raise ValueError('a new risk allocation is required before further operation')
@@ -107,7 +119,7 @@ def verify(receipt, capability, floor, cap, seed, risks, after_loss):
                        for (candidate, valid), expected in zip(checks, (not before, bool(before))))):
             raise ValueError('the exposure and individual pre-action receipts must follow the drawn scope and order')
         previous = end
-        value = floor
+        value, baseline = floor, None
         if any(candidate for candidate, _ in checks):
             _, finish, billed, offered_outcome, value, baseline = outcomes[start]
             seen.add(start)
@@ -126,10 +138,22 @@ def verify(receipt, capability, floor, cap, seed, risks, after_loss):
             raise ValueError('the pair cannot continue after its first invalid reset or raw failure')
         if len(checks) == 1 and not invalid and value >= floor:
             raise ValueError('an ordinary complete request needs both independent reset receipts')
-        if invalid or value < floor:
-            cause = 'mode_mismatch' if invalid else 'raw_loss'
-            if (end, cause) not in alarms or live_at(held, end) is not None:
-                raise ValueError('a failing reset or raw loss must halt the deployment immediately')
-            permanently_withdrawn = invalid or offered and value < floor
+        cause = None
+        if invalid:
+            cause = 'mode_mismatch'
+        elif value < floor:
+            cause = 'raw_loss'
+        elif mode == catalogue.ordinary:
+            cause = monitor.alarm(value, baseline)
+        if cause is not None:
+            alarms.append((end, cause))
+            if live_at(held, end) is not None:
+                raise ValueError('invalid evidence must halt the deployment immediately')
+        permanently_withdrawn = invalid or offered and value < floor
+    if [item for item in declared_alarms if item[1] != 'contract'] != alarms:
+        raise ValueError('raw, receipt, and gain alarms must reproduce from the chronological evidence')
+    if any(cause == 'contract' and (live_at(held, time) is not None or any(start >= time for start, *_ in requests))
+           for time, cause in declared_alarms):
+        raise ValueError('a lost pressure scope must end all further operation')
     if set(outcomes) != seen or raw != list(receipt['raw_losses']) or operating != list(receipt['operational_losses']):
         raise ValueError('each loss must be attributed to the actual role and verified paired request')

@@ -39,6 +39,10 @@ def run(world, family, law, seed, risks, after):
     if restored.get('reset_receipts'):
         rejects(restored, inputs, ('release_probability', 1, 1), 0.)
         rejects(restored, inputs, ('reset_receipts', 0, 3), 'invalid-requested-mode')
+    for index, (_, cause) in enumerate(restored.get('alarms', ())):
+        if cause != 'contract':
+            rejects(restored, inputs, ('alarms', index, 1), 'unexpected-alarm')
+            break
     return receipt, sha256(encoded.encode('ascii')).hexdigest()
 
 
