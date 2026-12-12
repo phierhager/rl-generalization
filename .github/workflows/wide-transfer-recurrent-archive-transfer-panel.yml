@@ -34,8 +34,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          cache-dependency-path: |
+            wide_transfer/recurrent-replication-native-requirements.txt
+            wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
       - name: Reproduce the fixed witness comparisons
         run: |
           python -m wide_transfer.recurrent_archive_transfer_panel --headroom results/headroom.csv
@@ -70,8 +74,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          cache-dependency-path: |
+            wide_transfer/recurrent-replication-native-requirements.txt
+            wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
       - env:
           FAMILY: ${{ matrix.family }}
         run: python -m wide_transfer.recurrent_archive_transfer_study --registration "$REGISTRATION" generate --family "$FAMILY" --shard 0 --engineering --workers 2 --output results/engineering
@@ -97,8 +105,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          cache-dependency-path: |
+            wide_transfer/recurrent-replication-native-requirements.txt
+            wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
       - env:
           FAMILY: ${{ matrix.family }}
           SHARD: ${{ matrix.shard }}
@@ -124,8 +136,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          cache-dependency-path: |
+            wide_transfer/recurrent-replication-native-requirements.txt
+            wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           pattern: recurrent-archive-transfer-shard-${{ matrix.family }}-*
@@ -151,8 +167,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          cache-dependency-path: |
+            wide_transfer/recurrent-replication-native-requirements.txt
+            wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           pattern: recurrent-archive-transfer-report-family-*
