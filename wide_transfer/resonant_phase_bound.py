@@ -40,7 +40,7 @@ def bound(damping):
     horizon = ResonantAbsorber.horizon-1
     count = len(WAVE)
     paths = [forcing_path(phase, damping, horizon) for phase in range(count)]
-    distances = {(a,b): pair_distance(paths[a], paths[b]) for a,b in combinations(range(count), 2)}
+    distances = {(a, b): pair_distance(paths[a], paths[b]) for a, b in combinations(range(count), 2)}
     contraction = damping*hypot(.84, .54)
     noise = sqrt(sum((contraction**t*INITIAL_RADIUS+DISTURBANCE*(1-contraction**t)/(1-contraction))**2
                      for t in range(1, horizon+1)))
@@ -56,8 +56,13 @@ def bound(damping):
         height = (lower+higher)/2
         radius = score_radius*sqrt(1-height)+noise
         upper += (higher-lower)*compatible_phases(distances, count, radius)/count
-    return dict(damping=damping, disturbance_radius=noise, score_radius=score_radius,
-                max_phase_separation=max(distances.values()), raw_gain_upper=upper, offered_gain_upper=OPERATIONAL*upper)
+    result = dict(damping=damping, disturbance_radius=noise, score_radius=score_radius,
+                  max_phase_separation=max(distances.values()), raw_gain_upper=upper, offered_gain_upper=OPERATIONAL*upper)
+    for target in (80, 90):
+        separation = max(0., target/(100*OPERATIONAL)-upper)
+        result[f'necessary_phase_posterior_tv_{target}'] = separation
+        result[f'necessary_phase_information_nats_{target}'] = 2*separation**2
+    return result
 
 
 if __name__ == '__main__':

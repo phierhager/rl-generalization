@@ -1093,3 +1093,11 @@ In the resonant absorber, a fixed torque schedule contributes the same linear re
 Two phases can both earn above $z$ under the same schedule only if their forcing trajectories are within $2(R\sqrt{1-z}+N)$ of each other. Enumerate the largest subset of phases with all pairs within that distance. Its size divided by eight bounds the fraction of phases that can earn above $z$. Integrating over $z$ gives a mean gain bound for every schedule chosen independently of the current reset's driver phase. Randomizing the schedule preserves the bound. The noise bound follows from the contraction of the linear dynamics and the maximum disturbance at each step.
 
 At the registered 95% operating share, this bounds mean offered gain by 59.87% under the original damping and 59.02% under the altered dynamics. The registered phase-feedback witness reached at least 98.02% raw gain in every ordinary law. The bounds isolate one reason to generate candidates that respond to the sensor history before scoring them by return. [Reproduced bounds](wide_transfer/resonant-absorber-phase-bound.csv) · [Calculation](wide_transfer/resonant_phase_bound.py) · [Registered absorber](WIDE_TRANSFER_PERSISTENT_EVENT_EXTERNAL_PANEL.md)
+
+The same geometry bounds an adaptive controller. Condition on its realized torque sequence $A$. The phases compatible with earning above a fixed level still lie in one of the subsets identified by the distance test. Their posterior mass under $P(\Phi\mid A)$ exceeds their mass under the uniform prior by at most $\operatorname{TV}(P(\Phi\mid A),P(\Phi))$. For a fixed operating share $q$ assigned independently of the reset phase, the offered gain fraction is thus bounded by
+
+$$
+q\left[B+\mathbb E_A\operatorname{TV}(P(\Phi\mid A),P(\Phi))\right],
+$$
+
+where $B$ is the raw bound for a phase-independent schedule. By Pinsker's inequality and Jensen's inequality, an offered gain target $g$ requires $I(\Phi;A)\ge 2[g/q-B]_+^2$ nats. At 95% operation, 80% offered gain requires average phase posterior separation of at least 0.212 under the original damping and 0.221 under the changed dynamics. A 90% target requires at least 0.317 and 0.326, respectively. These are necessary amounts of phase information in the executed commands, summed across the episode. [Phase information requirements](wide_transfer/resonant-absorber-phase-bound.csv)
