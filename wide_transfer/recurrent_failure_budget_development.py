@@ -57,6 +57,7 @@ def run(native, reference, seed, floor, score, _arm, *, limits, after_loss):
     modes = Random(f'recurrent-service-pressure:{seed}')
     timeline, release_probability = [(0, None)], [(0, 0.)]
     attempts, launches, monitored, alarms = [], [], [], []
+    reset_receipts = []
     raw_losses, operational_losses = [], []
     active = None
     invalid = False
@@ -77,7 +78,8 @@ def run(native, reference, seed, floor, score, _arm, *, limits, after_loss):
             else:
                 active, audit = short_admission(native, protected, reference, capability, proposed, floor, score, seed_attempt)
             attempts.append(dict(kind='repair' if attempts else 'initial', start=start, finish=direct.spent,
-                                 fitted=fitting, audit=audit, approved=active is not None))
+                                 fitted=fitting, audit=audit, rules=proposed[2] if proposed is not None else None,
+                                 approved=active is not None))
             if active is None:
                 invalid |= audit['status'] == 'mode_mismatch'
                 checked_return(direct, reference, floor, score, False)
@@ -103,6 +105,7 @@ def run(native, reference, seed, floor, score, _arm, *, limits, after_loss):
                                                                             order.getrandbits(1), score, floor)
             finally:
                 native.select_pressure_mode(catalogue.ordinary)
+            reset_receipts.append((started, direct.spent, operational, mode, receipts))
             if finished is not None:
                 monitored.append((started, finished, direct.spent, operational, value, opponent))
                 if value < floor:
@@ -126,7 +129,7 @@ def run(native, reference, seed, floor, score, _arm, *, limits, after_loss):
         raise ValueError('the development comparison must preserve the full interaction and payout envelope')
     return dict(refused=False, spent=direct.spent, timeline=timeline, attempts=attempts, alarms=alarms,
                 raw_losses=raw_losses, operational_losses=operational_losses, monitored=monitored, service=launches,
-                release_probability=release_probability,
+                release_probability=release_probability, reset_receipts=reset_receipts,
                 paid_losses=sum(item.reward < accounting.floor for item in accounting.paid))
 
 

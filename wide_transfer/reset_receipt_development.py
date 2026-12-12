@@ -40,7 +40,7 @@ class ResetGuard:
 def authenticated_pair(native, checked, reference, candidate, mode, reference_first, score, floor):
     """Authenticate each reset before executing any task command in that episode."""
     receipts, trial, value, baseline, finished = [], None, None, None, None
-    for is_candidate in (not reference_first, reference_first):
+    for is_candidate in (not reference_first, bool(reference_first)):
         controller = candidate if is_candidate else reference
         guarded = ResetGuard(controller, lambda: native.pressure_mode_verified(mode))
         played, raw = checked_return(checked, guarded, floor, score, is_candidate)
