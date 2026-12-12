@@ -86,12 +86,12 @@ def metered(native, reference, seed, floor, score, arm, **kwargs):
         return service.run(native, reference, seed, floor, score, arm, **dict(kwargs, build=memory.propose))
 
 
-def evaluate(identity):
+def evaluate(identity, *, arms=ARMS, runner=metered):
     index, family, law, draw = identity
     panel = PANELS[index]
     evaluation = assessment.Evaluation(NAMESPACE, panel.FAMILIES, panel.regimes, panel.Episodes, panel.reference,
                                        panel.witness, panel.enforced_floor, panel.raw_return, panel.ceiling)
-    with patch.multiple(assessment, ARMS=ARMS, BUILDERS=dict.fromkeys(ARMS, BASE), run=metered):
+    with patch.multiple(assessment, ARMS=arms, BUILDERS=dict.fromkeys(arms, BASE), run=runner):
         row = evaluation.case(family, law, draw)
     spec = panel.FAMILIES[family]
     world = panel.Episodes(family, law, row['switch'], f'rebind-verify:{family}:{law}:{draw}')
@@ -99,8 +99,8 @@ def evaluate(identity):
         contract = world.pressure_capability()
     finally:
         world.close()
-    left, right = (row['arms'][arm]['receipt'] for arm in ARMS)
-    if left['attempts'][:1] != right['attempts'][:1]:
+    first = [row['arms'][arm]['receipt']['attempts'][:1] for arm in arms]
+    if any(entry != first[0] for entry in first[1:]):
         raise ValueError('relabeling is available only after a completed positive initial audit')
     for ledger in row['arms'].values():
         verify(ledger['receipt'], contract, spec.baseline, spec.horizon+1, f'{NAMESPACE}:{family}:{draw}', assessment.INTERVALS, True)
