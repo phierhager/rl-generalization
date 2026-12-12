@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from csv import DictReader
 from itertools import product
+from math import isclose
 from pathlib import Path
 from statistics import median
 
@@ -46,9 +47,23 @@ PANELS = (
     ('lease-retention', 'metered_lease_retention', 'operational mixture'),
     ('recurrent-option', 'recurrent_options', 'operational mixture'),
     ('recurrent-service', 'risk_capped_service', 'operational mixture'),
+    ('recurrent-screen', 'survey_then_check', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
+
+
+def assignment_evidence(root, name, arm, eligible):
+    if not eligible or 'effective_operational_share' not in eligible[0]:
+        return {}, None
+    source = root / f'{name}-gain-gap-attribution.csv'
+    with source.open(encoding='utf-8', newline='') as stream:
+        rows = [row for row in DictReader(stream) if row['arm'] == arm and row['law'] in REGIMES and row['phase'] == 'final']
+    result = {(row['family'], row['law']): row for row in rows}
+    expected = {(cell['family'], cell['regime']) for cell in eligible if cell['phase'] == 'final'}
+    if len(result) != len(rows) or set(result) != expected:
+        raise ValueError(f'{name} requires one original final assignment summary for each ordinary condition')
+    return result, file_hash(source)
 
 
 def panel_rows(root, name, arm, comparison):
@@ -61,6 +76,7 @@ def panel_rows(root, name, arm, comparison):
     families = tuple(sorted({row['family'] for row in eligible}))
     if len(families) != 3 or len(index) != len(eligible) or set(index) != set(product(families, REGIMES, PHASES)):
         raise ValueError(f'{name} must supply every ordinary law at both registered clocks')
+    assignment, assignment_digest = assignment_evidence(root, name, arm, eligible)
     rows = []
     for family, law in product(families, REGIMES):
         row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison=comparison,
@@ -80,6 +96,18 @@ def panel_rows(root, name, arm, comparison):
                 operation = float(cell.get('operation') or OPERATIONAL)
                 if not 0. < operation <= 1.:
                     raise ValueError(f'{name} must supply a positive fixed operational assignment')
+                full_assignment_gain = gain / operation
+                if assignment:
+                    evidence = assignment[family, law]
+                    ceiling = float(cell['ceiling']) - float(cell['reference'])
+                    share = float(cell['effective_operational_share'])
+                    if (int(evidence['draws']) != draws or not isclose(active, float(evidence['available']), abs_tol=1e-12)
+                            or not isclose(gain, float(evidence['offered_fraction'])*ceiling, abs_tol=1e-12)
+                            or not 0. <= share <= OPERATIONAL*active + 1e-12):
+                        raise ValueError(f'{name} assignment evidence must reproduce the registered offered gain')
+                    full_assignment_gain = float(evidence['active_candidate_gain'])
+                    row['assignment_source_sha256'] = assignment_digest
+                    row['final_effective_operational_share'] = share
                 row['final_active_share'] = active
                 row['final_exposed_share'] = int(cell['fresh_exposed']) / draws
                 target = .80 * feasible
@@ -88,9 +116,10 @@ def panel_rows(root, name, arm, comparison):
                 if active > 0. and feasible > 0.:
                     row['final_feasible_gain_share'] = gain / feasible
                     row['final_gain_share_if_all_available'] = gain / (active * feasible)
-                    row['final_gain_share_if_all_available_and_assigned'] = gain / (operation * active * feasible)
+                    row['final_gain_share_if_all_available_and_assigned'] = (
+                        full_assignment_gain / (active * feasible) if assignment else gain / (operation * active * feasible))
                     row['final_80_point_deficit_after_full_assignment_and_inactive_credit'] = (
-                        target - gain / operation - (1. - active))
+                        target - full_assignment_gain - (1. - active))
         if min(draw_counts) <= 0 or len(draw_counts) != 1:
             raise ValueError(f'{name} changed its evaluation roster between clocks')
         row['draws'] = draw_counts.pop()
