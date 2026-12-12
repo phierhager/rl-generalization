@@ -1,0 +1,24 @@
+{
+  "development_commit": "257e0b846ad1c2a14baa47e5001a6900fc7d5593",
+  "revision": "wide-transfer-v1",
+  "sources": {
+    "confirmatory/requirements-core.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3",
+    "online_event.py": "903a87f2e842129fd808a8b17a2252f25bfd0e7f6bd954894543a2717d56b75d",
+    "online_external_frontier.py": "55fa3b29b0513c98b00e97981a370e058cab97019471b01a4b8a5ee477a9782d",
+    "online_external_lake.py": "6908d25d1374f9396037629290389dd03d9bd3c0251b31e5ed7382e948a14721",
+    "online_external_policy.py": "58f6e7c4fdfc89c0aeb865b3227ed3597269473590058d1995eb067da896a5e8",
+    "online_goal_repair.py": "cac93843734b4948ea77231177e94ae2c3ab31c6183c805ddf1488cce93e416e",
+    "online_interventions.py": "0f3fd8406ccedbc2965e70439dc4df0bf11d0ba09fce8283c2243a06eda2786d",
+    "online_motif/study.py": "d22b9727b6b69e5704de5a225ccfb603e85d0c6e4a5f454748896149968cdeff",
+    "online_repair.py": "e23e3e60733f5095f599126a299a82c43d3bdfce0f92c33cff0930d0c4618fb2",
+    "online_replay.py": "fcdc8a6a73fa7eb35f1ba83af564a7cfa1ae912ea1b99bec4526e9b02692d82b",
+    "online_screening.py": "11d83818487fc9c1e4ea682c4f3dd4c59c544c10391a1c63db0e6a902621f2ce",
+    "online_split_audit.py": "799e25a986e7108151338174af52692fc734afc9f3912d9e78848672978aab58",
+    "online_study/experiment.py": "d5e8f8967fda270ff99a842bcf864941bab9edcda11d68ab0f46f5ae0cde2a9a",
+    "online_study/learning.py": "202960064ce8b73c51d5c2eaa147d01d93f64e9f344f5c4094a90dcad6740191",
+    "online_study/worlds.py": "435d60cbef32488e06f8964f087e8009a7e93e8f8eb18540d91f674f1e57f951",
+    "wide_transfer/core.py": "cdab3e2a3a4efa832174114d38ece13b86443235c666e7cf7c6c3fb3b622ef21",
+    "wide_transfer/encoding.py": "4911c3f1e4677a73b677d0c9b69c46d50bb20a079d0158b94e043d5d8af4ba69",
+    "wide_transfer/verify.py": "715ad770f0a22933cf9244ad144a95d02c35587ee61df217b2ce325e4d753d67"
+  }
+}

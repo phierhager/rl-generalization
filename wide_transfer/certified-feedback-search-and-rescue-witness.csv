@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,upper,value
+64,search_and_rescue,64,0.9016108512878418,stationary,0.97,0.9765625
+64,search_and_rescue,64,0.9016108512878418,dynamics,0.97,0.9765625
+64,search_and_rescue,64,0.9016108512878418,objective,0.97,0.9765625
+64,search_and_rescue,64,0.9016108512878418,observation,0.97,0.9765625
+64,search_and_rescue,64,0.9016108512878418,actions,0.97,0.9765625

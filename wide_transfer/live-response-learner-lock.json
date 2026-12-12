@@ -1,0 +1,17 @@
+{
+  "parentCommit": "cfd2ea811125a2db25d447cb2df9278bd5d2a1e5",
+  "sources": {
+    ".github/workflows/wide-transfer-live-response-freeze.yml": "2e1cd885e4fbc81daf73e0ce6b078ee61fbf11c2379b2e061007008c58119c2d",
+    "WIDE_TRANSFER_LIVE_RESPONSE_FREEZE.md": "06929968d99667bb1d933853379b1040559b3dc8012dbbe20f5a9dfa884489cf",
+    "wide_transfer/action_geometry_development.py": "77e48a62e9763682140deab133291c41ceb16f4f2794268eb53c78e69d27daac",
+    "wide_transfer/alarm_recertification_development.py": "de04936ae380274f5a13fb61d9b461774580e76296e75e041979b6958b27c4ff",
+    "wide_transfer/live_response_evaluation.py": "b530326b5dcd3d6ccc5fe2f4a22e1e6ae720e1c6b0a01d77ae172ff8b0e8db1a",
+    "wide_transfer/live_response_learner.py": "43f3f74ef4622d20b773392077e181bc2deceef7dd91fff0ee84e142158fca13",
+    "wide_transfer/observed_repair_development.py": "ed95d2d87cd4315eda6b7171c6eb770ef71f1a2755fc355e109529d9882fba8d",
+    "wide_transfer/protected_monitor_development.py": "4480fd5999f1dad0835ab6fe5869345586535a0fc71cec00e2dded8c4eb7171c",
+    "wide_transfer/public_readout_development.py": "8618ca0f8193bcdef55129994bb56c6fb4648adb65121e4aa927621bbcb9aaeb",
+    "wide_transfer/replanning-learner-lock.json": "78d7d59586c37575b57e841ff8b0bbfa2863f4b5c7d5bc20faf28c5bb0e7b35b",
+    "wide_transfer/sequential_ranks.py": "93369ae6bb0d8e7b065123e220e94cad550f8b62e0439deaa5cedb1dd4e82429",
+    "wide_transfer/verify_live_response.py": "ce34c57712b331fb81d798a99618a04323a33d2b2a08103290a354002152e7a2"
+  }
+}

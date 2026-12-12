@@ -1,0 +1,13 @@
+approved,arm,discovery,draws,family,gain,mixed,screening,value,shard
+8,typed,8,8,pendulum,1.0,0,1.0,1.0,1
+8,random_mix,8,8,pendulum,1.0,0,1.0,1.0,1
+8,adaptive_mix,8,8,pendulum,1.0,0,1.0,1.0,1
+8,typed,8,8,pendulum,1.0,0,1.0,1.0,0
+8,random_mix,8,8,pendulum,1.0,0,1.0,1.0,0
+8,adaptive_mix,8,8,pendulum,1.0,0,1.0,1.0,0
+1,typed,8,8,ball_in_cup,0.05078125,0,0.37855477855477854,0.3291015625,1
+2,random_mix,8,8,ball_in_cup,0.125,3,0.46517857142857144,0.373046875,1
+2,adaptive_mix,8,8,ball_in_cup,0.140625,4,0.533276098901099,0.4140625,1
+0,typed,8,8,ball_in_cup,0.0,0,0.32589962121212124,0.30859375,0
+2,random_mix,8,8,ball_in_cup,0.09375,4,0.46947115384615384,0.361328125,0
+0,adaptive_mix,8,8,ball_in_cup,0.0,2,0.3671875,0.3291015625,0

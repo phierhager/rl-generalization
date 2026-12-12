@@ -1,0 +1,129 @@
+name: Test sealed replanning on new reversible and continuous families
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-replanning-panel.yml'
+      - 'wide_transfer/replanning-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [hungarian_rings, continuous_lander, lander_unprotected]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/replanning-requirements.txt
+      - run: python -m unittest discover -s wide_transfer/tests -q
+      - env:
+          WIDE_REPLANNING_FAMILY: ${{ matrix.family }}
+        run: |
+          python -m wide_transfer.replanning_study smoke --family "$WIDE_REPLANNING_FAMILY" \
+            --output results/replanning-smoke
+
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/replanning-requirements.txt
+      - run: python -m wide_transfer.replanning_study witness --output results/replanning-witness
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: replanning-native-witness
+          path: results/replanning-witness/
+          if-no-files-found: error
+
+  held-out:
+    needs: adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        family: [hungarian_rings, continuous_lander, lander_unprotected]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+                32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+                48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/replanning-requirements.txt
+      - env:
+          WIDE_REPLANNING_FAMILY: ${{ matrix.family }}
+          WIDE_REPLANNING_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.replanning_study generate --family "$WIDE_REPLANNING_FAMILY" \
+            --shard "$WIDE_REPLANNING_SHARD" --output results/replanning-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: replanning-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/replanning-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: replanning-shard-*
+          path: results/replanning-shards
+      - name: Verify all registered draws and both matched comparisons
+        run: |
+          python -m wide_transfer.replanning_study summarize --input results/replanning-shards \
+            --output results/replanning
+          cat results/replanning/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: replanning-registered-report
+          path: |
+            results/replanning/
+            wide_transfer/replanning-panel-lock.json
+          if-no-files-found: error

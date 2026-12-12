@@ -1,0 +1,11 @@
+active,arm,before_change,draws,early_alarm,family,identified,partial_live,potential_harm,recertified,regime,released,repair_probes
+3,identified_decisions,8,8,8,inventory_lost_sales,0.0,0,0,0,actions,0.3466796875,0.0
+3,matched_pulse,8,8,8,inventory_lost_sales,0.0,0,0,0,actions,0.3466796875,0.0
+8,identified_decisions,8,8,0,inventory_lost_sales,0.0,0,0,0,dynamics,0.8154296875,0.0
+8,matched_pulse,8,8,0,inventory_lost_sales,0.0,0,0,0,dynamics,0.8154296875,0.0
+8,identified_decisions,8,8,0,inventory_lost_sales,0.0,0,0,0,objective,0.5634765625,0.0
+8,matched_pulse,8,8,0,inventory_lost_sales,0.0,0,0,0,objective,0.5634765625,0.0
+6,identified_decisions,8,8,7,inventory_lost_sales,0.0,0,0,0,observation,0.58984375,0.0
+6,matched_pulse,8,8,7,inventory_lost_sales,0.0,0,0,0,observation,0.58984375,0.0
+8,identified_decisions,8,8,0,inventory_lost_sales,0.0,0,0,0,stationary,0.6220703125,0.0
+8,matched_pulse,8,8,0,inventory_lost_sales,0.0,0,0,0,stationary,0.6220703125,0.0

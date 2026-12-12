@@ -1,0 +1,11 @@
+below_primary_80,below_primary_90,family,oracle_upper,regime,success_upper
+False,False,perishable_reservation_matching,0.9538548070705,stationary,0.938473076094
+True,True,perishable_reservation_matching,0.833920138489,dynamics,0.778560184652
+False,False,perishable_reservation_matching,0.9635356980775,objective,0.95138093077
+True,True,perishable_reservation_matching,0.69753190980775,observation,0.596709213077
+False,False,perishable_reservation_matching,0.9538548070705,actions,0.938473076094
+False,False,delayed_erasure_link,0.99019378598275,stationary,0.986925047977
+False,False,delayed_erasure_link,0.99971663791675,dynamics,0.999622183889
+False,False,delayed_erasure_link,0.99019378598275,objective,0.986925047977
+False,False,delayed_erasure_link,0.99019378598275,observation,0.986925047977
+False,False,delayed_erasure_link,0.99019378598275,actions,0.986925047977

@@ -1,0 +1,55 @@
+name: Test terminal observations as reward-free exploration targets
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-terminal-targets.yml'
+      - 'wide_transfer/terminal_targets_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  SDL_VIDEODRIVER: dummy
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        family: [continuous_lander, inventory_lost_sales, ball_in_cup, reacher]
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            wide_transfer/envelope-requirements.txt
+            wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt -r wide_transfer/replanning-requirements.txt
+      - name: Keep command effects fixed and vary the source of the candidate targets
+        env:
+          WIDE_TERMINAL_TARGET_FAMILY: ${{ matrix.family }}
+          WIDE_TERMINAL_TARGET_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.terminal_targets_development --family "$WIDE_TERMINAL_TARGET_FAMILY" \
+            --shard "$WIDE_TERMINAL_TARGET_SHARD" --output results/wide-terminal-targets
+          cat results/wide-terminal-targets/terminal-targets.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-terminal-targets-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-terminal-targets/
+          if-no-files-found: error

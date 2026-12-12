@@ -1,0 +1,6 @@
+active_at_cutoff,analytic_positive_return_exit,any_live_at_cutoff,distribution,draws,envelope,family,first_live,fresh_proof,guard,lease_end_without_alarm,mean_delay_to_proof,mean_live_interactions,never_live,panel,pulse,regime,replaced,return,same_live_at_cutoff
+0,0,256,0,256,0,capacitated_routing,0,0,0,0,,,0,partial_repair,0,stationary,0,0,0
+246,0,256,0,256,0,capacitated_routing,246,246,0,0,5534.117886178862,2657.8821138211383,0,partial_repair,0,dynamics,0,0,246
+0,0,256,0,256,0,capacitated_routing,0,0,0,0,,,0,partial_repair,0,objective,0,0,0
+245,0,255,1,256,0,capacitated_routing,246,246,0,0,5527.382113821138,2655.439024390244,0,partial_repair,0,observation,0,0,245
+245,0,246,1,256,0,capacitated_routing,246,246,0,0,5342.073170731707,2839.1666666666665,0,partial_repair,0,actions,0,0,245

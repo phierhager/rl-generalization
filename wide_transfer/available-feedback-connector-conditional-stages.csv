@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,connector,available_feedback,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,connector,available_feedback,0.03125,stationary,0.007091967601288825,0.0838210050635726,8,256
+all draws,active,connector,available_feedback,0.03125,stationary,0.007091967601288825,0.0838210050635726,8,256
+initial certificate,at_edit,connector,available_feedback,0.125,stationary,6.946132916552495e-05,0.7355928457990942,1,8
+active at the comparison time,early,connector,available_feedback,1.0,stationary,0.0005555555555555556,1.0,1,1
+all draws,discovered,connector,available_feedback,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,connector,available_feedback,0.03125,dynamics,0.007091967601288825,0.0838210050635726,8,256
+all draws,active,connector,available_feedback,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,connector,available_feedback,0.125,dynamics,6.946132916552495e-05,0.7355928457990942,1,8
+active at the edit,early,connector,available_feedback,1.0,dynamics,0.0005555555555555556,1.0,1,1
+early alarm while active,after_alarm,connector,available_feedback,1.0,dynamics,0.0005555555555555556,1.0,1,1
+repair attempted,certified,connector,available_feedback,1.0,dynamics,0.0005555555555555556,1.0,1,1
+fresh repair proof,repaired_active,connector,available_feedback,0.0,dynamics,0.0,0.9994444444444445,0,1
+active at recovery,repaired_active,connector,available_feedback,,dynamics,,,0,0
+active at recovery,renewed_active,connector,available_feedback,,dynamics,,,0,0
+all draws,discovered,connector,available_feedback,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,connector,available_feedback,0.03125,objective,0.007091967601288825,0.0838210050635726,8,256
+all draws,active,connector,available_feedback,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,connector,available_feedback,0.125,objective,6.946132916552495e-05,0.7355928457990942,1,8
+active at the edit,early,connector,available_feedback,1.0,objective,0.0005555555555555556,1.0,1,1
+early alarm while active,after_alarm,connector,available_feedback,1.0,objective,0.0005555555555555556,1.0,1,1
+repair attempted,certified,connector,available_feedback,0.0,objective,0.0,0.9994444444444445,0,1
+fresh repair proof,repaired_active,connector,available_feedback,,objective,,,0,0
+active at recovery,repaired_active,connector,available_feedback,,objective,,,0,0
+active at recovery,renewed_active,connector,available_feedback,,objective,,,0,0
+all draws,discovered,connector,available_feedback,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,connector,available_feedback,0.03125,observation,0.007091967601288825,0.0838210050635726,8,256
+all draws,active,connector,available_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,connector,available_feedback,0.125,observation,6.946132916552495e-05,0.7355928457990942,1,8
+active at the edit,early,connector,available_feedback,1.0,observation,0.0005555555555555556,1.0,1,1
+early alarm while active,after_alarm,connector,available_feedback,1.0,observation,0.0005555555555555556,1.0,1,1
+repair attempted,certified,connector,available_feedback,0.0,observation,0.0,0.9994444444444445,0,1
+fresh repair proof,repaired_active,connector,available_feedback,,observation,,,0,0
+active at recovery,repaired_active,connector,available_feedback,,observation,,,0,0
+active at recovery,renewed_active,connector,available_feedback,,observation,,,0,0
+all draws,discovered,connector,available_feedback,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,connector,available_feedback,0.03125,actions,0.007091967601288825,0.0838210050635726,8,256
+all draws,active,connector,available_feedback,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,connector,available_feedback,0.125,actions,6.946132916552495e-05,0.7355928457990942,1,8
+active at the edit,early,connector,available_feedback,1.0,actions,0.0005555555555555556,1.0,1,1
+early alarm while active,after_alarm,connector,available_feedback,1.0,actions,0.0005555555555555556,1.0,1,1
+repair attempted,certified,connector,available_feedback,0.0,actions,0.0,0.9994444444444445,0,1
+fresh repair proof,repaired_active,connector,available_feedback,,actions,,,0,0
+active at recovery,repaired_active,connector,available_feedback,,actions,,,0,0
+active at recovery,renewed_active,connector,available_feedback,,actions,,,0,0

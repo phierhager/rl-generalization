@@ -1,0 +1,105 @@
+name: Test the sealed archive on the TopSpin graph
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-archive-companion.yml'
+      - 'wide_transfer/archive-companion-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m unittest discover -s wide_transfer/tests -q
+      - run: python -m wide_transfer.archive_companion smoke --output results/archive-companion-smoke
+      - run: python -m wide_transfer.archive_companion witness --output results/archive-companion-witness
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: archive-companion-witness
+          path: results/archive-companion-witness/
+          if-no-files-found: error
+
+  held-out:
+    needs: adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+                32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+                48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - env:
+          WIDE_TOP_SPIN_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.archive_companion generate --shard "$WIDE_TOP_SPIN_SHARD" \
+            --output results/archive-companion-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: archive-companion-shard-${{ matrix.shard }}
+          path: results/archive-companion-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: archive-companion-shard-*
+          path: results/archive-companion-shards
+      - name: Verify all registered outcomes and matched comparisons
+        run: |
+          python -m wide_transfer.archive_companion summarize --input results/archive-companion-shards \
+            --output results/archive-companion
+          cat results/archive-companion/cells.csv
+          cat results/archive-companion/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: archive-companion-report
+          path: |
+            results/archive-companion/
+            wide_transfer/archive-companion-lock.json
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+adverse_control_had_live_loss,adverse_control_had_raw_loss,arm,both_completed_full_fit,common_controller_draws,common_draw_same_assay,common_draw_same_assay_with_adverse_live_loss,family,law,matched_assay_with_benign_gain_and_adverse_live_loss,matched_assay_with_benign_gain_and_adverse_raw_loss,pairs,same_assay_with_no_fitting_loss,same_assay_without_veto,same_before_verification,same_predecessor,same_proposed_controller,same_protected_assay,same_unscoped_proposal
+184,197,advertised_assay,1816,2,1,0,native_cooperative_load,aliased,0,0,2048,1,1,1,2,2,1,2
+106,112,advertised_assay,1740,546,471,25,native_cooperative_load,misdirected,38,40,2048,671,672,682,1172,781,678,942
+184,197,probe_menu_assay,1814,2,1,0,native_cooperative_load,aliased,0,0,2048,1,1,1,2,2,1,2
+106,112,probe_menu_assay,1348,546,34,1,native_cooperative_load,misdirected,1,1,2048,33,34,34,903,549,34,704
+113,119,advertised_assay,1402,1,1,1,pneumatic_muscle,aliased,1,1,2048,1,1,1,1,1,1,1
+47,49,advertised_assay,1506,442,414,4,pneumatic_muscle,misdirected,16,16,2048,581,582,586,1057,627,586,812
+113,119,probe_menu_assay,1406,1,1,1,pneumatic_muscle,aliased,1,1,2048,1,1,1,1,1,1,1
+47,49,probe_menu_assay,1208,442,247,0,pneumatic_muscle,misdirected,0,0,2048,240,246,250,835,444,249,615
+159,168,advertised_assay,1741,2,2,0,warranty_pool,aliased,0,0,2048,2,2,2,2,2,2,2
+52,54,advertised_assay,1614,699,645,23,warranty_pool,misdirected,30,31,2048,766,769,780,1151,841,775,970
+159,168,probe_menu_assay,1739,2,2,0,warranty_pool,aliased,0,0,2048,2,2,2,2,2,2,2
+52,54,probe_menu_assay,1389,699,131,1,warranty_pool,misdirected,1,1,2048,130,131,131,986,704,131,824

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,sudoku,relative_feedback,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,sudoku,relative_feedback,0.98046875,stationary,0.9341503529354034,0.9974537607866002,251,256
+all draws,active,sudoku,relative_feedback,0.98046875,stationary,0.9341503529354034,0.9974537607866002,251,256
+initial certificate,at_edit,sudoku,relative_feedback,0.7330677290836654,stationary,0.6339959846774816,0.8181444303705568,184,251
+active at the comparison time,early,sudoku,relative_feedback,0.05434782608695652,stationary,0.015133336769994624,0.13083122588091303,10,184
+all draws,discovered,sudoku,relative_feedback,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,sudoku,relative_feedback,0.98046875,dynamics,0.9341503529354034,0.9974537607866002,251,256
+all draws,active,sudoku,relative_feedback,0.8671875,dynamics,0.7855796311435914,0.9270241003678953,222,256
+initial certificate,at_edit,sudoku,relative_feedback,0.7330677290836654,dynamics,0.6339959846774816,0.8181444303705568,184,251
+active at the edit,early,sudoku,relative_feedback,0.043478260869565216,dynamics,0.00990730978409244,0.1153655260863553,8,184
+early alarm while active,after_alarm,sudoku,relative_feedback,1.0,dynamics,0.39182391247416687,1.0,8,8
+repair attempted,certified,sudoku,relative_feedback,1.0,dynamics,0.9024169124635408,1.0,73,73
+fresh repair proof,repaired_active,sudoku,relative_feedback,0.9041095890410958,dynamics,0.7441741129757882,0.9805685344853291,66,73
+active at recovery,repaired_active,sudoku,relative_feedback,0.2972972972972973,dynamics,0.2031375889496197,0.40520555836054656,66,222
+active at recovery,renewed_active,sudoku,relative_feedback,1.0,dynamics,0.9667999301031469,1.0,222,222
+all draws,discovered,sudoku,relative_feedback,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,sudoku,relative_feedback,0.98046875,objective,0.9341503529354034,0.9974537607866002,251,256
+all draws,active,sudoku,relative_feedback,0.97265625,objective,0.9220127907982422,0.9945878814213489,249,256
+initial certificate,at_edit,sudoku,relative_feedback,0.7330677290836654,objective,0.6339959846774816,0.8181444303705568,184,251
+active at the edit,early,sudoku,relative_feedback,0.005434782608695652,objective,3.0201581225902136e-06,0.05243300008175039,1,184
+early alarm while active,after_alarm,sudoku,relative_feedback,1.0,objective,0.0005555555555555556,1.0,1,1
+repair attempted,certified,sudoku,relative_feedback,1.0,objective,0.28671775170775354,1.0,6,6
+fresh repair proof,repaired_active,sudoku,relative_feedback,1.0,objective,0.28671775170775354,1.0,6,6
+active at recovery,repaired_active,sudoku,relative_feedback,0.024096385542168676,objective,0.003996438847814591,0.07397911103001253,6,249
+active at recovery,renewed_active,sudoku,relative_feedback,1.0,objective,0.9703459922067443,1.0,249,249
+all draws,discovered,sudoku,relative_feedback,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,sudoku,relative_feedback,0.98046875,observation,0.9341503529354034,0.9974537607866002,251,256
+all draws,active,sudoku,relative_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,sudoku,relative_feedback,0.7330677290836654,observation,0.6339959846774816,0.8181444303705568,184,251
+active at the edit,early,sudoku,relative_feedback,0.9836956521739131,observation,0.927154895326438,0.9991518860430093,181,184
+early alarm while active,after_alarm,sudoku,relative_feedback,0.055248618784530384,observation,0.015388655061644566,0.13290817961474535,10,181
+repair attempted,certified,sudoku,relative_feedback,0.0,observation,0.0,0.5274228166523905,0,10
+fresh repair proof,repaired_active,sudoku,relative_feedback,,observation,,,0,0
+active at recovery,repaired_active,sudoku,relative_feedback,,observation,,,0,0
+active at recovery,renewed_active,sudoku,relative_feedback,,observation,,,0,0
+all draws,discovered,sudoku,relative_feedback,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,sudoku,relative_feedback,0.98046875,actions,0.9341503529354034,0.9974537607866002,251,256
+all draws,active,sudoku,relative_feedback,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,sudoku,relative_feedback,0.7330677290836654,actions,0.6339959846774816,0.8181444303705568,184,251
+active at the edit,early,sudoku,relative_feedback,1.0,actions,0.9600819428770556,1.0,184,184
+early alarm while active,after_alarm,sudoku,relative_feedback,1.0,actions,0.9600819428770556,1.0,184,184
+repair attempted,certified,sudoku,relative_feedback,0.005434782608695652,actions,3.0201581225902136e-06,0.05243300008175039,1,184
+fresh repair proof,repaired_active,sudoku,relative_feedback,0.0,actions,0.0,0.9994444444444445,0,1
+active at recovery,repaired_active,sudoku,relative_feedback,,actions,,,0,0
+active at recovery,renewed_active,sudoku,relative_feedback,,actions,,,0,0

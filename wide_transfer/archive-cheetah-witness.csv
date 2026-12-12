@@ -1,0 +1,6 @@
+draws,family,interactions,regime,success,value
+32,cheetah,178.84375,stationary,32,1.0
+32,cheetah,189.53125,dynamics,15,0.6015625
+32,cheetah,184.375,objective,32,1.0
+32,cheetah,178.84375,observation,32,1.0
+32,cheetah,180.34375,actions,32,1.0

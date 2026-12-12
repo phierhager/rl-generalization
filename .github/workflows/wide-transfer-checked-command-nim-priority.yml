@@ -1,0 +1,85 @@
+name: Complete the sealed Nim family independently
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-checked-command-nim-priority.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+  MPLBACKEND: Agg
+
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 9a67ed4ba7df2dc1faf5610fd13ddc4106a96e62
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/checked-command-requirements.txt
+      - run: python -m pip install -r wide_transfer/checked-command-requirements.txt
+      - env:
+          SHARD: ${{ matrix.shard }}
+        run: python -m wide_transfer.checked_command_study generate --family open_spiel_nim --shard "$SHARD" --output results/qualification
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: checked-command-shard-open_spiel_nim-${{ matrix.shard }}
+          path: results/qualification/
+          if-no-files-found: error
+
+  report:
+    needs: qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 9a67ed4ba7df2dc1faf5610fd13ddc4106a96e62
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: checked-command-shard-open_spiel_nim-*
+          path: results/draws
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47860181343
+          pattern: checked-command-witness-open_spiel_nim-*
+          path: results/witness
+      - run: |
+          python -m wide_transfer.checked_command_study summarize --family open_spiel_nim --input results/draws --witness results/witness --output results/family
+          cat results/family/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verified-native-checked_command-open_spiel_nim
+          path: results/family/
+          if-no-files-found: error

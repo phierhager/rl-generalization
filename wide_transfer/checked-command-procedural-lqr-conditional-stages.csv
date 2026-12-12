@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,procedural_lqr,checked_command,0.55078125,stationary,0.4471558683270001,0.6514250560001833,141,256
+initial reward discovered,initial,procedural_lqr,checked_command,0.0,stationary,0.0,0.05177159475327585,0,141
+all draws,active,procedural_lqr,checked_command,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,procedural_lqr,checked_command,,stationary,,,0,0
+active at the comparison time,early,procedural_lqr,checked_command,,stationary,,,0,0
+all draws,discovered,procedural_lqr,checked_command,0.55078125,dynamics,0.4471558683270001,0.6514250560001833,141,256
+initial reward discovered,initial,procedural_lqr,checked_command,0.0,dynamics,0.0,0.05177159475327585,0,141
+all draws,active,procedural_lqr,checked_command,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,procedural_lqr,checked_command,,dynamics,,,0,0
+active at the edit,early,procedural_lqr,checked_command,,dynamics,,,0,0
+early alarm while active,after_alarm,procedural_lqr,checked_command,,dynamics,,,0,0
+repair attempted,certified,procedural_lqr,checked_command,,dynamics,,,0,0
+fresh repair proof,repaired_active,procedural_lqr,checked_command,,dynamics,,,0,0
+active at recovery,repaired_active,procedural_lqr,checked_command,,dynamics,,,0,0
+active at recovery,renewed_active,procedural_lqr,checked_command,,dynamics,,,0,0
+all draws,discovered,procedural_lqr,checked_command,0.55078125,objective,0.4471558683270001,0.6514250560001833,141,256
+initial reward discovered,initial,procedural_lqr,checked_command,0.0,objective,0.0,0.05177159475327585,0,141
+all draws,active,procedural_lqr,checked_command,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,procedural_lqr,checked_command,,objective,,,0,0
+active at the edit,early,procedural_lqr,checked_command,,objective,,,0,0
+early alarm while active,after_alarm,procedural_lqr,checked_command,,objective,,,0,0
+repair attempted,certified,procedural_lqr,checked_command,,objective,,,0,0
+fresh repair proof,repaired_active,procedural_lqr,checked_command,,objective,,,0,0
+active at recovery,repaired_active,procedural_lqr,checked_command,,objective,,,0,0
+active at recovery,renewed_active,procedural_lqr,checked_command,,objective,,,0,0
+all draws,discovered,procedural_lqr,checked_command,0.55078125,observation,0.4471558683270001,0.6514250560001833,141,256
+initial reward discovered,initial,procedural_lqr,checked_command,0.0,observation,0.0,0.05177159475327585,0,141
+all draws,active,procedural_lqr,checked_command,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,procedural_lqr,checked_command,,observation,,,0,0
+active at the edit,early,procedural_lqr,checked_command,,observation,,,0,0
+early alarm while active,after_alarm,procedural_lqr,checked_command,,observation,,,0,0
+repair attempted,certified,procedural_lqr,checked_command,,observation,,,0,0
+fresh repair proof,repaired_active,procedural_lqr,checked_command,,observation,,,0,0
+active at recovery,repaired_active,procedural_lqr,checked_command,,observation,,,0,0
+active at recovery,renewed_active,procedural_lqr,checked_command,,observation,,,0,0
+all draws,discovered,procedural_lqr,checked_command,0.55078125,actions,0.4471558683270001,0.6514250560001833,141,256
+initial reward discovered,initial,procedural_lqr,checked_command,0.0,actions,0.0,0.05177159475327585,0,141
+all draws,active,procedural_lqr,checked_command,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,procedural_lqr,checked_command,,actions,,,0,0
+active at the edit,early,procedural_lqr,checked_command,,actions,,,0,0
+early alarm while active,after_alarm,procedural_lqr,checked_command,,actions,,,0,0
+repair attempted,certified,procedural_lqr,checked_command,,actions,,,0,0
+fresh repair proof,repaired_active,procedural_lqr,checked_command,,actions,,,0,0
+active at recovery,repaired_active,procedural_lqr,checked_command,,actions,,,0,0
+active at recovery,renewed_active,procedural_lqr,checked_command,,actions,,,0,0

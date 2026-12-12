@@ -1,0 +1,11 @@
+arm,certified,contradictory_predictions,draws,family,paid_loss,proposed_held_pairs,proposed_pairs,regime,released,write_predictions,write_tests
+omitted_pairs,8,0.0,8,flat_pack,0,26.875,114.375,stationary,0.6865234375,300.5,300.5
+omitted_transitions,8,0.0,8,flat_pack,0,26.5,113.5,stationary,0.66015625,300.5,300.5
+omitted_pairs,8,0.0,8,flat_pack,0,31.125,130.75,dynamics,0.6865234375,281.375,281.375
+omitted_transitions,8,0.0,8,flat_pack,0,31.125,130.375,dynamics,0.677734375,281.375,281.375
+omitted_pairs,8,0.0,8,flat_pack,0,25.5,107.75,objective,0.71875,301.75,301.75
+omitted_transitions,8,0.0,8,flat_pack,0,24.75,105.625,objective,0.689453125,301.75,301.75
+omitted_pairs,0,0.0,8,flat_pack,0,20.125,95.25,observation,0.25,230.0,300.5
+omitted_transitions,0,0.0,8,flat_pack,0,25.375,95.25,observation,0.25,230.0,300.5
+omitted_pairs,8,0.0,8,flat_pack,0,29.25,114.375,actions,0.6806640625,314.25,314.25
+omitted_transitions,8,0.0,8,flat_pack,0,34.5,114.0,actions,0.671875,314.25,314.25

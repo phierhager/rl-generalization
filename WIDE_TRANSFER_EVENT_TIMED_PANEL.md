@@ -1,0 +1,15 @@
+# Held-out comparison of scheduled and event-timed repair
+
+The fitting rule, matched comparator and independent audit were sealed before selecting these families. The macro-command interface supplies the same reference, verified protection and public outcome channels in each mechanism. [Prospective freeze](WIDE_TRANSFER_EVENT_TIMED_FREEZE.md) · [Verified preselection seal](https://github.com/phierhager/rl-generalization/actions/runs/48717191253/artifacts/16487713570)
+
+| Mechanism | Maximum horizon | Novel decisions and feedback |
+| --- | ---: | --- |
+| Native OpenSpiel Blotto | 42 | Commit an allocation against one of several native opponent allocations. Each competition resolves through the native simultaneous-game terminal payoff. The time of the fully effective late commitment depends on the sampled opponent. |
+| Continuous granular flow | 44 | Commands divert stock while packing and discharge evolve continuously. Packing determines which of two times permits full yield from the late release. |
+| Stochastic rhythmic handoff | 43 | Hidden beat stability controls the arrival time and influences both carried signals. Commands can commit a handoff before the full beat and earn a reduced payout. An intermediate correction becomes effective after a random delay. |
+
+Use stationary, dynamics, objective, observation, and action-semantics laws, and the two adverse challenge laws. The arbitrary calendar edit in the dynamics conditions moves the high-yield late decision one or three commands earlier and retains a lower-yield choice at the scheduled time. Public tokens can change before a useful commitment. In the adverse laws, challenge resets leave both pressure frequencies at ordinary levels or amplify the control fault alone. Out-of-scope commands remain subject to the common payout and refusal checks. [Task implementations](wide_transfer/event_timed_tasks.py) · [Registry](wide_transfer/event_timed_panel.py)
+
+The fixed event witness moves its last command to an entry into a public token. Its scheduled counterpart keeps the same command budget. For each family the fixed assessment covers both usable times, checks the separate fault directions and verifies the two policies under all four matched pressure combinations. These independent returns and policy definitions stay outside the learner. Use qualification draws 1138800 through 1139823 and engineering identity 1140199, with 32 shards per qualifying family and eight shared refusal shards. [Fixed-policy checks](wide_transfer/event-timed-headroom.csv) · [Workflow](.github/workflows/wide-transfer-event-timed-panel.yml)
+
+The first adapter check used the predecessor's two-token reference in the fixed fault probes and exited early at a new token. Rerunning the probes with the registered five-token reference verified both fault directions in all three mechanisms. The fixed event witness gained 0.158, 0.153, and 0.151 payout units over its scheduled counterpart in the three dynamics laws. [Adapter checks](wide_transfer/event-timed-headroom.csv)

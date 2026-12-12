@@ -1,0 +1,127 @@
+name: Complete missing evidence panel draws
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-evidence-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  MUJOCO_GL: disable
+
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      missing: ${{ steps.segments.outputs.missing }}
+      matrix: ${{ steps.segments.outputs.matrix }}
+    steps:
+      - name: Identify missing original shards
+        id: segments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47669354867" --jq .status || true)" != completed ]]; do
+            sleep 30
+          done
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/47669354867/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired != true) | .name' > artifacts.txt
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          names = set(Path("artifacts.txt").read_text().splitlines())
+          missing = [(family, shard) for family in ("cartpole", "tictactoe", "memory_chain") for shard in range(12)
+                     if f"evidence-panel-shard-{family}-{shard}" not in names]
+          segments = [dict(family=family, shard=shard, segment=segment)
+                      for family, shard in missing for segment in range(3)]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"missing={str(bool(segments)).lower()}\n")
+              output.write(f"matrix={json.dumps(dict(include=segments), separators=(',', ':'))}\n")
+          print(f"Missing original shards {len(missing)}")
+          PY
+
+  segments:
+    needs: original
+    if: needs.original.outputs.missing == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: ${{ fromJSON(needs.original.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/evidence-requirements.txt
+      - run: python -m pip install -r wide_transfer/evidence-requirements.txt
+      - name: Evaluate a segment of the original registered draws
+        env:
+          EVIDENCE_PANEL_FAMILY: ${{ matrix.family }}
+          EVIDENCE_PANEL_SHARD: ${{ matrix.shard }}
+          EVIDENCE_PANEL_SEGMENT: ${{ matrix.segment }}
+        run: |
+          python -m wide_transfer.evidence_partition --family "$EVIDENCE_PANEL_FAMILY" \
+            --shard "$EVIDENCE_PANEL_SHARD" --segment "$EVIDENCE_PANEL_SEGMENT" \
+            --output results/evidence-panel-segment
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: evidence-panel-segment-${{ matrix.family }}-${{ matrix.shard }}-${{ matrix.segment }}
+          path: results/evidence-panel-segment/
+          if-no-files-found: error
+
+  report:
+    needs: [original, segments]
+    if: always() && needs.original.result == 'success' && (needs.segments.result == 'success' || needs.segments.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: evidence-panel-shard-*
+          github-token: ${{ github.token }}
+          run-id: 47669354867
+          path: results/evidence-panel-shards/original
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        if: needs.original.outputs.missing == 'true'
+        with:
+          pattern: evidence-panel-segment-*
+          path: results/evidence-panel-shards/segments
+      - name: Verify the assembled held-out panel
+        run: |
+          python -m wide_transfer.evidence_study summarize --input results/evidence-panel-shards \
+            --output results/evidence-panel
+          cat results/evidence-panel/cells.csv
+          cat results/evidence-panel/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: evidence-panel-registered-report
+          path: |
+            results/evidence-panel/
+            wide_transfer/evidence-panel-lock.json
+          if-no-files-found: error

@@ -1,0 +1,16 @@
+approved,arm,audit_cost,availability,draws,family,gain_coverage_1024,gain_coverage_2048,gain_coverage_4096,identified_1024,identified_2048,identified_4096,initial,priority_cost,probe_cost,regime,released,rerouted,shared_blocks,value
+0,gain_information,2.5,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,actions,0.25,0.0,0.0,0.25
+0,ordinary,2.5,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,actions,0.25,0.0,0.0,0.25
+0,uniform_information,2.5,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,actions,0.25,0.0,0.0,0.25
+0,gain_information,4.625,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,dynamics,0.25,0.0,0.0,0.279296875
+0,ordinary,4.625,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,dynamics,0.25,0.0,0.0,0.279296875
+0,uniform_information,4.625,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,dynamics,0.25,0.0,0.0,0.279296875
+1,gain_information,4.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,objective,0.31066176470588236,0.0,0.0,0.36835407239819007
+1,ordinary,4.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,objective,0.31066176470588236,0.0,0.0,0.36835407239819007
+1,uniform_information,4.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,objective,0.31066176470588236,0.0,0.0,0.36835407239819007
+0,gain_information,1004.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,observation,0.25,0.0,0.0,0.25
+0,ordinary,1004.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,observation,0.25,0.0,0.0,0.25
+0,uniform_information,1004.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,observation,0.25,0.0,0.0,0.25
+2,gain_information,4.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,stationary,0.4375,0.0,0.0,0.4375
+2,ordinary,4.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,stationary,0.4375,0.0,0.0,0.4375
+2,uniform_information,4.0,0,8,job_shop,0.0,0.0,0.0,0.0,0.0,0.0,2,0.0,0.0,stationary,0.4375,0.0,0.0,0.4375

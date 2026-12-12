@@ -1,0 +1,52 @@
+name: Measure the return consequences of isolated action disagreements
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-continuation-regret.yml'
+      - 'wide_transfer/continuation_regret_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        family: [continuous_lander, inventory_lost_sales, hungarian_rings]
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/replanning-requirements.txt
+      - name: Match visited histories and vary the next action before the same teacher continuation
+        env:
+          WIDE_REGRET_FAMILY: ${{ matrix.family }}
+          WIDE_REGRET_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.continuation_regret_development --family "$WIDE_REGRET_FAMILY" \
+            --shard "$WIDE_REGRET_SHARD" --output results/wide-continuation-regret
+          cat results/wide-continuation-regret/continuation-regret.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-continuation-regret-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-continuation-regret/
+          if-no-files-found: error

@@ -1,0 +1,16 @@
+activated,activated_contribution,ceiling_gain_change,ceiling_gain_end,ceiling_gain_start,draws,end,family,inactive,panel,regime,replaced,replaced_contribution,retained,simultaneous_lower,simultaneous_upper,start,withdrawn,withdrawn_contribution,withdrawn_during_upgrade,withdrawn_during_upgrade_without_alarm
+0,0.0,0.0,0.0,0.0,256,4096,level_foraging,256,available_feedback,stationary,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,stationary,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,stationary,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,level_foraging,256,available_feedback,dynamics,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,dynamics,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,dynamics,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,level_foraging,256,available_feedback,objective,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,objective,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,objective,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,level_foraging,256,available_feedback,observation,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,observation,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,observation,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,4096,level_foraging,256,available_feedback,actions,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,actions,0,0.0,0,-0.038726806640625,0.038726806640625,1024,0,0.0,0,0
+0,0.0,0.0,0.0,0.0,256,8192,level_foraging,256,available_feedback,actions,0,0.0,0,-0.038726806640625,0.038726806640625,4096,0,0.0,0,0

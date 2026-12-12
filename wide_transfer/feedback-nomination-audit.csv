@@ -1,0 +1,7 @@
+active_both_expected_cues_rank_top_4,active_both_expected_cues_seen_three_times,active_both_threshold_1,active_both_threshold_2,active_both_threshold_3,active_fits,active_some_expected_cue_missing_from_log,active_some_expected_cue_on_one_reset,active_some_expected_cue_on_two_resets,active_with_feedback,all_both_expected_cues_rank_top_4,all_both_expected_cues_seen_three_times,all_both_threshold_1,all_both_threshold_2,all_both_threshold_3,all_some_expected_cue_missing_from_log,all_some_expected_cue_on_one_reset,all_some_expected_cue_on_two_resets,family,inactive_with_feedback,law,post_edit_fits
+1745,1744,1548,1548,1548,1746,0,0,1,1745,2017,2016,1795,1795,1795,0,0,1,native_cargo_inspection,272,dynamics,2044
+1625,1625,1425,1425,1425,1628,0,0,0,1625,1989,1989,1761,1761,1761,0,0,0,native_cargo_inspection,364,misdirected,2044
+1679,1669,1342,1342,1342,1705,1,7,3,1680,2010,2000,1628,1628,1628,1,7,3,capillary_wetting,331,dynamics,2043
+1197,1193,894,894,894,1303,1,2,2,1198,1902,1898,1534,1534,1534,1,2,2,capillary_wetting,705,misdirected,2043
+1152,1145,952,952,952,1291,0,2,5,1152,1859,1850,1617,1617,1617,0,2,7,crystal_growth,707,dynamics,2044
+335,334,180,180,180,669,0,0,1,335,1633,1629,1404,1404,1404,0,0,4,crystal_growth,1298,misdirected,2044

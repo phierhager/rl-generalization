@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,0.174560546875,0.174560546875,256,open_spiel_nim,checked_command,stationary
+190,0.0572509765625,0.07713815789473684,256,open_spiel_nim,checked_command,dynamics
+8,0.0025634765625,0.08203125,256,open_spiel_nim,checked_command,objective
+2,0.00048828125,0.0625,256,open_spiel_nim,checked_command,observation
+0,0.0,,256,open_spiel_nim,checked_command,actions

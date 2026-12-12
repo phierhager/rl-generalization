@@ -1,0 +1,57 @@
+name: Test discovery of action availability in anonymous observations
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-availability-structure.yml'
+      - 'wide_transfer/availability_structure_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+  MPLBACKEND: Agg
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        family: [bin_pack, breakout, job_shop, inventory_lost_sales]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            wide_transfer/live-response-requirements.txt
+            wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt -r wide_transfer/replanning-requirements.txt
+      - env:
+          WIDE_AVAILABILITY_STRUCTURE_FAMILY: ${{ matrix.family }}
+          WIDE_AVAILABILITY_STRUCTURE_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.availability_structure_development --family "$WIDE_AVAILABILITY_STRUCTURE_FAMILY" \
+            --shard "$WIDE_AVAILABILITY_STRUCTURE_SHARD" --output results/wide-availability-structure
+          cat results/wide-availability-structure/availability-structure.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-availability-structure-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-availability-structure/
+          if-no-files-found: error

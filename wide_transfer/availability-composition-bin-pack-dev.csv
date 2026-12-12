@@ -1,0 +1,17 @@
+approved,arm,chosen,compatible,discovery_blocks,draws,family,isolated_approved,isolated_value,proposed,regime,released,value
+0,existing,0,2.0,2.125,8,bin_pack,0,,0,stationary,0.25,0.25
+8,plain_feedback,8,2.0,2.125,8,bin_pack,8,0.400409202312585,8,stationary,0.400409202312585,0.400409202312585
+8,eligible_feedback,8,2.0,2.125,8,bin_pack,8,0.8737878895801259,8,stationary,0.8737878895801259,0.8737878895801259
+8,eligible_ranked,8,2.0,2.125,8,bin_pack,8,0.835698064902681,8,stationary,0.835698064902681,0.835698064902681
+0,existing,0,2.0,2.125,8,bin_pack,0,,0,observation,0.25,0.25
+8,plain_feedback,8,2.0,2.125,8,bin_pack,8,0.5578702122467802,8,observation,0.5578702122467802,0.5578702122467802
+8,eligible_feedback,8,2.0,2.125,8,bin_pack,8,0.876640386832878,8,observation,0.876640386832878,0.876640386832878
+8,eligible_ranked,8,2.0,2.125,8,bin_pack,8,0.835698064902681,8,observation,0.835698064902681,0.835698064902681
+0,existing,0,2.0,2.0,8,bin_pack,0,,0,actions,0.25,0.25
+8,plain_feedback,8,2.0,2.0,8,bin_pack,8,0.3950915905588772,8,actions,0.3950915905588772,0.3950915905588772
+8,eligible_feedback,8,2.0,2.0,8,bin_pack,8,0.8731525970506482,8,actions,0.8731525970506482,0.8731525970506482
+8,eligible_ranked,8,2.0,2.0,8,bin_pack,8,0.8411832173500443,8,actions,0.8411832173500443,0.8411832173500443
+0,existing,0,0.0,0.0,8,bin_pack,0,,0,dynamics,0.25,0.25
+7,plain_feedback,8,0.0,0.0,8,bin_pack,7,0.2661360036203405,8,dynamics,0.26490819817117883,0.2661360036203405
+0,eligible_feedback,0,0.0,0.0,8,bin_pack,0,,0,dynamics,0.25,0.25
+0,eligible_ranked,0,0.0,0.0,8,bin_pack,0,,0,dynamics,0.25,0.25

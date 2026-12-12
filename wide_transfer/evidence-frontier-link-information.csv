@@ -1,0 +1,4 @@
+belief_intervals,family,oracle_upper,regime,success_upper
+16,delayed_erasure_link,0.980183005,observation,0.97357734
+32,delayed_erasure_link,0.97155956725,observation,0.962079423
+64,delayed_erasure_link,0.95851639075,observation,0.944688521

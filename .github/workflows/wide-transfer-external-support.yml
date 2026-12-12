@@ -1,0 +1,57 @@
+name: Measure which held-out gains depend on unseen decisions
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-external-support.yml'
+      - 'wide_transfer/external_support_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+  MPLBACKEND: Agg
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        family: [bin_pack, breakout, fish_swim, space_invaders, insert_peg, search_and_rescue]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            wide_transfer/live-response-requirements.txt
+            wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt -r wide_transfer/replanning-requirements.txt
+      - env:
+          WIDE_EXTERNAL_SUPPORT_FAMILY: ${{ matrix.family }}
+          WIDE_EXTERNAL_SUPPORT_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.external_support_development --family "$WIDE_EXTERNAL_SUPPORT_FAMILY" \
+            --shard "$WIDE_EXTERNAL_SUPPORT_SHARD" --output results/wide-external-support
+          cat results/wide-external-support/external-support.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-external-support-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-external-support/
+          if-no-files-found: error

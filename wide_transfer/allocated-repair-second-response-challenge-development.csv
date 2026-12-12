@@ -1,0 +1,10 @@
+any_late_harm_in_384,draws,family,late_harm_per_episode,mode
+0.1324185255330713,12,native_piece_redeployment,0.0003753472222222222,ordinary
+0.1324185255330713,12,native_piece_redeployment,0.00037534722222222223,available_challenge
+0.9166666660151178,12,native_piece_redeployment,0.09628472222222222,simulator_aligned_pressure
+0.12040702604053759,16,hydrodynamic_lubrication,0.0003385416666666667,ordinary
+0.12040702604053759,16,hydrodynamic_lubrication,0.0003385416666666667,available_challenge
+0.9999925060157109,16,hydrodynamic_lubrication,0.08124999999999999,simulator_aligned_pressure
+0.15330869690617066,14,latent_resighting,0.00044880952380952385,ordinary
+0.15330869690617066,14,latent_resighting,0.0004488095238095238,available_challenge
+0.92856779449255,14,latent_resighting,0.10529761904761904,simulator_aligned_pressure

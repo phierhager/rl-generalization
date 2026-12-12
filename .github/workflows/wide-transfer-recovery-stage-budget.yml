@@ -1,0 +1,146 @@
+name: Attribute unavailable recovery time across frozen external families
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'wide_transfer/recovery-stage-evidence-ready.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONHASHSEED: '0'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      panel: ${{ steps.plan.outputs.panel }}
+      prefix: ${{ steps.plan.outputs.prefix }}
+      source: ${{ steps.plan.outputs.source }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json
+          from importlib import import_module
+          from os import environ
+          from pathlib import Path
+
+          from confirmatory.study import read_json
+          from wide_transfer.recovery_stage_budget import PANELS
+
+          request = read_json(Path('wide_transfer/recovery-stage-evidence-ready.json'))
+          panel, source = request['panel'], request['workflow_run']
+          design = import_module(PANELS[panel])
+          if request['lock'] != design.lock() or type(source) is not int or source < 1:
+              raise ValueError('the stage timing source does not match its registration')
+          prefixes = dict(adaptive_novel='adaptive-novel', public_response='public-response-panel',
+                          transport_response='transport-response-panel')
+          registered = [family for family, spec in design.FAMILIES.items() if spec.qualified]
+          families = request.get('families', registered)
+          if not isinstance(families, list) or not families or any(family not in registered for family in families):
+              raise ValueError('the request needs a complete registered family')
+          matrix = dict(include=[dict(family=family) for family in registered if family in families])
+          with Path(environ['GITHUB_OUTPUT']).open('a') as output:
+              for key, value in dict(matrix=json.dumps(matrix), panel=panel, prefix=prefixes[panel], source=source).items():
+                  print(f'{key}={value}', file=output)
+          PY
+
+  report:
+    needs: design
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.design.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: ${{ needs.design.outputs.prefix }}-shard-${{ matrix.family }}-*
+          path: results/source
+          run-id: ${{ needs.design.outputs.source }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - env:
+          FAMILY: ${{ matrix.family }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from shutil import copy2
+          from subprocess import run
+          from confirmatory.study import read_json
+          from wide_transfer.adaptive_shard_recovery import draws_for
+
+          request = read_json(Path('wide_transfer/recovery-stage-evidence-ready.json'))
+          family = environ['FAMILY']
+          root = Path('results/source')
+          if request['panel'] == 'transport_response' and request.get('recoveries'):
+              from wide_transfer.transport_recovered_sources import stage_sources
+
+              stage_sources(request, root, Path('results/recovery'), family)
+              raise SystemExit(0)
+          for recovery in request.get('recoveries', ()):
+              parts = [item['shard'] for item in recovery['shards'] if item['family'] == family]
+              if not parts:
+                  continue
+              number = recovery['workflow_run']
+              if request['panel'] != 'adaptive_novel' or request['workflow_run'] != 47972329648 or type(number) is not int or number < 1:
+                  raise ValueError('recovered timing evidence must belong to the original adaptive qualification')
+              folder = Path('results/recovery', str(number))
+              run(['gh', 'run', 'download', str(number), '--name', 'adaptive-recovered-primary-shards',
+                   '--dir', str(folder)], check=True)
+              for shard in parts:
+                  draws_for(family, shard)
+                  restored, = folder.rglob(f'{family}-{shard}.jsonl.gz')
+                  earlier = list(root.rglob(restored.name))
+                  sources = (restored, restored.with_suffix('.json'))
+                  if earlier:
+                      if len(earlier) != 1 or any(a.read_bytes() != b.read_bytes() for a, b in
+                                                  zip((earlier[0], earlier[0].with_suffix('.json')), sources, strict=True)):
+                          raise ValueError('a recovered timing shard conflicts with the original')
+                  else:
+                      root.mkdir(parents=True, exist_ok=True)
+                      for file in sources:
+                          copy2(file, root / file.name)
+          PY
+      - env:
+          FAMILY: ${{ matrix.family }}
+          PANEL: ${{ needs.design.outputs.panel }}
+        run: |
+          python -m wide_transfer.recovery_stage_budget --panel "$PANEL" --family "$FAMILY" --input results/source --output results/stages
+          case "$PANEL" in
+            adaptive_novel) python -m wide_transfer.adaptive_novel_report summarize --family "$FAMILY" --input results/source --output results/stages/qualification ;;
+            public_response) python -m wide_transfer.response_generalization_report summarize --family "$FAMILY" --input results/source --output results/stages/qualification ;;
+            transport_response) python -m wide_transfer.transport_response_report --registration wide_transfer.transport_response_panel summarize --family "$FAMILY" --input results/source --output results/stages/qualification ;;
+          esac
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recovery-stages-${{ needs.design.outputs.panel }}-${{ matrix.family }}
+          path: results/stages/
+          if-no-files-found: error

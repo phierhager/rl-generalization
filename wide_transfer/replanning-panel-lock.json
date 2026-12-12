@@ -1,0 +1,14 @@
+{
+  "learnerFreezeCommit": "c03d8d3c8acdcaf53a835a6767f6fab536e2259f",
+  "sources": {
+    ".github/workflows/wide-transfer-replanning-panel.yml": "700c28fcf3b742c1a84752abfe6bc7fc5599dbd67d61a7fbe1e533805983cf7f",
+    "WIDE_TRANSFER_REPLANNING_PANEL.md": "5a221e2267a7ea39e0e62d12baf372766cdb2b9424242c7d90d2d4dd1f278eaa",
+    "wide_transfer/native_lander.py": "abc2167d5e98d9788980f7735f4867c7fe1742b2bc576122a76c2e932894cccf",
+    "wide_transfer/native_rings.py": "a3b84185c501257d47a21a73c2abab125648837893e8500a796fe62fb8ff95f2",
+    "wide_transfer/replanning-learner-lock.json": "78d7d59586c37575b57e841ff8b0bbfa2863f4b5c7d5bc20faf28c5bb0e7b35b",
+    "wide_transfer/replanning-requirements.txt": "ec19beb30c5d62e950a587a05746ef9d4ec49ce3171375644b9429091ec92eaa",
+    "wide_transfer/replanning_panel.py": "899d8bf8788d8fa36a391fc1cb4bba6234a2b5ffd4f10f2612624ecfafa5336c",
+    "wide_transfer/replanning_study.py": "7d6f82e722a702fb9813c17aa7598872078f99f011469bc895c724eb07267068",
+    "wide_transfer/replanning_witness.py": "74f3e99326f73623a75fa6fd56f7f21f4a2fb4daed3cfef4df2aee232c35bd71"
+  }
+}

@@ -1,0 +1,207 @@
+"""Compile both recovery clocks from the completed protected-policy panels."""
+
+import argparse
+from collections import Counter
+from csv import DictReader
+from itertools import product
+from math import isclose
+from pathlib import Path
+from statistics import median
+
+from confirmatory.study import file_hash, read_json, write_csv, write_json
+from wide_transfer.guarded_transfer import OPERATIONAL
+from wide_transfer.panel import REGIMES
+from wide_transfer.triggered_audit_transfer import PHASES
+
+
+PANELS = (
+    ('triggered-audit', 'first_disagreement', 'post-withdrawal audit'),
+    ('hazard-screen', 'raw_harm_screen', 'post-withdrawal audit'),
+    ('observed-decision', 'observed_feedback', 'post-withdrawal audit'),
+    ('compose-decisions', 'composed_feedback', 'post-withdrawal audit'),
+    ('composition-backoff', 'stress_test_backoff', 'post-withdrawal audit'),
+    ('monitored-composition', 'decision_probe', 'monitored available policy'),
+    ('localized-repair', 'localized_repair', 'monitored available policy'),
+    ('reset-role', 'reset_evidence', 'operational mixture'),
+    ('relative-monitor', 'relative_watch', 'monitored available policy'),
+    ('bank-repair', 'bank_after_reversal', 'monitored available policy'),
+    ('stream-bank', 'streams', 'monitored available policy'),
+    ('guarded', 'repeated_check', 'operational mixture'),
+    ('repair-validation', 'validated_challenge', 'operational mixture'),
+    ('scope-monitor', 'calibrated_withdrawals', 'operational mixture'),
+    ('conditional-repair', 'conditional_repair', 'operational mixture'),
+    ('relevant-challenge', 'relevant_control', 'operational mixture'),
+    ('local-repeat', 'local_recourse', 'operational mixture'),
+    ('recourse-substitute', 'fitted_substitute', 'operational mixture'),
+    ('repair-admission', 'metered_reserve', 'operational mixture'),
+    ('event-timed', 'event_timed_repair', 'operational mixture'),
+    ('shared-event', 'shared_event_log', 'operational mixture'),
+    ('event-allocation', 'allocated_event_trials', 'operational mixture'),
+    ('feedback-composition', 'composed_followup', 'operational mixture'),
+    ('feedback-role', 'cue_role_scope', 'operational mixture'),
+    ('protected-prefix', 'prefix_audit_common_rate', 'operational mixture'),
+    ('allocated-repair', 'adaptive_audit_and_wider_screen', 'operational mixture'),
+    ('history-repair', 'observed_history', 'operational mixture'),
+    ('context-repair', 'repeat_context', 'operational mixture'),
+    ('repeat-assurance', 'probe_menu_assay', 'operational mixture'),
+    ('lease-retention', 'metered_lease_retention', 'operational mixture'),
+    ('recurrent-option', 'recurrent_options', 'operational mixture'),
+    ('recurrent-service', 'risk_capped_service', 'operational mixture'),
+    ('recurrent-screen', 'survey_then_check', 'operational mixture'),
+    ('recurrent-replication', 'survey_then_check', 'operational mixture'),
+    ('recurrent-context-transfer', 'supported_balanced', 'operational mixture'),
+    ('recurrent-feedback-transfer', 'reached_feedback', 'operational mixture'),
+)
+TARGETS = (80, 90)
+FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
+
+
+def assignment_evidence(root, name, arm, eligible):
+    if not eligible or 'effective_operational_share' not in eligible[0]:
+        return {}, None
+    source = root / f'{name}-gain-gap-attribution.csv'
+    with source.open(encoding='utf-8', newline='') as stream:
+        rows = [row for row in DictReader(stream) if row['arm'] == arm and row['law'] in REGIMES and row['phase'] == 'final']
+    result = {(row['family'], row['law']): row for row in rows}
+    expected = {(cell['family'], cell['regime']) for cell in eligible if cell['phase'] == 'final'}
+    if len(result) != len(rows) or set(result) != expected:
+        raise ValueError(f'{name} requires one original final assignment summary for each ordinary condition')
+    return result, file_hash(source)
+
+
+def panel_rows(root, name, arm, comparison):
+    cells = root / f'{name}-panel-cells.csv'
+    digest = file_hash(cells)
+    with cells.open(encoding='utf-8', newline='') as stream:
+        eligible = [row for row in DictReader(stream) if row['qualified'] == 'True' and row['arm'] == arm
+                    and row['regime'] in REGIMES and row['phase'] in PHASES]
+    index = {(row['family'], row['regime'], row['phase']): row for row in eligible}
+    families = tuple(sorted({row['family'] for row in eligible}))
+    if len(families) != 3 or len(index) != len(eligible) or set(index) != set(product(families, REGIMES, PHASES)):
+        raise ValueError(f'{name} must supply every ordinary law at both registered clocks')
+    assignment, assignment_digest = assignment_evidence(root, name, arm, eligible)
+    rows = []
+    for family, law in product(families, REGIMES):
+        row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison=comparison,
+                   source=cells.name, source_sha256=digest)
+        draw_counts = set()
+        for phase in PHASES:
+            cell = index[family, law, phase]
+            draw_counts.add(int(cell['draws']))
+            if any(cell[flag] not in ('True', 'False') for flag in FLAGS):
+                raise ValueError(f'{name} did not publish every gain and safety decision')
+            row.update({f'{phase}_{flag}': cell[flag] == 'True' for flag in FLAGS})
+            if phase == 'final' and comparison == 'operational mixture' and cell.get('fresh_exposed'):
+                draws = int(cell['draws'])
+                active = int(cell['active']) / draws
+                gain = float(cell['offered_gain'])
+                feasible = float(cell['witness']) - float(cell['reference'])
+                operation = float(cell.get('operation') or OPERATIONAL)
+                if not 0. < operation <= 1.:
+                    raise ValueError(f'{name} must supply a positive fixed operational assignment')
+                full_assignment_gain = gain / operation
+                if assignment:
+                    evidence = assignment[family, law]
+                    ceiling = float(cell['ceiling']) - float(cell['reference'])
+                    share = float(cell['effective_operational_share'])
+                    if (int(evidence['draws']) != draws or not isclose(active, float(evidence['available']), abs_tol=1e-12)
+                            or not isclose(gain, float(evidence['offered_fraction'])*ceiling, abs_tol=1e-12)
+                            or not 0. <= share <= OPERATIONAL*active + 1e-12):
+                        raise ValueError(f'{name} assignment evidence must reproduce the registered offered gain')
+                    full_assignment_gain = float(evidence['active_candidate_gain'])
+                    row['assignment_source_sha256'] = assignment_digest
+                    row['final_effective_operational_share'] = share
+                row['final_active_share'] = active
+                row['final_exposed_share'] = int(cell['fresh_exposed']) / draws
+                target = .80 * feasible
+                upper_gain = gain + operation * (1. - active)
+                row['final_80_point_deficit_after_full_inactive_credit'] = target - upper_gain
+                if active > 0. and feasible > 0.:
+                    row['final_feasible_gain_share'] = gain / feasible
+                    row['final_gain_share_if_all_available'] = gain / (active * feasible)
+                    row['final_gain_share_if_all_available_and_assigned'] = (
+                        full_assignment_gain / (active * feasible) if assignment else gain / (operation * active * feasible))
+                    row['final_80_point_deficit_after_full_assignment_and_inactive_credit'] = (
+                        target - full_assignment_gain - (1. - active))
+        if min(draw_counts) <= 0 or len(draw_counts) != 1:
+            raise ValueError(f'{name} changed its evaluation roster between clocks')
+        row['draws'] = draw_counts.pop()
+        for target in TARGETS:
+            row[f'joint_{target}'] = all(row[f'{phase}_risk_pass'] and row[f'{phase}_oracle_{target}'] for phase in PHASES)
+        rows.append(row)
+    verdict = read_json(root / f'{name}-panel-verdict.json')
+    late_verdict = verdict.get('inherited', verdict)
+    if any(sum(row[f'joint_{target}'] for row in rows) != late_verdict[f'joint_{target}'] for target in TARGETS):
+        raise ValueError(f'{name} does not reproduce the registered joint verdict')
+    passed = verdict['replication_with_adaptation'] if name == 'recurrent-replication' else verdict['passed']
+    return rows, passed
+
+
+def counts(rows):
+    out = dict(conditions=len(rows), families=len({row['family'] for row in rows}),
+               both_clock_harm=sum(all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in rows))
+    for target in TARGETS:
+        groups = Counter(row['family'] for row in rows if row[f'joint_{target}'])
+        joint = sum(groups.values())
+        gain = sum(all(row[f'{phase}_oracle_{target}'] for phase in PHASES) for row in rows)
+        shortfall = [row for row in rows if any(row[f'{phase}_oracle_{target}_shortfall'] for phase in PHASES)]
+        out[f'joint_{target}'] = joint
+        out[f'gain_only_{target}'] = gain - joint
+        out[f'harm_only_{target}'] = out['both_clock_harm'] - joint
+        out[f'feasible_witness_shortfall_{target}'] = len(shortfall)
+        out[f'feasible_witness_shortfall_with_harm_pass_{target}'] = sum(
+            all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in shortfall)
+        out[f'final_only_joint_{target}'] = sum(
+            row['final_risk_pass'] and row[f'final_oracle_{target}'] and not row[f'joint_{target}'] for row in rows)
+        out[f'families_any_joint_{target}'] = len(groups)
+        out[f'families_all_joint_{target}'] = sum(count == len(REGIMES) for count in groups.values())
+    final_shortfalls = [row for row in rows if 'final_active_share' in row and row['final_oracle_80_shortfall']
+                        and all(row[f'{phase}_risk_pass'] for phase in PHASES)]
+    if final_shortfalls:
+        complete = [row for row in final_shortfalls if 'final_gain_share_if_all_available' in row]
+        out['safe_operational_final_shortfalls'] = dict(
+            conditions=len(final_shortfalls),
+            median_active_share=median(row['final_active_share'] for row in final_shortfalls),
+            median_exposed_share=median(row['final_exposed_share'] for row in final_shortfalls),
+            active_share_at_least_85=sum(row['final_active_share'] >= .85 for row in final_shortfalls),
+            point_deficit_after_full_inactive_credit=sum(
+                row['final_80_point_deficit_after_full_inactive_credit'] > 0. for row in final_shortfalls),
+            active_quality_conditions=len(complete),
+            point_deficit_at_full_availability=sum(row['final_gain_share_if_all_available'] < .80 for row in complete),
+            point_deficit_at_full_availability_and_assignment=sum(
+                row['final_gain_share_if_all_available_and_assigned'] < .80 for row in complete),
+            point_deficit_after_full_assignment_and_inactive_credit=sum(
+                row['final_80_point_deficit_after_full_assignment_and_inactive_credit'] > 0. for row in complete),
+        )
+        if complete:
+            out['safe_operational_final_shortfalls'].update(
+                median_gain_share=median(row['final_feasible_gain_share'] for row in complete),
+                median_gain_share_if_all_available=median(row['final_gain_share_if_all_available'] for row in complete),
+            )
+    return out
+
+
+def report(root, output):
+    rows, qualifications = [], {}
+    for name, arm, comparison in PANELS:
+        study, passed = panel_rows(root, name, arm, comparison)
+        rows.extend(study)
+        qualifications[name] = passed
+    if len({(row['family'], row['regime']) for row in rows}) != len(rows):
+        raise ValueError('the ledger requires one first assessment per family and law')
+    summary = dict(**counts(rows), studies=len(PANELS), overall_qualifications=sum(qualifications.values()),
+                   by_law={law: counts([row for row in rows if row['regime'] == law]) for law in REGIMES},
+                   by_comparison={comparison: counts([row for row in rows if row['comparison'] == comparison])
+                                  for comparison in sorted({row['comparison'] for row in rows})},
+                   by_study={name: counts([row for row in rows if row['panel'] == name]) for name in qualifications})
+    output.mkdir(parents=True, exist_ok=True)
+    write_csv(output / 'protected-research-ledger.csv', rows)
+    write_json(output / 'protected-research-ledger.json', summary)
+    return summary
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True, type=Path)
+    args = parser.parse_args()
+    report(Path(__file__).resolve().parent, args.output)

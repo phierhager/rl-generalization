@@ -1,0 +1,53 @@
+name: Test local replanning after unexpected protected responses
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-local-replan.yml'
+      - 'wide_transfer/local_replan_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        family: [cube, sliding_tiles, maze]
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/stochastic-requirements.txt
+      - run: python -m pip install -r wide_transfer/stochastic-requirements.txt
+      - name: Compare strict audits, episode-only aborts, and local replanning
+        env:
+          WIDE_LOCAL_REPLAN_FAMILY: ${{ matrix.family }}
+          WIDE_LOCAL_REPLAN_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.local_replan_development --family "$WIDE_LOCAL_REPLAN_FAMILY" \
+            --shard "$WIDE_LOCAL_REPLAN_SHARD" --output results/local-replan
+          cat results/local-replan/local-replan.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: local-replan-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/local-replan/
+          if-no-files-found: error

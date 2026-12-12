@@ -1,0 +1,11 @@
+beneath_ceiling_target_80,beneath_ceiling_target_90,equity_bins_per_unit,family,information,normalized_gain_upper,oracle_payout_upper,regime
+False,False,2000,latent_collateral_allocation,previous_regime,0.933575095,0.95018132125,stationary
+False,False,2000,latent_collateral_allocation,current_regime,0.972022985,0.97901723875,stationary
+True,True,2000,latent_collateral_allocation,previous_regime,0.670807327,0.75310549525,dynamics
+False,True,2000,latent_collateral_allocation,current_regime,0.813905725,0.86042929375,dynamics
+False,False,400,latent_collateral_allocation,previous_regime,0.933998651,0.95049898825,objective
+False,False,400,latent_collateral_allocation,current_regime,0.967977822,0.9759833665,objective
+False,False,2000,latent_collateral_allocation,previous_regime,0.927896671,0.94592250325,observation
+False,False,2000,latent_collateral_allocation,current_regime,0.972022985,0.97901723875,observation
+False,False,2000,latent_collateral_allocation,previous_regime,0.933575095,0.95018132125,actions
+False,False,2000,latent_collateral_allocation,current_regime,0.972022985,0.97901723875,actions

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,battleship,relative_feedback,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,battleship,relative_feedback,0.26171875,stationary,0.17811837937996478,0.359350043668716,67,256
+all draws,active,battleship,relative_feedback,0.26171875,stationary,0.17811837937996478,0.359350043668716,67,256
+initial certificate,at_edit,battleship,relative_feedback,0.3283582089552239,stationary,0.16089404018380002,0.5337662590534711,22,67
+active at the comparison time,early,battleship,relative_feedback,0.6363636363636364,stationary,0.28142827261265396,0.9066062408365353,14,22
+all draws,discovered,battleship,relative_feedback,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,battleship,relative_feedback,0.26171875,dynamics,0.17811837937996478,0.359350043668716,67,256
+all draws,active,battleship,relative_feedback,0.00390625,dynamics,2.1707395725467443e-06,0.03794170440369929,1,256
+initial certificate,at_edit,battleship,relative_feedback,0.3283582089552239,dynamics,0.16089404018380002,0.5337662590534711,22,67
+active at the edit,early,battleship,relative_feedback,0.6818181818181818,dynamics,0.320790345916393,0.9298470326602092,15,22
+early alarm while active,after_alarm,battleship,relative_feedback,0.4666666666666667,dynamics,0.10982644002943744,0.851991595971461,7,15
+repair attempted,certified,battleship,relative_feedback,1.0,dynamics,0.5618164131045238,1.0,13,13
+fresh repair proof,repaired_active,battleship,relative_feedback,0.07692307692307693,dynamics,4.274600434220907e-05,0.5476653951708029,1,13
+active at recovery,repaired_active,battleship,relative_feedback,1.0,dynamics,0.0005555555555555556,1.0,1,1
+active at recovery,renewed_active,battleship,relative_feedback,0.0,dynamics,0.0,0.9994444444444445,0,1
+all draws,discovered,battleship,relative_feedback,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,battleship,relative_feedback,0.26171875,objective,0.17811837937996478,0.359350043668716,67,256
+all draws,active,battleship,relative_feedback,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,battleship,relative_feedback,0.3283582089552239,objective,0.16089404018380002,0.5337662590534711,22,67
+active at the edit,early,battleship,relative_feedback,0.7727272727272727,objective,0.40760897495761156,0.9680533064073051,17,22
+early alarm while active,after_alarm,battleship,relative_feedback,0.35294117647058826,objective,0.06632004976026845,0.7531629859584074,6,17
+repair attempted,certified,battleship,relative_feedback,1.0,objective,0.39182391247416687,1.0,8,8
+fresh repair proof,repaired_active,battleship,relative_feedback,0.0,objective,0.0,0.6081760875258353,0,8
+active at recovery,repaired_active,battleship,relative_feedback,,objective,,,0,0
+active at recovery,renewed_active,battleship,relative_feedback,,objective,,,0,0
+all draws,discovered,battleship,relative_feedback,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,battleship,relative_feedback,0.26171875,observation,0.17811837937996478,0.359350043668716,67,256
+all draws,active,battleship,relative_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,battleship,relative_feedback,0.3283582089552239,observation,0.16089404018380002,0.5337662590534711,22,67
+active at the edit,early,battleship,relative_feedback,0.8181818181818182,observation,0.4558172037003456,0.9823051835738384,18,22
+early alarm while active,after_alarm,battleship,relative_feedback,0.5555555555555556,observation,0.1884514442947261,0.881748773932346,10,18
+repair attempted,certified,battleship,relative_feedback,1.0,observation,0.6594039244057522,1.0,18,18
+fresh repair proof,repaired_active,battleship,relative_feedback,0.0,observation,0.0,0.34059607559424937,0,18
+active at recovery,repaired_active,battleship,relative_feedback,,observation,,,0,0
+active at recovery,renewed_active,battleship,relative_feedback,,observation,,,0,0
+all draws,discovered,battleship,relative_feedback,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,battleship,relative_feedback,0.26171875,actions,0.17811837937996478,0.359350043668716,67,256
+all draws,active,battleship,relative_feedback,0.0078125,actions,0.00013192682561461938,0.04569646920522252,2,256
+initial certificate,at_edit,battleship,relative_feedback,0.3283582089552239,actions,0.16089404018380002,0.5337662590534711,22,67
+active at the edit,early,battleship,relative_feedback,1.0,actions,0.7112676687696612,1.0,22,22
+early alarm while active,after_alarm,battleship,relative_feedback,0.36363636363636365,actions,0.09339375916346533,0.7185717273873471,8,22
+repair attempted,certified,battleship,relative_feedback,0.9230769230769231,actions,0.45233460482919885,0.9999572539956578,12,13
+fresh repair proof,repaired_active,battleship,relative_feedback,0.16666666666666666,actions,0.00292976314015309,0.6658855179777552,2,12
+active at recovery,repaired_active,battleship,relative_feedback,1.0,actions,0.023570226039551584,1.0,2,2
+active at recovery,renewed_active,battleship,relative_feedback,0.0,actions,0.0,0.9764297739604489,0,2

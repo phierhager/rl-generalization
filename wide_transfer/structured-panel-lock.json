@@ -1,0 +1,10 @@
+{
+  "learner_commit": "9670302f9d17966073dae1e1ee67021a562bb527",
+  "sources": {
+    ".github/workflows/wide-transfer-structured-panel.yml": "f8b00abe88ca6055ff61b3d0353820d74b4c5ad78f0961ff7c330ffb356285f6",
+    "WIDE_TRANSFER_STRUCTURED_PANEL.md": "e498b9cb317a64f153b2904474838d9c792da81e85287e8270b7f54d689ed12a",
+    "wide_transfer/structured-requirements.txt": "f17092c905221ccc078736c0709e0d59880baea8e1d069ff63e5c5a56bd5ea8b",
+    "wide_transfer/structured_panel.py": "96d0a9a266b38c5d64fd089836984e21c6f277989dc64cbc04729d6e765d00a4",
+    "wide_transfer/structured_study.py": "2beb0a8efa011cf38ad274afdb8657064b607dc7a9049c427ae78d19406df188"
+  }
+}

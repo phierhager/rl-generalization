@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+0,0.0,,256,fish_swim,live_response,stationary
+0,0.0,,256,fish_swim,live_response,dynamics
+0,0.0,,256,fish_swim,live_response,objective
+0,0.0,,256,fish_swim,live_response,observation
+0,0.0,,256,fish_swim,live_response,actions

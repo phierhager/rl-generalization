@@ -1,0 +1,10 @@
+approved,arm,assessed,available,changed,draws,family,held_command_check,regime,released,released_declined,released_difference,released_improved
+8,availability_memory,0.7081612723214286,8,0,8,graph_coloring,0,stationary,0.7081612723214286,,,
+8,aligned_fields,0.7091378348214286,8,126,8,graph_coloring,1,stationary,0.7091378348214286,0,0.0009765625,1
+8,shuffled_fields,0.7110909598214286,8,123,8,graph_coloring,1,stationary,0.7110909598214286,0,0.0029296875,1
+8,availability_memory,0.7089913504464286,8,0,8,graph_coloring,0,observation,0.7089913504464286,,,
+8,aligned_fields,0.7089913504464286,8,0,8,graph_coloring,0,observation,0.7089913504464286,0,0.0,0
+8,shuffled_fields,0.7089913504464286,8,0,8,graph_coloring,0,observation,0.7089913504464286,0,0.0,0
+8,availability_memory,0.349365234375,0,0,8,graph_coloring,0,dynamics,0.349365234375,,,
+8,aligned_fields,0.349365234375,0,0,8,graph_coloring,0,dynamics,0.349365234375,0,0.0,0
+8,shuffled_fields,0.349365234375,0,0,8,graph_coloring,0,dynamics,0.349365234375,0,0.0,0

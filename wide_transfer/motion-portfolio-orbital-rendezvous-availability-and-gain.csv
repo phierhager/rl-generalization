@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+244,0.35693359375,0.3744877049180328,256,orbital_rendezvous,motion_portfolio,stationary
+209,0.31884765625,0.39055023923444976,256,orbital_rendezvous,motion_portfolio,dynamics
+11,0.0023193359375,0.05397727272727273,256,orbital_rendezvous,motion_portfolio,objective
+20,0.0113525390625,0.1453125,256,orbital_rendezvous,motion_portfolio,observation
+32,0.023681640625,0.189453125,256,orbital_rendezvous,motion_portfolio,actions

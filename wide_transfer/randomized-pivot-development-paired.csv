@@ -1,0 +1,7 @@
+control,draws,family,lift,losses,p,passed,wins
+shared_bank,8,open_spiel_hanabi,0.0,0,1.0,False,0
+constant,8,open_spiel_hanabi,0.0,0,1.0,False,0
+shared_bank,8,chaotic_synchronization,0.0,0,1.0,False,0
+constant,8,chaotic_synchronization,0.0,0,1.0,False,0
+shared_bank,8,delayed_diagnosis,-0.104296875,8,1.0,False,0
+constant,8,delayed_diagnosis,0.0,0,1.0,False,0

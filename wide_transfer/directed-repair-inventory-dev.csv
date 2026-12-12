@@ -1,0 +1,16 @@
+approved,arm,audit_cost,availability,draws,family,gain_coverage_1024,gain_coverage_2048,gain_coverage_4096,identified_1024,identified_2048,identified_4096,initial,priority_cost,probe_cost,regime,released,rerouted,shared_blocks,value
+0,gain_information,4087.375,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,actions,0.25,0.0,0.0,0.25
+0,ordinary,4087.375,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,actions,0.25,0.0,0.0,0.25
+0,uniform_information,4087.375,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,actions,0.25,0.0,0.0,0.25
+8,gain_information,26.875,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,dynamics,0.90625,0.0,0.0,0.90625
+8,ordinary,26.875,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,dynamics,0.90625,0.0,0.0,0.90625
+8,uniform_information,26.875,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,dynamics,0.90625,0.0,0.0,0.90625
+8,gain_information,49.5,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,objective,0.619140625,0.0,0.0,0.619140625
+8,ordinary,49.5,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,objective,0.619140625,0.0,0.0,0.619140625
+8,uniform_information,49.5,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,objective,0.619140625,0.0,0.0,0.619140625
+7,gain_information,540.375,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,observation,0.6953125,0.0,0.0,0.6953125
+7,ordinary,540.375,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,observation,0.6953125,0.0,0.0,0.6953125
+7,uniform_information,540.375,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,observation,0.6953125,0.0,0.0,0.6953125
+8,gain_information,36.25,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,stationary,0.7099609375,0.0,0.0,0.7099609375
+8,ordinary,36.25,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,stationary,0.7099609375,0.0,0.0,0.7099609375
+8,uniform_information,36.25,0,8,inventory_lost_sales,0.0,0.0,0.0,0.0,0.0,0.0,8,0.0,0.0,stationary,0.7099609375,0.0,0.0,0.7099609375

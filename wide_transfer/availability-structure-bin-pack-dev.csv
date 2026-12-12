@@ -1,0 +1,13 @@
+approved,arm,checked,contradicted,discovery_blocks,draws,episodes,failures,family,independent_rules,regime,released,rerouted,rewarded,validated_blocks,value
+0,ordinary,0.0,0.0,2.25,8,3616.875,3613.375,bin_pack,1.875,stationary,0.25,0.0,3.125,2.0,0.25
+0,independent_fields,0.0,0.0,2.25,8,3604.75,3599.25,bin_pack,1.875,stationary,0.25,124.625,4.875,2.0,0.25
+0,matched_fields,6457.125,0.0,2.25,8,1722.0,1462.375,bin_pack,1.875,stationary,0.25,3915.375,258.875,2.0,0.25
+0,ordinary,0.0,0.0,2.25,8,3616.875,3613.375,bin_pack,1.875,observation,0.25,0.0,3.125,2.0,0.25
+0,independent_fields,0.0,0.0,2.25,8,3604.75,3599.25,bin_pack,1.875,observation,0.25,124.625,4.875,2.0,0.25
+0,matched_fields,6456.5,0.0,2.25,8,1722.25,1462.875,bin_pack,1.875,observation,0.25,3915.375,258.625,2.0,0.25
+0,ordinary,0.0,0.0,2.0,8,3618.875,3614.25,bin_pack,1.5,actions,0.25,0.0,4.0,2.0,0.25
+0,independent_fields,0.0,0.0,2.0,8,3597.5,3593.125,bin_pack,1.5,actions,0.25,166.5,3.75,2.0,0.25
+0,matched_fields,6445.75,0.0,2.0,8,1732.75,1451.125,bin_pack,1.5,actions,0.25,3904.125,281.0,2.0,0.25
+0,ordinary,0.0,0.0,0.0,8,3619.25,3614.125,bin_pack,1.75,dynamics,0.25,0.0,4.75,0.0,0.25
+0,independent_fields,0.0,0.0,0.0,8,3607.125,3603.5,bin_pack,1.75,dynamics,0.25,88.0,3.25,0.0,0.25
+0,matched_fields,0.0,0.0,0.0,8,3619.25,3614.125,bin_pack,1.75,dynamics,0.25,0.0,4.75,0.0,0.25

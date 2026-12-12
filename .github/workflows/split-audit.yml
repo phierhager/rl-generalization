@@ -1,0 +1,99 @@
+name: Online split return audit
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'online_split_audit.py'
+      - 'online_split_audit_study.py'
+      - 'online_split_audit_tests/**'
+      - 'ONLINE_SPLIT_AUDIT_PROTOCOL.md'
+      - '.github/workflows/split-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m unittest discover -s online_split_audit_tests -v
+      - run: python -m online_split_audit_study --stage smoke --output-dir results/split-audit-smoke
+
+  held-out:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        family: [gated, delayed]
+        horizon: [64, 128]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Freeze controllers and audit paired and separate returns
+        env:
+          SPLIT_AUDIT_FAMILY: ${{ matrix.family }}
+          SPLIT_AUDIT_HORIZON: ${{ matrix.horizon }}
+          SPLIT_AUDIT_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m online_split_audit_study --stage shard --output-dir results/split-audit-shard \
+            --family "$SPLIT_AUDIT_FAMILY" --horizon "$SPLIT_AUDIT_HORIZON" --shard "$SPLIT_AUDIT_SHARD" --shards 8
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: split-audit-shard-${{ matrix.family }}-${{ matrix.horizon }}-${{ matrix.shard }}
+          path: results/split-audit-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: split-audit-shard-*
+          path: results/split-audit-shards
+      - name: Publish the held-out audit results
+        run: |
+          python -m online_split_audit_study --stage report --input-dir results/split-audit-shards --output-dir results/split-audit-report
+          cat results/split-audit-report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: split-return-audit-study
+          path: results/split-audit-report/
+          if-no-files-found: error

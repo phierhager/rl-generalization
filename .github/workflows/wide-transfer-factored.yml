@@ -1,0 +1,53 @@
+name: Develop factored return proposals
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-factored.yml'
+      - 'wide_transfer/factored_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  MUJOCO_GL: disable
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [ball_in_cup, doorkey]
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/envelope-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt
+      - name: Compare short and repeated backups on identical protected trajectories
+        env:
+          WIDE_FACTORED_FAMILY: ${{ matrix.family }}
+          WIDE_FACTORED_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.factored_development --family "$WIDE_FACTORED_FAMILY" \
+            --shard "$WIDE_FACTORED_SHARD" --output results/wide-factored --backups
+          cat results/wide-factored/factored.csv
+          cat results/wide-factored/factored.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-factored-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-factored/
+          if-no-files-found: error

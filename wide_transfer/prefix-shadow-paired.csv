@@ -1,0 +1,7 @@
+control,draws,family,lift_gate,losses,mean_shadow_lift,p,wins
+whole,32,chaotic_synchronization,False,0,0.0,1.0,0
+reset_gate,32,chaotic_synchronization,False,0,0.0,1.0,0
+whole,32,delayed_diagnosis,False,0,0.0,1.0,0
+reset_gate,32,delayed_diagnosis,False,0,0.0,1.0,0
+whole,32,open_spiel_hanabi,False,0,0.0,1.0,0
+reset_gate,32,open_spiel_hanabi,False,0,0.0,1.0,0

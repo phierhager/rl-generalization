@@ -1,0 +1,11 @@
+draws,family,regime,success,value
+32,cube,actions,32,1.0
+32,cube,dynamics,32,1.0
+32,cube,objective,32,1.0
+32,cube,observation,32,1.0
+32,cube,stationary,32,1.0
+32,fetch_slide,actions,18,0.671875
+32,fetch_slide,dynamics,15,0.6015625
+32,fetch_slide,objective,14,0.578125
+32,fetch_slide,observation,18,0.671875
+32,fetch_slide,stationary,18,0.671875

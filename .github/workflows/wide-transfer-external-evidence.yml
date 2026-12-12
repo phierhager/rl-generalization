@@ -1,0 +1,200 @@
+name: Compile verified external transfer and oracle headroom
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-external-evidence.yml'
+      - 'wide_transfer/external_evidence.py'
+      - 'wide_transfer/external_mechanisms.py'
+      - 'wide_transfer/external_recovery_timing.py'
+      - 'wide_transfer/evidence_frontier_oracle_relaxation.py'
+      - 'wide_transfer/evidence-frontier-oracle-relaxation.csv'
+      - 'wide_transfer/evidence_frontier_link_information.py'
+      - 'wide_transfer/evidence-frontier-link-information.csv'
+      - 'wide_transfer/checked_progress_collateral_oracle.py'
+      - 'wide_transfer/checked-progress-collateral-oracle.csv'
+      - 'wide_transfer/decision_separation.py'
+      - 'wide_transfer/protected_decision_frontier.py'
+      - 'wide_transfer/offline_decision_separation.py'
+      - 'wide_transfer/offline-decision-separation.csv'
+      - 'wide_transfer/offline-joint-shift-separation.csv'
+      - 'wide_transfer/offline-joint-shift-probes.csv'
+      - 'wide_transfer/offline_probe_failure_frontier.py'
+      - 'wide_transfer/offline-probe-failure-frontier.csv'
+      - 'wide_transfer/tests/test_decision_separation.py'
+      - 'wide_transfer/verified_discovery_bound.py'
+      - 'wide_transfer/verified-discovery-bound.csv'
+      - 'wide_transfer/tests/test_verified_discovery_bound.py'
+      - 'wide_transfer/paired_trajectory_certificate.py'
+      - 'wide_transfer/tests/test_paired_trajectory_certificate.py'
+      - 'wide_transfer/offline_displacement.py'
+      - 'wide_transfer/tests/test_offline_displacement.py'
+      - 'wide_transfer/episode_mixture.py'
+      - 'wide_transfer/tests/test_episode_mixture.py'
+      - 'wide_transfer/conditional_decision_risk.py'
+      - 'wide_transfer/tests/test_conditional_decision_risk.py'
+      - 'wide_transfer/conditional_continuation_certificate.py'
+      - 'wide_transfer/tests/test_conditional_continuation_certificate.py'
+      - 'wide_transfer/contextual_disagreement.py'
+      - 'wide_transfer/tests/test_contextual_disagreement.py'
+      - 'wide_transfer/challenge_lease_bound.py'
+      - 'wide_transfer/tests/test_challenge_lease_bound.py'
+      - 'wide_transfer/challenge_assay.py'
+      - 'wide_transfer/challenge_scope_bound.py'
+      - 'wide_transfer/family_transfer_bound.py'
+      - 'wide_transfer/common_prefix_model_error.py'
+      - 'wide_transfer/context_probe_budget.py'
+      - 'wide_transfer/protected_screen_bias.py'
+      - 'wide_transfer/constant_role_tails.py'
+      - 'wide_transfer/tests/test_challenge_assay.py'
+      - 'wide_transfer/tests/test_challenge_scope_bound.py'
+      - 'wide_transfer/tests/test_family_transfer_bound.py'
+      - 'wide_transfer/tests/test_common_prefix_model_error.py'
+      - 'wide_transfer/tests/test_context_probe_budget.py'
+      - 'wide_transfer/tests/test_protected_screen_bias.py'
+      - 'wide_transfer/tests/test_constant_role_tails.py'
+      - 'wide_transfer/multi_command_audit.py'
+      - 'wide_transfer/tests/test_multi_command_audit.py'
+      - 'wide_transfer/audit_checkpoint_power.py'
+      - 'wide_transfer/audit-checkpoint-power.json'
+      - 'wide_transfer/tests/test_audit_checkpoint_power.py'
+      - 'wide_transfer/oracle_gain_power.py'
+      - 'wide_transfer/tests/test_oracle_gain_power.py'
+      - 'wide_transfer/probe_transport_risk.py'
+      - 'wide_transfer/tests/test_probe_transport_risk.py'
+      - 'wide_transfer/role_averaged_harm.py'
+      - 'wide_transfer/tests/test_role_averaged_harm.py'
+      - 'wide_transfer/constant_role_frontier.py'
+      - 'wide_transfer/tests/test_constant_role_frontier.py'
+      - 'wide_transfer/conditional_role_frontier.py'
+      - 'wide_transfer/tests/test_conditional_role_frontier.py'
+      - 'wide_transfer/readout_timing.py'
+      - 'wide_transfer/tests/test_readout_timing.py'
+      - 'wide_transfer/fixed_disagreement_audit.py'
+      - 'wide_transfer/tests/test_fixed_disagreement_audit.py'
+      - 'wide_transfer/return_monitor_false_alarm.py'
+      - 'wide_transfer/return-monitor-false-alarm.csv'
+      - 'wide_transfer/tests/test_return_monitor_false_alarm.py'
+      - 'wide_transfer/substitution_frontier.py'
+      - 'wide_transfer/substitution-frontier.csv'
+      - 'wide_transfer/tests/test_substitution_frontier.py'
+      - 'wide_transfer/prefix_return_certificate.py'
+      - 'wide_transfer/tests/test_prefix_return_certificate.py'
+      - 'wide_transfer/*-cells.csv'
+      - 'wide_transfer/*-witness.csv'
+      - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
+      - 'wide_transfer/temporal-portfolio-*-oracle.csv'
+      - 'wide_transfer/motion-portfolio-*-oracle.csv'
+      - 'wide_transfer/completion-portfolio-*-oracle.csv'
+      - 'wide_transfer/*-public-information.csv'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Reproduce the deterministic oracle bounds
+        run: |
+          python -m wide_transfer.evidence_frontier_oracle_relaxation --output results/oracle-check/bounds.csv
+          cmp wide_transfer/evidence-frontier-oracle-relaxation.csv results/oracle-check/bounds.csv
+          python -m wide_transfer.evidence_frontier_link_information --output results/oracle-check/masked-link.csv
+          cmp wide_transfer/evidence-frontier-link-information.csv results/oracle-check/masked-link.csv
+          python -m wide_transfer.checked_progress_collateral_oracle --output results/oracle-check/collateral.csv
+          cmp wide_transfer/checked-progress-collateral-oracle.csv results/oracle-check/collateral.csv
+      - name: Reproduce the decision separation and probe budget in the original offline tasks
+        run: |
+          python -m wide_transfer.offline_decision_separation \
+            --output results/oracle-check/offline-decision-separation.csv \
+            --joint-output results/oracle-check/offline-joint-shift-separation.csv \
+            --adaptive-output results/oracle-check/offline-joint-shift-probes.csv
+          cmp wide_transfer/offline-decision-separation.csv results/oracle-check/offline-decision-separation.csv
+          cmp wide_transfer/offline-joint-shift-separation.csv results/oracle-check/offline-joint-shift-separation.csv
+          cmp wide_transfer/offline-joint-shift-probes.csv results/oracle-check/offline-joint-shift-probes.csv
+          python -m wide_transfer.offline_probe_failure_frontier --output results/oracle-check/offline-probe-failure-frontier.csv
+          cmp wide_transfer/offline-probe-failure-frontier.csv results/oracle-check/offline-probe-failure-frontier.csv
+          python -m unittest discover -s wide_transfer/tests -p test_decision_separation.py
+      - name: Reproduce the exact verified discovery limits
+        run: |
+          python -m wide_transfer.verified_discovery_bound --output results/oracle-check/verified-discovery.csv
+          cmp wide_transfer/verified-discovery-bound.csv results/oracle-check/verified-discovery.csv
+          python -m unittest discover -s wide_transfer/tests -p test_verified_discovery_bound.py
+      - name: Check signed offline gain with a nonconstant reference
+        run: python -m unittest wide_transfer.tests.test_paired_trajectory_certificate wide_transfer.tests.test_common_prefix_model_error
+      - name: Check offline displacement under simultaneous gain and harm bounds
+        run: python -m unittest wide_transfer.tests.test_offline_displacement wide_transfer.tests.test_episode_mixture wide_transfer.tests.test_fixed_disagreement_audit wide_transfer.tests.test_conditional_decision_risk wide_transfer.tests.test_conditional_continuation_certificate wide_transfer.tests.test_contextual_disagreement wide_transfer.tests.test_challenge_lease_bound wide_transfer.tests.test_challenge_assay wide_transfer.tests.test_multi_command_audit
+      - name: Reproduce the checkpoint power calculation
+        run: |
+          python -m wide_transfer.audit_checkpoint_power --output results/oracle-check/audit-checkpoint-power.json
+          python - <<'PY'
+          import json
+          from math import isclose
+          from pathlib import Path
+
+          def verify(expected, actual, path):
+              if type(expected) is not type(actual):
+                  raise ValueError(f'{path} changed type')
+              if isinstance(expected, dict):
+                  if expected.keys() != actual.keys():
+                      raise ValueError(f'{path} changed keys')
+                  for key in expected:
+                      verify(expected[key], actual[key], f'{path}.{key}')
+              elif isinstance(expected, float):
+                  if not isclose(expected, actual, rel_tol=1e-12, abs_tol=0.):
+                      raise ValueError(f'{path} changed from {expected} to {actual}')
+              elif expected != actual:
+                  raise ValueError(f'{path} changed from {expected} to {actual}')
+
+          expected = json.loads(Path('wide_transfer/audit-checkpoint-power.json').read_text())
+          observed = json.loads(Path('results/oracle-check/audit-checkpoint-power.json').read_text())
+          verify(expected, observed, 'checkpoint_power')
+          PY
+          python -m unittest wide_transfer.tests.test_audit_checkpoint_power
+          python -m unittest wide_transfer.tests.test_oracle_gain_power
+      - name: Check operational risk under probe transport
+        run: python -m unittest wide_transfer.tests.test_challenge_scope_bound wide_transfer.tests.test_probe_transport_risk wide_transfer.tests.test_role_averaged_harm wide_transfer.tests.test_constant_role_frontier wide_transfer.tests.test_conditional_role_frontier wide_transfer.tests.test_constant_role_tails wide_transfer.tests.test_readout_timing
+      - name: Check transfer estimates using whole families
+        run: python -m unittest wide_transfer.tests.test_family_transfer_bound
+      - name: Check interaction costs for protected matched trials
+        run: python -m unittest wide_transfer.tests.test_context_probe_budget wide_transfer.tests.test_protected_screen_bias
+      - name: Reproduce first-lease alarms under a stationary law
+        run: |
+          python -m wide_transfer.return_monitor_false_alarm --output results/oracle-check/return-monitor-false-alarm.csv
+          cmp wide_transfer/return-monitor-false-alarm.csv results/oracle-check/return-monitor-false-alarm.csv
+          python -m unittest discover -s wide_transfer/tests -p test_return_monitor_false_alarm.py
+      - name: Reproduce the safe count distribution for policy substitutions
+        run: |
+          python -m wide_transfer.substitution_frontier --output results/oracle-check/substitution-frontier.csv
+          cmp wide_transfer/substitution-frontier.csv results/oracle-check/substitution-frontier.csv
+          python -m unittest discover -s wide_transfer/tests -p test_substitution_frontier.py
+      - name: Check offline gain from supported trajectory prefixes
+        run: python -m unittest discover -s wide_transfer/tests -p test_prefix_return_certificate.py
+      - name: Compile gain, harm, transfer stages, and recovery timing
+        run: |
+          python -m wide_transfer.external_evidence --output results/external-evidence
+          python -m wide_transfer.external_mechanisms --output results/external-evidence
+          python -m wide_transfer.external_recovery_timing --output results/external-evidence
+          cat results/external-evidence/external-evidence.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-transfer-external-evidence
+          path: results/external-evidence/
+          if-no-files-found: error

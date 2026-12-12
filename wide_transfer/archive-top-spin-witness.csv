@@ -1,0 +1,6 @@
+draws,family,interactions,regime,success,value
+32,top_spin,7.0625,stationary,32,1.0
+32,top_spin,8.25,dynamics,32,1.0
+32,top_spin,7.9375,objective,32,1.0
+32,top_spin,7.0625,observation,32,1.0
+32,top_spin,7.0625,actions,32,1.0

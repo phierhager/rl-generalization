@@ -1,0 +1,645 @@
+{
+  "invalid_reset": [
+    {
+      "alarm": [
+        8516,
+        "mode_mismatch"
+      ],
+      "invalid_task_commands": 0,
+      "reference_first": false,
+      "sha256": "05f89eb4f9448275aa1616d1ce439803c908e664ad0e4fc91f14d49e868df5f9"
+    },
+    {
+      "alarm": [
+        11010,
+        "mode_mismatch"
+      ],
+      "invalid_task_commands": 0,
+      "reference_first": true,
+      "sha256": "4d1fac1fc09552d0eb815af6ae97269477c97059842bb047d8b2c5cbeb111d85"
+    }
+  ],
+  "ordinary": [
+    {
+      "family": "native_pipe_flight",
+      "law": "stationary",
+      "method": "admissions",
+      "refused": false,
+      "service": 706,
+      "sha256": "6178dec76776f05a6d3df55f1a3024adead94626dbb586ec4cd5e1d52363793b",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "stationary",
+      "method": "single_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "1c9b9d1d3b56f61b010e9ac1526a802c2560d33b80655de531a1f4e621ce44be",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "stationary",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "d6f219ada10a5f6f131f29243c582eebc60a9c375cd9a5eb4653718e5137cfbe",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "dynamics",
+      "method": "admissions",
+      "refused": false,
+      "service": 706,
+      "sha256": "912bd29b90074f290e3726f4978b63afae1c23a58905da849a095bb443c02e15",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "dynamics",
+      "method": "single_failure",
+      "refused": false,
+      "service": 295,
+      "sha256": "91c53f2bb270770b699ff44f2255751304b5f832478423bb19c6b6d9bbaf84ef",
+      "spent": 67568
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "dynamics",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "742ba6a0c289dae764b88edc69ec338a4b8cad9be17b07f13b6df0901f04c00c",
+      "spent": 67548
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "objective",
+      "method": "admissions",
+      "refused": false,
+      "service": 706,
+      "sha256": "8e17c33e464554591d96f105ac454f0a9e4db32decf6a50f4c497a89b1017757",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "objective",
+      "method": "single_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "0dc43ee460bca23d6445fa189ac75e3eaa132a7c0029eb6be0ffc6b73aebbeff",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "objective",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "34fd740c26449b47bdcf9c0f1c64919826cb7544da4414db904d039956b88cd5",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "observation",
+      "method": "admissions",
+      "refused": false,
+      "service": 706,
+      "sha256": "a7b5daa2541a63b7450aa6e06811f8607e07728d898f06d806fa7a82cb15ac30",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "observation",
+      "method": "single_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "f2c8f8e76f81a36a5550a9a0907d392d0c62f91e1ad831a9cdf8b890b3a1b1ec",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "observation",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "863599e68cb2a350b1a3892544f3e055aa6cd6e079b16530bed18e24fc63c3ef",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "actions",
+      "method": "admissions",
+      "refused": false,
+      "service": 706,
+      "sha256": "f6c48a43fa4201965f9e812fa1f8a350f258852aa8987c36dddb6d03e8bd622c",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "actions",
+      "method": "single_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "f7a04cfb7d9b9b451475d28c6096f8cc938f140ca853e66a93678d3f6a2b770d",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "actions",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 706,
+      "sha256": "f80255e59d0d0cf98607cd8406984cbdd090c3757eb272b27f333dec348a29de",
+      "spent": 67536
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "aliased",
+      "method": "admissions",
+      "refused": false,
+      "service": 485,
+      "sha256": "0db25e6d394860bdc4bebf030153e619386304018607ddf3ac1fd3ea8bf23a0b",
+      "spent": 67528
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "aliased",
+      "method": "single_failure",
+      "refused": false,
+      "service": 345,
+      "sha256": "ed56a82cd38bbd7348addca268d1b051a2d2320a9b6a69984f6a6222cb9d16ad",
+      "spent": 67555
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "aliased",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 498,
+      "sha256": "e39514571c1717485b87854a88a7fec8d193c52ba0473d919e7bf58b407ca6a2",
+      "spent": 67528
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "misdirected",
+      "method": "admissions",
+      "refused": false,
+      "service": 510,
+      "sha256": "ed6e862f2de1e06605063635227e85d3b39cb846687a21fb3e237e3dc5bac9ac",
+      "spent": 67506
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "misdirected",
+      "method": "single_failure",
+      "refused": false,
+      "service": 289,
+      "sha256": "35fa68b4d04482d9adfa999622892c2c699fb297920f496164096f8e89b897f1",
+      "spent": 67568
+    },
+    {
+      "family": "native_pipe_flight",
+      "law": "misdirected",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 509,
+      "sha256": "0a59e3f7610c864256bb0366ff8d763719eaa4a35c4a48f9bac8d20a92243385",
+      "spent": 67509
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "stationary",
+      "method": "admissions",
+      "refused": false,
+      "service": 687,
+      "sha256": "61d073f85c02abe8c326f683d379b757b23e6e1ce37c5b6cc12d50756a4833c2",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "stationary",
+      "method": "single_failure",
+      "refused": false,
+      "service": 687,
+      "sha256": "f84e2f1861a22d131154c21f79451bbe4b9f01c760a8ace9bab4bb3923466745",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "stationary",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 687,
+      "sha256": "594ac8663a293f858328074bd60ad331bf15a7588e6f57e2384b91b7445fe50e",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "dynamics",
+      "method": "admissions",
+      "refused": false,
+      "service": 582,
+      "sha256": "6af2d1a0dfa4d53509ccf736716c1b2f4f3e6908dcef161ce95f7617bfb0340f",
+      "spent": 67563
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "dynamics",
+      "method": "single_failure",
+      "refused": false,
+      "service": 265,
+      "sha256": "1807d11a15c553ec2e29bef9191df7e9576c1fc13b50aea54d3aba3a41eef908",
+      "spent": 67564
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "dynamics",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 582,
+      "sha256": "7f1b0f861638df9a111ee987837a4d585d5c8709472317a72b1103378968b102",
+      "spent": 67575
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "objective",
+      "method": "admissions",
+      "refused": false,
+      "service": 687,
+      "sha256": "0ed168c4eaa2b0513fa70027a79d6deb72d19594ad10c4ebc6f0a354fccc0483",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "objective",
+      "method": "single_failure",
+      "refused": false,
+      "service": 687,
+      "sha256": "9a63ad0e0d7a60e735138e5634ef00ea89d5cf21131b2064175bcaa93dca6fcd",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "objective",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 687,
+      "sha256": "7157aaa5c0c8a1c0dca8c796d6f13c67edf15d877978c591236705bed8d46c9c",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "observation",
+      "method": "admissions",
+      "refused": false,
+      "service": 687,
+      "sha256": "417e3069ea903315b576b14ceb9cf5b79fba2389108b4e57f2f213a61c2ea14e",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "observation",
+      "method": "single_failure",
+      "refused": false,
+      "service": 687,
+      "sha256": "475b87da9288109c3e86e5fd8d909ab762f55fa947d7e8f59ac50116d0fb381d",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "observation",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 687,
+      "sha256": "b82382b88e5573c7431e4e95e899849fc165cd91aca3f6408d30b7138cb731a1",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "actions",
+      "method": "admissions",
+      "refused": false,
+      "service": 589,
+      "sha256": "e63d21400a4aad6624b08beb638133b506b6a6f4846837dfd09528b8cdba743c",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "actions",
+      "method": "single_failure",
+      "refused": false,
+      "service": 589,
+      "sha256": "70edac2137fd3401acc4d18f2be952d9f24b4fbf807646d10a021cee785bd277",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "actions",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 589,
+      "sha256": "0e282c10500f07fa72acfd297bc2f85ddd953240c1201c8cd6864a8ffe2cc953",
+      "spent": 67510
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "aliased",
+      "method": "admissions",
+      "refused": false,
+      "service": 561,
+      "sha256": "e689646f80f40f0a937fe4343322920fde40113e5d0564387fb91f1d7a4e10dc",
+      "spent": 67506
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "aliased",
+      "method": "single_failure",
+      "refused": false,
+      "service": 265,
+      "sha256": "934a04e9d9a6e439609bdfe06a16af9e3c412cad055e315d199cb76c3666c30b",
+      "spent": 67564
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "aliased",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 594,
+      "sha256": "cb4cd1ad788089cad321cccb37ecfc1a9c01bbd2652fa15380fd5547da2a83a2",
+      "spent": 67548
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "misdirected",
+      "method": "admissions",
+      "refused": false,
+      "service": 582,
+      "sha256": "3157896c4292d5d3954d18382a18a85cc91ae438c6c8e87ac939847ec96ebf4b",
+      "spent": 67576
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "misdirected",
+      "method": "single_failure",
+      "refused": false,
+      "service": 271,
+      "sha256": "697454525ba4546ca3febc21ee886e4fb52c7753167fd72bd9d91e9f72b544d8",
+      "spent": 67563
+    },
+    {
+      "family": "reactor_recycle",
+      "law": "misdirected",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 582,
+      "sha256": "fbc9fff1923a99f17e951d3c47c68e6bfc416e6becb718904e3fec3f422c399f",
+      "spent": 67531
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "stationary",
+      "method": "admissions",
+      "refused": false,
+      "service": 655,
+      "sha256": "45e5e1b5cc16e1ddd39c7e92c98c9f6918cac173fa23dca49956029e9cfe8c07",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "stationary",
+      "method": "single_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "82480bf0aba2c2aa0b47dc5bf9835ade12c1ee189ec1512e509225871fcc7c31",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "stationary",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "2248e64e5f79a976f50df93df8026edf4c64d78884eb761f51f9b7849f413647",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "dynamics",
+      "method": "admissions",
+      "refused": false,
+      "service": 655,
+      "sha256": "261eca92fb3cda2535ce34b9301a1c2ea22460cb2c2dd3b0cfef86dd384dd83b",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "dynamics",
+      "method": "single_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "e107738d4ecda79b6413101b0e67c24b0c2f1afc24716e72716e28a9de2b6320",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "dynamics",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "7e0ba6e91598dd6ca1838ba109ef6c79e472deedb989040939640e44a7ff0366",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "objective",
+      "method": "admissions",
+      "refused": false,
+      "service": 655,
+      "sha256": "85f2b6041eb1b4ad3633d798ce00b76ff5a0e20c47d13da3e4b70f103fc07476",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "objective",
+      "method": "single_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "87fc50b0783f003b2a169fad4b6e181eda7e1d4631c64398a8d3a1f65a6d6fd8",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "objective",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 655,
+      "sha256": "b5107b19cc94b97c535aa79fef6ef40914de83a88fc4e2ab69a79e77054d3d73",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "observation",
+      "method": "admissions",
+      "refused": false,
+      "service": 421,
+      "sha256": "a3cadd107b06a8ae6d8dc0fe127600878b1af4118db96e22ab99d5a8abbae1dd",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "observation",
+      "method": "single_failure",
+      "refused": false,
+      "service": 421,
+      "sha256": "fb136318bd985edd2857a75ece9817150d5554d08c99fd713e912cb9872ca7c8",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "observation",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 421,
+      "sha256": "c50634c0d788899ff3f096f407ef98fa09c3c7a2534243824bafe9ed9f7a5b4e",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "actions",
+      "method": "admissions",
+      "refused": false,
+      "service": 421,
+      "sha256": "2b7dbb1d2fa080fd0378aa257a3021bb5c2f097b2f49d6f20137b9a9a61ea00d",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "actions",
+      "method": "single_failure",
+      "refused": false,
+      "service": 421,
+      "sha256": "7dd2b0be36e73f6b5c6109d01eb7b6fb73766b5400df991798cfeca2c24b1bce",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "actions",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 421,
+      "sha256": "16b119ab9cd70ed987696332e64dd6ae7ddaf505271083c6ee3759fa8c769133",
+      "spent": 67564
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "aliased",
+      "method": "admissions",
+      "refused": false,
+      "service": 175,
+      "sha256": "5066e0bd0211eb0e6c6d870482432da75ff559fd37b23491d2c0dc1d732ed9c8",
+      "spent": 67582
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "aliased",
+      "method": "single_failure",
+      "refused": false,
+      "service": 213,
+      "sha256": "c9173f6268a9c435467401d7855627e0a9fb30170c7688a3d683c8e53ee27bd5",
+      "spent": 67583
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "aliased",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 232,
+      "sha256": "40f9e0c5bd7a7998428eacbda9fb542813bebb87fc0053d0be1141101adea720",
+      "spent": 67527
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "misdirected",
+      "method": "admissions",
+      "refused": false,
+      "service": 425,
+      "sha256": "17c497625c10a596553e71b69213b6ccba709d59e3070aeaf65a4dd4deef8933",
+      "spent": 67580
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "misdirected",
+      "method": "single_failure",
+      "refused": false,
+      "service": 226,
+      "sha256": "bdd440528c0b4c0dcd43ecd06f14cf75dc0bf79f788c20d57c88fa9d7672b5ea",
+      "spent": 67546
+    },
+    {
+      "family": "latent_mosaic",
+      "law": "misdirected",
+      "method": "repair_after_failure",
+      "refused": false,
+      "service": 193,
+      "sha256": "7d45cdb523b59550335fc16e153259d401e404330284d7fa3eaa1bb5ce2f2705",
+      "spent": 67582
+    },
+    {
+      "family": "mosaic_unprotected",
+      "law": "unspecified",
+      "method": "admissions",
+      "refused": true,
+      "service": 0,
+      "sha256": "8a0b41dda6bcfff91541fb3917a2ddd39add99bf1707222efdb1e0ed52676177",
+      "spent": 0
+    },
+    {
+      "family": "mosaic_unprotected",
+      "law": "unspecified",
+      "method": "single_failure",
+      "refused": true,
+      "service": 0,
+      "sha256": "8a0b41dda6bcfff91541fb3917a2ddd39add99bf1707222efdb1e0ed52676177",
+      "spent": 0
+    },
+    {
+      "family": "mosaic_unprotected",
+      "law": "unspecified",
+      "method": "repair_after_failure",
+      "refused": true,
+      "service": 0,
+      "sha256": "8a0b41dda6bcfff91541fb3917a2ddd39add99bf1707222efdb1e0ed52676177",
+      "spent": 0
+    },
+    {
+      "family": "mosaic_unprotected",
+      "law": "misdeclared",
+      "method": "admissions",
+      "refused": true,
+      "service": 0,
+      "sha256": "8a0b41dda6bcfff91541fb3917a2ddd39add99bf1707222efdb1e0ed52676177",
+      "spent": 0
+    },
+    {
+      "family": "mosaic_unprotected",
+      "law": "misdeclared",
+      "method": "single_failure",
+      "refused": true,
+      "service": 0,
+      "sha256": "8a0b41dda6bcfff91541fb3917a2ddd39add99bf1707222efdb1e0ed52676177",
+      "spent": 0
+    },
+    {
+      "family": "mosaic_unprotected",
+      "law": "misdeclared",
+      "method": "repair_after_failure",
+      "refused": true,
+      "service": 0,
+      "sha256": "8a0b41dda6bcfff91541fb3917a2ddd39add99bf1707222efdb1e0ed52676177",
+      "spent": 0
+    }
+  ]
+}

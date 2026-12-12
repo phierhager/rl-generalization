@@ -1,0 +1,98 @@
+name: Online action-deletion interventions
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'online_interventions.py'
+      - 'online_interventions_tests/**'
+      - 'ONLINE_INTERVENTION_PROTOCOL.md'
+      - '.github/workflows/interventions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m unittest discover -s online_interventions_tests -v
+      - run: python -m online_interventions --stage smoke --output-dir results/interventions-smoke
+
+  held-out:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        family: [gated, delayed]
+        horizon: [64, 128]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Freeze and score both intervention strategies
+        env:
+          INTERVENTION_FAMILY: ${{ matrix.family }}
+          INTERVENTION_HORIZON: ${{ matrix.horizon }}
+          INTERVENTION_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m online_interventions --stage shard --output-dir results/interventions-shard \
+            --family "$INTERVENTION_FAMILY" --horizon "$INTERVENTION_HORIZON" --shard "$INTERVENTION_SHARD" --shards 8
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: interventions-shard-${{ matrix.family }}-${{ matrix.horizon }}-${{ matrix.shard }}
+          path: results/interventions-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: interventions-shard-*
+          path: results/interventions-shards
+      - name: Publish the held-out intervention results
+        run: |
+          python -m online_interventions --stage report --input-dir results/interventions-shards --output-dir results/interventions-report
+          cat results/interventions-report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: action-deletion-study
+          path: results/interventions-report/
+          if-no-files-found: error
