@@ -26,6 +26,8 @@ The metered repair lease improved recovery gain in saltwater intrusion and passe
 
 The recurrent option qualification found high-gain controllers in native pipe flight and reactor recycle. Availability fell by the final clock, and all six adverse cumulative harm gates failed. None of the 15 ordinary conditions cleared the joint targets at both clocks. The independent replay verified all 35,328 outcomes. [Preselection freeze](WIDE_TRANSFER_RECURRENT_OPTION_FREEZE.md) · [Held-out results](RESULTS.md#do-learned-recurrent-options-transfer-and-stay-certified-through-recovery)
 
+The recurrent service qualification compares a watch that reuses existing returns with a risk-capped allocation to operational and protected requests. Its learner and scorer were sealed before task selection. Public witnesses recover at least 84.95% of oracle gain at the risk-capped operating shares in the new particle, thermal, and acoustic tasks. [Preselection freeze](WIDE_TRANSFER_RECURRENT_SERVICE_FREEZE.md) · [Held-out registration](WIDE_TRANSFER_RECURRENT_SERVICE_PANEL.md)
+
 Reproduce the fifth panel's source checks and run one disjoint native smoke draw with the pinned dependencies.
 
 ```bash
