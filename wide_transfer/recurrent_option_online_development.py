@@ -22,30 +22,30 @@ from wide_transfer.triggered_audit_transfer import ASSESSMENT_RESETS, PHASES
 DRAWS = range(1840400, 1840406)
 
 
-def evaluate(family, law, seed, rules):
-    world = design.Episodes(family, law, 0, f'online-option:assessment:{seed}')
+def evaluate(family, law, seed, rules, panel=design):
+    world = panel.Episodes(family, law, 0, f'online-option:assessment:{seed}')
     try:
         checked = CheckedTrials(world)
         horizon, floor = world.interface.horizon, world.baseline
-        policy = control(DeadlineController(design.reference(world)), horizon, rules)
+        policy = control(DeadlineController(panel.reference(world)), horizon, rules)
         values = []
         for _ in range(ASSESSMENT_RESETS):
             protected_trial(checked, policy, floor, checked.spent + horizon + 1)
             values.append(world.raw)
-        gain = OPERATIONAL * (mean(values) - floor) / (design.ceiling(family, law) - floor)
+        gain = OPERATIONAL * (mean(values) - floor) / (panel.ceiling(family, law) - floor)
         return gain, sum(value < floor for value in values)
     finally:
         world.close()
 
 
-def case(identity, verify=None, late_renewal=False, overlap=False, compare_lower_bounds=True):
+def case(identity, verify=None, late_renewal=False, overlap=False, compare_lower_bounds=True, panel=design):
     family, law, draw = identity
     seed = f'online-option:{family}:{draw}'
     switch, clocks = schedule(seed)
-    world = design.Episodes(family, law, switch, f'training:{seed}')
+    world = panel.Episodes(family, law, switch, f'training:{seed}')
     try:
         operations = {} if verify is None else dict(verify=verify)
-        ledger = run(world, design.reference(world), seed, design.enforced_floor(family, law), lambda trial: world.raw,
+        ledger = run(world, panel.reference(world), seed, panel.enforced_floor(family, law), lambda trial: world.raw,
                      late_renewal=late_renewal, overlap=overlap, compare_lower_bounds=compare_lower_bounds, **operations)
     finally:
         world.close()
@@ -57,7 +57,7 @@ def case(identity, verify=None, late_renewal=False, overlap=False, compare_lower
     for phase, cutoff in zip(PHASES, clocks, strict=True):
         ticket = live_at(ledger['timeline'], cutoff)
         if ticket not in values:
-            values[ticket] = evaluate(family, law, seed, ticket) if ticket else (0., 0)
+            values[ticket] = evaluate(family, law, seed, ticket, panel) if ticket else (0., 0)
         current_gain, assessment_loss = values[ticket]
         events = [(time, cause) for time, cause in ledger['alarms'] if time <= cutoff]
         attempts = [attempt for attempt in ledger['attempts'] if attempt['finish'] <= cutoff]
