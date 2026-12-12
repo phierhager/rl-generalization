@@ -52,6 +52,7 @@ PANELS = (
     ('recurrent-context-transfer', 'supported_balanced', 'operational mixture'),
     ('recurrent-feedback-transfer', 'reached_feedback', 'operational mixture'),
     ('recurrent-archive-transfer', 'archive_transform', 'operational mixture'),
+    ('persistent-event-external', 'portfolio_cumulative', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
