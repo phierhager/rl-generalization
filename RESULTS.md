@@ -3233,6 +3233,19 @@ The compressor replacement took 13,700 interactions after the dynamics edit on a
 
 The survey arm recorded zero harms on its first fresh randomized requests. The largest upper bound on exposed fresh-request harm was 0.368%. The largest cumulative operational upper bound was 1.568%, from 23 draws in each adverse skill law. Those laws reuse the same draw identities. All 210 hosted jobs passed. Independent verification covered 70,656 original qualifying and refusal cases with zero paid-floor losses, plus 23 reserved engineering outcomes. All 63 independent case regenerations, four hosted family report fragments, and three final report files matched. [Signed source custody](wide_transfer/recurrent-replication-signed-source-receipts.csv) · [Independent regenerations](wide_transfer/recurrent-replication-regeneration-receipts.csv) · [Report custody](wide_transfer/recurrent-replication-report-custody.csv)
 
+### Which program choices close the latent-skill gain gap?
+
+In the five-family fixed-law factorial, selecting a program from the early public readings raised latent-skill mean certified gain from 47.28% to 87.60% of the gain ceiling. Its five ordinary law means ranged from 82.14% to 95.00%. Adding programs that interleave reference actions reduced the combined arm's mean to 81.12% and its lowest ordinary result to 74.23%. The combined arm cleared the preservation margin in the other families and missed the minimum skill gain and its required lift over the context-only arm. [Sealed design](WIDE_TRANSFER_RECURRENT_PROGRAM_FACTORIAL.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/48953649181/artifacts/16608041522)
+
+| Latent-skill arm | Mean ordinary certified gain | Lowest ordinary certified gain | Raw losses among approved policies across seven laws |
+| --- | ---: | ---: | ---: |
+| Pooled original programs | 47.28% | 45.40% | 0 |
+| Public context, original programs | 87.60% | 82.14% | 1 |
+| Pooled, reference-action programs available | 45.47% | 43.95% | 0 |
+| Public context, reference-action programs available | 81.12% | 74.23% | 0 |
+
+The additional program choices reduced context use in each ordinary law. The context-only arm used the split on 9–12 draws per law. The combined arm did so on 7–11 draws. Every arm approved all 12 policies per skill law. The single raw loss among approved policies occurred in the context-only dynamics arm. This implicates persistent public context in the fixed-law value gap and leaves chronological recovery and cumulative safety for a fresh test. All 35 original archive digests and three report members verified, covering 1,680 arm records. Independent replay matched 140 records. [Per-law results](wide_transfer/recurrent-program-factorial-cells.csv) · [Source custody](wide_transfer/recurrent-program-factorial-signed-source-receipts.csv) · [Exact replay roster](wide_transfer/recurrent-program-factorial-independent-replays.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
