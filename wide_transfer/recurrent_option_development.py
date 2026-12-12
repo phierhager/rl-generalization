@@ -20,7 +20,7 @@ DRAWS = range(1840370, 1840382)
 FIT_LIMIT, AUDIT_LIMIT, LEASE, ASSESSED = 20_000, 12_288, 100, 128
 
 
-def case(identity):
+def case(identity, *, build=propose, fit_limit=FIT_LIMIT):
     family, law, draw = identity
     seed = f'{family}:{law}:{draw}'
     world = design.Episodes(family, law, 0, f'budgeted-option:fit:{seed}')
@@ -29,7 +29,7 @@ def case(identity):
         horizon, floor = world.interface.horizon, world.baseline
         width = design.ceiling(family, law) - floor
         reference = DeadlineController(design.reference(world))
-        ranked, status, stages = propose(world, reference, capability, FIT_LIMIT, seed, floor, lambda trial: world.raw)
+        ranked, status, stages = build(world, reference, capability, fit_limit, seed, floor, lambda trial: world.raw)
         fit_charge = world.spent
         proposal = ranked[0] if ranked and status == 'complete' else None
     finally:
