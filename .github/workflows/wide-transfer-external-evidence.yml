@@ -81,7 +81,11 @@ on:
       - 'wide_transfer/tests/test_substitution_frontier.py'
       - 'wide_transfer/prefix_return_certificate.py'
       - 'wide_transfer/tests/test_prefix_return_certificate.py'
+      - 'wide_transfer/protected_research_ledger.py'
+      - 'wide_transfer/protected-research-ledger.*'
       - 'wide_transfer/*-cells.csv'
+      - 'wide_transfer/*-panel-verdict.json'
+      - 'wide_transfer/*-gain-gap-attribution.csv'
       - 'wide_transfer/*-witness.csv'
       - 'wide_transfer/temporal-portfolio-native-witnesses.csv'
       - 'wide_transfer/temporal-portfolio-*-oracle.csv'
@@ -193,6 +197,11 @@ jobs:
           python -m wide_transfer.external_mechanisms --output results/external-evidence
           python -m wide_transfer.external_recovery_timing --output results/external-evidence
           cat results/external-evidence/external-evidence.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the protected-policy ledger
+        run: |
+          python -m wide_transfer.protected_research_ledger --output results/external-evidence
+          cmp wide_transfer/protected-research-ledger.csv results/external-evidence/protected-research-ledger.csv
+          cmp wide_transfer/protected-research-ledger.json results/external-evidence/protected-research-ledger.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: wide-transfer-external-evidence
