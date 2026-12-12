@@ -5,9 +5,8 @@ from itertools import product
 from pathlib import Path
 
 from confirmatory.study import write_csv
-from wide_transfer import recurrent_option_panel as design
+from wide_transfer.context_balanced_probes import protected_trial
 from wide_transfer.envelope_learner import DeadlineController
-from wide_transfer.lease_retention_panel import MODES
 from wide_transfer.relative_monitor_transfer import checked_return, monitor_pair
 from wide_transfer.transport_learner import CheckedTrials
 
@@ -54,7 +53,23 @@ def authenticated_pair(native, checked, reference, candidate, mode, reference_fi
     return trial, value, baseline, finished, tuple(receipts)
 
 
+def authenticated_reset(native, checked, policy, mode, floor, score):
+    """Authenticate one protected entry test and bill the actual reset and actions."""
+    start = checked.spent
+    ordinary = native.pressure_capability().catalogue.ordinary
+    native.select_pressure_mode(mode)
+    try:
+        guard = ResetGuard(policy, lambda: native.pressure_mode_verified(mode))
+        trial = protected_trial(checked, guard, floor, start + checked.interface.horizon + 1)
+        return trial, score(trial), checked.spent-start, guard.valid
+    finally:
+        native.select_pressure_mode(ordinary)
+
+
 def case(family, mode, reference_first, fault, draw, per_reset):
+    from wide_transfer import recurrent_option_panel as design
+    from wide_transfer.lease_retention_panel import MODES
+
     world = design.Episodes(family, 'stationary', 0, f'paired-reset-receipt:{family}:{draw}')
     try:
         world.select_pressure_mode(mode)
@@ -101,6 +116,8 @@ def case(family, mode, reference_first, fault, draw, per_reset):
 
 
 def report(output):
+    from wide_transfer import recurrent_option_panel as design
+
     families = [family for family, spec in design.FAMILIES.items() if spec.qualified]
     rows = [case(*identity) for identity in product(families, MODES_UNDER_TEST, (False, True), FAULTS, DRAWS, (False, True))]
     for legacy, guarded in zip(rows[::2], rows[1::2], strict=True):

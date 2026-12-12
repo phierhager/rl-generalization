@@ -11,7 +11,7 @@ from wide_transfer.monitored_composition_evaluation import live_at
 from wide_transfer.monitored_composition_transfer import MONITOR_TAIL, TOTAL
 from wide_transfer.recurrent_failure_budget_development import pressure
 from wide_transfer.recurrent_option_learning import pressures
-from wide_transfer.recurrent_option_online import ATTEMPTS, GAIN_RESERVE, TAIL
+from wide_transfer.recurrent_option_online import ATTEMPTS, FIT_CHARGE, GAIN_RESERVE, TAIL
 from wide_transfer.recurrent_pressure_admission_development import RESET_REPEATS
 from wide_transfer.recurrent_service_online import LeaseMonitor
 
@@ -60,13 +60,18 @@ def verify(receipt, capability, floor, cap, seed, risks, after_loss):
         return
     requests, attempts = receipt['reset_receipts'], receipt['attempts']
     held, launches = receipt['timeline'], receipt['service']
-    if receipt['paid_losses'] or not 0 < receipt['spent'] <= TOTAL or len(attempts) > ATTEMPTS:
+    if (receipt['paid_losses'] or type(receipt['spent']) is not int or not 0 < receipt['spent'] <= TOTAL
+            or len(attempts) > ATTEMPTS):
         raise ValueError('protected service and admission must respect the complete budget')
     previous = 0
     for index, attempt in enumerate(attempts):
         audit = attempt['audit']
+        fitting = attempt['fitted']
         if (not previous <= attempt['start'] <= audit['start'] <= audit['finish'] == attempt['finish'] <= receipt['spent']
-                or attempt['approved'] != (audit['status'] == 'approved')):
+                or attempt['approved'] != (audit['status'] == 'approved')
+                or attempt['kind'] != ('repair' if index else 'initial') or fitting['start'] != attempt['start']
+                or audit['start']-attempt['start'] != sum(fitting[key] for key in ('global_charge', 'fit_charge', 'scope_charge'))
+                or audit['start'] > min(attempt['start']+FIT_CHARGE, TOTAL-100*cap)):
             raise ValueError('an approved attempt requires its already completed entry audit')
         previous = attempt['finish']
         verify_admission(audit, capability, floor, cap, f'{seed}:{index}')
@@ -76,7 +81,9 @@ def verify(receipt, capability, floor, cap, seed, risks, after_loss):
         raise ValueError('each positively audited policy must launch exactly once')
     for time, attempt, _ in launches:
         entry = attempts[attempt]
-        if not entry['approved'] or entry['finish'] != time or tuples(live_at(held, time)) != tuples(entry['rules']):
+        rules = entry['rules']
+        if (not entry['approved'] or entry['finish'] != time or not rules or tuples(live_at(held, time)) != tuples(rules)
+                or any(command not in capability.allowed_commands for _, sequence in rules for command in sequence)):
             raise ValueError('a launch must use the audited policy at its recorded release clock')
     catalogue = capability.catalogue
     plan = pressure(catalogue)
@@ -157,3 +164,22 @@ def verify(receipt, capability, floor, cap, seed, risks, after_loss):
         raise ValueError('a lost pressure scope must end all further operation')
     if set(outcomes) != seen or raw != list(receipt['raw_losses']) or operating != list(receipt['operational_losses']):
         raise ValueError('each loss must be attributed to the actual role and verified paired request')
+    live_rules, shares = [(0, None)], [(0, 0.)]
+    events = [(time, True, index) for time, index, expiry in launches if expiry == TOTAL]
+    events.extend((time, False, cause) for time, cause in declared_alarms)
+    active = False
+    for time, release, payload in sorted(events, key=lambda event: (event[0], not event[1])):
+        if not 0 < time <= receipt['spent'] or active == release:
+            raise ValueError('only an independently audited launch or chronological withdrawal may change availability')
+        if release:
+            interval = bisect_right(raw, time) if after_loss else payload
+            if interval >= len(risks) or any(loss <= time for loss in operating):
+                raise ValueError('a release requires unused protected risk and no operational failure')
+            live_rules.append((time, attempts[payload]['rules']))
+            shares.append((time, min(OPERATIONAL, plan.operation_cap(risks[interval]))))
+        else:
+            live_rules.append((time, None))
+            shares.append((time, 0.))
+        active = release
+    if tuples(held) != tuples(live_rules) or tuples(receipt['release_probability']) != tuples(shares):
+        raise ValueError('every checkpoint must see the policy and risk share derived from launches and withdrawals')

@@ -22,9 +22,9 @@ NAMESPACE = 'disclosed-recurrent-residual-online'
 DRAWS = range(1842540, 1842552)
 
 
-def compare(task, variants, namespace, *, metered=False):
+def compare(task, variants, namespace, *, metered=False, panels=PANELS):
     panel_index, family, law, draw = task
-    panel = PANELS[panel_index]
+    panel = panels[panel_index]
     eval_ = Evaluation(namespace, panel.FAMILIES, panel.regimes, panel.Episodes, panel.reference,
                        panel.witness, panel.enforced_floor, raw_return, panel.ceiling)
     seed = f'{namespace}:{family}:{draw}'

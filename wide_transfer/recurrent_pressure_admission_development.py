@@ -12,9 +12,6 @@ from online_split_audit import log_evidence, lower_mean
 from wide_transfer.monitored_composition_transfer import MONITOR_TAIL, TOTAL
 from wide_transfer.recurrent_option_learning import checked_reset, control, pressures
 from wide_transfer.recurrent_option_online import GAIN_RESERVE, TAIL
-from wide_transfer.recurrent_pressure_duration_development import continue_under_pressure
-from wide_transfer.recurrent_residual_development import PANELS
-from wide_transfer.recurrent_residual_online_development import compare
 
 
 NAMESPACE = 'disclosed-recurrent-pressure-admission'
@@ -22,7 +19,7 @@ DRAWS = range(1842660, 1842668)
 RESET_REPEATS = 4
 
 
-def short_admission(native, checked, reference, capability, proposal, floor, score, seed, minimum=None):
+def short_admission(native, checked, reference, capability, proposal, floor, score, seed, minimum=None, *, reset=checked_reset):
     """Use the verified first-loss allocation for risk and fresh resets for entry gain."""
     if minimum is not None:
         raise ValueError('short entry uses a first-loss lease with no expiry-based renewal')
@@ -38,7 +35,7 @@ def short_admission(native, checked, reference, capability, proposal, floor, sco
     policy = control(reference, horizon, proposal[2], evidence=True)
     evidence, gain = [], []
     for mode in jobs:
-        _, raw, used, verified = checked_reset(native, checked, policy, mode, floor, score)
+        _, raw, used, verified = reset(native, checked, policy, mode, floor, score)
         evidence.append((mode, raw, used, verified))
         if not verified or raw < floor:
             status = 'mode_mismatch' if not verified else 'ordinary_loss' if mode == ordinary else 'probe_loss'
@@ -56,12 +53,17 @@ def short_admission(native, checked, reference, capability, proposal, floor, sco
 
 
 def case(task):
+    from wide_transfer.recurrent_pressure_duration_development import continue_under_pressure
+    from wide_transfer.recurrent_residual_online_development import compare
+
     variants = [('full_admission', dict(approval=continue_under_pressure)),
                 ('short_admission', dict(approval=short_admission))]
     return list(compare(task, variants, NAMESPACE, metered=True))
 
 
 def report(output, workers):
+    from wide_transfer.recurrent_residual_development import PANELS
+
     tasks = [(index, family, law, draw) for index, panel in enumerate(PANELS)
              for family, spec in panel.FAMILIES.items() if spec.qualified
              for law, draw in product(panel.regimes(family), DRAWS)]
