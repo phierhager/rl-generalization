@@ -1,0 +1,18 @@
+# Preserve and use an acquired observation
+
+In the disclosed assay, action-acquired feedback improved stationary offered gain from 45.63% to 58.94%. The 148 draws with live acquired feedback averaged 68.99%. These results motivate two tests. First, a fit that changes the command producing the reading may lose the evidence required by its own policy. Second, changing several downstream commands at once may make it harder to learn which decision benefits from the retained reading. [Verified prior comparison](RESULTS.md#action-acquired-feedback-improved-the-assay-and-missed-the-development-gates)
+
+## Matched intervention
+
+- Compare the existing full acquired-event policy, a policy that preserves the acquisition command, and a policy that also restricts its changes to one public reading. All arms use the same acquisition search, fitting budget, independent entry checks, cumulative monitor, and repair budget.
+- When a screened active continuation deliberately changes the command at a public reading and produces an independently confirmed event group, keep its command at that reading during the randomized fit and in the decoded policy. Charge every interaction. Record how many acquired readings appeared in the initial fitting rollouts.
+- Give the protected and focused arms identical fitting probes. At each remaining public reading, compare the visit-weighted effect of the best command for each retained history with the effect of the best common command. The focused arm uses the reading where this difference is largest and applies the separate commands there. Complete protected screening and independent entry determine release.
+- Retain the disclosed assay, renewed key matching, resonant absorber, and both refusal controls. Use 512 fresh paired draws per law, 1908500–1909011, with 1909999 reserved for engineering. Use the same ordinary and adverse laws and arbitrary edit clock. [Feedback implementation](wide_transfer/protected_acquisition_feedback.py) · [Registered study](wide_transfer/protected_acquisition_study.py)
+
+## Gates
+
+- In the stationary assay, protecting acquisition must increase label delivery by at least 0.20 readings per initial fit rollout on average and yield a positive paired gain lower bound at both late clocks. Focusing must improve on the protected arm by at least five gain percentage points on paired lower bounds at both late clocks. It must earn the joint 80% gain and 5% harm targets at both clocks.
+- After the assay objective edit, the focused arm must meet the harm gate and the lower bound of 35% on newly certified live acquired feedback at both late clocks. Report the early checkpoint.
+- The focused arm must preserve the acquired full arm within five percentage points in the ordinary comparison laws at both late clocks and meet the unconditional harm, stationary false-alarm, and zero-spend refusal checks. The larger cohort allows the registered preservation bound to clear five points when the observed paired differences are exactly zero.
+
+In disclosed engineering before registration, preserving the acquisition command increased label readings from 256 to 480 on one fit under the edited pure objective and raised the selection gain from 63.14% to 96.22%. On another fit, focusing increased the selection gain from 69.40% to 96.54%. One stationary fit lacked a confirmed group, and all three arms used the continuation there. These checks trace the two mechanisms under a known task. The fresh cohort measures their reliability and repair after a blind change. [Workflow](.github/workflows/wide-transfer-protected-acquisition.yml)
