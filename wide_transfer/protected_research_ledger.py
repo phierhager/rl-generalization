@@ -48,6 +48,7 @@ PANELS = (
     ('recurrent-option', 'recurrent_options', 'operational mixture'),
     ('recurrent-service', 'risk_capped_service', 'operational mixture'),
     ('recurrent-screen', 'survey_then_check', 'operational mixture'),
+    ('recurrent-replication', 'survey_then_check', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
@@ -129,7 +130,7 @@ def panel_rows(root, name, arm, comparison):
     verdict = read_json(root / f'{name}-panel-verdict.json')
     if any(sum(row[f'joint_{target}'] for row in rows) != verdict[f'joint_{target}'] for target in TARGETS):
         raise ValueError(f'{name} does not reproduce the registered joint verdict')
-    return rows, verdict['passed']
+    return rows, verdict.get('replication_with_adaptation', verdict['passed'])
 
 
 def counts(rows):
