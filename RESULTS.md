@@ -877,34 +877,34 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 30 protected-policy panels tested 90 additional families. Across 450 ordinary conditions, the registered primary arms met the harm gates at both clocks in 330 conditions. Ninety-seven met both the 80% gain and harm gates, and seven met the 90% and harm gates. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 30 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 31 protected-policy panels tested 93 additional families. Across 465 ordinary conditions, the registered primary arms met the harm gates at both clocks in 341 conditions. Ninety-seven met both the 80% gain and harm gates, and seven met the 90% and harm gates. Native EinStein and charged droplet met joint 80% across all five ordinary laws in the validated-challenge panel. That panel missed the stationary false-alarm requirement in two families and the overall qualification. All 31 primary comparisons missed at least one overall requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 45 | 28 | 5 | 25 |
-| Action remapping | 25 | 41 | 6 | 39 |
-| Observation | 16 | 43 | 3 | 53 |
-| Objective | 6 | 61 | 3 | 54 |
-| Dynamics | 5 | 60 | 1 | 66 |
+| Stationary | 45 | 31 | 5 | 28 |
+| Action remapping | 25 | 43 | 6 | 42 |
+| Observation | 16 | 46 | 3 | 56 |
+| Objective | 6 | 64 | 3 | 57 |
+| Dynamics | 5 | 60 | 1 | 69 |
 
-Of the 233 conditions that met the harm gates at both clocks and missed at least one gain check, 167 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 244 conditions that met the harm gates at both clocks and missed at least one gain check, 178 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 109 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 89.3% and the median fresh exposure share was 84.5%. Sixty-seven had active policies on at least 85% of draws, including 39 of 42 dynamics shortfalls in this subset. In 40 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 120 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 86.3% and the median fresh exposure share was 81.5%. Sixty-seven had active policies on at least 85% of draws, including 39 of 42 dynamics shortfalls in this subset. In 42 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the existing assignment rate leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
-For the same 109 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+For the same 120 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. Dividing again by the 95% assignment rate projects performance at full assignment. The table counts point gains that still fall short of 80% of the feasible witness. The harm estimates apply at the original assignment rate. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
 
 | Law | Safe final shortfalls | Shortfall at full availability, 95% assignment | Shortfall at full availability and full assignment |
 | --- | ---: | ---: | ---: |
-| Stationary | 6 | 6 | 5 |
+| Stationary | 9 | 7 | 6 |
 | Dynamics | 42 | 33 | 21 |
-| Objective | 29 | 12 | 9 |
-| Observation | 21 | 4 | 3 |
-| Action remapping | 11 | 7 | 5 |
-| Total | 109 | 62 | 43 |
+| Objective | 32 | 13 | 10 |
+| Observation | 24 | 5 | 4 |
+| Action remapping | 13 | 9 | 7 |
+| Total | 120 | 67 | 48 |
 
-Even with full assignment and maximum normalized payoff credit on unavailable draws, 35 conditions still fall below the 80% point target. Sixteen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 37 conditions still fall below the 80% point target. Sixteen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -3152,6 +3152,22 @@ In saltwater intrusion, the original controller produced 1,705 raw losses after 
 The original run completed 125 source shards and rejected 27 crossing shards because the evaluator-only witness occasionally fell below its raw reference floor. The recovery reran only those shards, retaining the original policies, draws, raw outcomes, and scoring. It recorded 47 affected witness draws in each adverse law. Independent replay authenticated all 152 source shards and all 47,104 cases, including 94 documented comparator exceptions. The complete source records contain zero losses below the verified paid floor. The original witness-floor guarantee failed. [Original run](https://github.com/phierhager/rl-generalization/actions/runs/48890050525) · [Recovery workflow](https://github.com/phierhager/rl-generalization/actions/runs/48895763207) · [Comparator exceptions](wide_transfer/lease-retention-witness-exceptions.csv) · [Signed source replay](wide_transfer/lease-retention-signed-source-receipts.csv)
 
 The four family fragments and four final report members match independent reassembly byte for byte. Regenerating all 301 original outcomes in one recovered crossing shard also reproduced both signed members exactly. [Report verification](wide_transfer/lease-retention-report-custody.csv) · [Independently regenerated shard](https://github.com/phierhager/rl-generalization/actions/runs/48895763207/artifacts/16580019339)
+
+### Do learned recurrent options transfer and stay certified through recovery?
+
+Recurrent options cleared neither joint oracle target at both clocks in any of 15 ordinary conditions. They passed final ordinary safety in 11 conditions, final preservation in 13, all three stationary false-alarm gates, and both zero-spend refusals. All six adverse cumulative harm gates failed. None of the three dynamics families cleared the comparative gain and safety gate at both clocks, and none of the three misdirected conditions passed the safe-gain gate. The component and overall qualification failed. [Frozen protocol](WIDE_TRANSFER_RECURRENT_OPTION_FREEZE.md) · [Task registration](WIDE_TRANSFER_RECURRENT_OPTION_PANEL.md) · [Signed report](https://github.com/phierhager/rl-generalization/actions/runs/48900862967/artifacts/16586052365)
+
+| Held-out family | Stationary oracle gain, sampled / final | Dynamics oracle gain, sampled / final | Final dynamics operational-loss draws |
+| --- | ---: | ---: | ---: |
+| Native pipe flight | 86.1% / 68.0% | 89.7% / 63.5% | 77 of 1,536 |
+| Reactor recycle | 94.9% / 73.2% | 56.5% / 40.9% | 138 of 1,536 |
+| Latent mosaic | 66.1% / 55.3% | 68.6% / 58.6% | 63 of 1,536 |
+
+At the sampled clock, flight cleared the joint 80% gate under the stationary, objective, and observation laws. Reactor cleared the joint 90% gate in the same three laws. Final availability fell even in these no-loss conditions. In reactor action remapping, all 1,536 runs issued an initial certificate and none retained a live certificate at either recovery clock. Without a released exposure, that condition supplies no conditional harm bound. The three ordinary dynamics laws exceeded the cumulative harm limit. Their final fresh conditional harm upper bounds were below 1.02%, and all the operational-loss counts at the final clock were already present at the sampled clock. [All conditions, estimates, and failed gates](wide_transfer/recurrent-option-panel-cells.csv)
+
+Every recorded service loss in those three dynamics laws and the six adverse laws occurred during the initial lease after the edit. This accounts for 278 ordinary dynamics losses and 801 adverse losses assigned to operation. The final cumulative upper bounds ranged from 7.06% to 12.96% in ordinary dynamics and from 9.40% to 17.34% in the adverse laws. After stationary flight, reactor, and mosaic renewals, certificates had expired by the final clock in 323, 352, and 251 draws, respectively. Flight and reactor retained high policy quality while the certificates were live. Stationary mosaic's active controllers still accounted for a 24.22-point oracle gain gap across the full cohort. In reactor action remapping, the learner used an average of 42,656 interactions on completed audits, then ended every draw with unresolved gain and no new fit. [Stage counts](wide_transfer/recurrent-option-stages.csv) · [Gain, interaction, and loss accounting](wide_transfer/recurrent-option-gain-and-harm.csv)
+
+The hosted workflow passed all 162 jobs. Independent checks authenticated 152 source archives and 35,328 held-out outcomes, including 3,072 refusal cases with zero interactions. The original test recorded zero losses below the verified paid floor. All 23 reserved engineering outcomes and both files from each of the four engineering archives reproduced exactly. A separate simulation regenerated 63 qualifying records from nine sampled shards, spanning all seven laws and three families. The four family fragments and three final report members matched independent reassembly byte for byte. [Verified source receipts](wide_transfer/recurrent-option-signed-source-receipts.csv) · [Regenerated records](wide_transfer/recurrent-option-regeneration-receipts.csv) · [Report custody](wide_transfer/recurrent-option-report-custody.csv)
 
 ### New public-response panel engineering
 

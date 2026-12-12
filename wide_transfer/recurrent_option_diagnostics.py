@@ -55,6 +55,17 @@ def loss_counts(receipt, switch, cutoff, floor):
     return losses
 
 
+def audit_charge(audit, monitored):
+    start, finish = audit['start'], audit['finish']
+    service = sum(end-begin for begin, _, end, *_ in monitored if start <= begin < finish)
+    charge = finish-start-service
+    recorded = (sum(sample[2] for sample in audit['pressure']) + sum(sample[1] for sample in audit['ordinary'])
+                if 'pressure' in audit else None)
+    if charge < 0 or recorded is not None and charge != recorded:
+        raise ValueError('renewal charge must exclude the completed service pairs it interleaved')
+    return charge
+
+
 def case(row):
     primary = row['arms'][study.ARMS[-1]]
     receipt, comparator = primary['receipt'], row['arms'][study.ARMS[0]]
@@ -73,6 +84,9 @@ def case(row):
             raise ValueError('the offered gain must decompose into assignment, availability, and quality')
         loss = loss_counts(receipt, row['switch'], clock, baseline)
         fits = [item for item in receipt['attempts'] if item['finish'] <= clock]
+        pairs = receipt['monitored']
+        completed = [(offered, raw) for _, finish, _, offered, raw, _ in pairs if finish <= clock]
+        service_gain = sum(raw-baseline for offered, raw in completed if offered)
         yield dict(family=row['family'], law=row['regime'], draw=row['draw'], phase=phase, status=status, detail=detail,
                    comparator_active=comparator['scores'][phase]['active'], active=outcome['active'], before_edit=before,
                    offered=offered, comparator_offered=other_offered, assignment_gap=1.-OPERATIONAL, availability_gap=no_lease,
@@ -82,7 +96,11 @@ def case(row):
                    renewals=sum(item['kind'] in ('renewal', 'overlapping_renewal') and item['approved'] for item in fits),
                    mean_changed=outcome['guarded']['changed'],
                    fit_interactions=sum(item['audit']['start']-item['start'] for item in fits),
-                   audit_interactions=sum(item['finish']-item['audit']['start'] for item in fits),
+                   audit_interactions=sum(audit_charge(item['audit'], pairs) for item in fits),
+                   service_interactions=sum(min(clock, end)-begin for begin, _, end, *_ in pairs if begin < clock),
+                   service_requests=len(completed), operational_requests=sum(offered for offered, _ in completed),
+                   realized_raw_gain=service_gain,
+                   oracle_gain_units_per_1000_interactions=1000*service_gain / (clock * width),
                    **loss)
 
 
@@ -108,8 +126,10 @@ def report(cache, output, workers):
         status_rows.extend(dict(family=family, law=law, phase=phase, status=status, detail=detail, draws=count)
                            for (status, detail), count in sorted(counts.items()))
         metrics = ('offered', 'comparator_offered', 'assignment_gap', 'availability_gap', 'quality_gap',
-                   'mean_changed', 'fit_interactions', 'audit_interactions')
-        counts = ('active', 'comparator_active', 'before_edit', 'initial_approved', 'repaired', 'renewals')
+                   'mean_changed', 'fit_interactions', 'audit_interactions', 'service_interactions',
+                   'realized_raw_gain', 'oracle_gain_units_per_1000_interactions')
+        counts = ('active', 'comparator_active', 'before_edit', 'initial_approved', 'repaired', 'renewals',
+                  'service_requests', 'operational_requests')
         harms = (f'{role}_{stage}' for role in ('raw', 'operational')
                  for stage in ('before_edit', 'initial', 'repair', 'renewal', 'overlapping_renewal'))
         cells.append(dict(family=family, law=law, phase=phase, draws=len(draws),
