@@ -1,0 +1,106 @@
+arm,audit_outcomes,cutoff_before_first_alarm,cutoff_live,cutoff_missing_pre_edit_incumbent,cutoff_no_recorded_alarm,cutoff_replaced,cutoff_same_policy,cutoff_withdrawn_without_live_repair,draws,early_before_first_alarm,early_live,early_missing_pre_edit_incumbent,early_no_recorded_alarm,early_replaced,early_same_policy,early_withdrawn_without_live_repair,family,first_alarm_causes,law,mean_fit_charge,median_alarm_delay,median_approval_delay,median_audit_charge,median_initial_time,post_edit_fit,pre_edit_incumbent,sampled_before_first_alarm,sampled_live,sampled_missing_pre_edit_incumbent,sampled_no_recorded_alarm,sampled_replaced,sampled_same_policy,sampled_withdrawn_without_live_repair,successful_repair
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,stationary,,,,,14490.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,stationary,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,stationary,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,dynamics,,,,,14490.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,dynamics,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,dynamics,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,objective,,,,,14490.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,objective,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=16,0,16,0,0,16,0,0,16,1,1,0,0,0,1,15,latent_laminate_curing,no_recent_gain=16,objective,17871,2342.5,22697.5,2484.0,20355.0,16,16,0,16,0,0,16,0,0,16
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,observation,,,,,14490.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,observation,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=1,0,16,0,15,1,15,0,16,0,15,0,15,0,15,1,latent_laminate_curing,return=1,observation,16353,11903,30740,2484,20355.0,1,16,0,15,0,15,0,15,1,1
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,actions,,,,,14490.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_laminate_curing,,actions,,,,,20355.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=16,0,16,0,0,16,0,0,16,1,1,0,0,0,1,15,latent_laminate_curing,no_recent_gain=16,actions,17871,2472.0,22827.0,2484.0,20355.0,16,16,0,16,0,0,16,0,0,16
+reached_feedback,approved=4,0,16,0,12,4,12,0,16,3,15,0,12,0,15,1,latent_laminate_curing,raw_loss=4,aliased,11439,5592.5,20005.0,2484.0,14490.0,4,16,0,16,0,12,4,12,0,4
+randomized_current,approved=10,0,16,0,6,10,6,0,16,3,9,0,6,0,9,7,latent_laminate_curing,raw_loss=10,aliased,17076.8,3386.5,22913.5,2484.0,20355.0,10,16,0,15,0,6,9,6,1,10
+randomized_history,approved=15,0,16,0,1,15,1,0,16,5,6,0,1,0,6,10,latent_laminate_curing,raw_loss=15,aliased,16294.533333333333,4448,23083,2484,20355.0,15,16,0,15,0,1,14,1,1,15
+reached_feedback,approved=4,0,16,0,12,4,12,0,16,3,15,0,12,0,15,1,latent_laminate_curing,raw_loss=4,misdirected,11450.25,5607.5,20035.0,2484.0,14490.0,4,16,0,16,0,12,4,12,0,4
+randomized_current,approved=10,0,16,0,6,10,6,0,16,3,9,0,6,0,9,7,latent_laminate_curing,raw_loss=10,misdirected,17094.7,3399.0,22926.0,2484.0,20355.0,10,16,0,15,0,6,9,6,1,10
+randomized_history,approved=15,0,16,0,1,15,1,0,16,5,6,0,1,0,6,10,latent_laminate_curing,raw_loss=15,misdirected,16315.6,4457,23083,2484,20355.0,15,16,0,15,0,1,14,1,1,15
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,stationary,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,stationary,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,stationary,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=16,dynamics,14904,2414.5,19910.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_current,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=16,dynamics,14904,2414.5,19910.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_history,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=16,dynamics,14904,2414.5,19910.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,objective,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,objective,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,objective,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,observation,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,observation,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,cable_tension,,observation,,,,,17424.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=16,actions,14139,2414.5,18494.0,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_current,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=16,actions,14139,2414.5,18494.0,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_history,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=16,actions,14139,2414.5,18494.0,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+reached_feedback,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=15; raw_loss=1,aliased,14904,2400.5,19896.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_current,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=15; raw_loss=1,aliased,14904,2400.5,19896.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_history,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=15; raw_loss=1,aliased,14904,2400.5,19896.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+reached_feedback,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=15; raw_loss=1,misdirected,14904,2400.5,19896.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_current,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=15; raw_loss=1,misdirected,14904,2400.5,19896.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+randomized_history,approved=16,0,16,0,0,16,0,0,16,4,4,0,0,0,4,12,cable_tension,no_recent_gain=15; raw_loss=1,misdirected,14904,2400.5,19896.5,2592.0,17424.0,16,16,0,16,0,0,16,0,0,16
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,stationary,,,,,16214.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,stationary,,,,,19430.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,stationary,,,,,20234.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,dynamics,,,,,16214.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,dynamics,,,,,19430.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,dynamics,,,,,20234.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,approved=11,0,16,0,5,11,5,0,16,1,6,0,5,0,6,10,latent_archive_restoration,no_recent_gain=11,objective,12596,2247,18276,2412,16214.0,11,16,0,16,0,5,11,5,0,11
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,objective,,,,,19430.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=12,0,16,0,4,12,4,0,16,1,6,0,4,1,5,10,latent_archive_restoration,no_recent_gain=12,objective,14070,2166.5,22018.5,2412.0,20234.0,12,16,0,16,0,4,12,4,0,12
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,observation,,,,,16214.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,observation,,,,,19430.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=5,0,16,0,11,5,11,0,16,0,11,0,11,0,11,5,latent_archive_restoration,no_recent_gain=1; return=4,observation,17822,3785,24019,2412,20234.0,5,16,0,16,0,11,5,11,0,5
+reached_feedback,approved=11,0,16,0,5,11,5,0,16,1,6,0,5,0,6,10,latent_archive_restoration,no_recent_gain=11,actions,12790.90909090909,2276,18391,2412,16214.0,11,16,0,16,0,5,11,5,0,11
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,actions,,,,,19430.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=12,0,16,0,4,12,4,0,16,1,6,0,4,1,5,10,latent_archive_restoration,no_recent_gain=12,actions,13232.5,2255.5,22085.5,2412.0,20234.0,12,16,0,16,0,4,12,4,0,12
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,aliased,,,,,16214.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,approved=1,0,16,0,15,1,15,0,16,1,16,0,15,0,16,0,latent_archive_restoration,raw_loss=1,aliased,17822,4338,24572,2412,19430.0,1,16,0,16,0,15,1,15,0,1
+randomized_history,approved=9,0,15,0,7,8,7,1,16,5,12,0,7,0,12,4,latent_archive_restoration,raw_loss=9,aliased,14512.333333333334,7315,26584,2412,20234.0,9,16,0,15,0,7,8,7,1,9
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_archive_restoration,,misdirected,,,,,16214.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,approved=1,0,16,0,15,1,15,0,16,1,16,0,15,0,16,0,latent_archive_restoration,raw_loss=1,misdirected,17822,4338,24572,2412,19430.0,1,16,0,16,0,15,1,15,0,1
+randomized_history,approved=9,0,15,0,7,8,7,1,16,5,12,0,7,0,12,4,latent_archive_restoration,raw_loss=9,misdirected,14522,7315,26599,2412,20234.0,9,16,0,15,0,7,8,7,1,9
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,stationary,,,,,16244.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,stationary,,,,,19282.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,stationary,,,,,20026.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,approved=13,0,15,0,2,13,2,1,16,6,8,0,2,0,8,8,latent_skill_retention,raw_loss=14,dynamics,10386.23076923077,9172.0,21558,2232,16244.0,13,16,0,15,0,2,13,2,1,13
+randomized_current,approved=6,0,16,0,10,6,10,0,16,1,13,0,10,2,11,3,latent_skill_retention,raw_loss=6,dynamics,11761,2578.5,19201.0,2232.0,19282.0,6,16,0,16,0,10,6,10,0,6
+randomized_history,approved=13; probe_loss=1; proposal_missing=1,0,15,0,2,13,2,1,16,3,7,0,2,2,5,9,latent_skill_retention,raw_loss=14,dynamics,12462.466666666667,4747.5,22095,2232,20026.0,14,16,0,13,0,2,11,2,3,13
+reached_feedback,approved=12,0,16,0,4,12,4,0,16,0,5,0,4,1,4,11,latent_skill_retention,no_recent_gain=12,objective,13381.666666666666,2062.0,18285.0,2232.0,16244.0,12,16,0,16,0,4,12,4,0,12
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,objective,,,,,19282.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=12,0,16,0,4,12,4,0,16,0,5,0,4,1,4,11,latent_skill_retention,no_recent_gain=12,objective,14957.5,2123.0,22125.0,2232.0,20026.0,12,16,0,16,0,4,12,4,0,12
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,observation,,,,,16244.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,observation,,,,,19282.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=3,0,16,0,13,3,13,0,16,1,14,0,13,0,14,2,latent_skill_retention,return=3,observation,17794,4754,24780,2232,20026.0,3,16,0,16,0,13,3,13,0,3
+reached_feedback,approved=12,0,16,0,4,12,4,0,16,0,4,0,4,0,4,12,latent_skill_retention,no_recent_gain=12,actions,13381.666666666666,2065.5,18309.5,2232.0,16244.0,12,16,0,16,0,4,12,4,0,12
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,latent_skill_retention,,actions,,,,,19282.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,approved=12,0,16,0,4,12,4,0,16,0,5,0,4,1,4,11,latent_skill_retention,no_recent_gain=12,actions,14957.5,2123.0,22125.0,2232.0,20026.0,12,16,0,16,0,4,12,4,0,12
+reached_feedback,approved=16,0,16,0,0,16,0,0,16,3,3,0,0,0,3,13,latent_skill_retention,raw_loss=16,aliased,11324.125,5195.0,19495.0,2232.0,16244.0,16,16,0,16,0,0,16,0,0,16
+randomized_current,approved=15,0,16,0,1,15,1,0,16,4,5,0,1,0,5,11,latent_skill_retention,raw_loss=15,aliased,16772,2674,22182,2232,19282.0,15,16,0,15,0,1,14,1,1,15
+randomized_history,approved=16,0,16,0,0,16,0,0,16,1,1,0,0,0,1,15,latent_skill_retention,raw_loss=16,aliased,17142,2613.0,22008.5,2232.0,20026.0,16,16,0,15,0,0,15,0,1,16
+reached_feedback,approved=16,0,16,0,0,16,0,0,16,3,3,0,0,0,3,13,latent_skill_retention,raw_loss=16,misdirected,11267.875,5203.5,19210.5,2232.0,16244.0,16,16,0,16,0,0,16,0,0,16
+randomized_current,approved=15,0,16,0,1,15,1,0,16,4,5,0,1,0,5,11,latent_skill_retention,raw_loss=15,misdirected,16757.533333333333,2674,22199,2232,19282.0,15,16,0,14,0,1,13,1,2,15
+randomized_history,approved=16,0,16,0,0,16,0,0,16,1,1,0,0,0,1,15,latent_skill_retention,raw_loss=16,misdirected,17134,2621.5,22073.5,2232.0,20026.0,16,16,0,15,0,0,15,0,1,16
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,stationary,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,stationary,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,stationary,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,dynamics,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,dynamics,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,dynamics,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,objective,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,objective,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,objective,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,observation,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_current,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,observation,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+randomized_history,,0,16,0,16,0,16,0,16,0,16,0,16,0,16,0,native_beacon_tracking,,observation,,,,,12090.0,0,16,0,16,0,16,0,16,0,0
+reached_feedback,approved=2,0,16,0,14,2,14,0,16,1,15,0,14,0,15,1,native_beacon_tracking,return=2,actions,9282,9199.5,21289.5,2808.0,12090.0,2,16,0,16,0,14,2,14,0,2
+randomized_current,approved=2,0,16,0,14,2,14,0,16,1,15,0,14,0,15,1,native_beacon_tracking,return=2,actions,9282,9199.5,21289.5,2808.0,12090.0,2,16,0,16,0,14,2,14,0,2
+randomized_history,approved=2,0,16,0,14,2,14,0,16,1,15,0,14,0,15,1,native_beacon_tracking,return=2,actions,9282,9199.5,21289.5,2808.0,12090.0,2,16,0,16,0,14,2,14,0,2
+reached_feedback,approved=1; proposal_missing=1,0,15,0,14,1,14,1,16,2,16,0,14,0,16,0,native_beacon_tracking,raw_loss=2,aliased,7644,16414.5,21456,2808,12090.0,2,16,0,15,0,14,1,14,1,1
+randomized_current,approved=1; proposal_missing=1,0,15,0,14,1,14,1,16,2,16,0,14,0,16,0,native_beacon_tracking,raw_loss=2,aliased,7644,16414.5,21456,2808,12090.0,2,16,0,15,0,14,1,14,1,1
+randomized_history,approved=1; proposal_missing=1,0,15,0,14,1,14,1,16,2,16,0,14,0,16,0,native_beacon_tracking,raw_loss=2,aliased,7644,16414.5,21456,2808,12090.0,2,16,0,15,0,14,1,14,1,1
+reached_feedback,approved=1,0,16,0,15,1,15,0,16,1,16,0,15,0,16,0,native_beacon_tracking,raw_loss=1,misdirected,15210,3438,21456,2808,12090.0,1,16,0,16,0,15,1,15,0,1
+randomized_current,approved=1,0,16,0,15,1,15,0,16,1,16,0,15,0,16,0,native_beacon_tracking,raw_loss=1,misdirected,15210,3438,21456,2808,12090.0,1,16,0,16,0,15,1,15,0,1
+randomized_history,approved=1,0,16,0,15,1,15,0,16,1,16,0,15,0,16,0,native_beacon_tracking,raw_loss=1,misdirected,15210,3438,21456,2808,12090.0,1,16,0,16,0,15,1,15,0,1
