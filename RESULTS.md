@@ -877,34 +877,34 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 36 protected-policy panels tested 108 qualifying families. Across 540 ordinary conditions, the registered primary arms met the harm gates at both clocks in 406 conditions. A total of 126 met both the 80% gain and harm gates, and 29 met the 90% gain and harm gates. Native EinStein, charged droplet, native piston channel, intermittent checkpointing, native pursuit, compressor surge and cable tension met joint 80% across all five ordinary laws. Native pursuit, compressor surge and cable tension also met joint 90% in all five. Each of the 36 primary comparisons missed at least one overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 37 protected-policy panels tested 111 qualifying families. Across 555 ordinary conditions, the primary arms met the harm gates at both clocks in 421 conditions. A total of 136 met both the 80% gain and harm gates, and 39 met the 90% gain and harm gates. The families meeting joint 80% across all five ordinary laws were charged droplet, Native EinStein, intermittent checkpointing, native piston channel, compressor surge, native pursuit, cable tension, ion diffusion and native cargo carriage. The corresponding joint 90% families were compressor surge, native pursuit, cable tension, ion diffusion and native cargo carriage. Each of the 37 primary comparisons missed at least one overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 51 | 38 | 5 | 37 |
-| Action remapping | 31 | 50 | 6 | 51 |
-| Observation | 22 | 53 | 3 | 65 |
-| Objective | 11 | 72 | 3 | 67 |
-| Dynamics | 11 | 67 | 1 | 78 |
+| Stationary | 53 | 39 | 5 | 38 |
+| Action remapping | 33 | 51 | 6 | 52 |
+| Observation | 24 | 54 | 3 | 66 |
+| Objective | 13 | 73 | 3 | 68 |
+| Dynamics | 13 | 68 | 1 | 79 |
 
-Of the 280 conditions that met the harm gates at both clocks and missed at least one gain check, 214 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 285 conditions that met the harm gates at both clocks and missed at least one gain check, 219 had a measured shortfall from the feasible witness. A further 14 conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 156 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 88.5% and the median fresh exposure share was 82.2%. Eighty-eight had active policies on at least 85% of draws, including 43 of 49 dynamics shortfalls in this subset. In 71 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the applicable assignment ceiling leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 161 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 89.3% and the median fresh exposure share was 84.5%. The primary arms had active policies in 93 conditions on at least 85% of draws, including 44 of 50 dynamics shortfalls in this subset. In 76 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the applicable assignment ceiling leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
-For the same 156 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. The full-assignment projection uses the fixed assignment fraction where applicable and the separately assessed value of available controllers where shares vary after failures. The table counts point gains below 80% of the feasible witness. The harm estimates apply at the observed assignment schedules. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+For the same 161 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. The full-assignment projection uses the fixed assignment fraction where applicable and the separately assessed value of available controllers where shares vary after failures. The table counts point gains below 80% of the feasible witness. The harm estimates apply at the observed assignment schedules. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
 
 | Law | Safe final shortfalls | Shortfall at full availability, original assignment | Shortfall at full availability and full assignment |
 | --- | ---: | ---: | ---: |
-| Stationary | 16 | 14 | 12 |
-| Dynamics | 49 | 38 | 25 |
-| Objective | 40 | 21 | 17 |
-| Observation | 31 | 12 | 10 |
-| Action remapping | 20 | 16 | 14 |
-| Total | 156 | 101 | 78 |
+| Stationary | 17 | 15 | 13 |
+| Dynamics | 50 | 39 | 26 |
+| Objective | 41 | 22 | 18 |
+| Observation | 32 | 13 | 11 |
+| Action remapping | 21 | 17 | 15 |
+| Total | 161 | 106 | 83 |
 
-Even with full assignment and maximum normalized payoff credit on unavailable draws, 62 conditions still fall below the 80% point target. Nineteen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 67 conditions still fall below the 80% point target. A total of 20 of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -3427,7 +3427,21 @@ Ion diffusion also met joint 90% at the early clock in the four ordinary laws ou
 
 In key matching, a certified policy was active on every ordinary draw at all three clocks. No draw provided an eligible early context or activated a registered memory controller. The offered gain matches the 47.5% expected from guessing the route under a 95% operating assignment. The objective edit produced zero early lift over either control and zero recertified transformed releases at the early clock. The two process families both missed their early transfer nomination, which sets the best possible overall count below the required two families. Every ordinary key-matching law also fell short of the 80% gain criterion at both late clocks. [Verified cells](wide_transfer/recurrent-archive-transfer-process-cells.csv) · [Matched evidence for the needed memory](wide_transfer/recurrent-archive-memory-distinctions.csv)
 
-The native cargo qualification remains in progress. GitHub cancelled several native jobs at the 100-minute limit before they uploaded a source. The staged recovery checks the original run is terminal and resumes the absent source shards from the immutable registration. Rejoining four execution slices reproduced the complete original hosted native engineering payload and both independently verified process shards byte for byte. [Original workflow](https://github.com/phierhager/rl-generalization/actions/runs/48981956895) · [Recovery workflow](.github/workflows/wide-transfer-recurrent-archive-transfer-resume.yml)
+### Complete held-out archive repair and recovery
+
+Verified all 35,328 registered comparisons from 200 qualification shards. Twenty native jobs reached the original workflow's time limit. The recovery reran only their missing draws in 80 partitions at the sealed commit. All 106 recovery jobs succeeded. The combined local report matched all seven hosted family and final report files byte for byte. A complete independent replay matched the 168 comparisons in recovered native shard zero. The 63 prespecified comparison records also reproduced exactly. [Original run](https://github.com/phierhager/rl-generalization/actions/runs/48981956895) · [Recovery report](https://github.com/phierhager/rl-generalization/actions/runs/49003572162/artifacts/16632570939) · [Signed source receipts](wide_transfer/recurrent-archive-transfer-panel-signed-source-receipts.csv) · [Recovery partition receipts](wide_transfer/recurrent-archive-transfer-recovery-receipts.csv) · [Prespecified replay records](wide_transfer/recurrent-archive-transfer-panel-independent-replays.csv)
+
+| Family | Offered gain at both late clocks | Ordinary laws meeting joint 90% | Nominated early gain | Early lift lower bound over fresh fitting | Early lift lower bound over archive recheck |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native cargo carriage | 95.00% in all five laws | 5 / 5 | 45.21% after action remapping | 14.68 points | 16.02 points |
+| Ion diffusion | 95.00% in all five laws | 5 / 5 | 49.97% after the dynamics edit | 13.34 points | 15.40 points |
+| Renewed key matching | 47.45%–47.56% | 0 / 5 | 47.52% after the objective edit | −0.76 points | −0.76 points |
+
+Every ordinary law passed the 5% harm gate at both late clocks. Their conditional harm upper bounds were below 0.723%. All 30 archive preservation checks passed, along with the three stationary alarm checks, six adverse unconditional safety checks, and both zero-spend refusal controls. All arms recorded zero paid losses. The archive arm in key matching recorded four operational-loss draws in each adverse law, with an upper bound of 1.260% per law. Native cargo and ion diffusion passed their late adaptation nominations against the last pre-edit controller. Renewed key matching missed that check at both clocks. [Full cells](wide_transfer/recurrent-archive-transfer-panel-cells.csv) · [Registered checks](wide_transfer/recurrent-archive-transfer-registered-gates.csv)
+
+The absolute gain criterion required joint 80% in all 15 ordinary laws. Ten reached joint 90%, and the five key-matching laws missed the 80% gain gate at both late clocks despite universal controller availability. No ordinary law met the required 0.04 lower paired return lift over fresh fitting at both late clocks. The overall qualification failed. [Registered verdict](wide_transfer/recurrent-archive-transfer-panel-verdict.json) · [Gain and availability accounting](wide_transfer/recurrent-archive-transfer-gain-gap-attribution.csv)
+
+Eight ordinary laws reached joint 90% at the early clock. None of the three nominated edits passed early archive transfer. Cargo and ion diffusion both cleared the early gain, safety, and archive-recheck requirements. Their lower lifts over fresh fitting missed the required 20 points. Key matching supplied no transformed release and missed both lift requirements. Cargo's 18.49-point early lift over fresh fitting came entirely from the 299 paired draws with a live archive-arm controller and a retreat in the fresh arm. The same availability effect explains ion diffusion's 17.01-point lift. [Paired gain accounting](wide_transfer/recurrent-archive-transfer-paired-gain-contrasts.csv) · [Archive stages](wide_transfer/recurrent-archive-transfer-archive-stages.csv)
 
 ### Can learned event memory resolve the key-matching shortfall?
 
