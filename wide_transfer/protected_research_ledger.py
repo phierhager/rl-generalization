@@ -45,6 +45,7 @@ PANELS = (
     ('repeat-assurance', 'probe_menu_assay', 'operational mixture'),
     ('lease-retention', 'metered_lease_retention', 'operational mixture'),
     ('recurrent-option', 'recurrent_options', 'operational mixture'),
+    ('recurrent-service', 'risk_capped_service', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
@@ -76,17 +77,20 @@ def panel_rows(root, name, arm, comparison):
                 active = int(cell['active']) / draws
                 gain = float(cell['offered_gain'])
                 feasible = float(cell['witness']) - float(cell['reference'])
+                operation = float(cell.get('operation') or OPERATIONAL)
+                if not 0. < operation <= 1.:
+                    raise ValueError(f'{name} must supply a positive fixed operational assignment')
                 row['final_active_share'] = active
                 row['final_exposed_share'] = int(cell['fresh_exposed']) / draws
                 target = .80 * feasible
-                upper_gain = gain + OPERATIONAL * (1. - active)
+                upper_gain = gain + operation * (1. - active)
                 row['final_80_point_deficit_after_full_inactive_credit'] = target - upper_gain
                 if active > 0. and feasible > 0.:
                     row['final_feasible_gain_share'] = gain / feasible
                     row['final_gain_share_if_all_available'] = gain / (active * feasible)
-                    row['final_gain_share_if_all_available_and_assigned'] = gain / (OPERATIONAL * active * feasible)
+                    row['final_gain_share_if_all_available_and_assigned'] = gain / (operation * active * feasible)
                     row['final_80_point_deficit_after_full_assignment_and_inactive_credit'] = (
-                        target - gain / OPERATIONAL - (1. - active))
+                        target - gain / operation - (1. - active))
         if min(draw_counts) <= 0 or len(draw_counts) != 1:
             raise ValueError(f'{name} changed its evaluation roster between clocks')
         row['draws'] = draw_counts.pop()
