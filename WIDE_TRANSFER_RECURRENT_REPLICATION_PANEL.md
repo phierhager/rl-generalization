@@ -1,0 +1,29 @@
+# External replication with a fixed pre-edit controller comparison
+
+GitHub Actions sealed the learner and adaptation comparison at `4facf3face502817cddfcc0e23e391a4feccc2cf`. The signed source lock and the complete chronological fixture matched an independent local replay before selection of the three task mechanisms. The ordered and survey arms carry over from the completed screening study. [Replication protocol](WIDE_TRANSFER_RECURRENT_REPLICATION_FREEZE.md) · [Verified source archive](https://github.com/phierhager/rl-generalization/actions/runs/48935294023/artifacts/16600330374)
+
+| Family | Public decision problem | Dynamics edit | Objective edit | Observation edit | Nominated edit |
+| --- | --- | --- | --- | --- | --- |
+| Native cooperative pursuit | The 54-step interface uses PettingZoo SISL Pursuit. One pursuer moves along the selected axis toward the nearest evader while its teammate holds position. Native movement, evader randomness, and captures determine the result on an 11 by 9 grid. The sensor describes the occupied axes and which displacement is larger. | Give the evaders an additional native move every fourth step | Weight early captures | Hide the larger displacement indicator | Actions |
+| Compressor surge | A 59-step continuous process couples rotor speed, flow, back pressure, and lasting wear. Two commands regulate spool speed and release. The controller sees a coarse pressure band and indicators for flow and rotor speed. | Reduce outlet release and lower the surge threshold | Favor stable flow near the target pressure | Hide the rotor speed indicator | Dynamics |
+| Latent skill retention | A 62-step stochastic process allocates practice between two crews. A persistent specialization clue appears during the first two readings. Practice affects fatigue and ability and settles after a delay. Practice assigned to the unfavored crew incurs a reinspection cost. | Reduce teaching effectiveness and delay settlement by one step | Change the crew favored by the objective | Coarsen the number of pending settlements | Objective |
+
+The action edit swaps the two non-reference commands. The reset and protected service interfaces stay common across the three mechanisms. The paid envelope enforces the fixed reference value throughout protected operation and the raw score records losses it absorbs. The adapter draws the four pressure strata on a separate stream and verifies the requested mode and actual initialized fault state against the reset ticket. Native pursuit and compressor surge supply pure protected strata. Skill retention uses overlapping control, response, and combined mixtures of `(0.09, 0.52, 0.17, 0.22)`, `(0.07, 0.15, 0.47, 0.31)`, and `(0.02, 0.22, 0.19, 0.57)` over the same four strata. [Task and consequence definitions](wide_transfer/recurrent_replication_tasks.py) · [Adapter and reset verification](wide_transfer/recurrent_replication_panel.py)
+
+## Fixed witness checks
+
+The published adapter checks use 64 separate witness draws per family, law, controller, and forced stratum. Gain uses the fixed reference and payout ceiling. The current-law witness uses public readings and its own history, with the current law supplied for feasibility assessment. The stationary witness continues using its original rule under the nominated edit.
+
+| Family | Stationary witness under nominated edit | Current-law witness under nominated edit | Minimum current-law witness across ordinary laws and strata | Minimum at the lower operating share |
+| --- | ---: | ---: | ---: | ---: |
+| Native cooperative pursuit | 52.93% | 99.61% | 99.61% | 93.59% |
+| Compressor surge | 29.75% | 99.95% | 99.95% | 91.39% |
+| Latent skill retention | 0.00% | 95.63% | 92.92% | 84.61% |
+
+The native witness changed the pursuer's position on as many as 52 steps in a trajectory. The skill memory fixture supplied the same four recent observations, `(8, 20, 8, 8)`, under both early clues. Its witness selected the two different training commands at the fixture decision. Preliminary fixed-witness checks informed two adapter choices before the independent witness draws. The pursuit score uses eight captures as its target, and the skill score charges 0.60 units of reinspection for each unit of wrong-crew work. Both choices strengthen the nominated edit's effect on the former witness. [Exact fixed-witness records](wide_transfer/recurrent-replication-headroom.csv)
+
+The pursuit adapter closes each native round on the moving pursuer's command and supplies the configured zero tag credit directly. PettingZoo still moves the evaders and settles captures. The single-call and two-call forms match public observations, scores, grids, capture state, and native random state on 448 paired scripted traces spanning all seven laws, forced strata, and several edit times. The independent fixed-witness scores match byte for byte.
+
+Fixed reference and current-law witnesses preserved the raw floor in all forced strata. Each family passed all 16 paired late-fault checks. The ordinary dynamics and both adverse laws shared a public prefix under the diagnostic commands. The response stratum then produced a delayed raw loss under each adverse law, and the control-stratum counterpart preserved the raw floor. The independent wrong-ticket fixture rejected a pressure delivery with the wrong initialized stratum.
+
+Qualification uses draws 1193000–1196071 under each law and engineering identity 1196499. Sixty-four source shards cover each qualifying family, and eight cover the two refusal controls on the skill task. The paired assessment evaluates the actual pre-edit policy on the edited law using the same independent reset seeds as its potential replacement. [Panel lock](wide_transfer/recurrent-replication-panel-lock.json) · [Qualification workflow](.github/workflows/wide-transfer-recurrent-replication-panel.yml)
