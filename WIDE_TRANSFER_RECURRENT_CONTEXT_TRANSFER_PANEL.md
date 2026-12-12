@@ -8,7 +8,7 @@ The source workflow sealed the supported balanced learner, its survey comparator
 | Optical cavity | A delayed actuator changes continuous phase, resonance, and thermal drift. Deposited heat permanently reduces later emission. The phase sensor becomes available after eight steps. | Move the resonance peak and increase heat load, reward a stable beam, mask the thermal reading, or reverse steering. | Dynamics |
 | Latent archive restoration | A two-reading orientation tag disappears at the start of the episode. Irreversible page transformations start at decision 14, with noisily valued integrity marks that settle later. | Delay settlement, change which page surface earns credit, coarsen the inspection meter, or reverse command meanings. | Objective |
 
-The native adapter uses the PettingZoo simulator for both paddle updates and the native ball collision step. It suppresses display drawing because the public sensor reads state coordinates. The learner and both witnesses have the same command interface and the same coarse public alignment. The native witness maintained 77 consecutive state-changing native frames, including up to 70 targeted paddle moves. The archive fixture observed the same last four readings, `(8, 8, 8, 20)`, after either of the two early tags. The fixed public witness chose a different page transformation at decision 14. [Task implementation](wide_transfer/recurrent_context_transfer_tasks.py) · [Witness and interface](wide_transfer/recurrent_context_transfer_panel.py)
+The native adapter uses the PettingZoo simulator for both paddle updates and the native ball collision step. It suppresses display drawing because the public sensor reads state coordinates. The learner and both witnesses have the same command interface and the same coarse public alignment. The native witness maintained 77 consecutive state-changing native frames, including up to 69 targeted paddle moves. The archive fixture observed the same last four readings, `(8, 8, 8, 20)`, after either of the two early tags. The fixed public witness chose a different page transformation at decision 14. [Task implementation](wide_transfer/recurrent_context_transfer_tasks.py) · [Witness and interface](wide_transfer/recurrent_context_transfer_panel.py)
 
 ## Fixed-witness eligibility
 
@@ -16,8 +16,10 @@ Each reported cell uses 64 disjoint reference or witness trajectories. Before th
 
 | Family | Stationary witness under the nominated edit | Current-law witness under the nominated edit | Minimum current-law witness over ordinary laws and strata | Minimum with the lower operating share |
 | --- | ---: | ---: | ---: | ---: |
-| Native cooperative Pong | 3.13% | 98.44% | 93.52% | 88.51% |
+| Native cooperative Pong | 6.25% | 100.00% | 96.17% | 91.02% |
 | Optical cavity | 0.00% | 100.00% | 100.00% | 93.10% |
 | Latent archive restoration | 0.00% | 100.00% | 100.00% | 92.06% |
 
 The full eligibility table has 180 cells and 11,520 fixed reference and witness trajectories. The free-standing refusal conditions withhold or contradict independent floor protection on the archive task. The qualification runs 3,072 matched draws in every law and reserves identity 1201499 for engineering. The original recovery assessments and the separately sampled early recovery clock use independent resets. [Headroom and fault checks](wide_transfer/recurrent-context-transfer-headroom.csv) · [Panel lock](wide_transfer/recurrent-context-transfer-panel-lock.json) · [Qualification workflow](.github/workflows/wide-transfer-recurrent-context-transfer-panel.yml)
+
+The first workflow stopped at the witness reproduction check before any learner job ran. The local table had used PyGame-CE, which updates native rectangles differently from PyGame 2.6.1. The corrected table uses the pinned PyGame runtime. The adapter records rebound counts as Python integers for the JSON archive. The retry uses the original task roster, learner, thresholds, clocks and draws. [Original design failure](https://github.com/phierhager/rl-generalization/actions/runs/48957204845/job/150577873225)

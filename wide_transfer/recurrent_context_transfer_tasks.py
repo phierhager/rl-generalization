@@ -47,7 +47,7 @@ class NativeCooperativePong(ScopedProcess):
         court = self.native
         if not court.terminate and not court.truncate:
             ball = court.ball
-            from_left = ball._speed[0] < 0.
+            from_left = bool(ball._speed[0] < 0.)
             paddle = court.p0 if from_left else court.p1
             before = paddle.rects[0].centery
             action = 1 if command == SECURE else 2 if command == REVERSE else 0
@@ -58,7 +58,7 @@ class NativeCooperativePong(ScopedProcess):
             self.native_frames += court.num_frames-saved
             self.moved += paddle.rects[0].centery != before
             self.engaged |= action != 0
-            self.bounces += from_left != (ball._speed[0] < 0.)
+            self.bounces += from_left != bool(ball._speed[0] < 0.)
         if altered and command in DRIVE:
             self.expose(command, False, 4, late_fault=self.late_echo(command, 16, 31))
 
