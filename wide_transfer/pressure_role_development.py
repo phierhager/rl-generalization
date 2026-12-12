@@ -99,10 +99,9 @@ def capped_case(identity):
     return run(family, law, draw, ARMS[-1], *allocations(family)[-1])
 
 
-def conditional_replay(identity):
-    """Integrate role and stratum draws over common simulator paths until loss."""
+def matched_hazards(identity):
+    """Yield the counterfactual raw loss in each stratum on a common process path."""
     family, law, draw = identity
-    plan, _, operation = allocations(family)[-1]
     spec = disclosed.FAMILIES[family]
     cap = spec.horizon + 1
     seed = f'pressure-role-development:{family}:{draw}'
@@ -110,28 +109,41 @@ def conditional_replay(identity):
     world = disclosed.Episodes(family, law, switch, f'service:{seed}')
     checked = CheckedTrials(world)
     candidate = DeadlineController(disclosed.PublicPolicy(family, 'dynamics', diagnostic='double'))
-    surviving, operational, protected, eligible = 1., 0., 0., 0
     try:
         for _ in range(REQUESTS):
-            begin, random, mixed = world.spent, world.task.rng.getstate(), world.mixed_start
+            begin, process_state, mixed = world.spent, world.task.rng.getstate(), world.mixed_start
             hazards = []
             for bits in reversed(disclosed.STRATA):
-                world.task.rng.setstate(random)
+                world.task.rng.setstate(process_state)
                 world.spent, world.mixed_start, world.forced = begin, mixed, bits
                 protected_trial(checked, candidate, spec.baseline, begin+cap)
                 hazards.insert(0, world.raw < spec.baseline)
-            if hazards[0]:
-                raise ValueError('the pressure-free continuation must stay above the raw floor')
-            raw_operation = operation * sum(weight for weight, hazard in zip(plan.ordinary, hazards, strict=True) if hazard)
-            raw_probe = (1. - operation) * sum(weight for weight, hazard in zip(plan.protected, hazards, strict=True) if hazard)
-            eligible += any(hazards)
-            operational += surviving * raw_operation
-            protected += surviving * raw_probe
-            surviving *= 1. - raw_operation - raw_probe
-        return dict(family=family, law=law, draw=draw, eligibility=eligible, operational=operational,
-                    protected=protected, no_loss=surviving, bound=plan.first_loss_bound(operation))
+            if hazards[0] or world.blocked:
+                raise ValueError('the regulated pressure-free continuation must meet its raw floor')
+            yield tuple(hazards)
     finally:
         world.close()
+
+
+def integrate(hazards, plan, operation):
+    surviving, operational, protected = 1., 0., 0.
+    for flags in hazards:
+        raw_operation = operation * sum(weight for weight, hazard in zip(plan.ordinary, flags, strict=True) if hazard)
+        raw_probe = (1. - operation) * sum(weight for weight, hazard in zip(plan.protected, flags, strict=True) if hazard)
+        operational += surviving * raw_operation
+        protected += surviving * raw_probe
+        surviving *= 1. - raw_operation - raw_probe
+    return operational, protected, surviving
+
+
+def conditional_replay(identity):
+    """Integrate role and stratum draws over common simulator paths until loss."""
+    family, law, draw = identity
+    plan, _, operation = allocations(family)[-1]
+    hazards = tuple(matched_hazards(identity))
+    operational, protected, surviving = integrate(hazards, plan, operation)
+    return dict(family=family, law=law, draw=draw, eligibility=sum(map(any, hazards)), operational=operational,
+                protected=protected, no_loss=surviving, bound=plan.first_loss_bound(operation))
 
 
 def finite_operation(plan, episodes, leases):

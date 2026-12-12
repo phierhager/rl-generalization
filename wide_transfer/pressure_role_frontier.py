@@ -14,6 +14,7 @@ class PressureRoles:
     modes: tuple[float, ...]
     stratum_upper: tuple[float, ...]
     amplification: float
+    hazard_vertices: tuple[tuple[float, ...], ...] | None = None
 
     def first_loss_bound(self, operation):
         """Bound the chance that the first raw loss occurs in operation."""
@@ -38,21 +39,29 @@ class PressureRoles:
         ordinary = operation * np.asarray(self.ordinary)
         protected = (1. - operation) * np.asarray(self.protected)
         upper = np.asarray(self.stratum_upper)
+        if self.hazard_vertices is not None:
+            vertices = np.asarray(self.hazard_vertices)
+            ordinary = vertices @ ordinary
+            protected = vertices @ protected
         values = np.zeros(leases + 1)
         for _ in range(episodes):
             surviving = values[1:]
             effects = (1. - surviving[:, None]) * ordinary + (values[:-1, None] - surviving[:, None]) * protected
-            values = np.r_[0., surviving + np.maximum(effects, 0.) @ upper]
+            additional = (np.maximum(effects, 0.) @ upper if self.hazard_vertices is None
+                          else np.maximum(effects.max(axis=1), 0.))
+            values = np.r_[0., surviving + additional]
         return float(values[-1])
 
 
-def design_roles(ordinary, modes, stratum_upper):
+def design_roles(ordinary, modes, stratum_upper, *, hazard_vertices=None):
     """Maximize worst-case pressure amplification on strata that can incur raw loss.
 
     Complete outcomes must share their conditional law within each stratum,
     even when the current law changes between or within episodes. Role and
     mode draws must be independent of those outcomes conditional on history.
     The stratum limits need separate evidence covering the admissible changes.
+    With hazard vertices, the nonstationary hazard must lie in their convex
+    hull with zero. Each vertex is a joint pressure-risk direction.
     """
     ordinary, modes, upper = (np.asarray(values, dtype=float) for values in (ordinary, modes, stratum_upper))
     if (ordinary.ndim != 1 or not ordinary.size or modes.ndim != 2 or modes.shape[1] != ordinary.size
@@ -61,22 +70,33 @@ def design_roles(ordinary, modes, stratum_upper):
             or not np.isclose(ordinary.sum(), 1., rtol=0., atol=1e-12)
             or not np.allclose(modes.sum(axis=1), 1., rtol=0., atol=1e-12)):
         raise ValueError('provide ordinary and protected mixtures over the same bounded strata')
-    possible = (ordinary > 0.) & (upper > 0.)
-    if possible.any():
+    if hazard_vertices is None:
+        possible = (ordinary > 0.) & (upper > 0.)
+        risks, exposures = ordinary[possible], modes[:, possible]
+    else:
+        vertices = np.asarray(hazard_vertices, dtype=float)
+        if (vertices.ndim != 2 or not len(vertices) or vertices.shape[1:] != ordinary.shape
+                or not np.all((vertices >= 0.) & (vertices <= upper))):
+            raise ValueError('hazard vertices must fit the independently bounded strata')
+        masses = vertices @ ordinary
+        risks = masses[masses > 0.]
+        exposures = modes @ vertices[masses > 0.].T
+        hazard_vertices = tuple(map(tuple, vertices.tolist()))
+    if risks.size:
         count = len(modes)
-        constraints = np.column_stack((-modes[:, possible].T, ordinary[possible]))
+        constraints = np.column_stack((-exposures.T, risks))
         total = np.r_[np.ones(count), 0.]
         objective = np.r_[np.zeros(count), -1.]
-        result = linprog(objective, A_ub=constraints, b_ub=np.zeros(possible.sum()), A_eq=[total], b_eq=[1.],
+        result = linprog(objective, A_ub=constraints, b_ub=np.zeros(risks.size), A_eq=[total], b_eq=[1.],
                          bounds=(0., None), method='highs')
         if not result.success:
             raise ValueError(f'pressure role allocation failed with {result.message}')
         selection = np.maximum(result.x[:count], 0.)
         selection /= selection.sum()
         mixture = selection @ modes
-        amplification = float(min(mixture[possible] / ordinary[possible]))
+        amplification = float(min((selection @ exposures) / risks))
     else:
         selection = np.eye(1, len(modes))[0]
         mixture, amplification = modes[0], inf
     return PressureRoles(tuple(ordinary.tolist()), tuple(mixture.tolist()), tuple(selection.tolist()),
-                         tuple(upper.tolist()), amplification)
+                         tuple(upper.tolist()), amplification, hazard_vertices)

@@ -42,6 +42,19 @@ class PressureRoleTests(unittest.TestCase):
             for k in range(4):
                 self.assertTrue(isclose(plan.cumulative_bound(operation, time, k), values[k], abs_tol=1e-12))
 
+    def test_known_joint_direction_can_support_more_operational_requests(self):
+        ordinary = (.991, .002, .007)
+        modes = ((0., 1., 0.), (0., 0., 1.))
+        upper = (0., 1., 1.)
+        plan = design_roles(ordinary, modes, upper, hazard_vertices=((0., 1., .05),))
+        broad = design_roles(ordinary, modes, upper)
+        self.assertEqual(plan.modes, (1., 0.))
+        self.assertGreater(plan.operation_cap(.05), broad.operation_cap(.05))
+        operational = .95 * (.002 + .007 * .05)
+        protected = .05
+        expected = operational/(operational+protected) * (1.-(1.-operational-protected)**60)
+        self.assertAlmostEqual(plan.cumulative_bound(.95, 60), expected)
+
 
 if __name__ == '__main__':
     unittest.main()
