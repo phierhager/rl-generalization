@@ -83,19 +83,26 @@ def estimate(contexts, choices, evidence, *, condition_on_reach):
     return tuple((key, commands) for _, key, commands in sorted(results, reverse=True))
 
 
-def fit(world, reference, capability, deadline, seed, floor, score, *, condition_on_reach, history_estimator=None):
+def fit(world, reference, capability, deadline, seed, floor, score, *, condition_on_reach, history_estimator=None,
+        retained=()):
     checked = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
     start = checked.spent
     keys, actions = discover(world, reference, capability, deadline, floor, score)
     singles = tuple((action,) for action in actions)
     alternations = tuple((a, b) for a, b in product(actions, repeat=2) if a != b)
     portfolio = [(f'global-{index}', ((ANY, sequence),)) for index, sequence in enumerate((*singles, *alternations))]
+    familiar = {rules for _, rules in portfolio}
+    portfolio.extend((name, rules) for name, rules in retained if rules not in familiar)
     end_global = checked.spent + (deadline-checked.spent)//3
     primary, status, surveyed = survey(world, checked, reference, capability, portfolio, end_global, floor, score)
     before = checked.spent
     log = dict(start=start, global_charge=before-start, feature_count=len(keys), global_positive=len(primary),
                global_options=len(portfolio), surveyed=surveyed, randomized_trials=0, randomized_digest=None)
+    if retained:
+        log['retained_candidates'] = sum(name.startswith('rebound-') for name, _ in portfolio)
     if status != 'complete' or primary and primary[0][0] >= GLOBAL_TARGET*(1.-floor):
+        if retained:
+            log['rebind_selected'] = bool(primary and primary[0][1].startswith('rebound-'))
         return primary, status, dict(log, fit_charge=0, scope_charge=0, rules=0)
 
     keys = tuple(key for key in keys if key[0] == 0)
@@ -117,7 +124,10 @@ def fit(world, reference, capability, deadline, seed, floor, score, *, condition
     proposals = tuple(dict.fromkeys((*fitted[:limit], *base) for limit in RULE_LIMITS)) if fitted else ()
     nominated = [(f'factorial-{index}', rules) for index, rules in enumerate(proposals)]
     accepted, status = screen(world, checked, reference, capability, nominated, deadline, floor, score)
-    return tuple(sorted((*accepted, *primary), reverse=True)), status, dict(
+    ranked = tuple(sorted((*accepted, *primary), reverse=True))
+    if retained:
+        log['rebind_selected'] = bool(ranked and ranked[0][1].startswith('rebound-'))
+    return ranked, status, dict(
         log, fit_charge=fitted_at-before, scope_charge=checked.spent-fitted_at, rules=len(fitted))
 
 
