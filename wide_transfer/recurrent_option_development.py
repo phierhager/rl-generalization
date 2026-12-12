@@ -20,15 +20,15 @@ DRAWS = range(1840370, 1840382)
 FIT_LIMIT, AUDIT_LIMIT, LEASE, ASSESSED = 20_000, 12_288, 100, 128
 
 
-def case(identity, *, build=propose, fit_limit=FIT_LIMIT):
+def case(identity, *, build=propose, fit_limit=FIT_LIMIT, panel=design):
     family, law, draw = identity
     seed = f'{family}:{law}:{draw}'
-    world = design.Episodes(family, law, 0, f'budgeted-option:fit:{seed}')
+    world = panel.Episodes(family, law, 0, f'budgeted-option:fit:{seed}')
     try:
         capability = world.pressure_capability()
         horizon, floor = world.interface.horizon, world.baseline
-        width = design.ceiling(family, law) - floor
-        reference = DeadlineController(design.reference(world))
+        width = panel.ceiling(family, law) - floor
+        reference = DeadlineController(panel.reference(world))
         ranked, status, stages = build(world, reference, capability, fit_limit, seed, floor, lambda trial: world.raw)
         fit_charge = world.spent
         proposal = ranked[0] if ranked and status == 'complete' else None
@@ -37,7 +37,7 @@ def case(identity, *, build=propose, fit_limit=FIT_LIMIT):
     audit = None
     if proposal is not None:
         _, name, rules = proposal
-        world = design.Episodes(family, law, 0, f'budgeted-option:audit:{seed}')
+        world = panel.Episodes(family, law, 0, f'budgeted-option:audit:{seed}')
         try:
             checked = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
             policy = control(reference, horizon, rules, evidence=True)
@@ -52,7 +52,7 @@ def case(identity, *, build=propose, fit_limit=FIT_LIMIT):
             world.close()
     else:
         name, rules = 'reference', ()
-    world = design.Episodes(family, law, 0, f'budgeted-option:assess:{seed}')
+    world = panel.Episodes(family, law, 0, f'budgeted-option:assess:{seed}')
     try:
         checked = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
         policy = control(reference, horizon, rules, evidence=True)
