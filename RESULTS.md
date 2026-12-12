@@ -3386,6 +3386,24 @@ Compared the first approved repair after withdrawal against the staged archive p
 
 Exact matches are witnesses that a freshly approved controller was present in the archive bank. The prospective comparison tests whether the archive can select and independently recertify useful controllers under the same interaction budget, including controllers that fresh fitting never selected. The ledger comparison used previously verified draws from the metered study. [Archive repair protocol](WIDE_TRANSFER_RECURRENT_ARCHIVE_TRANSFORMS.md)
 
+### Can archive transformations recertify a controller earlier?
+
+The transformation arm added 26.54 percentage points of early offered gain over each comparator, with a paired one-sided sign-test probability of 0.0000610 against each. Four of seven targeted conditions cleared the early gain and both lift thresholds across three families. The overall development gate failed five late preservation checks. Late offered gain fell from 73.61% to 70.18% at both laminate objective clocks, from 41.98% to 36.20% at the final skill dynamics clock, and from 62.91% to 59.58% at both skill observation clocks. No arm recorded an operational or paid loss, and the stationary alarm gate passed. The 16 draws per law leave conditional harm at 5% unresolved. [Frozen protocol](WIDE_TRANSFER_RECURRENT_ARCHIVE_TRANSFORMS.md) · [Cell results](wide_transfer/recurrent-archive-transforms-cells.csv) · [Registered gates](wide_transfer/recurrent-archive-transforms-verdict.json)
+
+| Targeted edit | Early fresh fitting | Early archive recheck | Early transformation | First transformed archive releases |
+| --- | ---: | ---: | ---: | ---: |
+| Laminate objective | 0.00% | 0.00% | 34.17% | 11 / 16 |
+| Laminate remapping | 0.00% | 0.00% | 39.11% | 12 / 16 |
+| Cable remapping | 0.00% | 0.00% | 41.56% | 14 / 16 |
+| Archive objective | 21.15% | 21.15% | 32.88% | 8 / 16 |
+| Archive remapping | 21.15% | 21.15% | 32.88% | 8 / 16 |
+| Skill objective | 23.01% | 23.01% | 46.76% | 8 / 16 |
+| Skill remapping | 23.01% | 23.01% | 46.76% | 8 / 16 |
+
+The recheck arm released zero archived incumbents. Among 233 first post-edit archive attempts in the transformation arm, 102 earned fresh approval, 43 stopped during scouting, 19 during independent ordinary confirmation, and 69 in pressure testing. Median release delay among approved archive proposals was 7,472 interactions for laminate objectives and 7,631 for cable remapping. Skill dynamics and observation each yielded zero archive releases. Pressure testing rejected nine of the 12 skill dynamics attempts, and scouting rejected all three skill observation attempts. [Stage counts](wide_transfer/recurrent-archive-transforms-stages.csv) · [Reproducible diagnostic](wide_transfer/recurrent_archive_transforms_stages.py)
+
+All 37 workflow jobs succeeded. Independent verification authenticated 35 original source archives and 560 complete draws. Thirty-five local chronological replays and all four rebuilt report files matched the hosted artifacts exactly. The final archive SHA-256 is `a6e37547aef03bdd6227350b03a9a6c836b5fc485040197be84406cc9fce61a5`. [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/48978720266/artifacts/16618446997) · [Signed sources](wide_transfer/recurrent-archive-transforms-signed-source-receipts.csv) · [Independent replays](wide_transfer/recurrent-archive-transforms-independent-replays.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
