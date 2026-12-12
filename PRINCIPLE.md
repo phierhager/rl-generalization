@@ -1101,3 +1101,26 @@ q\left[B+\mathbb E_A\operatorname{TV}(P(\Phi\mid A),P(\Phi))\right],
 $$
 
 where $B$ is the raw bound for a phase-independent schedule. By Pinsker's inequality and Jensen's inequality, an offered gain target $g$ requires $I(\Phi;A)\ge 2[g/q-B]_+^2$ nats. At 95% operation, 80% offered gain requires average phase posterior separation of at least 0.212 under the original damping and 0.221 under the changed dynamics. A 90% target requires at least 0.317 and 0.326, respectively. These are necessary amounts of phase information in the executed commands, summed across the episode. [Phase information requirements](wide_transfer/resonant-absorber-phase-bound.csv)
+
+### Measure the gain that a memory can preserve before a request
+
+Let $Q$ be information acquired earlier through interaction and $R$ be an independently drawn request revealed at commitment. Assume the controller must commit using $R$ and a state $Z$ of at most $k$ values retained from the acquisition history. Give the controller both the law and the entire $Q$ before it compresses that information. For a binary command with correct choice $f_r(q)$ and a unit payoff for success, the best expected gain is
+
+$$
+\max_{g:\,|\operatorname{range}(g)|\le k}
+\sum_r P(R=r)\sum_z\max_{a\in\{0,1\}}
+\sum_{q:g(q)=z}P(Q=q)\,\mathbf 1\{f_r(q)=a\}.
+$$
+
+For a given partition $g$, the best decoder takes the weighted majority command in each state for each request. For any fixed decoder the score is linear in the compression probabilities, so a deterministic encoder attains the best score. Independent side information can index a different partition and the same maximum bounds each choice. The calculation can use different payoff weights for different requests or latent states.
+
+In joint supplier offers, the hidden terms start as independent uniform bits. Each acquisition can flip its term using a stance set before that acquisition. A fixed stance leaves the fresh bit uniform. Even when the second acquisition is chosen using the first quote, the second bit remains uniform given the first. The three equally likely requests depend on the first term, the second term, or their parity, and the request stays hidden while the quotes appear. Conditioning on a fixed objective and known action semantics only relabels the correct commands. The idealized bound gives the controller both actual terms, with or without a usable quote, and ignores credit noise and faults. [Supplier task and eligibility](WIDE_TRANSFER_COMBINED_EXTERNAL_PANEL.md)
+
+| Retained states before the request | Best raw gain | Upper bound at 88.50% operation |
+| ---: | ---: | ---: |
+| 1 | 50.00% | 44.25% |
+| 2 | 75.00% | 66.38% |
+| 3 | 83.33% | 73.75% |
+| 4 | 100.00% | 88.50% |
+
+Every pair of term vectors requires different commands on two of the three requests. A two-state partition can isolate a single vector, leaving a two-to-one majority on each request among the other three vectors. A balanced two-state partition preserves just one of the three request answers. A three-state partition merges one pair, losing one sixth of total gain. Retaining only one acquired term allows at most two thirds of raw gain, even with unlimited memory for that term. At the registered post-withdrawal share, an 80% offered gain target requires preserving all four term distinctions in this setting. The state bound applies to all information accessible at commitment, including any information the controller can preserve through its interaction with the task. [Registered operating share](wide_transfer/combined-external-headroom.csv)
