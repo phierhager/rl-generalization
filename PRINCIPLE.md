@@ -888,6 +888,19 @@ When the same response history recurs at different ages, a fitted scope can pool
 
 Randomizing commands at repeated observation entries can identify which parts of previous observations matter to a later decision. Each branch follows the same policy up to the matched entry, so an observed difference in terminal reward between commands estimates their effect within that public history. In three disclosed dynamics comparisons, chronological histories increased certified gain by 5.00–5.89 oracle percentage points over histories shuffled within the same entries. This tests the link between earlier observations and intervention consequences, conditional on having learned the predecessor. [Automatic discovery and randomized continuation results](WIDE_TRANSFER_DELAYED_READING_DEVELOPMENT.md#discover-the-cue-as-well-as-the-response)
 
+### Randomize whole feedback rules to identify their marginal effects
+
+Run a common prefix and observe a public group $C$. Randomly assign a command $Z_j$ at each supported feedback key $j$, independently across keys and independently of the episode's response law given $C$. Reuse that command at each visit to its key. Under a fixed current law, for two commands $a$ and $b$ the contrast
+
+$$
+\mathbb E[Y\mid C=c,Z_j=a]-\mathbb E[Y\mid C=c,Z_j=b]
+=\mathbb E_{Z_{-j}}\left[J_c(a,Z_{-j})-J_c(b,Z_{-j})\right]
+$$
+
+identifies a terminal return effect under the distribution of the other assignments. Use all episodes assigned to either command, including episodes that never reach the key. Which keys a controller visits can depend on its other assigned commands, and the same disturbances can determine visits and terminal return. Conditioning on visits can therefore change the effect being estimated. The conditional assignment contrast does not require a transition model.
+
+Three binary feedback keys illustrate why a policy fit from these contrasts needs its own evidence. Let the return be 0.50 when no key changes, zero when one changes, 1.00 when two change, and 0.40 when all three change. With independent fair assignments, changing any one key increases mean return by 0.225 under the randomization. The composition that changes all three loses 0.10 relative to the reference. A fresh comparison of the complete policy tests the consequences of its selected feedback rules together. In disclosed laminate curing, learning separate maps by an early cue gained 56.07 percentage points over fitting one map to the same randomized logs. The larger portfolio preserved skill retention by retaining its previously screened option when the joint map failed entry. [Verified randomized comparison](RESULTS.md#can-protected-action-assignments-discover-useful-history-without-a-teacher)
+
 ### Forecast how much of a composed policy a guard will execute
 
 A guard that reverts to the reference after the first withheld command only executes a prefix of the original deviations. For a fixed fresh trajectory, let $A_k$ be the probability over independent scope fits that all the first $k$ required keys pass. The probability of retaining exactly $k$ deviations is $A_k-A_{k+1}$, with $A_0=1$ and zero survival after the final possible prefix. Fitting episodes may visit several of those keys together. An exact recursion increments their benign counts jointly, clips the counts at the requirement, and loses that probability mass when a raw loss vetoes any of the required keys. The complete path exposure is the expectation of the last survival probability on paths with a deviation. Expected changes sum the survival probabilities.
