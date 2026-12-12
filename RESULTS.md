@@ -3260,6 +3260,22 @@ The memory arm increased latent-skill gain by 14.34 oracle percentage points acr
 
 Both clocks give the same skill gain figures in this table. In mosaic dynamics the new branch spent 8,737 interactions on conditional proposal evidence on average. It had zero early-context policies at the final clock and reduced gain from 36.94% to 19.17%. The unsuccessful memory search changed what the remaining fitting budget could support. This motivates a test of measuring support for a useful split on the existing shared reference paths and obtaining balanced conditional evidence before spending the broader fit allowance. All 30 jobs succeeded and all 28 source archives and three report members matched independent reassembly. The 112 independent arm-clock replays reproduced the archived records. [Complete cells](wide_transfer/recurrent-memory-recovery-cells.csv) · [Signed custody](wide_transfer/recurrent-memory-recovery-signed-source-receipts.csv)
 
+### Does context support preserve the exploration budget?
+
+The balanced context arm raised latent skill retention from 44.68% to 72.56% of the gain ceiling across the five ordinary laws. Its paired gain was 27.88 percentage points at each clock, with matched sign-test probability 0.001953125. It passed preservation in every other ordinary cell and the stationary-alarm criterion. All four arms recorded zero operational-loss draws. The balanced arm missed the 80% gate after the dynamics, objective, and action changes at both clocks. [Frozen protocol](WIDE_TRANSFER_RECURRENT_CONTEXT_SUPPORT.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/48955261800/artifacts/16608633817)
+
+| Latent-skill law | Survey | Unrestricted memory | Supported uniform trials | Supported balanced trials | Live balanced memory at the final clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 48.58% | 69.79% | 73.25% | 83.37% | 9 / 12 |
+| Dynamics | 44.63% | 42.25% | 42.07% | 40.92% | 0 / 12 |
+| Objective | 40.81% | 51.24% | 56.27% | 75.70% | 7 / 12 |
+| Observation | 48.58% | 69.79% | 73.25% | 83.37% | 9 / 12 |
+| Actions | 40.80% | 52.23% | 64.85% | 79.41% | 8 / 12 |
+
+Both clocks gave these skill gain figures. The supported uniform arm improved average skill gain by 4.88 points over unrestricted memory. Balancing the same number of program trials raised it by another 10.62 points. Both supported arms declined memory search in every mosaic draw and reproduced the survey outcomes at both clocks in all seven laws. The unrestricted arm spent 9,119 interactions in the average mosaic dynamics draw, with gain 19.40% compared with 36.86% for the survey and supported arms. In skill dynamics, nine draws qualified for memory fitting and none had a live memory controller at either clock. Reference support alone did not predict which altered dynamics could sustain useful conditional decisions. [All cells and charges](wide_transfer/recurrent-context-support-cells.csv) · [Registered gate report](wide_transfer/recurrent-context-support-verdict.json)
+
+All 30 jobs succeeded. Independent verification authenticated all 28 original source archives, reassembled all three report members byte for byte, and reproduced 224 independent arm-clock records of 2,688 total. The final archive SHA-256 was `3329fb3a61eb2f8480879b19585b30b0c866415c84bc1642d84ef27aecc3c579`. The next external study freezes the supported balanced learner and its survey comparator before task selection. [Source custody](wide_transfer/recurrent-context-support-signed-source-receipts.csv) · [Independent replays](wide_transfer/recurrent-context-support-independent-replays.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
