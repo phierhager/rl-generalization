@@ -50,6 +50,7 @@ PANELS = (
     ('recurrent-screen', 'survey_then_check', 'operational mixture'),
     ('recurrent-replication', 'survey_then_check', 'operational mixture'),
     ('recurrent-context-transfer', 'supported_balanced', 'operational mixture'),
+    ('recurrent-feedback-transfer', 'reached_feedback', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
@@ -132,7 +133,7 @@ def panel_rows(root, name, arm, comparison):
     late_verdict = verdict.get('inherited', verdict)
     if any(sum(row[f'joint_{target}'] for row in rows) != late_verdict[f'joint_{target}'] for target in TARGETS):
         raise ValueError(f'{name} does not reproduce the registered joint verdict')
-    passed = verdict['passed'] if 'inherited' in verdict else verdict.get('replication_with_adaptation', verdict['passed'])
+    passed = verdict['replication_with_adaptation'] if name == 'recurrent-replication' else verdict['passed']
     return rows, passed
 
 
