@@ -3346,6 +3346,22 @@ The experiment failed its preservation gate in all five skill-retention laws. Th
 
 No approved policy in any arm had an independently observed raw floor loss across the registered seven laws. The joint rule earned entry in five of twelve aliased laminate draws and seven of twelve misdirected draws. The small fixed-law cohorts measure representational capacity and leave the operational harm rate and adaptation to hidden edits unresolved. All 30 hosted jobs succeeded. Independent verification authenticated 28 source archives, matched all three report files, and reproduced 112 of the 1,344 arm records exactly. The final report SHA-256 is `c214b30a22c53c2ef54b4b97823a853b7ec0e3f8cb3738ae49ebc2e965202239`. [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/48967131479/artifacts/16613731875) · [Signed sources](wide_transfer/recurrent-joint-history-projection-signed-source-receipts.csv) · [Independent replays](wide_transfer/recurrent-joint-history-projection-independent-replays.csv)
 
+### Can protected action assignments discover useful history without a teacher?
+
+The randomized feedback portfolio passed all registered development gates. It improved over the sealed reached-feedback proposal by 60.07 oracle percentage points across the ordinary laminate laws. With identical exploration logs, fitting by early context lifted gain over pooling by 56.07 points. Both paired sign-test probabilities were 0.0000153. The portfolio preserved all 15 ordinary control cells and passed the 80% point threshold in 11 of 20 ordinary cells. [Registered protocol](WIDE_TRANSFER_RECURRENT_RANDOMIZED_HISTORY.md) · [Complete cells](wide_transfer/recurrent-randomized-history-cells.csv) · [Gate results](wide_transfer/recurrent-randomized-history-verdict.json)
+
+| Laminate law | Sealed reached feedback | Pooled fit | Joint fit | Checked portfolio |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 17.92% | 18.97% | 73.76% | 73.76% |
+| Dynamics | 17.92% | 23.60% | 76.84% | 75.37% |
+| Objective | 17.77% | 18.66% | 76.23% | 76.23% |
+| Observation | 17.92% | 30.88% | 88.06% | 88.06% |
+| Actions | 17.77% | 18.66% | 76.23% | 76.23% |
+
+The portfolio chose the joint fit in 79 of 80 ordinary laminate draws. Its ordinary laminate decisions took an average of 34,003 charged interactions, including both searches, both entries and the promotion comparison. The joint arm alone took 16,836 interactions and cleared the original 65% gain criterion in all five laws. In skill retention with changed dynamics, authenticated entry rejected all 16 joint fits. The portfolio kept the simpler proposal and retained 40.81% gain. Under the two adverse laminate laws, entry rejected all 32 pooled and all 32 joint fits. The portfolio used the screened reached-feedback options. No approved candidate in any arm recorded a raw floor loss on the independent assessments. [Search and safety outcomes](wide_transfer/recurrent-randomized-history-cells.csv)
+
+All 30 hosted jobs succeeded. Independent verification authenticated 28 source archives, matched all three report files, and reproduced 112 of the 1,792 arm records exactly. The final archive SHA-256 is `f907b16575208da90be5c024e1ec3dba1abd7642f108a1bbbb143e5ca1e2756f`. These fixed-law draws measure discovery from terminal returns and leave recovery under a shared interaction budget and the operational harm rate unresolved. [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/48967995902/artifacts/16613793124) · [Signed sources](wide_transfer/recurrent-randomized-history-signed-source-receipts.csv) · [Independent replays](wide_transfer/recurrent-randomized-history-independent-replays.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
