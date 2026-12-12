@@ -7,10 +7,10 @@ from statistics import mean
 from unittest.mock import patch
 
 from confirmatory.study import write_json
+from wide_transfer import persistent_event_feedback as feedback
 from wide_transfer import recurrent_pressure_admission_development as admission
 from wide_transfer.decision_guard import EvidenceEpisodes
 from wide_transfer.envelope_learner import DeadlineController
-from wide_transfer.persistent_event_feedback import make_builder
 from wide_transfer.recurrent_archive_transfer_panel import Episodes, MEMORY_FAMILY, enforced_floor, reference
 from wide_transfer.reset_receipt_development import authenticated_reset
 from wide_transfer.transport_learner import CheckedTrials
@@ -48,8 +48,8 @@ def assess(control, proposal, law, seed):
 def check(draw, law, tolerance, reference_anchor, incumbent_context):
     seed = f'persistent-feedback-new-development-engineering:{draw}'
     world = Episodes(MEMORY_FAMILY, law, 0, f'{seed}:fit')
-    build, control = make_builder(contextual=True, timing_tolerance=tolerance, reference_anchor=reference_anchor,
-                                  incumbent_context=incumbent_context)
+    build, control = feedback.make_builder(contextual=True, timing_tolerance=tolerance,
+                                           reference_anchor=reference_anchor, incumbent_context=incumbent_context)
     try:
         reference_policy = DeadlineController(reference(world))
         protected = world.pressure_capability()
@@ -58,7 +58,16 @@ def check(draw, law, tolerance, reference_anchor, incumbent_context):
         def pay(_):
             return world.raw
 
-        choices, status, fitting = build(world, reference_policy, protected, FIT_LIMIT, seed, floor, pay)
+        visits = dict(supported_trials=0, observed_keys=0)
+        project = feedback.project_effects
+
+        def record_visits(rows, keys, actions):
+            visits['supported_trials'] = sum(bool(row.assignment.choices) for row in rows)
+            visits['observed_keys'] = len({key for row in rows for key in row.assignment.choices})
+            return project(rows, keys, actions)
+
+        with patch.object(feedback, 'project_effects', record_visits):
+            choices, status, fitting = build(world, reference_policy, protected, FIT_LIMIT, seed, floor, pay)
         if (world.spent > FIT_LIMIT or world.blocked or
                 world.spent != sum(fitting[key] for key in ('global_charge', 'fit_charge', 'scope_charge'))):
             raise ValueError('the candidate must fit within the original charge limit')
@@ -75,7 +84,7 @@ def check(draw, law, tolerance, reference_anchor, incumbent_context):
         results = [assess(control, proposal, law, f'{seed}:check') for proposal in choices[:2]]
         return dict(draw=draw, law=law, timing_tolerance=tolerance, reference_anchor=reference_anchor,
                     incumbent_context=incumbent_context, status=status, fit=fitting, approved=admitted,
-                    entry=entry, independent_assessments=results)
+                    reached_support=visits, entry=entry, independent_assessments=results)
     finally:
         world.close()
 
