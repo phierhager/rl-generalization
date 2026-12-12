@@ -3246,6 +3246,20 @@ In the five-family fixed-law factorial, selecting a program from the early publi
 
 The additional program choices reduced context use in each ordinary law. The context-only arm used the split on 9–12 draws per law. The combined arm did so on 7–11 draws. Every arm approved all 12 policies per skill law. The single raw loss among approved policies occurred in the context-only dynamics arm. This implicates persistent public context in the fixed-law value gap and leaves chronological recovery and cumulative safety for a fresh test. All 35 original archive digests and three report members verified, covering 1,680 arm records. Independent replay matched 140 records. [Per-law results](wide_transfer/recurrent-program-factorial-cells.csv) · [Source custody](wide_transfer/recurrent-program-factorial-signed-source-receipts.csv) · [Exact replay roster](wide_transfer/recurrent-program-factorial-independent-replays.csv)
 
+### Can learned episode memory recover after an unseen change?
+
+The memory arm increased latent-skill gain by 14.34 oracle percentage points across its five ordinary laws at both clocks. The matched sign-test probability was 0.0078125 at each clock. All five skill laws missed the 80% target in the chronological test. The arm also missed preservation in three latent-mosaic laws and produced three operational raw-loss draws in mosaic across dynamics and the two adverse laws. The survey comparator recorded zero operational-loss draws in this development cohort. [Sealed chronological protocol](WIDE_TRANSFER_RECURRENT_MEMORY_RECOVERY.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/48954398761/artifacts/16607954228)
+
+| Latent-skill law | Survey gain | Early-context gain | Early-context policies at the final clock |
+| --- | ---: | ---: | ---: |
+| Stationary | 41.65% | 72.73% | 7 / 12 |
+| Dynamics | 43.94% | 42.83% | 1 / 12 |
+| Objective | 49.62% | 55.07% | 3 / 12 |
+| Observation | 41.65% | 72.73% | 7 / 12 |
+| Actions | 49.62% | 54.83% | 3 / 12 |
+
+Both clocks give the same skill gain figures in this table. In mosaic dynamics the new branch spent 8,737 interactions on conditional proposal evidence on average. It had zero early-context policies at the final clock and reduced gain from 36.94% to 19.17%. The unsuccessful memory search changed what the remaining fitting budget could support. This motivates a test of measuring support for a useful split on the existing shared reference paths and obtaining balanced conditional evidence before spending the broader fit allowance. All 30 jobs succeeded and all 28 source archives and three report members matched independent reassembly. The 112 independent arm-clock replays reproduced the archived records. [Complete cells](wide_transfer/recurrent-memory-recovery-cells.csv) · [Signed custody](wide_transfer/recurrent-memory-recovery-signed-source-receipts.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
