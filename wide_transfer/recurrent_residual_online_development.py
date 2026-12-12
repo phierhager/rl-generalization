@@ -47,6 +47,7 @@ def compare(task, variants, namespace, *, metered=False):
             if rules not in assessed:
                 assessed[rules] = eval_.assess_ticket(family, law, seed, ('recurrent', rules))
             result = assessed[rules]
+            operation = live_at(receipt['release_probability'], clock) if 'release_probability' in receipt else receipt['operation']
             attempts = [item for item in receipt['attempts'] if item['finish'] <= clock]
             losses = [time for time in receipt['operational_losses'] if time <= clock]
             costs = {}
@@ -57,8 +58,8 @@ def compare(task, variants, namespace, *, metered=False):
                              first_release=first_release if first_release is not None and first_release <= clock else None,
                              service_requests=sum(finish <= clock for _, finish, *_ in pairs))
             yield dict(family=family, law=law, draw=draw, arm=arm, phase=phase, clock=clock, switch=switch,
-                       active=rules is not None, operation=receipt['operation'],
-                       gain=receipt['operation'] * (result['value'] - reference) / width,
+                       active=rules is not None, operation=operation,
+                       gain=operation * (result['value'] - reference) / width,
                        before_edit=live_at(receipt['timeline'], switch-1) is not None,
                        initial_approved=bool(attempts and attempts[0]['approved']),
                        repair_attempts=sum(item['kind'] == 'repair' for item in attempts),

@@ -20,15 +20,14 @@ DRAWS = range(1842570, 1842578)
 class ResetGuard:
     """Use the authenticated retreat if this episode's reset receipt fails."""
 
-    guards, table = {}, {}
-
     def __init__(self, controller, authenticate):
         self.controller, self.authenticate = controller, authenticate
         self.fallback, self.representation = controller.fallback, self
+        self.guards, self.table = controller.guards, controller.table
         self.valid = None
 
     def start(self, observation):
-        self.valid = self.authenticate()
+        self.valid = self.authenticate() is True
         return self.controller.representation.start(observation) if self.valid else None
 
     def action(self, context, remaining, abort=False):
