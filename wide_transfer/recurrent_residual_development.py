@@ -24,7 +24,7 @@ PANELS = (lease_retention_panel, recurrent_option_panel)
 ARMS = ('frozen', 'reference_context', 'incumbent_context')
 
 
-def edits(world, reader, reference, capability, keys, options, parent, deadline, floor, score, seed):
+def edits(world, reader, reference, capability, keys, options, parent, deadline, floor, score, seed, *, rule_limit=RULE_LIMIT):
     """Rank changes by the lower of two fold contrasts with their common parent."""
     cap = world.interface.horizon + 1
     ordinary = capability.catalogue.ordinary
@@ -57,12 +57,13 @@ def edits(world, reader, reference, capability, keys, options, parent, deadline,
     for _, (key, commands) in sorted(ranking, reverse=True):
         if all(other[1] != key[1] for other, _ in selected):
             selected.append((key, commands))
-        if len(selected) == RULE_LIMIT:
+        if len(selected) == rule_limit:
             break
     return tuple(selected), 'complete'
 
 
-def propose_with_edits(world, reference, capability, deadline, seed, floor, score, *, incumbent):
+def propose_with_edits(world, reference, capability, deadline, seed, floor, score, *, incumbent, context_selector=None,
+                       rule_limit=RULE_LIMIT):
     reader = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
     original, cap = reader.spent, world.interface.horizon + 1
     keys, alternatives = discover(world, reference, capability, deadline, floor, score)
@@ -70,14 +71,27 @@ def propose_with_edits(world, reference, capability, deadline, seed, floor, scor
     pairs = tuple((a, b) for a, b in product(alternatives, repeat=2) if a != b)
     globals_ = [(f'global-{index}', ((ANY, sequence),)) for index, sequence in enumerate((*options, *pairs))]
     stage_budget = (deadline - reader.spent) // 3
-    candidates, status = screen(world, reader, reference, capability, globals_, reader.spent + stage_budget, floor, score)
+    transcripts = []
+
+    def remember(trial):
+        value = score(trial)
+        transcripts.append((trial, value))
+        return value
+
+    screen_score = score if context_selector is None else remember
+    candidates, status = screen(world, reader, reference, capability, globals_, reader.spent + stage_budget, floor, screen_score)
     start = reader.spent
     log = dict(start=original, global_charge=start-original, feature_count=len(keys), global_positive=len(candidates))
     if status != 'complete':
         return (), status, dict(log, fit_charge=0, scope_charge=0, rules=0)
     parent = candidates[0][2] if incumbent and candidates else ()
+    if parent and context_selector is not None:
+        old = set(keys)
+        keys = context_selector(keys, control(reference, world.interface.horizon, parent, evidence=True), transcripts, floor)
+        log.update(feature_count=len(keys), new_contexts=len(set(keys)-old))
     reserve = len(pressures(capability)) * SCREEN_RESETS * cap * 3
-    fitted, status = edits(world, reader, reference, capability, keys, options, parent, deadline-reserve, floor, score, seed)
+    fitted, status = edits(world, reader, reference, capability, keys, options, parent, deadline-reserve, floor, score, seed,
+                           rule_limit=rule_limit)
     charged = reader.spent
     proposals = [(*fitted[:count], *parent) for count in dict.fromkeys((len(fitted), len(fitted)//2, 1))
                  if count > 0 and fitted]

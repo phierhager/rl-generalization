@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+from importlib import import_module
 from itertools import product
 from pathlib import Path
 
@@ -55,10 +56,10 @@ def project(labels, reference_matches, keys, alternatives, limit):
     return tuple((feature, (command,)) for _, feature, command in sorted(best.values(), reverse=True)[:limit])
 
 
-def fit_projection(world, reference, capability, deadline, _seed, floor, score, *, law, class_name):
+def fit_projection(world, reference, capability, deadline, _seed, floor, score, *, law, class_name, panel):
     start = world.spent
     keys, alternatives = discover(world, reference, capability, deadline, floor, score)
-    teacher = DeadlineController(design.witness(world, law))
+    teacher = DeadlineController(panel.witness(world, law))
     raw_reader = CheckedTrials(world)
     labels, ref_matches, teacher_keys = record_labels(raw_reader, teacher, reference, deadline, floor)
     contexts = keys if class_name == ARMS[1] else teacher_keys
@@ -78,18 +79,22 @@ def fit_projection(world, reference, capability, deadline, _seed, floor, score, 
                                 rules=len(learned), teacher_label_contexts=len(teacher_keys))
 
 
-def case(identity):
+def case(identity, panel_name=design.__name__):
+    panel = import_module(panel_name)
     law = identity[1]
-    builders = (propose, *(partial(fit_projection, law=law, class_name=arm) for arm in ARMS[1:]))
-    return [dict(arm=arm, **assess(identity, build=build, fit_limit=FIT_BUDGET, panel=design))
+    builders = (propose, *(partial(fit_projection, law=law, class_name=arm, panel=panel) for arm in ARMS[1:]))
+    return [dict(arm=arm, **assess(identity, build=build, fit_limit=FIT_BUDGET, panel=panel))
             for arm, build in zip(ARMS, builders, strict=True)]
 
 
-def report(output, workers):
-    tasks = [(family, law, draw) for family, spec in design.FAMILIES.items() if spec.qualified
-             for law, draw in product(design.regimes(family), DRAWS)]
+def report(output, workers, panel=design.__name__, draw_start=DRAWS.start):
+    registry = import_module(panel)
+    draws = range(draw_start, draw_start+len(DRAWS))
+    tasks = [(family, law, draw) for family, spec in registry.FAMILIES.items() if spec.qualified
+             for law, draw in product(registry.regimes(family), draws)]
+    evaluate = partial(case, panel_name=panel)
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        rows = [row for batch in pool.map(case, tasks, chunksize=2) for row in batch]
+        rows = [row for batch in pool.map(evaluate, tasks, chunksize=2) for row in batch]
     write_csv(output, rows)
 
 
@@ -97,4 +102,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=3)
+    parser.add_argument('--panel', default=design.__name__)
+    parser.add_argument('--draw-start', type=int, default=DRAWS.start)
     report(**vars(parser.parse_args()))
