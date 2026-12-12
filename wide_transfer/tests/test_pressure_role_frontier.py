@@ -3,6 +3,7 @@ from math import inf, isclose
 import unittest
 
 from wide_transfer.pressure_role_frontier import design_roles
+from wide_transfer.pressure_scope_confidence import confidence_vertices, expanded_vertices
 
 
 class PressureRoleTests(unittest.TestCase):
@@ -54,6 +55,15 @@ class PressureRoleTests(unittest.TestCase):
         protected = .05
         expected = operational/(operational+protected) * (1.-(1.-operational-protected)**60)
         self.assertAlmostEqual(plan.cumulative_bound(.95, 60), expected)
+
+    def test_calibration_keeps_positive_mass_for_an_unobserved_direction(self):
+        safe, failure = (0., 0.), (0., 1.)
+        observed = [safe] * 100
+        missing, upper, vertices = confidence_vertices((safe,), (safe, failure), observed, .05)
+        self.assertEqual(missing, 0)
+        self.assertAlmostEqual(upper, 1.-.05**.01)
+        self.assertEqual(vertices, (safe, (0., upper)))
+        self.assertEqual(expanded_vertices((safe,), (safe, failure), 1.), (safe, failure))
 
 
 if __name__ == '__main__':
