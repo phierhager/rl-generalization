@@ -3467,6 +3467,21 @@ All four primary comparisons cleared the paired lift and harm requirements. The 
 
 In the objective-edit law the sample had 543 live retained-event controllers fitted after the edit, with a 48.59% lower bound on that share. The final clock had 583, with a 52.51% lower bound. Only the final clock cleared the 50% recertification requirement. At the final clock, draws with a freshly fitted retained-event controller averaged 83.22% offered gain. Draws still using a prior retained-event controller averaged 40.56%, and 320 draws fell in that group. This separates gains available after successful repair from the costs of detecting the edit and completing recertification. [Chronological stage accounting](wide_transfer/persistent-event-feedback-development-stages.csv) · [Reproduction](wide_transfer/persistent_event_feedback_diagnostics.py)
 
+### A history portfolio preserves earlier skills and speeds recertification
+
+All 114 workflow jobs succeeded. We verified 23,552 fresh registered comparisons, 23 engineering comparisons, and the 63 prespecified independent records. The complete 224-comparison ion-diffusion shard that ran late reproduced exactly in a separate local replay. All four family reports and all three final files matched their independent compilation byte for byte. [Preregistered comparison](WIDE_TRANSFER_PERSISTENT_EVENT_RECOVERY.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49015115231/artifacts/16635304043) · [Signed sources](wide_transfer/persistent-event-recovery-development-signed-source-receipts.csv) · [Independent replays](wide_transfer/persistent-event-recovery-development-independent-replays.csv)
+
+The portfolio passed all 20 preservation checks against the original history learner in ion diffusion and latent archive restoration. In stationary archive restoration it recovered 77.73% of the available gain, matching the original learner across all draws. The retained-event-only comparison reached 47.09%. In stationary key matching, the portfolio preserved the retained-event learner's gains and offered 81.79% at both late clocks. Its simultaneous lower margin against 80% remained negative by 0.38 points. [Verified cells](wide_transfer/persistent-event-recovery-development-cells.csv) · [Paired gain accounting](wide_transfer/persistent-event-recovery-development-paired-gains.csv)
+
+| Objective change in renewed key matching | Block portfolio | Cumulative portfolio | Lower paired recertification lift |
+| --- | ---: | ---: | ---: |
+| Sampled fresh recertification | 577 / 1,024 | 769 / 1,024 | 13.12 points |
+| Final fresh recertification | 612 / 1,024 | 814 / 1,024 | 13.94 points |
+| Sampled offered gain | 63.89% | 71.15% | |
+| Final offered gain | 66.92% | 74.72% | |
+
+The cumulative monitor cleared its recertification improvement and absolute recertification requirements at both clocks under the same fitting and independent entry procedure. Every registered harm, stationary alarm, and refusal gate passed. The four key-matching gain checks were the remaining failures. The next qualification freezes the portfolio and its assessment before selecting different families. [Verdict](wide_transfer/persistent-event-recovery-development-verdict.json) · [Chronological stage accounting](wide_transfer/persistent-event-recovery-development-stages.csv) · [Preselection protocol](WIDE_TRANSFER_PERSISTENT_EVENT_EXTERNAL_FREEZE.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)

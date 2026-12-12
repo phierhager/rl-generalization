@@ -14,20 +14,20 @@ from wide_transfer.monitored_stage_counts import verified_shard
 from wide_transfer.protected_prefix_study import roster
 
 
-def summarize(rows, output):
+def summarize(rows, output, *, registry=study):
     counts = Counter()
     outcomes, delays, diffs = defaultdict(Counter), defaultdict(list), defaultdict(list)
     observed = set()
     for row in rows:
         family, law, draw = (row[key] for key in ('family', 'regime', 'draw'))
         identity = family, law, draw
-        if identity in observed or not study.PANEL.families[family].qualified:
+        if identity in observed or not registry.PANEL.families[family].qualified:
             raise ValueError('every qualifying draw must appear exactly once')
         observed.add(identity)
         floor = row['baseline']['value']
         width = row['ceiling']-floor
-        clocks = tuple(zip(study.PHASES, (*row['clocks'], row['early_clock']), strict=True))
-        for arm, (phase, time) in product(study.ARMS, clocks):
+        clocks = tuple(zip(registry.PHASES, (*row['clocks'], row['early_clock']), strict=True))
+        for arm, (phase, time) in product(registry.ARMS, clocks):
             ledger = row['arms'][arm]
             score = ledger['scores'][phase]
             key = family, law, phase, arm
@@ -45,14 +45,14 @@ def summarize(rows, output):
                 if score['active'] and not score['event_active'] else 0.)
             if post_edit:
                 delays[key].append(min(post_edit))
-        for (phase, _), control in product(clocks, study.ARMS[:-1]):
-            with patch.object(paired.development, 'ARMS', study.ARMS):
+        for (phase, _), control in product(clocks, registry.ARMS[:-1]):
+            with patch.object(paired.development, 'ARMS', registry.ARMS):
                 result = paired.contrast(row, control, phase)
             diffs[family, law, phase, control].append({name.replace('archive_only', 'retained_only'): value
                                                        for name, value in result.items()})
-    expected = {(family, law, draw) for family, spec in study.PANEL.families.items() if spec.qualified
-                for law, draw in product(study.regimes(family), study.DRAWS)}
-    if observed != expected or set(counts.values()) != {len(study.DRAWS)}:
+    expected = {(family, law, draw) for family, spec in registry.PANEL.families.items() if spec.qualified
+                for law, draw in product(registry.regimes(family), registry.DRAWS)}
+    if observed != expected or set(counts.values()) != {len(registry.DRAWS)}:
         raise ValueError('the stage diagnosis requires the complete matched cohort')
     cells = []
     for key, totals in sorted(outcomes.items()):
@@ -72,18 +72,19 @@ def summarize(rows, output):
     write_csv(output/'paired-gains.csv', matching)
 
 
-def signed_records(source):
-    signature = study.lock()
-    names = {f'{family}-{shard}.jsonl.gz': (family, shard) for family, spec in study.PANEL.families.items() if spec.qualified
-             for shard in range(study.SHARDS[family])}
+def signed_records(source, *, registry=study):
+    signature = registry.lock()
+    names = {f'{family}-{shard}.jsonl.gz': (family, shard)
+             for family, spec in registry.PANEL.families.items() if spec.qualified
+             for shard in range(registry.SHARDS[family])}
     paths = sorted(path for path in source.rglob('*.jsonl.gz') if path.name in names)
     if len(paths) != len(names) or {path.name for path in paths} != names.keys():
         raise ValueError('use the complete set of signed qualifying shards')
     for path in paths:
         _, rows = verified_shard(path, signature)
         family, index = names[path.name]
-        for identity, row in zip(roster(study, family, index), rows, strict=True):
-            study.validate(row, identity)
+        for identity, row in zip(roster(registry, family, index), rows, strict=True):
+            registry.validate(row, identity)
             yield row
 
 
@@ -91,5 +92,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--portfolio', action='store_true')
     args = parser.parse_args()
-    summarize(signed_records(args.source), args.output)
+    if args.portfolio:
+        from wide_transfer import persistent_event_recovery_development as registry
+    else:
+        registry = study
+    summarize(signed_records(args.source, registry=registry), args.output, registry=registry)
