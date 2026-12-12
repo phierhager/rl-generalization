@@ -877,34 +877,34 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 34 protected-policy panels tested 102 qualifying families. Across 510 ordinary conditions, the registered primary arms met the harm gates at both clocks in 381 conditions. A total of 121 met both the 80% gain and harm gates, and 24 met the 90% gain and harm gates. Native EinStein, charged droplet, native piston channel, intermittent checkpointing, native pursuit and compressor surge met joint 80% across all five ordinary laws. The final two also met joint 90% in all five. Each of the 34 primary comparisons missed at least one overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 35 protected-policy panels tested 105 qualifying families. Across 525 ordinary conditions, the registered primary arms met the harm gates at both clocks in 391 conditions. A total of 121 met both the 80% gain and harm gates, and 24 met the 90% gain and harm gates. Native EinStein, charged droplet, native piston channel, intermittent checkpointing, native pursuit and compressor surge met joint 80% across all five ordinary laws. The final two also met joint 90% in all five. Each of the 35 primary comparisons missed at least one overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 50 | 34 | 5 | 32 |
-| Action remapping | 30 | 46 | 6 | 46 |
-| Observation | 21 | 49 | 3 | 60 |
-| Objective | 10 | 68 | 3 | 62 |
-| Dynamics | 10 | 63 | 1 | 73 |
+| Stationary | 50 | 36 | 5 | 35 |
+| Action remapping | 30 | 48 | 6 | 49 |
+| Observation | 21 | 51 | 3 | 63 |
+| Objective | 10 | 70 | 3 | 65 |
+| Dynamics | 10 | 65 | 1 | 76 |
 
-Of the 260 conditions that met the harm gates at both clocks and missed at least one gain check, 194 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 270 conditions that met the harm gates at both clocks and missed at least one gain check, 204 had a measured shortfall from the feasible witness. Fourteen additional conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 136 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 86.0% and the median fresh exposure share was 81.3%. Seventy-three had active policies on at least 85% of draws, including 40 of 45 dynamics shortfalls in this subset. In 56 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the applicable assignment ceiling leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 146 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 86.0% and the median fresh exposure share was 81.3%. Seventy-eight had active policies on at least 85% of draws, including 41 of 47 dynamics shortfalls in this subset. In 61 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the applicable assignment ceiling leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
-For the same 136 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. The full-assignment projection uses the fixed assignment fraction where applicable and the separately assessed value of available controllers where shares vary after failures. The table counts point gains below 80% of the feasible witness. The harm estimates apply at the observed assignment schedules. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+For the same 146 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. The full-assignment projection uses the fixed assignment fraction where applicable and the separately assessed value of available controllers where shares vary after failures. The table counts point gains below 80% of the feasible witness. The harm estimates apply at the observed assignment schedules. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
 
 | Law | Safe final shortfalls | Shortfall at full availability, original assignment | Shortfall at full availability and full assignment |
 | --- | ---: | ---: | ---: |
-| Stationary | 12 | 10 | 9 |
-| Dynamics | 45 | 34 | 22 |
-| Objective | 36 | 17 | 13 |
-| Observation | 27 | 8 | 7 |
-| Action remapping | 16 | 12 | 10 |
-| Total | 136 | 81 | 61 |
+| Stationary | 14 | 12 | 10 |
+| Dynamics | 47 | 36 | 23 |
+| Objective | 38 | 19 | 15 |
+| Observation | 29 | 10 | 8 |
+| Action remapping | 18 | 14 | 12 |
+| Total | 146 | 91 | 68 |
 
-Even with full assignment and maximum normalized payoff credit on unavailable draws, 50 conditions still fall below the 80% point target. Seventeen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 52 conditions still fall below the 80% point target. Seventeen of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -3277,6 +3277,24 @@ Both clocks gave these skill gain figures. The supported uniform arm improved av
 An instrumented replay reproduced live memory at both clocks on all 24 dynamics and objective draws. The learner found a split on all eight post-edit dynamics fits. Each split produced a raw loss in protected pressure testing and stopped before admission. All seven post-edit objective fits cleared the pressure test and earned a fresh gain certificate. The dynamics shortfall persisted after context discovery and showed up in the safety check for the composed program. [Archived comparison](https://github.com/phierhager/rl-generalization/actions/runs/48955261800/artifacts/16608633817)
 
 All 30 jobs succeeded. Independent verification authenticated all 28 original source archives, reassembled all three report members byte for byte, and reproduced 224 independent arm-clock records of 2,688 total. The final archive SHA-256 was `3329fb3a61eb2f8480879b19585b30b0c866415c84bc1642d84ef27aecc3c579`. The next external study freezes the supported balanced learner and its survey comparator before task selection. [Source custody](wide_transfer/recurrent-context-support-signed-source-receipts.csv) · [Independent replays](wide_transfer/recurrent-context-support-independent-replays.csv)
+
+### Does supported memory transfer through early recovery?
+
+The frozen balanced learner improved all five ordinary archive-restoration laws at both late clocks. It passed the registered memory-transfer comparison under the objective edit. None of the 15 ordinary conditions cleared joint 80% or 90% at either the early recovery assessment or the two late assessments. Ten passed both late harm checks, all 15 passed preservation at cutoff, all six adverse unconditional safety checks passed, and both refusal conditions executed zero task commands across all 6,144 draws. The optical cavity supplied too few exposed draws to certify conditional harm. Native Pong also missed the stationary false-alarm gate. The archive objective edit was the sole passing paired-adaptation condition. [Frozen design](WIDE_TRANSFER_RECURRENT_CONTEXT_TRANSFER_FREEZE.md) · [Panel registration](WIDE_TRANSFER_RECURRENT_CONTEXT_TRANSFER_PANEL.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/48957471707/artifacts/16609898992)
+
+| Archive law | Early survey | Early balanced memory | Final survey | Final balanced memory | Live memory at cutoff |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 44.86% | 77.74% | 45.04% | 77.71% | 2,068 / 3,072 |
+| Dynamics | 44.86% | 77.74% | 45.04% | 77.71% | 2,068 / 3,072 |
+| Objective | 45.29% | 17.83% | 45.09% | 65.40% | 1,418 / 3,072 |
+| Observation | 44.86% | 77.74% | 45.04% | 77.71% | 2,068 / 3,072 |
+| Actions | 45.29% | 17.84% | 45.09% | 65.28% | 1,396 / 3,072 |
+
+Archive restoration improved from 45.06% to 72.76% of the gain ceiling on average at the two late clocks. After the objective edit, every draw had a pre-edit incumbent. Those incumbents offered 15.82% of available gain under the edited objective. At cutoff, 1,972 effective controllers differed from the pre-edit incumbents, and the paired gain lower bound was 0.365 payoff units at both late clocks. The early balanced arm gained 27.46 points less than the early survey arm in this law. Archive availability reached 3,071 of 3,072 by the late clocks, and the remaining gap was mainly controller quality. [Clock results](wide_transfer/recurrent-context-transfer-panel-cells.csv) · [Availability, assignment and quality](wide_transfer/recurrent-context-transfer-gain-gap-attribution.csv)
+
+The context search spent no interactions in Pong or the cavity, and both learners produced identical outcomes there. Pong attained 6.47–6.99% of the gain ceiling across the ordinary laws at cutoff. In the stationary law, 8.04% of draws had not released a controller and 56.80% had lost their release by cutoff. Pong recorded two operational raw-loss draws in each adverse law and zero in every ordinary law. The cavity attained at most 0.087% at cutoff, with zero to six exposed draws per ordinary law. The joint failure therefore includes both a shortage of useful released feedback and a mismatch between early context and the observations these two tasks need. [Registered gates](wide_transfer/recurrent-context-transfer-panel-verdict.json) · [Mechanism attribution](wide_transfer/recurrent-context-transfer-gain-gap-attribution.csv)
+
+The corrected workflow completed all 210 jobs. Independent verification authenticated 204 original source and engineering ZIPs, checked 70,656 qualification outcomes and 23 engineering outcomes, and found zero paid-floor losses. All 63 selected held-out replays, four family fragments, and three final report files matched exactly. The final archive SHA-256 is `c076a69db5d639159249bce7943670abbf2cf7389929bbb4cf09587f5aa43d6d`. [Original source custody](wide_transfer/recurrent-context-transfer-signed-source-receipts.csv) · [Replay receipts](wide_transfer/recurrent-context-transfer-regeneration-receipts.csv) · [Report custody](wide_transfer/recurrent-context-transfer-report-custody.csv)
 
 ### New public-response panel engineering
 

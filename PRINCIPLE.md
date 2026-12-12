@@ -492,6 +492,29 @@ Let a fixed controller produce return $R$ and a marked terminal failure $F$ on a
 
 These identities follow because the controller and the stopping rule execute the same commands up to the veto, and the only new outcome is the known retreat. A single protected rollout therefore gives the outcome of every previously fixed stopping rule. With separately selected rules, independent rollouts bound gain and unconditional loss, and the exposed subset gives a binomial sample for conditional loss. This separates the value of information available before an irreversible decision from losses that already occurred. [Prefix audit comparison](WIDE_TRANSFER_PUBLIC_RESPONSE_PREFIX_SHADOW.md)
 
+### Logging complete continuations can certify a new combination
+
+Let all policies execute a common prefix up to a public reading $H$. The data then assign a complete continuation $A$ with recorded probability $\mu(A\mid H)$. A proposed policy picks a continuation $\pi(H)$. Assume assignment is randomized given $H$, raw returns lie in $[0,1]$, and retreat after the prefix pays the known reference value $b\in(0,1)$. The calculation uses the deployed prefix and return laws. Within those laws, randomized assignments measure the return of each complete continuation even when a fitted transition model is misspecified.
+
+Fix a minimum assignment probability $\epsilon>0$. Define the covered prefixes by $S=\{\mu(\pi(H)\mid H)\ge\epsilon\}$, their complement's mass by $q=\Pr(S^{c})$, and the trajectory weight by
+
+$$
+w(H,A)=\frac{\mathbf 1\{S,\ A=\pi(H)\}}{\mu(\pi(H)\mid H)}
+$$
+
+with $w=0$ off $S$. Randomization makes $\mathbb E[w(R-b)]$ the gain contributed by covered prefixes and $\mathbb E[w\mathbf 1\{R<b\}]$ their contribution to harm. If we use only the evidence on $S$, the remaining prefixes give the sharp bounds below.
+
+$$
+\begin{aligned}
+J(\pi)-b &\ge \mathbb E[w(R-b)]-bq,\\
+\Pr_\pi(R<b) &\le \mathbb E[w\mathbf 1\{R<b\}]+q.
+\end{aligned}
+$$
+
+Independent logs can bound all three terms for policies nominated in an earlier fit. For a fixed nomination, the weights are bounded by $1/\epsilon$, so small assignment probabilities directly increase the amount of evidence needed. If the deployed controller takes the known retreat after observing an uncovered prefix, the contributions from those prefixes are exactly zero. Measuring gain and harm for that scoped controller keeps the same weighting on $S$. This allows a new combination of complete continuations while quantifying the scope of the evidence.
+
+In the disclosed skill-retention comparison, both prefix groups supplied enough observations to fit eight conditional programs after the dynamics edit. Every one failed independent protected pressure testing. The observed failure concerns the composed continuation under the edited law and can occur even when the assignment probabilities on its supporting prefixes remain positive. [Evidence by prefix and complete continuation](OFFLINE_DEPLOYMENT_TAIL_DEVELOPMENT.md#does-marginal-action-coverage-identify-policy-safety) · [Chronological fit and pressure outcomes](RESULTS.md#does-context-support-preserve-the-exploration-budget)
+
 ## A local continuation bound can protect a nonterminal decision
 
 Let $B_t(h)$ be a bounded continuation value, with $B_T=0$. Require $B_0$ to upper-bound the reference return and permit an action only when every currently admissible response law satisfies
