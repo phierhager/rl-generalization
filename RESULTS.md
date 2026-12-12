@@ -3526,6 +3526,22 @@ Protection increased initial label delivery from 1.32 to 1.86 readings per fitti
 
 In the stationary assay, the 340 draws with live acquired feedback offered 91.13% of the gain ceiling on average. The remaining 172 averaged 45.76%. At those subgroup return levels, reaching an 80% point gain requires live acquired feedback on about 75.5% of draws, compared with 66.4% observed. After the objective edit, 210 of 512 draws had newly certified acquired feedback at both late clocks. Those draws averaged 90.72% gain, and the simultaneous recertification lower bound was 32.97% against the 35% requirement. The remaining bottleneck is how often a fit discovers and releases usable evidence in time. [Development protocol](WIDE_TRANSFER_PROTECTED_ACQUISITION_DEVELOPMENT.md) · [Verified source and stage results](wide_transfer/protected-acquisition-development-cells.csv)
 
+### Observable cyclic state restored near-oracle absorber control and late adaptation
+
+All 62 workflow jobs succeeded. We authenticated all 56 source and engineering archives, 11,776 registered comparisons, and 23 engineering comparisons. The 63 preselected independent replays and all seven hosted family and final report files matched exactly. The absorber and two comparison families were disclosed before this development comparison. [Registered comparison](WIDE_TRANSFER_OBSERVABLE_CYCLE_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49032812462/artifacts/16642441371) · [Signed sources](wide_transfer/observable-cycle-development-signed-source-receipts.csv) · [Independent replays](wide_transfer/observable-cycle-development-independent-replays.csv)
+
+| Absorber law | Clock-indexed final gain | Observed-cycle gain at both late clocks | Fresh observed-cycle certificates at both late clocks |
+| --- | ---: | ---: | ---: |
+| Stationary | 10.57% | 92.33% | |
+| Dynamics | 14.80% | 93.29% | 512 / 512 |
+| Objective | 10.69% | 92.31% | 512 / 512 |
+| Observation | 10.74% | 93.04% | 512 / 512 |
+| Action remapping | 10.75% | 92.28% | 512 / 512 |
+
+Every registered gate passed. The observed-cycle arm cleared the joint 80% gain and 5% harm targets under all five ordinary absorber laws at both late clocks. The dynamics condition also cleared the simultaneous 90% criterion at both clocks. The final stationary paired lower lift over the clock arm was 77.14 points. Each edited absorber condition recovered a live cyclic controller in all 512 draws by the sampled late clock. Cumulative monitoring and fresh entry took about 22,400 charged interactions on average after an edit. At the early checkpoint, which sampled the first 16,384 post-edit interactions, no edited absorber draw had recovered. [Verified cells](wide_transfer/observable-cycle-development-cells.csv) · [Registered verdict](wide_transfer/observable-cycle-development-verdict.json)
+
+Preservation in the assay and renewed-key comparison conditions passed. The observed arm incurred six operational raw-loss draws across the full comparison panel, with a maximum simultaneous upper bound of 3.37%. No fresh assessment raw losses or paid losses were observed in that arm. Its final stationary false-alarm and zero-spend refusal gates also passed. The large difference between the clock and observed-cycle arms identifies public phase as decision-relevant evidence for this absorber. Transfer of that discovery procedure and the acquisition branch remains an external question. [Phase information bound](PRINCIPLE.md#bound-the-performance-of-a-controller-that-ignores-the-driver-phase) · [Verified cells](wide_transfer/observable-cycle-development-cells.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
