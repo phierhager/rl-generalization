@@ -4211,6 +4211,8 @@ The third held-out panel found a transferable effect of terminal planning. The f
 
 On fresh fixed-law assembly draws, retaining the preview values after discovering the pairing raised gain from 27.87%–29.54% to 95.00%. The simultaneous gain lower bound was 91.15% and both conditional harm upper bounds were 1.92%. Both arms used the same authenticated reference histories and inferred the same pair relations. The two assembly laws cleared every registered development gate. [Verified reciprocal preview comparison](WIDE_TRANSFER_RELATIONAL_PREVIEW_RESULTS.md)
 
+With the same discovered event roles, carrying the checksum after applying observed deletions raised gain from 20.83%–21.57% to 94.72% in two disclosed laws. The simultaneous lower gain bound was 90.88% and the conditional harm upper bound was 1.92%. Scope, safety, preservation, and refusal passed. The two history programs now enter a hosted seal before any additional task selection. [Verified edit memory](WIDE_TRANSFER_EDITED_EVENT_MEMORY_RESULTS.md) · [Prospective seal](WIDE_TRANSFER_STRUCTURED_HISTORY_FREEZE.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
