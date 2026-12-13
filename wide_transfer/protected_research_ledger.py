@@ -72,6 +72,7 @@ COMPACT_PANELS = (
     ('live-transition-credit-external', 'transition_transport', 'harm_upper'),
     ('scoped-feedback-external', 'scoped_feedback_portfolio', 'conditional_upper'),
     ('composed-feedback-external', 'composed_feedback', 'conditional_upper'),
+    ('adaptive-history-external', 'composed_feedback', 'conditional_upper'),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
