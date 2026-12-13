@@ -36,7 +36,12 @@ jobs:
             confirmatory/requirements-core.txt
             wide_transfer/*readout*-requirements.txt
             wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt -r wide_transfer/readout-boundary-native-requirements.txt -r wide_transfer/renewal-readout-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          if [ -f wide_transfer/readout-boundary-native-requirements.txt ]; then
+            python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          fi
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
       - id: roster
         run: |
           python - <<'PY'
@@ -74,7 +79,12 @@ jobs:
             confirmatory/requirements-core.txt
             wide_transfer/*readout*-requirements.txt
             wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt -r wide_transfer/readout-boundary-native-requirements.txt -r wide_transfer/renewal-readout-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          if [ -f wide_transfer/readout-boundary-native-requirements.txt ]; then
+            python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          fi
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
       - env:
           FAMILY: ${{ matrix.family }}
         run: python -m "$STUDY" generate --family "$FAMILY" --shard 0 --engineering --output results/engineering
@@ -104,7 +114,12 @@ jobs:
             confirmatory/requirements-core.txt
             wide_transfer/*readout*-requirements.txt
             wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt -r wide_transfer/readout-boundary-native-requirements.txt -r wide_transfer/renewal-readout-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          if [ -f wide_transfer/readout-boundary-native-requirements.txt ]; then
+            python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          fi
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
       - env:
           FAMILY: ${{ matrix.family }}
           SHARD: ${{ matrix.shard }}
@@ -131,7 +146,12 @@ jobs:
             confirmatory/requirements-core.txt
             wide_transfer/*readout*-requirements.txt
             wide_transfer/recurrent-replication-native-requirements.txt
-      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt -r wide_transfer/readout-boundary-native-requirements.txt -r wide_transfer/renewal-readout-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          if [ -f wide_transfer/readout-boundary-native-requirements.txt ]; then
+            python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          fi
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           pattern: joint-readout-source-*
