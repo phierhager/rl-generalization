@@ -3774,6 +3774,18 @@ Keeping the assessed incumbent gain until an optimistic oracle replacement gives
 
 Replaying every prefix of the original ordinary entry sample reached its positive-gain threshold in four or five resets in all 144 cases. Retaining all pressure checks, the first crossing cost 1,314–1,562 charged interactions on average. At the original alarm times, even granting an immediate oracle replacement after that crossing would yield 69.96%–73.99% at the early clock. The calculation uses the factual entry sequence and does not test what would happen after a live earlier release. [Prefix results](wide_transfer/repeated-readout-external-repair-delay.csv)
 
+#### Updating a short entry anchor restored detection on matched histories
+
+Replay the same first leases in 144 nominated edited and 144 stationary draws. Use the first positive ordinary entry prefix to calibrate both alternative alarms. One keeps its original anchor fixed. The other divides the calibration tail between entry and later ordinary service and updates its anchor every eight authenticated observations. Both see the same service history through the original lease's withdrawal or cutoff. [Shadow replay](wide_transfer/predictable_watch_shadow.py) · [Stationary calibration argument](PRINCIPLE.md#learn-a-sharper-monitoring-threshold-while-the-policy-operates)
+
+| Nominated edit | Short fixed anchor detections | Updated anchor detections | Original full-entry median delay | Updated median delay |
+| --- | ---: | ---: | ---: | ---: |
+| Native pursuit actions | 0 / 48 | 48 / 48 | 2,863 | 1,920 |
+| Suspension dynamics | 0 / 48 | 48 / 48 | 2,397 | 1,391 |
+| Reporting objective | 0 / 48 | 48 / 48 | 2,542 | 1,517 |
+
+Neither alternative fired on the 144 stationary histories or before a nominated edit. In a separate engineering replay of the disclosed noisy integration task, both short-entry runs admitted the same initial controller after 16 resets. The fixed anchor alarmed at interaction 64,236. The updated anchor alarmed at 35,552 and released an independently recertified repair at 54,540. The matched-history result measures detection on the observed service sequence. Live recovery from shorter entry still needs a prospective test across fresh draws. [Signed replay summary](wide_transfer/repeated-readout-external-predictable-watch-shadow.csv)
+
 ### The boundary roster check caught the earlier panel import
 
 The first launch failed in the design job because the matrix script loaded the earlier registration. The roster check stopped the workflow before any engineering or qualification jobs ran. The corrected script loads the registration named by the workflow. The same learner, scoring, task code and draw IDs apply. The corrected hosted seal matched all 21 original replay records. [Stopped design job](https://github.com/phierhager/rl-generalization/actions/runs/49066337817/job/150929428231) · [Recovered hosted seal](https://github.com/phierhager/rl-generalization/actions/runs/49066588705/artifacts/16656391909) · [Boundary protocol](WIDE_TRANSFER_READOUT_BOUNDARY_FREEZE.md)

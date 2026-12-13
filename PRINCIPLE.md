@@ -688,6 +688,12 @@ The bound applies draw by draw for an assessment clock chosen independently of t
 
 For a fixed candidate and fresh ordinary payouts, the entry bet $1-f+fY_i/m$ has conditional expectation at most one when expected payout is at most $m>0$. A fixed mixture over $f$ of the resulting products controls the probability of any false crossing. Inverting these tests at the time the candidate first clears retreat gives a lower confidence bound even when the number of entry resets is decided by that crossing. The pressure scope and the conditional assumptions about the payout stream still apply. The signed admission replay passed the existing positive-gain threshold after four or five ordinary resets while retaining the original pressure checks. [Entry prefix replay](wide_transfer/readout_external_repair_delay.py)
 
+### Learn a sharper monitoring threshold while the policy operates
+
+Certification of positive gain can arrive before the ordinary outcomes support a precise estimate of the controller's return. Under a stable ordinary law with conditional mean $\mu$, use entry and service confidence sequences to build a predictable anchor $a_t$ for the next outcome. An anchor updated using observations through time $t-1$ can rise as valid lower bounds become tighter. Allocate calibration error $\delta$ to the event that any anchor exceeds $\mu$.
+
+As long as $a_t\le\mu$, the drop bet $1-f+f(1-Y_t)/(1-a_t)$ has conditional expectation at most one for $0<f<1$ and $a_t<1$. Stop the process before the first invalid anchor in the analysis. Its onset mixture then controls false crossing at level $\alpha$. Adding the probability of an invalid anchor gives a stationary false-alarm bound of $\alpha+\delta$ for the operational rule. Independent gain and pressure checks still govern entry. This permits a short gain audit followed by improving sensitivity to a return drop on the same fixed policy. [Entry and latency evidence](RESULTS.md#delay-came-primarily-from-refitting-after-a-detected-edit)
+
 ## Audit a deviation where it can change an action
 
 If two controllers share every action until a fixed trigger, they reach that trigger with the same probability $p$ under the same law. On trajectories where the trigger never occurs they have equal return distributions. The gain between them is therefore $p$ times the difference in expected return conditional on reaching the trigger. When $p>0$, fresh comparisons among triggered episodes can identify the sign of the improvement without mixing it with episodes on which the edit cannot act. Estimating the unconditional magnitude also requires estimating reach probability. The comparison remains conditional on the evidence law, and a rare trigger still costs interaction to reach. [Triggered audit comparison](wide_transfer/triggered_audit_development.py)
@@ -1243,6 +1249,18 @@ Each fluid batch has a fair material bit $B$. Before the public sensor review, a
 | Count after aligning each reading to the review | 93.79% |
 
 The calculation uses the same fair initial material and review orientation as the fluid task. It applies to complete acquisition with the stated summary, 95% assignment, and the registered mean terminal credit. A current review can restore information lost by an unaligned count. Aligning each reading before compression also preserves evidence from earlier acquisition. [Exact enumeration](wide_transfer/fluid_review_information.py) · [Decision values](wide_transfer/readout-boundary-fluid-review-information.csv) · [Registered fluid task](WIDE_TRANSFER_READOUT_BOUNDARY_PANEL.md)
+
+### Measure how a history summary divides fitting evidence
+
+Consider an exact decision-history key $s$ with occurrence probability $p_s$ from a fixed acquisition rule. Within a specified request context, suppose either of two comparison actions is independently assigned with probability $\rho$ per reset, including the probability of reaching that request. The chance that at least one of the two exact history and action combinations is absent after $n$ resets is
+
+$$
+2(1-\rho p_s)^n-(1-2\rho p_s)^n.
+$$
+
+Average this quantity with weights $p_s$ to measure the decision mass whose direct contrast has at least one unsupported side. This statistic describes exact-key evidence. A fitted contrast can also share information across related keys, which requires a model for what transfers and independent validation of the resulting controller.
+
+For one MiniGrid hallway with a fixed branch arrangement, complete acquisition observes five independent reports of a fair clue bit with accuracy 0.904. The branch arrangement is independently fair and the fitting command is uniform over four options, giving $\rho=1/8$. With 64 fitting resets, the probability of missing either exact contrast side averages 3.20% for the latest reading, 32.14% for the report count, and 47.89% for the complete order. Ordered evidence can carry more decision information while splitting the supporting data across more keys. Pooling the information that repeats across those keys is a separate requirement for learning from limited experience. [Registered hallway task](WIDE_TRANSFER_READOUT_BOUNDARY_PANEL.md) · [Matched randomized fitting](WIDE_TRANSFER_READOUT_HISTORY_DEVELOPMENT.md)
 
 ### Bound how often paired measurements must inform a commitment
 
