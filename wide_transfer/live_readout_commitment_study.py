@@ -104,7 +104,7 @@ def verdict(cells, nominations):
 
 
 def assemble(design, source, output):
-    with patch.multiple(reports, ARMS=ARMS, PHASES=PHASES, matrix=matrix,
+    with patch.multiple(reports, DRAWS=DRAWS, ARMS=ARMS, PHASES=PHASES, matrix=matrix,
                         verdict=partial(verdict, nominations=design.NOMINATIONS)):
         reports.assemble(design, source, output)
 
