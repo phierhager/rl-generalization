@@ -10,8 +10,26 @@ from unittest.mock import patch
 
 from confirmatory.study import write_csv
 from wide_transfer import live_transition_credit_external_panel as registration
+from wide_transfer.live_transition_credit_evaluation import raw_fitting_failure
 from wide_transfer import readout_response_window_study as window
 from wide_transfer import monitored_composition_evaluation as availability
+
+
+def raw_loss_sources(attempt, floor):
+    fit = attempt['fitted']
+    readout = (*fit.get('compact', {}).get('resets', ()), *fit.get('numeric_resets', ()))
+    transition = fit.get('transition_fit', {}).get('receipts', ())
+    screen = fit.get('transition_repair', {}).get('resets', ())
+    timing = fit.get('timing_resets', ())
+    exchange = fit.get('exchange_evidence', ())
+    sources = dict(readout_loss=any(raw < floor or not valid for raw, _, valid in readout),
+                   transition_loss=any(raw < floor or not valid for raw, _, valid in transition),
+                   transport_loss=any(raw < floor or not valid for _, _, raw, _, valid in screen),
+                   timing_loss=any(raw < floor or not valid for _, raw, _, valid, _ in timing),
+                   exchange_loss=any(raw < floor or not valid for _, _, _, raw, _, valid in exchange))
+    if any(sources.values()) != raw_fitting_failure(attempt, floor):
+        raise ValueError('attribution must reproduce the registered raw loss endpoint')
+    return sources
 
 
 def summarize(sample):
@@ -47,7 +65,8 @@ def summarize(sample):
                                     cadence_boundaries=len(transition.get('boundaries', ())),
                                     repair_checked=len(repair.get('resets', ())),
                                     chosen_in_repair=repair.get('chosen'),
-                                    fit_metered=attempt['audit']['start'] - attempt['start']))
+                                    fit_metered=attempt['audit']['start'] - attempt['start'],
+                                    before_final=attempt['start'] <= final, **raw_loss_sources(attempt, floor)))
         return full
 
     with patch.object(window.Evaluation, 'case', record):
