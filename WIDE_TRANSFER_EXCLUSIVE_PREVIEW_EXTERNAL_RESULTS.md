@@ -1,0 +1,19 @@
+# Compatible catalogue composition missed the targets in three new families
+
+All 94 jobs passed. Independent verification matched 92 source archives covering 11,776 paired draws, 23 engineering histories, 46 scientific replays, and all three hosted report files. The report SHA-256 is `3f21d26cf4832864ebad75dbb00ad125aca4422c8f8dd097ddd706616fa3d126`. Both frozen learners produced identical histories and scored outcomes on every draw. [Registration](WIDE_TRANSFER_EXCLUSIVE_PREVIEW_EXTERNAL.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49178810542/artifacts/16703029144) · [Signed sources](wide_transfer/exclusive-preview-external-signed-sources.csv) · [Independent replays](wide_transfer/exclusive-preview-external-independent-replays.csv)
+
+| Held-out family | Final gain in ordinary laws | Final conditional harm upper bound | Joint 80% and 90% at both late clocks |
+| --- | ---: | ---: | ---: |
+| Stochastic diagnostic filtering | 0% in all five | No releases | 0 of 5 |
+| Continuous stick-slip tracking | 29.01%–59.66% | 2.42%–3.75% | 0 of 5 |
+| Irreversible hyperedge reservations | 0% in all five | No releases | 0 of 5 |
+
+After the nominated tracking objective reversal, early gain was 8.03% and final gain was 44.43%. The learner recertified in 401 of 512 draws, averaging 22,021 charged interactions among successful recertifications. The nominal tracking policy remained live across the altered dynamics and earned 59.66% final gain there. Independent witnesses established feasible protected gain of at least 84.71% in each ordinary condition across the panel. [Cells](wide_transfer/exclusive-preview-external-cells.csv) · [Witness checks](wide_transfer/exclusive-preview-external-headroom.csv)
+
+The late and early gain gates, paired improvement, and ordinary conditional safety failed. The diagnosis and reservation policies stayed at retreat, leaving their conditional release risk unmeasured. Preservation, stationary alarms, adverse unconditional safety, and both zero-spend refusals passed. Tracking's aliased adverse condition had 148 exposed draws and a 6.47% conditional harm upper bound. The final unconditional harm upper bound was 1.92% in every condition. [Registered decision](wide_transfer/exclusive-preview-external-panel-verdict.json)
+
+All ten named ordinary tracking replays collected 98 transition trajectories. The state count exceeded the tabular fitting limit, and terminal transition backups earned the releases. The ten named diagnosis replays recorded zero positive scouts. Each of the ten reservation replays recorded one positive scout, and neither task reached candidate screening. [Replay stages](wide_transfer/exclusive-preview-external-replayed-stages.csv)
+
+The registered diagnosis law supports 93.00% expected raw gain from filtering all ten reports and 62.44% from keeping the latest report alone under the same queries and a known law. Reservation bundles can form an induced four-cycle of conflicts, which an interval layout cannot express. The full-duration pressure checks alone cost 5,184–5,760 interactions in these tasks. If the incumbent contributes zero gain, these checks cap early gain from an oracle replacement at 61.60%–64.94% before charging ordinary admission or delay in detection. The next comparison tests the value of learning a report filter from shared protected query and omission histories on fresh disclosed draws. [Exact calculations](wide_transfer/exclusive-preview-external-information-bounds.csv) · [Next comparison](WIDE_TRANSFER_PERSISTENT_REPORT_FILTER.md)
+
+The first-assessment ledger now covers 58 panels, 174 families, and 870 ordinary conditions. At both late clocks, 200 conditions cleared joint 80% and 77 cleared joint 90% across successive frozen learners. One panel cleared all of its registered gates. [Ledger](wide_transfer/protected-research-ledger.json)
