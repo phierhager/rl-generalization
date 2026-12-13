@@ -1222,6 +1222,18 @@ Consider a realized history whose public readings and correct commands at the co
 
 In the stationary ternary interlock, the correct command on each of two channels cycles through three values. The frozen coherent table uses the startup clue, the current reading and revisit parity. For $m$ commits on a channel, visits of each parity still cycle through all three commands. The channel contributes at most $\lceil\lceil m/2\rceil/3\rceil + \lceil\lfloor m/2\rfloor/3\rceil$ correct commits. Maximizing the sum over two channels and seven commits gives four. The payoff requires six. The bound gives the table the entire schedule and ignores missed deliveries. A modulo-three counter can represent the correct command cycle when its phase offsets are known. Whether those offsets can be inferred reliably from limited terminal feedback remains an empirical question. [Interlock and witness mechanics](wide_transfer/scoped_feedback_external_tasks.py) · [Frozen feedback keys](wide_transfer/coherent_context_screen.py)
 
+### Bound the gain of a policy that covers only a subset of fresh decisions
+
+Suppose each of $n$ irreversible decisions receives an independent observable token. The reference earns no credit at those decisions. A fixed alternative can act differently only on a token set of probability mass $q$. If payoff above reference requires at least $k$ correct interventions and pays the fraction of all interventions that are correct, normalized raw gain is at most
+
+$$
+\sum_{j=k}^n \frac{j}{n}\binom{n}{j}q^j(1-q)^{n-j}.
+$$
+
+The bound gives the policy a correct command at every covered decision and ignores stochastic delivery failures. A deployment share $s$ scales the bound by $s$ when the share is chosen independently of the future tokens. A bank that chooses one controller per reset can only reach the maximum of its individual support bounds under the same independence conditions.
+
+In the irreversible ledger, eight independent commitments each draw one of 169 equally likely reports, and gain requires at least six correct decisions. A table built from one trajectory sees at most eight decision tokens. Even if every covered command is correct, the table offers at most $2.08\times10^{-7}$ of oracle gain at 95% deployment. Changing revisit phases can preserve the token set. More than 80% offered gain requires covering at least 149 token values with the stated deployment share. Pooling decision evidence across trajectories or learning structure that extends to fresh tokens can change that support. Each composed policy still requires a new gain check. [Ledger mechanism](wide_transfer/scoped_feedback_external_tasks.py) · [Verified acquisition study](WIDE_TRANSFER_REVISIT_MEMORY_RESULTS.md)
+
 ### Separate observation of payoff from evidence in each deployment context
 
 The relay's revisit-aware logger raises the probability of any positive payoff to $r=0.0539453$ in each of four equally likely initial contexts. With $n$ independent resets, the expected probability mass of contexts that produced a positive logged return is $1-(1-r/4)^n$. Restricting all deployments to those contexts bounds mean offered gain by $V_*[1-(1-r/4)^n]$, where $V_*=0.94804$ is attainable with a fully informed controller at 95% operation and the original delivery noise. At 112 resets this ceiling is 74.08%, even if the agent learns a perfect policy in every represented context.
