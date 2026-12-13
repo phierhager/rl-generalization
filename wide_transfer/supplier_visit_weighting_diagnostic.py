@@ -26,7 +26,7 @@ GROUPS = tuple((token, token + 1) for token in JointSupplierOffers.OFFER)
 REQUESTS = range(JointSupplierOffers.REQUEST, JointSupplierOffers.REQUEST + 3)
 KEYS = tuple(product(REQUESTS, *GROUPS))
 COUNTS = 12, 24, 48, 96, 128
-ASSESS_TRAINING_DRAW_COUNT, ASSESSMENT_DRAWS = 48, 96
+ASSESSED_FITTING_COUNTS, ASSESSMENT_DRAWS = (12, 48), 96
 
 
 class Acquire:
@@ -84,7 +84,9 @@ def report(output):
         environment = task.Episodes(task.MEMORY_FAMILY, law, 0, f'controlled-visit-fit:{law}')
         samples, visits = trials(environment, max(COUNTS), f'{law}:assign')
         for count in COUNTS:
-            design = visits[:count] - visits[:count].mean(axis=0)
+            observed = visits[:count]
+            support = [{DRIVE[int(sign > 0)] for sign in column if sign} for column in observed.T]
+            design = observed - observed.mean(axis=0)
             payoff = np.array([row.raw for row in samples[:count]])
             weighted = np.linalg.solve(design.T @ design + .25*np.eye(len(KEYS)), design.T @ (payoff-payoff.mean()))
             unweighted = model(samples[:count], KEYS, DRIVE)
@@ -95,12 +97,15 @@ def report(output):
             }
             for label, policy in policies.items():
                 assessment = None
-                if count == ASSESS_TRAINING_DRAW_COUNT:
+                if count in ASSESSED_FITTING_COUNTS:
                     fresh = task.Episodes(task.MEMORY_FAMILY, law, 0, f'{law}:evaluation')
                     held_out, _ = trials(fresh, ASSESSMENT_DRAWS, f'{law}:evaluate', policy)
                     assessment = mean((item.raw-fresh.baseline)/fresh.task.width for item in held_out)
                 results.append(dict(law=law, fitting_draws=count, estimator=label, contexts=len(KEYS),
                                     correct_contexts=sum(policy[key] == preferred(key, law) for key in KEYS),
+                                    contexts_with_no_visits=sum(not seen for seen in support),
+                                    contexts_with_partial_support=sum(len(seen) < len(DRIVE) for seen in support),
+                                    unsupported_commands=sum(policy[key] not in seen for key, seen in zip(KEYS, support, strict=True)),
                                     independent_raw_gain=assessment))
     write_csv(output, results)
 
