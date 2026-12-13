@@ -20,20 +20,20 @@ FAMILY = study.MEMORY_FAMILY
 EDITS = tuple(law for law in REGIMES if law != 'stationary')
 
 
-def source_rows(archives, source, shard, seal):
+def source_rows(archives, source, shard, seal, *, registration=study, family=FAMILY):
     archive_path = archives / f"github-actions-artifact-{int(source['artifact'])}.zip"
     if archive_path.stat().st_size != int(source['bytes']) or file_hash(archive_path) != source['archive_sha256']:
         raise ValueError(f'the archived bytes have changed for shard {shard}')
-    name = f'{FAMILY}-{shard}.jsonl'
+    name = f'{family}-{shard}.jsonl'
     with ZipFile(archive_path) as archive:
         if sorted(archive.namelist()) != [name + '.gz', name + '.json']:
-            raise ValueError(f'unexpected members in absorber shard {shard}')
+            raise ValueError(f'unexpected members in {family} shard {shard}')
         receipt = json.loads(archive.read(name + '.json'))
         payload = archive.read(name + '.gz')
     expected = dict(lock=seal, sha256=source['sha256'], rows=int(source['rows']))
     if receipt != expected or source['lock'] != seal or sha256(payload).hexdigest() != expected['sha256']:
         raise ValueError(f'the registered source digest has changed for shard {shard}')
-    identities = tuple(roster(study, FAMILY, shard))
+    identities = tuple(roster(registration, family, shard))
     if len(identities) != expected['rows']:
         raise ValueError(f'the registered draw count has changed for shard {shard}')
     for identity, line in zip(identities, decompress(payload).splitlines(), strict=True):
