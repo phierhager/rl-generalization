@@ -110,25 +110,34 @@ def run(world, reference, seed, floor, score, arm, *, build, **kwargs):
     return dict(receipt, scout=evidence, selected=selected, paid_losses=receipt['paid_losses']+evidence['paid_losses'])
 
 
+def selection_evidence(receipt):
+    return dict(charged_scout=receipt['scout']['spent'], selected_motion=receipt['selected'] == MOTION,
+                selected_readout=receipt['selected'] == READOUT, rejected_scout=receipt['selected'] is None,
+                scout_paid_losses=receipt['scout']['paid_losses'])
+
+
 class Evaluation(context.Evaluation):
     def case(self, family, law, draw):
         with (patch.multiple(context, ARMS=ARMS, BUILDERS=MARKERS, control=control),
               patch.object(screening, 'run', run), patch.object(event, 'control', cycles.control),
               patch.object(cycles, 'BACKGROUND_CONTROL', readout.CONTROL)):
-            return super().case(family, law, draw)
+            row = super().case(family, law, draw)
+        if self.families[family].qualified:
+            for ledger in row['arms'].values():
+                evidence = selection_evidence(ledger['receipt'])
+                for score in ledger['scores'].values():
+                    score.update(evidence)
+        return row
 
     def aggregate(self, family, law, rows):
         with patch.multiple(context, ARMS=ARMS, EARLY_TAIL=EARLY_TAIL):
             cells = super().aggregate(family, law, rows)
         if not self.families[family].qualified:
             return cells
+        counters = ('charged_scout', 'selected_motion', 'selected_readout', 'rejected_scout', 'scout_paid_losses')
         for cell in cells:
-            ledgers = [row['arms'][cell['arm']] for row in rows]
-            cell.update(charged_scout=sum(ledger['receipt']['scout']['spent'] for ledger in ledgers),
-                        selected_motion=sum(ledger['receipt']['selected'] == MOTION for ledger in ledgers),
-                        selected_readout=sum(ledger['receipt']['selected'] == READOUT for ledger in ledgers),
-                        rejected_scout=sum(ledger['receipt']['selected'] is None for ledger in ledgers),
-                        scout_paid_losses=sum(ledger['receipt']['scout']['paid_losses'] for ledger in ledgers))
+            scores = [row['arms'][cell['arm']]['scores'][cell['phase']] for row in rows]
+            cell.update({key: sum(score[key] for score in scores) for key in counters})
             if law in REGIMES and cell['arm'] == PRIMARY:
                 phase = cell['phase']
                 width = self.ceiling(family, law)-self.enforced_floor(family, law)
@@ -167,6 +176,9 @@ def validate(panel, row, identity):
         if (receipt['scout'] != expected or receipt['selected'] != choice(arm, expected)
                 or receipt['attempts'][0]['start'] != expected['spent']):
             raise ValueError('the selected solver and first fit must follow the matched charged survey')
+        if any(score[key] != value for score in ledger['scores'].values()
+               for key, value in selection_evidence(receipt).items()):
+            raise ValueError('selection counts must follow the authenticated scout')
     selected = choice(PRIMARY, expected)
     if selected is not None and row['arms'][PRIMARY] != row['arms'][selected]:
         raise ValueError('selecting a solver must reproduce the identical precharged fixed arm')
