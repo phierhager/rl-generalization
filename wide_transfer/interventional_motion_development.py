@@ -135,7 +135,7 @@ def validate(panel, row, identity):
         raise ValueError('movement representations must receive identical first survey trajectories')
 
 
-def evaluate(identity, _registration):
+def evaluate(identity, registration):
     row = PANEL.case(*identity)
     validate(PANEL, row, identity)
     return row
