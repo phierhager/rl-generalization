@@ -164,6 +164,41 @@ def panel_rows(root, name, arm, comparison):
     return rows, passed
 
 
+def transition_credit_rows(root, name, arm):
+    source = root / f'{name}-cells.csv'
+    digest = file_hash(source)
+    with source.open(encoding='utf-8', newline='') as stream:
+        cells = [cell for cell in DictReader(stream) if cell['qualified'] == 'True'
+                 and cell['arm'] == arm and cell['law'] in REGIMES]
+    index = {(cell['family'], cell['law']): cell for cell in cells}
+    families = {family for family, _ in index}
+    if len(families) != 3 or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
+        raise ValueError(f'{name} must include all ordinary conditions')
+    rows = []
+    for (family, law), cell in sorted(index.items()):
+        draws = int(cell['draws'])
+        if draws <= 0:
+            raise ValueError(f'{name} needs a positive roster for each condition')
+        row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison='operational mixture',
+                   source=source.name, source_sha256=digest, draws=draws)
+        for phase in PHASES:
+            harm, unconditional = (cell[f'{phase}_{metric}'] for metric in ('harm_upper', 'unconditional_upper'))
+            risk = bool(harm) and max(float(harm), float(unconditional)) <= .05
+            row[f'{phase}_risk_pass'] = risk
+            for target in TARGETS:
+                gain = float(cell[f'{phase}_gain_lower']) >= target / 100
+                row[f'{phase}_oracle_{target}'] = gain
+                if str(risk and gain) != cell[f'{phase}_joint_{target}']:
+                    raise ValueError(f'{name} changed a signed gain and harm decision')
+        for target in TARGETS:
+            row[f'joint_{target}'] = all(row[f'{phase}_risk_pass'] and row[f'{phase}_oracle_{target}'] for phase in PHASES)
+        rows.append(row)
+    verdict = read_json(root / f'{name}-panel-verdict.json')
+    if any(sum(row[f'joint_{target}'] for row in rows) != verdict[f'late_joint_{target}'] for target in TARGETS):
+        raise ValueError(f'{name} did not reproduce the registered joint verdict')
+    return rows, verdict['passed']
+
+
 def counts(rows):
     out = dict(conditions=len(rows), families=len({row['family'] for row in rows}),
                both_clock_harm=sum(all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in rows))
@@ -171,11 +206,14 @@ def counts(rows):
         groups = Counter(row['family'] for row in rows if row[f'joint_{target}'])
         joint = sum(groups.values())
         gain = sum(all(row[f'{phase}_oracle_{target}'] for phase in PHASES) for row in rows)
-        shortfall = [row for row in rows if any(row[f'{phase}_oracle_{target}_shortfall'] for phase in PHASES)]
+        measured = [row for row in rows if all(f'{phase}_oracle_{target}_shortfall' in row for phase in PHASES)]
+        shortfall = [row for row in measured if any(row[f'{phase}_oracle_{target}_shortfall'] for phase in PHASES)]
         out[f'joint_{target}'] = joint
         out[f'gain_only_{target}'] = gain - joint
         out[f'harm_only_{target}'] = out['both_clock_harm'] - joint
         out[f'feasible_witness_shortfall_{target}'] = len(shortfall)
+        if len(measured) != len(rows):
+            out[f'feasible_witness_shortfall_unmeasured_{target}'] = len(rows) - len(measured)
         out[f'feasible_witness_shortfall_with_harm_pass_{target}'] = sum(
             all(row[f'{phase}_risk_pass'] for phase in PHASES) for row in shortfall)
         out[f'final_only_joint_{target}'] = sum(
@@ -214,9 +252,13 @@ def report(root, output):
         study, passed = panel_rows(root, name, arm, comparison)
         rows.extend(study)
         qualifications[name] = passed
+    name = 'live-transition-credit-external'
+    study, passed = transition_credit_rows(root, name, 'transition_transport')
+    rows.extend(study)
+    qualifications[name] = passed
     if len({(row['family'], row['regime']) for row in rows}) != len(rows):
         raise ValueError('the ledger requires one first assessment per family and law')
-    summary = dict(**counts(rows), studies=len(PANELS), overall_qualifications=sum(qualifications.values()),
+    summary = dict(**counts(rows), studies=len(qualifications), overall_qualifications=sum(qualifications.values()),
                    by_law={law: counts([row for row in rows if row['regime'] == law]) for law in REGIMES},
                    by_comparison={comparison: counts([row for row in rows if row['comparison'] == comparison])
                                   for comparison in sorted({row['comparison'] for row in rows})},
