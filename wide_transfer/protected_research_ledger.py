@@ -56,9 +56,12 @@ PANELS = (
     ('combined-external', 'combined_evidence', 'operational mixture'),
     ('cyclic-archive-external', 'archive_rotation', 'operational mixture'),
     ('timed-readout-external', 'readout_portfolio', 'operational mixture'),
+    ('readout-recovery-external', 'clock_monitored_readout', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
+QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
+                      'readout-recovery-external': 'qualified_recovery'}
 
 
 def assignment_evidence(root, name, arm, eligible):
@@ -138,7 +141,7 @@ def panel_rows(root, name, arm, comparison):
     late_verdict = verdict.get('inherited', verdict)
     if any(sum(row[f'joint_{target}'] for row in rows) != late_verdict[f'joint_{target}'] for target in TARGETS):
         raise ValueError(f'{name} does not reproduce the registered joint verdict')
-    passed = verdict['replication_with_adaptation'] if name == 'recurrent-replication' else verdict['passed']
+    passed = verdict[QUALIFICATION_KEYS.get(name, 'passed')]
     return rows, passed
 
 
