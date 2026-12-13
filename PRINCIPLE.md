@@ -1274,6 +1274,12 @@ In routed verification, let $r$ be the fair requested route. A successful initia
 
 The paired verification cases hold the timing and content of both report histories fixed and change the route. The last decision changes in all 32 pairs. This distinguishes better estimation of an unchanged measurement from a change in what that measurement identifies. [Registered cases and public witness](WIDE_TRANSFER_RENEWAL_READOUT_PANEL.md)
 
+### Distinguish a failed probe from a probe made before its prerequisites
+
+Suppose a later measurement appears only after a specific sequence of $d$ actions from a menu of size $m$. Consider $m^d$ equally likely worlds with different required sequences. All incomplete prefixes and all failed sequences have identical observable histories. Along that common history, $n$ protected trials can cover at most $n$ distinct sequences. The probability of discovering the measurement is at most $\min(1,n/m^d)$, even with adaptive trial selection. Repeating a late probe with its earlier actions held at a reference that skips the prerequisites gives zero discoveries.
+
+If completing a correct prefix produces a separately visible progress signal, a learner can validate the next action while replaying the validated prefix. A noiseless signal lets it identify the sequence with at most $d(m-1)$ trials. This trial count still incurs the cost of revisiting the prefix. The difference is whether the learner can identify reusable intermediate effects under intervention. The held-out room, dielectric, and routed verification fixtures measure this distinction by removing the earlier intervention and checking whether the later evidence remains available. [Intervention and witness data](wide_transfer/renewal-readout-headroom.csv)
+
 ### Bound how often paired measurements must inform a commitment
 
 In fixed-law differential leak isolation, let $B$ be the integer background, uniform on $\{-3,\ldots,3\}$, and let $S\in\{-1,1\}$ be the fair current leak side. The bounded measurement noise leaves the calibration reading equal to $B$ after rounding. The response-only reading is $B+S$ up to the known dynamics or observation relabeling. Its two conditional supports have five overlapping values and two unique values each. The best commitment using only the response therefore succeeds with probability $9/14$. Calibration alone leaves the side uniform. Taking the difference of both readings recovers the side exactly.

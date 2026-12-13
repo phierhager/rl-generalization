@@ -59,13 +59,15 @@ PANELS = (
     ('readout-recovery-external', 'clock_monitored_readout', 'operational mixture'),
     ('repeated-readout-external', 'recurring_cues_accumulated', 'operational mixture'),
     ('readout-boundary', 'recurring_cues_accumulated', 'operational mixture'),
+    ('renewal-readout-external', 'directed_renewal', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
                       'repeated-readout-external': 'qualified_repeated_readouts',
-                      'readout-boundary': 'qualified_readout_boundary'}
+                      'readout-boundary': 'qualified_readout_boundary',
+                      'renewal-readout-external': 'qualified_directed_renewal'}
 
 
 def assignment_evidence(root, name, arm, eligible):
