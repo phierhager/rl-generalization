@@ -877,34 +877,34 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 43 protected-policy panels tested 129 qualifying families. Across 645 ordinary conditions, the primary arms met the harm gates at both clocks in 500 conditions. A total of 179 met both the 80% gain and harm gates, and 62 met the 90% gain and harm gates. The families meeting joint 80% across all five ordinary laws were charged droplet, einstein, intermittent checkpointing, native piston channel, compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration, membrane separation, layered wind deposition, native sonar pursuit, source-correlated reports and active suspension isolation. The corresponding joint 90% families were compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration and active suspension isolation. One of the 43 primary comparisons met every overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 44 protected-policy panels tested 132 qualifying families. Across 660 ordinary conditions, the primary arms met the harm gates at both clocks in 515 conditions. A total of 179 met both the 80% gain and harm gates, and 62 met the 90% gain and harm gates. The families meeting joint 80% across all five ordinary laws were charged droplet, einstein, intermittent checkpointing, native piston channel, compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration, membrane separation, layered wind deposition, native sonar pursuit, source-correlated reports and active suspension isolation. The corresponding joint 90% families were compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration and active suspension isolation. One of the 44 primary comparisons met every overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 62 | 46 | 5 | 47 |
-| Action remapping | 42 | 58 | 6 | 61 |
-| Observation | 33 | 61 | 3 | 75 |
-| Objective | 22 | 79 | 3 | 77 |
-| Dynamics | 20 | 77 | 1 | 89 |
+| Stationary | 62 | 49 | 5 | 50 |
+| Action remapping | 42 | 61 | 6 | 64 |
+| Observation | 33 | 64 | 3 | 78 |
+| Objective | 22 | 82 | 3 | 80 |
+| Dynamics | 20 | 80 | 1 | 92 |
 
-Of the 321 conditions that met the harm gates at both clocks and missed at least one gain check, 254 had a measured shortfall from the feasible witness. A further 15 conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
+Of the 336 conditions that met the harm gates at both clocks and missed at least one gain check, 269 had a measured shortfall from the feasible witness. A further 15 conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
-Among 196 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 91.2% and the median fresh exposure share was 86.8%. The primary arms had active policies in 123 conditions on at least 85% of draws, including 51 of 58 dynamics shortfalls in this subset. In 110 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the applicable assignment ceiling leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Among 211 safe final shortfalls with comparable operational-mixture measurements, the median active-policy share was 92.5% and the median fresh exposure share was 87.7%. The primary arms had active policies in 136 conditions on at least 85% of draws, including 54 of 61 dynamics shortfalls in this subset. In 125 conditions, even adding the maximum normalized payoff credit on every unavailable draw at the applicable assignment ceiling leaves the point gain below 80% of the feasible witness's gain. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
-For the same 196 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. The full-assignment projection uses the fixed assignment fraction where applicable and the separately assessed value of available controllers where shares vary after failures. The table counts point gains below 80% of the feasible witness. The harm estimates apply at the observed assignment schedules. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
+For the same 211 conditions, divide the observed gain by the fraction of draws with an active policy. This projects the final gain if every draw attained the average gain of currently active policies. The full-assignment projection uses the fixed assignment fraction where applicable and the separately assessed value of available controllers where shares vary after failures. The table counts point gains below 80% of the feasible witness. The harm estimates apply at the observed assignment schedules. [Projection calculations](wide_transfer/protected_research_ledger.py) · [Per-law summaries](wide_transfer/protected-research-ledger.json)
 
 | Law | Safe final shortfalls | Shortfall at full availability, original assignment | Shortfall at full availability and full assignment |
 | --- | ---: | ---: | ---: |
-| Stationary | 24 | 22 | 20 |
-| Dynamics | 58 | 47 | 34 |
-| Objective | 47 | 28 | 24 |
-| Observation | 39 | 20 | 18 |
-| Action remapping | 28 | 24 | 22 |
-| Total | 196 | 141 | 118 |
+| Stationary | 27 | 25 | 23 |
+| Dynamics | 61 | 50 | 37 |
+| Objective | 50 | 31 | 27 |
+| Observation | 42 | 23 | 21 |
+| Action remapping | 31 | 27 | 25 |
+| Total | 211 | 156 | 133 |
 
-Even with full assignment and maximum normalized payoff credit on unavailable draws, 100 conditions still fall below the 80% point target. A total of 27 of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
+Even with full assignment and maximum normalized payoff credit on unavailable draws, 115 conditions still fall below the 80% point target. A total of 30 of those conditions follow a dynamics edit. [Operational measurements](wide_transfer/protected-research-ledger.csv)
 
 Each row preserves its study's prespecified arm, evaluated law, both clock outcomes, and source digest. The later studies include audits after withdrawal, monitored assessments of available policies, and assessments of the operational mixture. First-family counts describe the sequence of registered tests of different learners across controlled tasks. Each estimate applies to the learner and task laws in its own registration. [Protected-policy ledger](wide_transfer/protected-research-ledger.csv)
 
@@ -3777,6 +3777,22 @@ Replaying every prefix of the original ordinary entry sample reached its positiv
 ### The boundary roster check caught the earlier panel import
 
 The first launch failed in the design job because the matrix script loaded the earlier registration. The roster check stopped the workflow before any engineering or qualification jobs ran. The corrected script loads the registration named by the workflow. The same learner, scoring, task code and draw IDs apply. The corrected hosted seal matched all 21 original replay records. [Stopped design job](https://github.com/phierhager/rl-generalization/actions/runs/49066337817/job/150929428231) · [Recovered hosted seal](https://github.com/phierhager/rl-generalization/actions/runs/49066588705/artifacts/16656391909) · [Boundary protocol](WIDE_TRANSFER_READOUT_BOUNDARY_FREEZE.md)
+
+### The qualified learner fell short on interleaved, revised, and ordered evidence
+
+All 210 jobs succeeded on the corrected run. Independent verification authenticated all 204 archives covering 23,552 registered comparisons and 23 engineering cases. The 63 prespecified replays and all seven hosted report files matched byte for byte. The report archive SHA-256 is `52d8c41f7555be8c40cfd64f443230388d655aacdbfb58a7020b8592cea396d6`. The panel missed both the original qualification and the added early recovery gate. [Held-out registration](WIDE_TRANSFER_READOUT_BOUNDARY_PANEL.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49066865647/artifacts/16657291607) · [Independent replays](wide_transfer/readout-boundary-independent-replays.csv)
+
+| Unseen family | Offered oracle gain across the two late clocks | Joint 80% laws | Joint 90% laws |
+| --- | ---: | ---: | ---: |
+| Native interleaved memory | 8.18%–14.74% | 0 / 5 | 0 / 5 |
+| Thixotropic conditioning | 28.38%–32.18% | 0 / 5 | 0 / 5 |
+| Ordered authorization journal | 30.96%–31.37% | 0 / 5 | 0 / 5 |
+
+All 30 late ordinary harm checks and six adverse unconditional checks passed. The largest ordinary conditional harm upper bound was 1.38% at the late clocks and 4.90% at the early clock. The primary arm incurred zero raw operational, fresh assessment or paid losses. Both protection refusals, all stationary alarm checks and all late preservation checks passed. No nomination cleared the discovery, accumulation, fresh accumulated repair, or paired adaptation requirements. No condition reached joint 80% or 90% at the early clock. [Registered cells](wide_transfer/readout-boundary-panel-cells.csv) · [Verdict](wide_transfer/readout-boundary-panel-verdict.json) · [Signed sources](wide_transfer/readout-boundary-signed-source-receipts.csv)
+
+All 720 audited primary-arm initial fits found and validated readout producers. Every one covered exactly two distinct query contexts. The tasks required four contexts per native episode and three per fluid or journal episode. No initial fit used the accumulated-readout representation in any of the 15 ordinary qualification conditions. Most draws still had an active controller at the final clock, including all fluid and journal draws. The failure was already present in candidate construction, before late alarm or repair could help. [Prespecified raw-shard diagnostic](wide_transfer/readout-boundary-scope-diagnostic.csv) · [Gain attribution](wide_transfer/readout-boundary-gain-gap-attribution.csv)
+
+A controller limited to useful readouts from two contexts lies below the 80% target on all three tasks, even with a correct decision whenever it obtains a clue and an optimal guess on all other contexts. The next development comparison varies acquisition breadth and fits several history summaries on identical randomized action evidence. These families are now disclosed and provide mechanism tests on fresh draws. [Scope bound](PRINCIPLE.md#bound-gain-when-a-policy-cannot-query-every-independent-context)
 
 ### New public-response panel engineering
 

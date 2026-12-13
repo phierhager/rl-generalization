@@ -1218,6 +1218,18 @@ In the held-out reporting task, seven readings each identify a fair bit with pro
 
 The entries give maximum expected oracle-relative gain in the known law with all replies available, mean terminal credit of 0.992, and 95% assignment. They omit faults and the interactions needed to learn or certify the decoder. The shared-error law leaves the gain from one reading unchanged and reduces the value of giving repeated copies of one source multiple votes. Under the independent law, the probability of observing at least one disagreement in the marked triple is $3q(1-q)$ for accuracy $q$. It is zero under exact sharing. This observable joint statistic can inform whether to pool reports when the two laws and marginal accuracy are supported. [Exact enumeration](wide_transfer/correlated_report_compression.py) · [Decision values](wide_transfer/repeated-readout-external-correlated-compression.csv) · [Held-out result](RESULTS.md#the-frozen-recurring-readout-learner-qualified-on-all-three-new-families)
 
+### Bound gain when a policy cannot query every independent context
+
+Suppose an episode has $m$ independently drawn fair bits, one for each context where a correct irreversible command earns equal credit. Public information about when a query or request occurs is independent of those bits. If a controller obtains useful evidence in at most $k$ contexts and the other bits leave no trace before commitment, its normalized offered gain at assignment $q$ is at most
+
+$$
+q\bar w\left[\frac{k}{m}+\frac{m-k}{2m}\right],
+$$
+
+where $\bar w$ is the mean independent terminal credit for a correct command. Adaptive selection of the $k$ queried contexts preserves the argument because the still unqueried bits remain fair conditional on the earlier transcript. This bound gives the controller an oracle in queried contexts. It therefore applies without a model of the quality of that controller's retained history.
+
+At 95% assignment and at most two queried contexts, this ceiling is 70.82% for the four native hallways, 78.53% for the three fluid batches, and 78.02% for the three journal requests. In the boundary qualification, all 720 checked initial fits of the primary arm validated exactly two query contexts. Better summaries can improve decisions within a covered context. Reaching the target in these tasks also requires widening the set of covered contexts. [Authenticated diagnosis](RESULTS.md#the-qualified-learner-fell-short-on-interleaved-revised-and-ordered-evidence)
+
 ### Bound how often paired measurements must inform a commitment
 
 In fixed-law differential leak isolation, let $B$ be the integer background, uniform on $\{-3,\ldots,3\}$, and let $S\in\{-1,1\}$ be the fair current leak side. The bounded measurement noise leaves the calibration reading equal to $B$ after rounding. The response-only reading is $B+S$ up to the known dynamics or observation relabeling. Its two conditional supports have five overlapping values and two unique values each. The best commitment using only the response therefore succeeds with probability $9/14$. Calibration alone leaves the side uniform. Taking the difference of both readings recovers the side exactly.
