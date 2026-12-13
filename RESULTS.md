@@ -3824,6 +3824,21 @@ Six of the seven development gates passed. All 30 primary late ordinary harm che
 
 The pooled-readout protocol described the fluid observation law as the nominated edit. The inherited nomination is the dynamics law, which the sealed workflow uses for its alignment gate. The written observation comparison and the coded dynamics comparison will both be reported with the predeclared eight-point lift threshold at both late clocks. A claim that alignment resolves this family's shortfall requires the stationary, dynamics and observation contrasts to clear that threshold. The registered workflow, draw roster and report stay as sealed. [Sealed protocol](WIDE_TRANSFER_CONTEXTUAL_READOUT_DEVELOPMENT.md) · [Registered fluid nomination](wide_transfer/readout_boundary_panel.py)
 
+#### A shorter entry and updated return anchor missed two observation changes
+
+Replay the predictable return monitor on the signed first-lease trajectories from the three prespecified ordered-history shards per family, with 64 draws per ordinary law. Use only the first positive ordinary entry prefix to calibrate the alternative. Both monitors see the same later service sequence through the original withdrawal or cutoff. Neither fired on any of the 192 stationary traces or before a hidden edit. [Verified replay procedure](wide_transfer/readout_history_watch_diagnostic.py) · [Signed study sources](wide_transfer/readout-history-development-signed-source-receipts.csv)
+
+| Edit | Original alarms | Updated-anchor alarms | Original median delay | Updated median delay |
+| --- | ---: | ---: | ---: | ---: |
+| Native actions | 13 / 64 | 47 / 64 | 15,306 | 13,283 |
+| Native observation | 63 / 64 | 2 / 64 | 3,285 | 3,396 |
+| Fluid dynamics | 0 / 64 | 9 / 64 | — | 18,566 |
+| Fluid observation | 64 / 64 | 1 / 64 | 3,414 | 3,035 |
+| Journal objective | 64 / 64 | 64 / 64 | 2,552 | 1,611 |
+| Journal observation | 64 / 64 | 64 / 64 | 12,620 | 3,273 |
+
+Delays count interactions since the edit among cases that alarmed. In the fluid and native observation laws, the short updated monitor missed most of the changes that the original longer audit detected. The journal observation law also stalled after detection. Only 30 of 64 draws ever obtained a fresh approval, and 32 first refits produced no candidate. Under native action remapping, the updated monitor detected more changes and still alarmed well into the early window. The common traces support checking continued availability of each policy's required readings alongside the return watch, then testing a faster repair independently. [Clock and repair contrasts](wide_transfer/readout-history-watch-diagnostic.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
