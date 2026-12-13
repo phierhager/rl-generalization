@@ -1,7 +1,9 @@
 """Bound fresh gain when a representation forgets the events that identify a decision."""
 
 import argparse
+from collections import Counter
 from fractions import Fraction
+from itertools import product
 from math import comb, log, sqrt
 from pathlib import Path
 from random import Random
@@ -19,6 +21,41 @@ def nested_bound():
     # Conditional on the issue/removal times, the requested bits are a permutation
     # of eight independent fair bits. The policy in this class never reads the bits.
     return sum(Fraction(credit*comb(8,credit),8*2**8) for credit in (7,8))
+
+
+def issue_schedules(issued=0, requested=0, events=(), probability=Fraction(1)):
+    """Integrate the issue/request schedule while discarding irrelevant time gaps."""
+    if requested == 8:
+        yield events, probability
+        return
+    if issued < 4 or issued == requested:
+        yield from issue_schedules(issued+1,requested,(*events,True),probability)
+        return
+    if issued < 8:
+        yield from issue_schedules(issued+1,requested,(*events,True),probability*Fraction(47,100))
+        probability *= Fraction(53,100)
+    yield from issue_schedules(issued,requested+1,(*events,False),probability)
+
+
+def obligation_world_pair_bound():
+    """Give both indistinguishable worlds equal weight and grant the full public schedule."""
+    differences = Counter()
+    for events, probability in issue_schedules():
+        for bits in product((0,1),repeat=8):
+            stack, queue, issued, distance = [], [], iter(bits), 0
+            for issue in events:
+                if issue:
+                    bit = next(issued)
+                    stack.append(bit)
+                    queue.append(bit)
+                else:
+                    distance += stack.pop() != queue.pop(0)
+            differences[distance] += probability / 2**8
+    if sum(differences.values()) != 1:
+        raise ValueError('the law-pair calculation needs the complete schedule distribution')
+    upper = sum(probability*(Fraction(16-distance,16) if distance<=2 else Fraction(1,2))
+                for distance, probability in differences.items())
+    return upper
 
 
 def booking_bounds():
@@ -51,6 +88,7 @@ if __name__=='__main__':
     rows = list(booking_bounds())
     write_csv(args.output,rows)
     print(f'Nested obligations without issued bits allow raw gain at most {nested_bound()}.')
+    print(f'With the full public schedule and unknown removal law, raw gain is at most {float(obligation_world_pair_bound()):.6f}.')
     for capacity in CAPACITIES:
         eligible = [row for row in rows if row['capacity']==capacity]
         maximum = max(eligible,key=lambda row:row['offered_upper'])
