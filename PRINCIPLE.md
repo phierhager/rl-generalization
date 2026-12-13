@@ -684,7 +684,9 @@ $$
 g_0\frac{\min(D,W)}{W}+q\left(1-\frac{\min(D,W)}{W}\right).
 $$
 
-The bound applies draw by draw for an assessment clock chosen independently of the online chronology. When $g_0=0$, a target of 80% at 95% assignment over a 16,384-interaction window leaves only 2,587 interactions until oracle release. Selection, refitting, and audit time all enter the same delay. An earlier alarm can help while a fixed independent entry schedule still limits the gain achievable immediately after an edit. [Signed early-clock calculation](RESULTS.md#delay-came-primarily-from-refitting-after-a-detected-edit)
+The bound applies draw by draw for an assessment clock chosen independently of the online chronology. When $g_0=0$, a target of 80% at 95% assignment over a 16,384-interaction window leaves about 2,587 interactions until oracle release. Selection, refitting, and audit time all enter the same delay. An earlier alarm can help while a fixed independent entry schedule still limits the gain achievable immediately after an edit. [Signed early-clock calculation](RESULTS.md#delay-came-primarily-from-refitting-after-a-detected-edit)
+
+For a fixed candidate and fresh ordinary payouts, the entry bet $1-f+fY_i/m$ has conditional expectation at most one when expected payout is at most $m>0$. A fixed mixture over $f$ of the resulting products controls the probability of any false crossing. Inverting these tests at the time the candidate first clears retreat gives a lower confidence bound even when the number of entry resets is decided by that crossing. The pressure scope and the conditional assumptions about the payout stream still apply. The signed admission replay passed the existing positive-gain threshold after four or five ordinary resets while retaining the original pressure checks. [Entry prefix replay](wide_transfer/readout_external_repair_delay.py)
 
 ## Audit a deviation where it can change an action
 
