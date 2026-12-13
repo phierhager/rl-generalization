@@ -35,16 +35,16 @@ def contribution(row, score):
                 detected_charge=score['observed_detection_charge'], **{name: score[name] for name in ACTIVITY})
 
 
-def report_rows(rows, output):
-    expected = {family: set(product(panel.regimes(family), panel.DRAWS))
-                for family, spec in panel.FAMILIES.items() if spec.qualified}
+def report_rows(rows, output, *, registration=panel, arms=ARMS):
+    expected = {family: set(product(registration.regimes(family), registration.DRAWS))
+                for family, spec in registration.FAMILIES.items() if spec.qualified}
     groups = defaultdict(list)
     for row in rows:
         family, law, draw = row['family'], row['regime'], row['draw']
         if family not in expected:
             continue
         expected[family].remove((law, draw))
-        for arm, phase in product(ARMS, PHASES):
+        for arm, phase in product(arms, PHASES):
             score = row['arms'][arm]['scores'][phase]
             groups[family, law, arm, phase].append(contribution(row, score))
     if any(expected.values()):
@@ -58,22 +58,28 @@ def report_rows(rows, output):
     write_csv(output, data)
 
 
-def authenticated_rows(archives, receipts):
-    families = {family for family, spec in panel.FAMILIES.items() if spec.qualified}
+def authenticated_rows(archives, receipts, *, registration=panel):
+    families = {family for family, spec in registration.FAMILIES.items() if spec.qualified}
     with receipts.open(newline='', encoding='utf-8') as stream:
         sources = [row for row in DictReader(stream) if row['family'] in families and row['engineering'] == 'False']
     identities = {(entry['family'], int(entry['shard'])) for entry in sources}
-    expected = {(family, index) for family in families for index in range(panel.SHARDS[family])}
+    expected = {(family, index) for family in families for index in range(registration.SHARDS[family])}
     if len(sources) != len(identities) or identities != expected:
         raise ValueError('each qualifying signed archive must be present exactly once')
-    signature = panel.lock()
+    signature = registration.lock()
     for entry in sources:
-        yield from source_rows(archives, entry, int(entry['shard']), signature, registration=panel, family=entry['family'])
+        yield from source_rows(archives, entry, int(entry['shard']), signature, registration=registration, family=entry['family'])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('--archives', '--receipts', '--output'):
         parser.add_argument(name, required=True, type=Path)
+    parser.add_argument('--repeated-readout', action='store_true')
     args = parser.parse_args()
-    report_rows(authenticated_rows(args.archives, args.receipts), args.output)
+    registration, arms = panel, ARMS
+    if args.repeated_readout:
+        from wide_transfer import repeated_readout_external_panel as registration
+        from wide_transfer.repeated_readout_external_evaluation import ARMS as arms
+    rows = authenticated_rows(args.archives, args.receipts, registration=registration)
+    report_rows(rows, args.output, registration=registration, arms=arms)

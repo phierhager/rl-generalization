@@ -1193,6 +1193,19 @@ At $e_1=e_2=0.30$, one law can flip both readings together and another can flip 
 
 A protected test of the joint label or of the complete parity decision resolves the ambiguity. A separate confidence bound for each reading only bounds its own correctness. The effect carrying across the decisions depends on the joint errors in the histories where the composed decision actually executes. [Directional contrasts](#coverage-is-directional) · [Protected comparisons](#spend-probes-on-disagreements-about-gain)
 
+### Retain enough information to recognize redundant reports
+
+In the held-out reporting task, seven readings each identify a fair bit with probability 0.862 after calibration. Three carry the same source flag. Under independent errors, the known-law decision uses the majority of all seven. Under shared errors, the flagged readings give one independent vote and the other four each give one. Counting the reports for each bit within each source flag preserves the Bayes decision in both laws. A decoder that receives only the most frequent public code can recover less of the available information, even when it knows which law is active.
+
+| Information retained | Independent errors | Shared errors |
+| --- | ---: | ---: |
+| Latest reading | 81.23% | 81.23% |
+| Most frequent public code, with the latest favored on ties | 92.53% | 89.83% |
+| Bit majority with all reports counted equally | 93.40% | 88.39% |
+| Counts by source flag or full history | 93.40% | 92.25% |
+
+The entries give maximum expected oracle-relative gain in the known law with all replies available, mean terminal credit of 0.992, and 95% assignment. They omit faults and the interactions needed to learn or certify the decoder. The shared-error law leaves the gain from one reading unchanged and reduces the value of giving repeated copies of one source multiple votes. Under the independent law, the probability of observing at least one disagreement in the marked triple is $3q(1-q)$ for accuracy $q$. It is zero under exact sharing. This observable joint statistic can inform whether to pool reports when the two laws and marginal accuracy are supported. [Exact enumeration](wide_transfer/correlated_report_compression.py) · [Decision values](wide_transfer/repeated-readout-external-correlated-compression.csv) · [Held-out result](RESULTS.md#the-frozen-recurring-readout-learner-qualified-on-all-three-new-families)
+
 ### Bound how often paired measurements must inform a commitment
 
 In fixed-law differential leak isolation, let $B$ be the integer background, uniform on $\{-3,\ldots,3\}$, and let $S\in\{-1,1\}$ be the fair current leak side. The bounded measurement noise leaves the calibration reading equal to $B$ after rounding. The response-only reading is $B+S$ up to the known dynamics or observation relabeling. Its two conditional supports have five overlapping values and two unique values each. The best commitment using only the response therefore succeeds with probability $9/14$. Calibration alone leaves the side uniform. Taking the difference of both readings recovers the side exactly.

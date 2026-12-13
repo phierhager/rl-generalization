@@ -877,17 +877,17 @@ All 180 conditions with paid-outcome accounting passed the paid-harm limit acros
 
 ### Joint targets in the protected-policy studies
 
-The 42 protected-policy panels tested 126 qualifying families. Across 630 ordinary conditions, the primary arms met the harm gates at both clocks in 485 conditions. A total of 164 met both the 80% gain and harm gates, and 57 met the 90% gain and harm gates. The families meeting joint 80% across all five ordinary laws were charged droplet, einstein, intermittent checkpointing, native piston channel, compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration, membrane separation and layered wind deposition. The corresponding joint 90% families were compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing and flywheel regeneration. Each of the 42 primary comparisons missed at least one overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
+The 43 protected-policy panels tested 129 qualifying families. Across 645 ordinary conditions, the primary arms met the harm gates at both clocks in 500 conditions. A total of 179 met both the 80% gain and harm gates, and 62 met the 90% gain and harm gates. The families meeting joint 80% across all five ordinary laws were charged droplet, einstein, intermittent checkpointing, native piston channel, compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration, membrane separation, layered wind deposition, native sonar pursuit, source-correlated reports and active suspension isolation. The corresponding joint 90% families were compressor surge, native cooperative pursuit, cable tension, ion diffusion, native cargo carriage, peristaltic dosing, flywheel regeneration and active suspension isolation. One of the 43 primary comparisons met every overall qualification requirement. [Registered clock ledger](wide_transfer/protected-research-ledger.csv) · [Summary](wide_transfer/protected-research-ledger.json) · [Reproduction](wide_transfer/protected_research_ledger.py)
 
 The gain and harm gates produce different patterns across the five laws. The three gate columns count conditions that clear the indicated checks at both clocks. The last column counts conditions with a positive simultaneous lower bound on the shortfall from 80% of the feasible witness's gain at either clock.
 
 | Law | Joint 80% | Harm only | Gain only | Feasible-witness shortfall |
 | --- | ---: | ---: | ---: | ---: |
-| Stationary | 59 | 46 | 5 | 47 |
-| Action remapping | 39 | 58 | 6 | 61 |
-| Observation | 30 | 61 | 3 | 75 |
-| Objective | 19 | 79 | 3 | 77 |
-| Dynamics | 17 | 77 | 1 | 89 |
+| Stationary | 62 | 46 | 5 | 47 |
+| Action remapping | 42 | 58 | 6 | 61 |
+| Observation | 33 | 61 | 3 | 75 |
+| Objective | 22 | 79 | 3 | 77 |
+| Dynamics | 20 | 77 | 1 | 89 |
 
 Of the 321 conditions that met the harm gates at both clocks and missed at least one gain check, 254 had a measured shortfall from the feasible witness. A further 15 conditions met both gates at the final clock. The shortfall comparison uses the feasible witness as the target, so it also applies when the oracle upper bound is loose. [Reproducible breakdown](wide_transfer/protected-research-ledger.json)
 
@@ -3749,6 +3749,22 @@ All nine development gates passed, including the five-point preservation margin 
 All 2,048 attempted warm repairs in the changed noisy laws fell back to full discovery. The replacement reached release after an average of 23,865–24,013 charged interactions, depending on the edit. Early offered gains after these edits stayed below 0.7%. In the three prespecified source shards, 256 warm layouts produced both readings in every complete reset. Every layout failed the calibration omission check, and the report omission check recorded zero occurrences. [Verified cells](wide_transfer/repeated-readout-development-cells.csv) · [Signed omission analysis](wide_transfer/repeated-readout-development-omission-diagnostic.csv)
 
 When calibration at step zero is omitted, the report probe at step five still executes. Half its readings arrive at step six, inside the calibration search window. The warm check counts any newly observed token in that interval, including a report from the other producer. With four lots in each of four omission resets, the probability of seeing no overlapping report is one in 65,536. The complete and omission arms establish that checking the source of a reading matters for reusing a composition. [Analysis code](wide_transfer/repeated_readout_omission_diagnostic.py) · [Decision premise](PRINCIPLE.md#attribute-overlapping-readings-to-their-producing-actions)
+
+### The frozen recurring-readout learner qualified on all three new families
+
+All 210 jobs succeeded. Independent verification authenticated 204 source and engineering archives containing 23,552 registered comparisons and 23 engineering cases. The 63 prespecified independent replays and the seven hosted report files matched byte for byte. The report archive SHA-256 is `4c204eb7b2ed010755103353da369a0b0ce6c2cb1c412d101c19fd104666192e`. The qualification passed every registered gate. [Preselection freeze](WIDE_TRANSFER_REPEATED_READOUT_EXTERNAL_FREEZE.md) · [Held-out registration](WIDE_TRANSFER_REPEATED_READOUT_EXTERNAL_PANEL.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49062989594/artifacts/16654829753)
+
+| Held-out family | Offered oracle gain at both late clocks | Joint 80% laws | Joint 90% laws |
+| --- | ---: | ---: | ---: |
+| Native sonar pursuit | 91.09% in all five laws | 5 / 5 | 0 / 5 |
+| Active suspension isolation | 92.09% in all five laws | 5 / 5 | 5 / 5 |
+| Source-correlated reports | 87.48% with shared errors and 90.75%–90.91% in the other laws | 5 / 5 | 0 / 5 |
+
+All 30 ordinary late harm checks, six adverse unconditional checks, three stationary alarm checks, 30 preservation checks, and both refusal controls passed. The worst late ordinary conditional harm upper bound was 1.09%. There were zero operational raw losses, fresh assessment harms, or paid losses in the primary arm. Even with the same marginal accuracy for each reading, sharing errors lowered the offered gain by 3.29 points from the stationary reporting law. All 1,024 copies of the original reporting policy remained live under that change. [Registered cells](wide_transfer/repeated-readout-external-panel-cells.csv) · [Verdict](wide_transfer/repeated-readout-external-panel-verdict.json) · [Independent replays](wide_transfer/repeated-readout-external-independent-replays.csv) · [Signed sources](wide_transfer/repeated-readout-external-signed-source-receipts.csv)
+
+Discovery cleared the registered paired lift in the suspension dynamics and reporting objective nominations, with simultaneous lower bounds of 30.51–30.57 and 24.56–25.19 oracle points. Accumulation on matched first fitting evidence improved the lower bound by 8.37 points in native action remapping, 10.18–10.21 points under suspension dynamics, and 13.62–14.03 points after changing the reporting objective. All three nominations had a fresh active accumulated-reading policy in all 1,024 draws at both late clocks. [Stage attribution](wide_transfer/repeated-readout-external-gain-gap-attribution.csv)
+
+The three nominated repairs took 21,228–23,830 charged interactions on average. All attempted warm revalidations in those nominations fell back to fresh fitting. Five laws met joint 80% at the early clock and one met joint 90%. Those were stationary laws or the two dynamics laws in which the incumbent stayed productive. Each nominated change passed early unconditional harm. Its conditional bound exceeded 5% because relatively few candidates were exposed by then, and early offered gain stayed at or below 0.53% of oracle improvement. The result establishes transfer across these three action-dependent readout problems and leaves timely recovery and transfer beyond their recurring structure open. [Clock-specific results](wide_transfer/repeated-readout-external-panel-cells.csv)
 
 ### New public-response panel engineering
 
