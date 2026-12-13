@@ -4134,6 +4134,19 @@ The longer survey cleared every registered primary gate. It improved the simulta
 
 For nine preselected escrow controllers from the verified scientific replays, substitute the known-law witness command at the earlier commitment, later commitment, or both. The witness uses only reports acquired by the admitted policy. Use 64 fresh protected resets per controller and intervention, with the same seeds across interventions. Mean raw oracle-relative gain was 33.68% for the admitted policy, 49.83% with earlier replacement, 65.28% with later replacement, and 97.77% with both. The matched acquisition trajectories supplied enough information for high gain in these cases. Improving either decision by itself still left a substantial deficit from the conjunction of the two commitments. [Matched outcomes](wide_transfer/readout-escrow-stage-attribution.csv) · [Reproduction](wide_transfer/readout_escrow_stage_attribution.py)
 
+#### Matching exploration to a report-grounded commitment bank improved pure-law decisions
+
+All 82 GitHub Actions jobs passed. Independent verification authenticated 80 source archives and every registered draw. All ten engineering cases, three hosted report files, and 30 independent scientific replays reproduced byte for byte. The report SHA-256 is `bd66b26ae9265a0b063c463226e317cee4dcef8d87a8b7a8b48ec33381f1830c`. The families were previously disclosed and all assessments started in the law being evaluated. [Registration](WIDE_TRANSFER_READOUT_COMMITMENT_SEARCH_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49120996361/artifacts/16678814159) · [Signed sources](wide_transfer/readout-commitment-search-development-signed-sources.csv) · [Independent replays](wide_transfer/readout-commitment-search-development-independent-replays.csv)
+
+| Escrow method | Offered oracle gain across five laws | Approvals per 256 draws | Largest conditional harm upper bound |
+| --- | ---: | ---: | ---: |
+| Unconstrained fit | 28.44%–31.64% | 197–215 | 3.78% |
+| Report-grounded bank, full-catalogue fitting | 69.82%–70.92% | 225–234 | 3.32% |
+| Report-grounded bank, restricted fitting | 92.41%–92.65% | 255–256 | 2.94% |
+| Direct complete-policy trials | 92.61%–92.65% | 255–256 | 2.94% |
+
+With identical evidence receipts, the bank ranked from full-catalogue data had a simultaneous paired lower lift of 30.90–32.69 oracle points over the unconstrained fit. Both the restricted forecast and direct policy trials cleared the joint 80% gain and harm criterion in all five escrow laws. Neither cleared the registered 90% confidence criterion. Direct trials missed the secondary five-point advantage gate over the restricted forecast in every law. There were zero harmful or invalid fitting and selection receipts recorded by the study and zero harmful fresh assessment draws. The bank was eligible in 255 of 256 escrow draws per law, and in no thermal draws. All four thermal fallbacks agreed exactly and offered 84.33%–85.41% gain. Every primary gate passed. [Cells](wide_transfer/readout-commitment-search-development-cells.csv) · [Verdict](wide_transfer/readout-commitment-search-development-verdict.json)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)

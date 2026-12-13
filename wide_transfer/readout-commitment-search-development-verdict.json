@@ -1,0 +1,1 @@
+{"gates": {"identical_unsupported_fallback": true, "joint_target": true, "matched_forecast_data": true, "safe_fit": true, "structured_forecast_lift": true, "thermal_preservation": true}, "joint_80": 5, "joint_90": 0, "passed": true, "screen_advantage": false}
