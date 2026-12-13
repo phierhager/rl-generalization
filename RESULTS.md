@@ -3906,6 +3906,28 @@ The first hosted motion launch reached its engineering jobs. The shared runner p
 
 The motion run retained 39 of 52 source shards. Thirteen native shards stopped because the shared replay verifier rejected a raw loss recorded during protected fitting, before any entry audit existed. The recovery checks the measured fitting loss and retains that rejection in the source ledger. It recovers only the 13 missing shards under the original learner, evaluation settings, and draw identities. [Original motion run](https://github.com/phierhager/rl-generalization/actions/runs/49085069123) · [Exact recovery roster](wide_transfer/interventional-motion-source-recovery.json)
 
+#### Which parts of an offline log supported the map decisions?
+
+For each ordinary native law, compare the frozen engineering controllers with two eight-episode folds of uniform offline logging on matching task laws and independent layouts. Across 6,086 nonterminal steps taken by the map policies, 101 exact observation–action pairs occurred in either logging fold and zero occurred in both. All 6,086 heading–action pairs appeared in both folds. Adding the learned local reading to the heading and action retained coverage on 5,318 steps. The checked motion representation allowed action evidence from one layout to apply to fresh layouts. [Retrospective support table](wide_transfer/interventional-motion-offline-support.csv) · [Reproduction](wide_transfer/interventional_motion_logged_support.py)
+
+The pose and local controls also achieved complete heading–action coverage. Their raw gains reached at most 43.75% of oracle improvement, while the map reached 90.63%–100% in independent ordinary assessments. The support statistic alone left the gain difference between planners unexplained. The structural checks and the complete policy's gain audit address distinct parts of the counterfactual decision. [Matched policy measurements](wide_transfer/interventional-motion-offline-support.csv)
+
+#### The map passed the late gain and harm gates on fresh navigation draws
+
+The recovery completed all 13 missing shards and retained the original 39. Independent verification authenticated 54 archives covering 4,608 registered draws and nine engineering cases. All five hosted report files and 21 prespecified scientific replays matched byte for byte. The combined report ZIP SHA-256 is `49658cfb2367553f09fed99feaac196cbed4d686fedb188626e9a1407f95bd76`. [Registered study](WIDE_TRANSFER_INTERVENTIONAL_MOTION_DEVELOPMENT.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49086697581/artifacts/16664448385) · [Signed sources](wide_transfer/interventional-motion-development-signed-source-receipts.csv) · [Independent replays](wide_transfer/interventional-motion-development-independent-replays.csv)
+
+| Native law | Map's offered oracle gain at both late clocks | Map's offered gain at the early clock |
+| --- | ---: | ---: |
+| Stationary | 92.56% | 92.48% |
+| Delayed latch dynamics | 92.10% | 92.08% |
+| Changed objective | 91.72% | 91.81% |
+| Recoded observations | 90.96% | 91.07% |
+| Remapped commands | 91.84% | 54.00% |
+
+All ten ordinary late comparisons cleared the simultaneous 80% gain and 5% harm tests. The simultaneous 90% gain test passed at zero late clocks. The largest ordinary late conditional harm upper bound was 1.96%. The map recorded zero operational raw losses and zero fresh assessment harms. Both refusal controls, the four adverse unconditional safety comparisons, and the stationary alarm test passed. At both stationary late clocks, the simultaneous lower lift was at least 51.0 oracle points over using the same fields locally and 63.1 points over planning with pose alone. [Registered cells](wide_transfer/interventional-motion-development-panel-cells.csv) · [Verdict](wide_transfer/interventional-motion-development-panel-verdict.json)
+
+Early gain was the sole failed qualification gate. After command remapping, 510 of 512 draws had a newly certified live map at both late clocks. The average time to the first fresh certificate was 6,782 interactions among those draws. At the early clock, 346 maps were live, with 301 freshly certified and a 3.36% conditional harm upper bound. The disclosed early result motivates testing a structural alarm and rechecking only the changed command bindings before selecting new families. [Source receipts](wide_transfer/interventional-motion-development-source-receipts.csv) · [Next learner freeze](WIDE_TRANSFER_INTERVENTIONAL_MOTION_FREEZE.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
