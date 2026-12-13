@@ -1,0 +1,4 @@
+both_hits,calibration_only_hits,clean_absences,complete_layouts,draws,family,law,mean_alarm_charge,mean_entry_charge,mean_released_charge,mean_repair_charge,mean_warm_check_charge,report_only_hits,warm_validations
+0,48,0,48,48,native_sonar_pursuit,actions,2894.8333333333335,3492,23846.833333333332,20952,1552,0,0
+0,48,0,48,48,suspension_isolation,dynamics,2389.3958333333335,2952,21228.895833333332,18839.5,1312,0,0
+0,48,0,48,48,source_correlated_reports,objective,2577.6041666666665,3168,22641.604166666668,20064,1408,0,0
