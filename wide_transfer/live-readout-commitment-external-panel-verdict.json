@@ -1,0 +1,1 @@
+{"early_joint_80": [], "early_joint_90": [], "early_lift": ["asynchronous_frame_quorum"], "gates": {"adverse_safety": true, "late_joint_80": false, "matched_lift_in_multiple_families": false, "nominated_early_joint_80": false, "ordinary_preservation": true, "refusal": true, "stationary_alarms": true}, "late_joint_80": 0, "late_joint_90": 0, "passed": false}
