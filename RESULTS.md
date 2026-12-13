@@ -4183,6 +4183,8 @@ Completing recurrent response pairs from the same randomized discovery logs incr
 
 Spending the same charged interaction budget on unresolved start contexts and one-key action probes raised mean relay gain to 82.31% and 82.24%. The gain lower bounds were 77.10% and 76.95%, and the lower paired lift over focusing without edits was 1.22–1.25 points. The registered gain and lift gates failed. Preservation, ordinary and adverse safety, discovery scope, and refusals passed. [Verified focused edit study](WIDE_TRANSFER_COHERENT_LOCAL_REPAIR_RESULTS.md)
 
+After a blind relay delay edit, archive reuse lifted early offered gain from 0.37% to 51.95%, with a paired lower lift of 43.23 points. Among recertified runs, mean delay fell from 22,099 to 6,449 charged interactions. Final offered gain was 84.20%, with a lower bound of 78.75%. Early and late gain gates and observation preservation failed. Ordinary and adverse unconditional safety, stationary alarms, and refusals passed. [Verified live archive study](WIDE_TRANSFER_LIVE_COHERENT_FEEDBACK_RESULTS.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
