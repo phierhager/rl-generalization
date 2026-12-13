@@ -1,0 +1,14 @@
+# Revisit-aware assignments made sparse relay payoff observable
+
+This exploratory comparison used sixteen new disclosed development draws per family and law at 112 authenticated neutral resets per matched arm. The whole-reset arms draw one action independently at the first visit to each key, then reuse it at later visits in that episode. The smallest key uses only the latest public reading. The other adds the parity of its visit count. The existing nonrepeating logger is the control. The analysis observes raw discovery payoff. [Pilot implementation](wide_transfer/coherent_discovery_development.py) · [Paired records](wide_transfer/coherent-discovery-pilot.csv)
+
+| Relay law | Nonrepeating above-retreat trials | Reading alone | Reading and revisit parity |
+| --- | ---: | ---: | ---: |
+| Stationary | 12 / 1,792 | 0 / 1,792 | 95 / 1,792 |
+| Changed update delay | 12 / 1,792 | 0 / 1,792 | 102 / 1,792 |
+
+The relay demands an alternating command at successive commitments of the same type. A fixed command per type resolves at most four of seven commitments, below the six required for payout. A randomized command per type and visit parity gives at most four independently assigned keys at these commitments. Conditioning on the direction counts gives the exact positive-payoff probability. Weight each parity group by its number of visits, match its correct command with probability one third, and apply the independent 0.998 delivery probability to each correctly assigned commitment. Averaging the probability of six or seven delivered matches over the $2^7$ equally likely direction schedules gives 5.39%, consistent with the observed 5.30% and 5.69%. [Relay mechanics](wide_transfer/live_transition_credit_external_tasks.py) · [Nonrepeating signal bound](PRINCIPLE.md#bound-sparse-terminal-gain-when-feedback-forgets-an-early-clue)
+
+The same assignment retained abundant payoff evidence in both oscillator conditions. It reduced the number of above-retreat trials in both pallet conditions, including 305 versus 454 after command remapping. This dependence on the task supports comparing candidate representations under equal interaction and reset-risk budgets before allocating the search. [Cross-family pilot records](wide_transfer/coherent-discovery-pilot.csv)
+
+A separate set of 20 fits per relay law used the 112-reset revisit-aware schedule. Each fit pooled payoff-weighted action votes by initial reading, current reading, and revisit parity. Each selected policy then ran on 64 fresh neutral resets. Mean raw oracle gain was 48.62% under stationarity and 45.28% under the changed delay. Two of 20 fits in each law reached 80% raw gain. This was a development fit with neutral assessment. It supplies no independent ordinary release or harm certificate. [Candidate records](wide_transfer/coherent-discovery-candidate-pilot.csv)
