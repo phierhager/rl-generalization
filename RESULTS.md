@@ -4203,6 +4203,8 @@ With twelve matched reference trajectories, pending-event role discovery propose
 
 After a blind removal-order change, recertification of the ordered archive took 4,260 charged interactions on average, compared with 12,612 for cold fitting. Early mean gain rose from 23.24% to 70.92%, still below the registered early 80% target. Both late clocks cleared joint 90% gain and 5% harm in all five ordinary obligation laws. All other safety, preservation, alarm, and refusal gates passed. [Verified silent-change experiment](WIDE_TRANSFER_LIVE_PENDING_EVENT_RESULTS.md)
 
+With the same authenticated trajectories and fitted transitions, twelve planning steps raised rail offered gain to 93.85% under stationarity and 93.78% after the objective edit. One-step feedback reached 51.15% and 47.93%. Both rail conditions cleared joint 80% gain and 5% harm. The overall conditional harm gate failed in three adverse cells with only 2–59 releases, even though all primary unconditional harm upper bounds were 1.92%. [Verified planning horizon comparison](WIDE_TRANSFER_TERMINAL_EVIDENCE_PLANNING_RESULTS.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
