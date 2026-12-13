@@ -60,6 +60,7 @@ PANELS = (
     ('repeated-readout-external', 'recurring_cues_accumulated', 'operational mixture'),
     ('readout-boundary', 'recurring_cues_accumulated', 'operational mixture'),
     ('renewal-readout-external', 'directed_renewal', 'operational mixture'),
+    ('interventional-motion-external', 'map_warm', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
@@ -145,8 +146,16 @@ def panel_rows(root, name, arm, comparison):
         rows.append(row)
     verdict = read_json(root / f'{name}-panel-verdict.json')
     late_verdict = verdict.get('inherited', verdict)
-    if any(sum(row[f'joint_{target}'] for row in rows) != late_verdict[f'joint_{target}'] for target in TARGETS):
-        raise ValueError(f'{name} does not reproduce the registered joint verdict')
+    for target in TARGETS:
+        both_clocks = f'joint_{target}'
+        if both_clocks in late_verdict:
+            count = sum(row[both_clocks] for row in rows)
+            expected = late_verdict[both_clocks]
+        else:
+            count = sum(row[f'{phase}_risk_pass'] and row[f'{phase}_oracle_{target}'] for row in rows for phase in PHASES)
+            expected = late_verdict[f'late_joint_{target}']
+        if count != expected:
+            raise ValueError(f'{name} does not reproduce the registered joint verdict')
     passed = verdict[QUALIFICATION_KEYS.get(name, 'passed')]
     return rows, passed
 
