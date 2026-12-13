@@ -1268,6 +1268,12 @@ Suppose successive requests draw independent fair bits. A reading of the current
 
 The critical relation is continued dependence on the same latent variable. Timing can suggest where that dependence starts and ends. Current-law randomized outcomes test the decisions that use the suggested boundary. In the native pursuit, suspension and reporting engineering cases, a learner using the original public separator recovered the earlier comparator's final gains in all three. Expanding the token basis with pairwise interactions while keeping the longer memory yielded lower gains. [Disclosed comparison](RESULTS.md#reading-lifetimes-preserved-the-earlier-controller-on-disclosed-requests)
 
+### Preserve actions that change the meaning of later evidence
+
+In routed verification, let $r$ be the fair requested route. A successful initial switch exposes a report about one of two independent fair bits. The later instrument reports a noisy version of $Y=T\oplus r$, where $T$ is the latent target at the final decision. The unobserved second bit makes $Y$ fair conditional on the first report, even after the stochastic transition and the earlier command. With the same acquisition schedule in both routes, the raw report histories have identical laws. A final controller using only those histories can choose $T$ correctly with probability at most one half, even if it knows $Y$ exactly. Remembering $r$ lets it interpret the second report as evidence about $T$.
+
+The paired verification cases hold the timing and content of both report histories fixed and change the route. The last decision changes in all 32 pairs. This distinguishes better estimation of an unchanged measurement from a change in what that measurement identifies. [Registered cases and public witness](WIDE_TRANSFER_RENEWAL_READOUT_PANEL.md)
+
 ### Bound how often paired measurements must inform a commitment
 
 In fixed-law differential leak isolation, let $B$ be the integer background, uniform on $\{-3,\ldots,3\}$, and let $S\in\{-1,1\}$ be the fair current leak side. The bounded measurement noise leaves the calibration reading equal to $B$ after rounding. The response-only reading is $B+S$ up to the known dynamics or observation relabeling. Its two conditional supports have five overlapping values and two unique values each. The best commitment using only the response therefore succeeds with probability $9/14$. Calibration alone leaves the side uniform. Taking the difference of both readings recovers the side exactly.
