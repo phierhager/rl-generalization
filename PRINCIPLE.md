@@ -916,6 +916,17 @@ In a supplier engineering check, each new lot draws independent uniform hidden t
 
 Matching the visit distribution across assignments alone leaves a selection problem. Let $A$ be a fair randomized command and $U$ an independent fair hidden bit. Suppose a later context is reached exactly when $A=U$ and terminal payoff is $U$. Each command reaches the context half the time and earns mean payoff $1/2$. Among reached trajectories, command one appears to gain one over command zero. Regressing full payoffs on the signed visit count $(2A-1)\mathbf 1\{A=U\}$ also fits a unit command contrast. The visit tells us about the hidden payoff driver and changes which trajectories are compared. Assigning a local command after arrival can identify that decision's effect. The randomized comparison over complete trajectories measures the effect of the earlier command that changed who arrived.
 
+### Measure an action effect at the history where the action is assigned
+
+Let $K_t$ be a context computed from public history $H_t$ before the command. With fresh binary randomization $A_t$ at known probability $p_t=P(A_t=1\mid H_t)$, define $\Delta(H_t)$ as the difference in expected terminal payout between the commands under the same continuation rule. For any pre-action predictor $m(H_t)$, the exact conditional comparison gives
+
+$$
+\mathbb E\left[\mathbf 1\{K_t=k\}(A_t-p_t)(Y-m(H_t))\right]
+=\mathbb E\left[\mathbf 1\{K_t=k\}p_t(1-p_t)\Delta(H_t)\right].
+$$
+
+The centered command removes any contribution from the predictor and from common past rewards. Inference can condition on arrival at $K_t$ because arrival precedes this assignment. If a later visit reuses an earlier command deterministically, its propensity is zero or one conditional on the history and supplies no new randomized contrast. A logged decision with known propensities supplies the same moment. Its size depends on the frequency of the context and the probability of taking both commands. Using many of these moments to change a full policy can change the distribution of future histories. A fresh audit can then measure the gain and harm of the resulting continuation. [Decision-level evidence](#collect-action-evidence-inside-the-decision-context) · [Gain and exposure](#compare-policies-on-the-trajectory-mass-where-they-differ)
+
 ### Account for the time occupied by detecting and auditing a change
 
 Measure gain at an independently uniform checkpoint in the first $W$ interactions after an edit. Suppose the incumbent supplies gain $g$ until withdrawal at delay $d$, the learner withdraws during certification, and a perfect replacement can contribute at most the operational share $m$ once its audit charges $a$ interactions. With an instantaneous fit, the expected gain fraction is at most
