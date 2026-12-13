@@ -1215,6 +1215,20 @@ After observing both readings, draw an independent fair sign $S$. With $S=1$ com
 
 Let $c$ be the probability of selecting the informative analyzer after the first reading. With a fixed operating share $q$ and retreat otherwise, offered normalized gain is at most $q\bar w(1+c)/2$. The best decision gets every informative lot right and at most half of the decoy lots. Consequently an 80% target requires $c\ge0.7186$ at 95% operation and $c\ge0.8448$ at the registered post-loss share. A 90% target requires $c\ge0.9334$ at 95% operation and is above the maximum gain at the lower share. These quantities identify when improving the final decoder can no longer compensate for choosing the wrong probe upstream. [Payout and operating shares](wide_transfer/timed-readout-external-headroom.csv)
 
+### Retain enough repeated evidence to preserve the commitment decision
+
+Fix an acquisition policy and let $H$ be its observable history before a binary commitment. Let $D(H)$ be the difference between the two commands' expected complete returns conditional on $H$. If the controller retains $Z=f(H)$, the optimal expected return lost through compression is
+
+$$
+\frac{1}{2}\left(\mathbb E|D(H)|-\mathbb E\left|\mathbb E[D(H)\mid Z]\right|\right).
+$$
+
+Write the maximum of two means as half their sum plus half the absolute difference. The average sums are the same under either representation, leaving the two absolute-contrast terms. Thus a representation preserves the decision when each retained state groups histories whose payoff contrasts have a common sign. Protected randomization of the commitment command can identify these contrasts from outcomes. A separate whole-policy audit must evaluate a representation selected using those contrasts.
+
+In the noisy-report family, a known polarity and $k$ positive reports out of $n$ give log posterior odds $(2k-n)\log[p/(1-p)]$ for a fair bit and independent report accuracy $p$. The count is sufficient for both commitment and further acquisition. A known-law benchmark can stop with the posterior-majority command or pay one query to advance the count. At each count, combine the two next-report frontiers using their predictive probabilities. Taking the upper concave envelope gives the least expected query cost for any required accuracy, including randomized stopping rules.
+
+At 95% operating share, fixed query counts of three, three, and five can supply offered gains of 80%, 85%, and 90% on the stationary law. The optimal adaptive rules need 1.18, 1.91, and 2.72 expected report queries respectively. The dynamics law needs 1.34, 2.07, and 3.29. At the reduced operating share after a protected loss, even five reports cannot attain 85% in either law. The calculation assumes known report accuracy and a completed independent polarity calibration. Its query count measures interventions within a lot whose total interaction charge is fixed. [Exact query frontier](wide_transfer/noisy-report-budget.csv) · [Calculation](wide_transfer/noisy_report_budget.py) · [Registered simulator](WIDE_TRANSFER_READOUT_RECOVERY_EXTERNAL_PANEL.md)
+
 ### Test whether proposal limits depend on arbitrary command labels
 
 Suppose protected discovery identifies a cycle of even length $p$. Consider programs that use two distinct commands in opposite equal-width blocks, with a separate waiting command between the blocks. For a fixed positive width at most $p/2$, changing the origin of the phase and permuting the $m$ alternative commands generates exactly $p\binom{m}{2}$ distinct programs. For any unordered pair, the $p$ rotations are distinct. Swapping the two commands reproduces a rotation by half a cycle.
