@@ -68,6 +68,10 @@ PANELS = (
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
+COMPACT_PANELS = (
+    ('live-transition-credit-external', 'transition_transport', 'harm_upper'),
+    ('scoped-feedback-external', 'scoped_feedback_portfolio', 'conditional_upper'),
+)
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
                       'repeated-readout-external': 'qualified_repeated_readouts',
@@ -164,12 +168,11 @@ def panel_rows(root, name, arm, comparison):
     return rows, passed
 
 
-def transition_credit_rows(root, name, arm):
+def compact_panel_rows(root, name, arm, conditional_metric):
     source = root / f'{name}-cells.csv'
     digest = file_hash(source)
     with source.open(encoding='utf-8', newline='') as stream:
-        cells = [cell for cell in DictReader(stream) if cell['qualified'] == 'True'
-                 and cell['arm'] == arm and cell['law'] in REGIMES]
+        cells = [cell for cell in DictReader(stream) if cell['arm'] == arm and cell['law'] in REGIMES]
     index = {(cell['family'], cell['law']): cell for cell in cells}
     families = {family for family, _ in index}
     if len(families) != 3 or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
@@ -182,7 +185,8 @@ def transition_credit_rows(root, name, arm):
         row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison='operational mixture',
                    source=source.name, source_sha256=digest, draws=draws)
         for phase in PHASES:
-            harm, unconditional = (cell[f'{phase}_{metric}'] for metric in ('harm_upper', 'unconditional_upper'))
+            harm, unconditional = (cell[f'{phase}_{metric}']
+                                   for metric in (conditional_metric, 'unconditional_upper'))
             risk = bool(harm) and max(float(harm), float(unconditional)) <= .05
             row[f'{phase}_risk_pass'] = risk
             for target in TARGETS:
@@ -252,10 +256,10 @@ def report(root, output):
         study, passed = panel_rows(root, name, arm, comparison)
         rows.extend(study)
         qualifications[name] = passed
-    name = 'live-transition-credit-external'
-    study, passed = transition_credit_rows(root, name, 'transition_transport')
-    rows.extend(study)
-    qualifications[name] = passed
+    for name, arm, conditional_metric in COMPACT_PANELS:
+        study, passed = compact_panel_rows(root, name, arm, conditional_metric)
+        rows.extend(study)
+        qualifications[name] = passed
     if len({(row['family'], row['regime']) for row in rows}) != len(rows):
         raise ValueError('the ledger requires one first assessment per family and law')
     summary = dict(**counts(rows), studies=len(qualifications), overall_qualifications=sum(qualifications.values()),
