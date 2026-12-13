@@ -1142,6 +1142,20 @@ At $e_1=e_2=0.30$, one law can flip both readings together and another can flip 
 
 A protected test of the joint label or of the complete parity decision resolves the ambiguity. A separate confidence bound for each reading only bounds its own correctness. The effect carrying across the decisions depends on the joint errors in the histories where the composed decision actually executes. [Directional contrasts](#coverage-is-directional) · [Protected comparisons](#spend-probes-on-disagreements-about-gain)
 
+### Bound how often paired measurements must inform a commitment
+
+In fixed-law differential leak isolation, let $B$ be the integer background, uniform on $\{-3,\ldots,3\}$, and let $S\in\{-1,1\}$ be the fair current leak side. The bounded measurement noise leaves the calibration reading equal to $B$ after rounding. The response-only reading is $B+S$ up to the known dynamics or observation relabeling. Its two conditional supports have five overlapping values and two unique values each. The best commitment using only the response therefore succeeds with probability $9/14$. Calibration alone leaves the side uniform. Taking the difference of both readings recovers the side exactly.
+
+The independent credit has mean 0.97. At ordinary assignment $q=0.95$, a controller using at most one reading per lot can offer at most $q\cdot0.97\cdot9/14=59.24\%$ of oracle improvement. If $u$ is the share of lots in which both readings are available together to infer the side before commitment, the same reasoning gives the upper bound
+
+$$
+q\cdot0.97\left[\frac{9}{14}(1-u)+u\right].
+$$
+
+The controller chooses whether to calibrate before seeing any information about the lot. When it skips calibration, the background law for the one-response comparison is therefore preserved. When it calibrates and skips the response, it still has no information about the leak side. Reaching 80% requires usable paired evidence in at least 63.08% of lots at 95% operation or 80.93% at the registered post-loss assignment of about 88.50%. A controller can retain the inferred side instead of both readings after computing their difference. The bound applies under a fixed known law and ignores additional losses from fitting or certifying the policy. [Task definition](WIDE_TRANSFER_CYCLIC_ARCHIVE_EXTERNAL_PANEL.md) · [Operating shares](wide_transfer/cyclic-archive-external-headroom.csv)
+
+The native Speaker–Listener task has a different information limit. Terminal positions with positive credit lie within distance 0.50 of the correct landmark. The three landmark centers lie on rays separated by 120 degrees, at radii of at least 0.63, so the three positive-credit regions are disjoint. A listener whose terminal position is independent of the uniform target can earn at most one third of native gain. A controller with the earlier private cue can preserve it in memory or use the native message. The message-omission comparison establishes the chosen witness's dependence on the channel. [Native reward and observations](wide_transfer/cyclic_archive_external_tasks.py)
+
 ### Test whether proposal limits depend on arbitrary command labels
 
 Suppose protected discovery identifies a cycle of even length $p$. Consider programs that use two distinct commands in opposite equal-width blocks, with a separate waiting command between the blocks. For a fixed positive width at most $p/2$, changing the origin of the phase and permuting the $m$ alternative commands generates exactly $p\binom{m}{2}$ distinct programs. For any unordered pair, the $p$ rotations are distinct. Swapping the two commands reproduces a rotation by half a cycle.
