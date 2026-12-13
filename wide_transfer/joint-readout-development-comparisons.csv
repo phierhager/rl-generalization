@@ -1,0 +1,9 @@
+comparison,difference,family,law,lower,passed
+joint-vs-single,0.90625,coupled_dielectric_switching,stationary,0.7899550199508667,True
+context_joint-vs-joint,0,coupled_dielectric_switching,stationary,-0.046622395515441895,False
+joint-vs-single,0.9296875,coupled_dielectric_switching,dynamics,0.818473219871521,True
+context_joint-vs-joint,0,coupled_dielectric_switching,dynamics,-0.046622395515441895,False
+joint-vs-single,0.019205729166666668,stochastic_routed_verification,stationary,-0.03155159950256348,False
+context_joint-vs-joint,0.17252604166666666,stochastic_routed_verification,stationary,0.08636033535003662,False
+joint-vs-single,0.019856770833333336,stochastic_routed_verification,objective,-0.031029939651489258,False
+context_joint-vs-joint,0.19498697916666666,stochastic_routed_verification,objective,0.10339927673339844,True

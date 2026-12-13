@@ -3883,6 +3883,21 @@ The three prespecified replay shards contained 48 draws per law. A retrospective
 
 Across ordinary laws, the observed late-report rate ranged from 16.57% to 20.52%. At those point rates and the registered 95% operation share, even perfect choices with available information and optimal guessing otherwise would reach only 55.37%–57.25% of oracle improvement. Achieving 80% requires late-report availability on at least 68.42% of operated episodes. The audit distinguishes a lack of opportunities from a lack of learned use of a delivered report. [Bound from the simulator](PRINCIPLE.md#bound-gain-when-a-later-measurement-is-missing)
 
+### Joint protected probes recovered access to the late dielectric report
+
+The corrected workflow passed all 29 jobs. Independent verification authenticated all 27 source and engineering archives, matched the four report files, and reproduced 18 scientific draws and all six engineering draws byte for byte. The experiment used 768 fresh draws in the disclosed families. The report archive SHA-256 is `b5964988d13d235c93e25328256769c35a24c7b6ba688229b559b91c8acbfd10`. [Registered mechanism study](WIDE_TRANSFER_JOINT_READOUT_DEVELOPMENT.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49082521879/artifacts/16663081479) · [Signed sources](wide_transfer/joint-readout-development-signed-source-receipts.csv)
+
+| Family and law | Single-command late access | Joint late access | Conditional joint late access | Registered lower lift that passed |
+| --- | ---: | ---: | ---: | ---: |
+| Dielectric switching, stationary | 0% | 90.63% | 90.63% | 79.00 points from joint assignments |
+| Dielectric switching, dynamics | 0% | 92.97% | 92.97% | 81.85 points from joint assignments |
+| Routed verification, stationary | 0% | 1.92% | 19.17% | — |
+| Routed verification, changed objective | 0% | 1.99% | 21.48% | 10.34 points from context conditioning |
+
+Three of eight registered contrasts passed. The pooled joint method missed the cross-family gate, and the conditional method passed its stochastic gate only after the objective edit. Its stationary lower lift was 8.64 points against a threshold of 10. Every arm and law passed the protected composite risk check, with zero failure draws and a simultaneous 4.49% upper bound. The acquisition programs earned zero terminal gain. They exercised observation prerequisites under authenticated protection. Each reporting law charged about 49,000–51,000 interactions for the best acquisition arm, including the passive survey. Native navigation supplied a recurring cue on one of 256 draws and never validated a source. [Cells](wide_transfer/joint-readout-development-cells.csv) · [Paired contrasts](wide_transfer/joint-readout-development-comparisons.csv) · [Verdict](wide_transfer/joint-readout-development-verdict.json) · [Independent replays](wide_transfer/joint-readout-development-independent-replays.csv)
+
+The signed routed verification receipts locate a second bottleneck. The context-conditioned arm selected 127 two-command late proposals across the two laws and accepted zero. It accepted 107 of 148 three-command late proposals. Only 13 of 256 draws admitted a late source in both contexts. Testing the whole observed prerequisite sequence and then reducing it through omissions is a separate intervention from ranking smaller subsets by the survey. Future comparisons must measure whether it reduces the cost and makes both contexts usable. [Source receipts](wide_transfer/joint-readout-development-source-receipts.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
