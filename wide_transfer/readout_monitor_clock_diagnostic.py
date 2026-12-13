@@ -6,40 +6,16 @@ from csv import DictReader
 from pathlib import Path
 from statistics import mean, median
 
-import numpy as np
-
 from confirmatory.study import write_csv
 from online_split_audit import lower_mean
 from wide_transfer import adaptive_readout_study as study
 from wide_transfer.adaptive_inspection_recovery_diagnostic import SHARDS
+from wide_transfer.budget_clock_watch import ChargedPrior
 from wide_transfer.monitored_composition_transfer import MONITOR_TAIL, TOTAL
 from wide_transfer.observable_cycle_archive_diagnostic import source_rows
-from wide_transfer.persistent_event_recovery import BET_FRACTIONS, CumulativeLeaseMonitor
+from wide_transfer.persistent_event_recovery import CumulativeLeaseMonitor
 from wide_transfer.recurrent_failure_budget_development import FIT_CHARGE
 from wide_transfer.panel import REGIMES
-
-
-class ChargedPrior:
-    """Mix the frozen request prior with a uniform prior on remaining charges."""
-
-    def __init__(self, initial, anchor):
-        self.initial, self.anchor = initial, anchor
-        self.cursor, self.requests = initial-1, 0
-        self.mass = TOTAL-initial+1
-        self.request_wealth = np.zeros_like(BET_FRACTIONS)
-        self.clock_wealth = np.zeros_like(BET_FRACTIONS)
-
-    def add(self, start, raw):
-        if not self.cursor < start < TOTAL:
-            raise ValueError('monitor positions must strictly increase within the lease')
-        self.requests += 1
-        factor = 1-BET_FRACTIONS+BET_FRACTIONS*(1-raw)/(1-self.anchor)
-        self.request_wealth = (self.request_wealth+1/(self.requests*(self.requests+1)))*factor
-        self.clock_wealth = (self.clock_wealth+(start-self.cursor)/self.mass)*factor
-        self.cursor = start
-        request = float(self.request_wealth.mean())+1/(self.requests+1)
-        clock = float(self.clock_wealth.mean())+(TOTAL-start)/self.mass
-        return (request+clock)/2 >= 1/MONITOR_TAIL
 
 
 def compare(row):
