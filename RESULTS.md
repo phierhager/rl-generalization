@@ -4022,6 +4022,10 @@ All 15 independently replayed ordinary sampling controllers retained the request
 
 A separate readout development comparison used a shared randomized survey and cleared history at the next decision. It raised mean raw gain to 96.50% in late sampling and 98.83% in the earlier urn family. Live spatial engineering recovered from remapped actions and recoded observations with a cold fit, while the initial warm repair added delay. Both comparisons use disclosed families and small independent cohorts. [Remaining evidence scopes](WIDE_TRANSFER_REMAINING_EFFECT_SCOPES.md)
 
+#### Integrate the spatial and acquisition repairs before the next external selection
+
+The integrated learner added the verified local operations and the compact scoped readout builder to the existing numerical portfolio. All 23 disclosed engineering cases passed protected receipt validation. The composed arm's ordinary late offered gain ranged from 92.03% to 95% in shuttered drift, 95% in stencil, and 92.88%–93.30% in sampling. Both refusal modes remained at zero spend. The two nonspatial early nominations still missed in the engineering draw. The hosted seal must reproduce this complete comparison before new environment mechanisms are chosen. [Engineering commitments](wide_transfer/composable-effect-portfolio-freeze-replays.json) · [Frozen experimental protocol](WIDE_TRANSFER_COMPOSABLE_EFFECT_FREEZE.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)

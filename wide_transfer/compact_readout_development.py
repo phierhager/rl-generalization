@@ -90,7 +90,7 @@ def control(reference, horizon, rules, *, evidence=False):
         return context.restore(reference, translated, evidence=evidence)
 
 
-def propose(world, reference, seed, *, resegment, method):
+def propose(world, reference, seed, *, resegment, method, score=None, record=None):
     reader=CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
     cap, floor=world.pressure_capability(),world.baseline
     commands=tuple(action for action in cap.allowed_commands if action!=reference.fallback)
@@ -99,9 +99,13 @@ def propose(world, reference, seed, *, resegment, method):
     if minimum*(world.interface.horizon+1)>FIT_CHARGE:
         return (),dict(status='fit_budget')
 
+    payout = score if score is not None else lambda _: world.raw
+
     def sample(actor):
-        trial,raw,_,valid=authenticated_reset(world,reader,DeadlineController(actor),ordinary,floor,lambda _:world.raw)
-        return trial,raw,valid and raw>=floor
+        trial, raw, charged, valid = authenticated_reset(world, reader, DeadlineController(actor), ordinary, floor, payout)
+        if record is not None:
+            record(raw, charged, valid)
+        return trial, raw, valid and raw >= floor
 
     passive_histories = []
     neutral=readout.ReadoutPolicy(reference,(),(),None,evidence=True)
