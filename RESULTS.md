@@ -3645,6 +3645,18 @@ The overall qualification failed. Native dynamics reached 83.02% point gain at t
 
 The early joint targets passed only in two stationary conditions. The new policy took 18,328 interactions on average to recertify after the nominated native action edit and 23,644 after the membrane dynamics edit. The primary arm gave up early gain relative to the archived portfolio under all three nominated changes. This separates successful late use of new evidence from timely recovery. [Early and late measurements](wide_transfer/timed-readout-external-panel-cells.csv)
 
+### Rediscovery consumed much of the early recovery budget
+
+Nine original signed source shards gave 48 matched draws for each nominated readout edit. For immediate detection as an accounting projection, subtract the measured time to withdrawal while holding all later charges fixed. This would put all 48 fresh Ant releases before the 16,384-interaction deadline, with at least 15,708 interactions still needed after withdrawal. It would put zero of 48 membrane releases and one of 31 observed inspection releases before the same deadline. Even the fastest membrane release needed 20,460 interactions after withdrawal. [Repair timing replay](wide_transfer/timed-readout-repair-timing.csv) · [Source reproduction](wide_transfer/readout_repair_timing.py)
+
+| Nominated readout repair | Observed fresh releases | Mean detection charge | Mean discovery charge | Mean fitting, screening, and audit charge |
+| --- | ---: | ---: | ---: | ---: |
+| Native action remapping | 48 / 48 | 2,622 | 5,852 | 9,856 |
+| Membrane dynamics | 48 / 48 | 3,209 | 8,184 | 12,276 |
+| Inspection objective | 31 / 48 | 9,424 | 6,564 | 11,868 |
+
+The means describe draws with fresh releases. They identify a cost that remains after detecting a change. A future repair comparison can test whether previously discovered producers remain usable by validating their roles under fresh protected evidence before spending a full discovery budget. The payoff and risk evidence still needs to cover the replacement's effects under the current law. [Readout repair accounting](wide_transfer/timed-readout-repair-timing.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
