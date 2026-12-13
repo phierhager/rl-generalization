@@ -49,7 +49,9 @@ def validate(panel, row, identity):
     learner.validate(panel, validation_row, identity)
 
 
-def evaluate(identity, _registration):
+def evaluate(identity, registration):
+    if registration != design.__name__:
+        raise ValueError('this repair only covers the registered external motion panel')
     row = design.PANEL.case(*identity)
     validate(design.PANEL, row, identity)
     return row
