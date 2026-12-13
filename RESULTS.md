@@ -3617,6 +3617,18 @@ The two changed readout arms used identical initial protected fitting streams. B
 
 All 512 timing draws in each nominated edit replaced the initial controller by both late checkpoints. Mean approval delay after the change was 16,444 interactions in differential isolation, 18,829 in supplier offers, and 13,551 in assay. The three early joint 80% conditions were stationary. These results establish late recovery on the disclosed families and leave rapid recovery and transfer to new environment mechanisms open. [Adaptation evidence](wide_transfer/acquired-readout-development-cells.csv)
 
+### Terminal payoff identified which conditional measurements were useful
+
+This engineering comparison supplies the public probe and disposition cues and the two available analyzer commands in conditional inspection. It uses separate engineering resets after freezing the external learner. Both fits see the same randomized analyzer and disposition choices and their terminal payoffs. They regress payoff on the signed number of realized commitment visits for each key, analyzer and second reading. One rule chooses the analyzer using the first reading. The other fixes the analyzer for both keys. Both learn which disposition to use from the same coefficients. [Engineering protocol and reproduction](wide_transfer/conditional_acquisition_diagnostic.py)
+
+| Fitting resets | Adaptive analyzer raw gain | Fixed analyzer raw gain | Adaptive fits at or above an 80% point gain at 95% assignment |
+| ---: | ---: | ---: | ---: |
+| 12 | 76.74% | 66.86% | 7 / 20 |
+| 24 | 93.02% | 72.21% | 17 / 20 |
+| 64 | 97.99% | 73.11% | 20 / 20 |
+
+Each ordinary law uses four fitting streams and 64 independent protected assessments per fitted policy. At 64 fitting resets the adaptive fit averaged at least 97.96% raw gain in every law. These results isolate the payoff signal that makes conditional acquisition learnable when the probe opportunities are supplied. The frozen qualification uses its original producer rule throughout. [Replicated engineering cells](wide_transfer/conditional-acquisition-diagnostic.csv) · [Identification calculation](PRINCIPLE.md#measure-whether-an-action-produces-a-decision-relevant-reading)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
