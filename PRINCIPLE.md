@@ -589,6 +589,20 @@ Here $H_t$ can include evaluator information when the teacher can read it. An er
 
 For two timed deviations from the same policy, write $J_{00}$ for the original return, $J_{10}$ and $J_{01}$ for the single deviations and $J_{11}$ for their joint return. The discrepancy between the true joint gain and the sum of the single gains is $J_{11}-J_{10}-J_{01}+J_{00}$. It includes changes to which histories can reach the later decision. Separate marginal certificates constrain the joint decision when an interaction bound also holds. Shared-reset experiments can estimate the interaction directly and test whether facing it changes which policy is worth certifying. [Registered joint-continuation comparison](WIDE_TRANSFER_JOINT_CONTINUATIONS.md)
 
+### Bound composition error from the reach of the second change
+
+Fix two public-history patches $A$ and $B$ with disjoint command scopes. Each patch changes the reference command only at histories in its scope, with the same replacement command whether one or both patches are enabled. Let $W(h)$ bound the range of remaining returns after history $h$ across these policies. For policy $p$, write $C_p(i,j)$ for the expected value of $W(h)$ at the first would-be command change from $j$ after the first would-be change among either patch was from $i$. Count episodes where either event never occurs as zero. Both would-be changes can be tracked from public histories even when a patch is disabled.
+
+The interaction in gain is bounded by
+
+$$
+|J_{11}-J_{10}-J_{01}+J_{00}|\le C_{10}(A,B)+C_{00}(A,B)+C_{01}(B,A)+C_{00}(B,A).
+$$
+
+Couple all four executions on the same exogenous randomness. They agree until the first reference command that either patch would replace. If $A$ comes first, compare the executions with $A$ enabled in both and those with $A$ disabled in both. In each pair, returns agree up to the first command that $B$ would change. The two remaining-return widths bound the two differences. The case where $B$ comes first exchanges the roles. The right-hand side uses only independently estimable expectations under the reference and the two singly patched policies. Replace $W$ by one for a binary loss outcome. The resulting bound can join simultaneous single-patch gain and risk bounds under the same law, or indicate when to spend protected trials on the joint controller.
+
+For example, suppose $A$ changes a first command and $B$ changes the next command on both resulting histories. Four deterministic payouts $J_{00}=0.4$, $J_{10}=0.6$, $J_{01}=0.6$, and $J_{11}=0$ give both single patches positive gain and the composition negative gain. The ranges at the two second-decision histories are 0.2 and 0.6, so the bound attains the exact interaction magnitude 0.8. When the second change is unreachable under all three measured policies, the interaction vanishes even if both patches individually make frequent changes. [Offline interaction and joint support](WIDE_TRANSFER_REPAIR_QUALITY_DEVELOPMENT.md#measure-which-counterfactual-paths-the-offline-log-leaves-unresolved)
+
 ### Verify how many candidate decisions can be combined
 
 Fix a reference and a candidate for a horizon of $H$ decisions. Before the episode, choose a uniform subset of $k$ decision slots. Use the candidate in those slots and the reference elsewhere, with each responding to the actual resulting history. Write $J_k$ for the mean payout of this policy. Independent substitutions with probability $p$ have expected payout
