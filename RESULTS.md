@@ -3898,6 +3898,10 @@ Three of eight registered contrasts passed. The pooled joint method missed the c
 
 The signed routed verification receipts locate a second bottleneck. The context-conditioned arm selected 127 two-command late proposals across the two laws and accepted zero. It accepted 107 of 148 three-command late proposals. Only 13 of 256 draws admitted a late source in both contexts. Testing the whole observed prerequisite sequence and then reducing it through omissions is a separate intervention from ranking smaller subsets by the survey. Future comparisons must measure whether it reduces the cost and makes both contexts usable. [Source receipts](wide_transfer/joint-readout-development-source-receipts.csv)
 
+### Learning motion made a map useful on disclosed navigation draws
+
+A protected engineering comparison inferred pose from action effects and used checked local fields to build a map during service. On the disclosed engineering draw, the map policy passed its independent entry audit after 4,870 charged interactions. It attained 95% of oracle improvement at both late clocks in the stationary, delayed-latch dynamics, changed-goal, and recoded-observation laws. Under the nominated command remapping, it alarmed 1,440 interactions after the edit and recertified at 6,307. Offered gain reached 86.1% at the early clock and 80.2% at both late clocks. Both controls refused before any paid interaction. [Fresh-draw registration](WIDE_TRANSFER_INTERVENTIONAL_MOTION_DEVELOPMENT.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
