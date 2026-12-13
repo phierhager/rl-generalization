@@ -62,6 +62,7 @@ PANELS = (
     ('renewal-readout-external', 'directed_renewal', 'operational mixture'),
     ('interventional-motion-external', 'map_warm', 'operational mixture'),
     ('observed-effect-external', 'observed_effects', 'operational mixture'),
+    ('composable-effect-external', 'composed_effects', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')

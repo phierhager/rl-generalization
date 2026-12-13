@@ -74,9 +74,9 @@ def gain_summary(gaps, counts):
             for (family, law, arm, phase), totals in sorted(gaps.items())]
 
 
-def diagnostics(rows, output):
-    expected = {family: set(product(design.regimes(family), design.DRAWS))
-                for family, spec in design.FAMILIES.items() if spec.qualified}
+def diagnostics(rows, output, *, registration=design):
+    expected = {family: set(product(registration.regimes(family), registration.DRAWS))
+                for family, spec in registration.FAMILIES.items() if spec.qualified}
     groups, gaps, counts = defaultdict(list), defaultdict(Counter), Counter()
     for row in rows:
         family, law, draw = (row[key] for key in ('family', 'regime', 'draw'))
@@ -99,5 +99,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ('--archives', '--receipts', '--output'):
         parser.add_argument(option, required=True, type=Path)
+    parser.add_argument('--composable-effects', action='store_true')
     arguments = parser.parse_args()
-    diagnostics(authenticated_rows(arguments.archives, arguments.receipts, registration=design), arguments.output)
+    registration = design
+    if arguments.composable_effects:
+        from wide_transfer import composable_effect_external_panel as registration
+    sources = authenticated_rows(arguments.archives, arguments.receipts, registration=registration)
+    diagnostics(sources, arguments.output, registration=registration)
