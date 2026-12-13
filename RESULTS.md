@@ -4059,6 +4059,17 @@ The selected policies cleared the joint 80% gain and 5% harm criterion in all fi
 
 Both candidate representations used the same acquisition evidence and admission procedure. Their offered gains differed by at least 18.37 points in ranking and at least 27.02 in sampling, in opposite directions. Held-out outcome prediction favored the direction that improved decisions more often than chance in each task, with enough ranking selection errors to miss the paired lift. The next contrast uses fresh protected outcomes to compare the two fitted policies directly before a separate entry audit. [Development protocol](WIDE_TRANSFER_RANKING_FEATURE_SELECTION.md)
 
+#### Protected policy comparisons selected the more useful report representation
+
+All 82 GitHub Actions jobs passed. Independent verification authenticated all 80 scientific source archives with 2,560 fresh draws. The ten engineering cases, three report files, and 30 independent scientific replays matched byte for byte. The report SHA-256 is `80773e65dc748803f4b43baad03ba641d0785c5c807b7e9af9d082a0e44493c8`. [Registration](WIDE_TRANSFER_READOUT_DECISION_SELECTION.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49107418864/artifacts/16673238676) · [Signed sources](wide_transfer/readout-decision-development-signed-sources.csv) · [Scientific replays](wide_transfer/readout-decision-development-independent-replays.csv)
+
+| Disclosed task | Prediction-selected offered gain | Return-selected offered gain | Relative order selected by returns | Additional screening interactions |
+| --- | ---: | ---: | ---: | ---: |
+| Multiplexed source ranking | 85.44%–86.84% | 92.41%–92.76% | 1,255 / 1,280 | 2,512 |
+| Binary late specification sampling | 92.20%–92.36% | 92.55%–92.61% | 0 / 1,280 | 2,368 |
+
+The return screen cleared all primary gates. The lower paired ranking lift was 13.64–14.80 oracle points over separate values and 0.67–2.15 points over prediction-based selection. The five binary preservation gates passed. All five ranking laws cleared the joint 80% gain and harm test. Zero laws cleared the simultaneous joint 90% gate. Raw ranking gain before assignment was 97.28%–97.65%. There were zero observed raw losses in screening and the fresh assessments, with a 2.93% simultaneous conditional assessment upper bound in each law. Both selection methods fitted the same bank. Only the return selector paid for the additional screen, and admission used separate evidence. These gain and safety results concern the disclosed pure laws. [Registered cells](wide_transfer/readout-decision-development-cells.csv) · [Verdict](wide_transfer/readout-decision-development-verdict.json)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
