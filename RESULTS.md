@@ -4225,6 +4225,8 @@ At the same charged allowance, the adaptive quota collected 109 trajectories and
 
 With the same validated two-tick dynamics and terminal credit, six backups raised disclosed elastic gain from 44.06%–45.55% to 94.15%–94.17%. Both gain lower bounds exceeded 90% and both ordinary conditional harm upper bounds were 1.92%. The overall harm gate failed because the shared categorical fallback in two adverse thermal controls had only 6 and 12 releases. [Verified lookahead comparison](WIDE_TRANSFER_DELAYED_NUMERIC_PLANNING_RESULTS.md)
 
+Treating reply latency as decision evidence raised disclosed sensor gain from 0.08% to 92.52% across the stationary, reversed-delay and recoded laws. Both arms discovered and independently checked the same producing command. The timing arm earned a gain lower bound of 88.71% and a conditional harm upper bound of 1.92% in each ordinary law. All six development gates passed. [Verified response timing](WIDE_TRANSFER_INTERVENTION_TIMING_MEMORY_RESULTS.md) · [Prospective combined seal](WIDE_TRANSFER_CAUSAL_TIMING_FREEZE.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
