@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 from confirmatory.study import write_csv
+from wide_transfer.acquired_readout_roles import TAG
 from wide_transfer import timed_readout_external_panel as study
 from wide_transfer.observable_cycle_archive_diagnostic import source_rows
 from wide_transfer.recurrent_context_transfer_evaluation import EARLY_WINDOW
@@ -15,6 +16,19 @@ from wide_transfer.timed_readout_external_evaluation import ARMS
 
 SHARDS = 0, 31, 63
 STAGES = ('detect', 'between_attempts', 'failed_attempts', 'discovery', 'fit', 'pressure_screen', 'entry_audit')
+
+
+def compare_roles(before, after):
+    programs = before['rules'][0][0], after['rules'][0][0]
+    if any(program[0] != TAG for program in programs):
+        return {}
+    first, second = ({cue: (command, tuple(lags), tuple(tokens)) for cue, command, lags, tokens in program[2]}
+                     for program in programs)
+    prior = {cue: fields[0] for cue, fields in first.items()}
+    current = {cue: fields[0] for cue, fields in second.items()}
+    return dict(same_producer_commands=prior == current,
+                same_delays=prior == current and all(first[cue][1] == second[cue][1] for cue in first),
+                same_surveyed_tokens=prior == current and all(first[cue][2] == second[cue][2] for cue in first))
 
 
 def measured(row):
@@ -41,6 +55,7 @@ def measured(row):
             remaining = delay-charges['detect']
             record.update(charges, delay=delay, timely=delay < EARLY_WINDOW, remaining=remaining,
                           timely_without_detection=remaining < EARLY_WINDOW)
+            record.update(compare_roles(opened, later))
         yield record
 
 
@@ -53,11 +68,15 @@ def summarize(records):
         if len(rows) != 48 or len({row['draw'] for row in rows}) != len(rows):
             raise ValueError('every nominated comparison needs all draws in its three prespecified shards')
         timed = [row for row in rows if 'delay' in row]
+        matched = [row for row in timed if 'same_producer_commands' in row]
         result.append(dict(family=family, law=law, arm=arm, draws=len(rows), incumbent_at_edit=sum(r['incumbent_at_edit'] for r in rows),
                            post_edit_releases=sum(r['observed'] for r in rows), timed_releases=len(timed),
                            timely=sum(row['timely'] for row in timed),
                            timely_without_detection=sum(row['timely_without_detection'] for row in timed),
                            minimum_remaining=min((row['remaining'] for row in timed), default=None),
+                           matched_readout_programs=len(matched),
+                           **{name: sum(row[name] for row in matched)
+                              for name in ('same_producer_commands', 'same_delays', 'same_surveyed_tokens')},
                            **{f'mean_{stage}': mean(row[stage] for row in timed) if timed else None for stage in (*STAGES, 'delay')}))
     return result
 

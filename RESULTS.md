@@ -3655,7 +3655,7 @@ Nine original signed source shards gave 48 matched draws for each nominated read
 | Membrane dynamics | 48 / 48 | 3,209 | 8,184 | 12,276 |
 | Inspection objective | 31 / 48 | 9,424 | 6,564 | 11,868 |
 
-The means describe draws with fresh releases. They identify a cost that remains after detecting a change. A future repair comparison can test whether previously discovered producers remain usable by validating their roles under fresh protected evidence before spending a full discovery budget. The payoff and risk evidence still needs to cover the replacement's effects under the current law. [Readout repair accounting](wide_transfer/timed-readout-repair-timing.csv)
+The means describe draws with fresh releases. All 48 repaired Ant readout controllers recovered the same producer commands, delay sets, and surveyed label sets. All 48 repaired membrane controllers recovered the same producer commands with changed delays. Their surveyed label sets matched on one draw. A future repair comparison can test whether revalidating previously discovered producing commands and measuring current delays save time before refitting the decisions. The payoff and risk evidence still needs to cover the replacement's effects under the current law. [Readout repair accounting](wide_transfer/timed-readout-repair-timing.csv)
 
 ### New public-response panel engineering
 
