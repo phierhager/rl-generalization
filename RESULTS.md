@@ -3657,6 +3657,22 @@ Nine original signed source shards gave 48 matched draws for each nominated read
 
 The means describe draws with fresh releases. All 48 repaired Ant readout controllers recovered the same producer commands, delay sets, and surveyed label sets. All 48 repaired membrane controllers recovered the same producer commands with changed delays. Their surveyed label sets matched on one draw. A future repair comparison can test whether revalidating previously discovered producing commands and measuring current delays save time before refitting the decisions. The payoff and risk evidence still needs to cover the replacement's effects under the current law. [Readout repair accounting](wide_transfer/timed-readout-repair-timing.csv)
 
+### Adaptive acquisition raised inspection gain and exposed a late repair budget limit
+
+All 86 development jobs succeeded. Independent verification authenticated all 80 original archives covering 11,776 qualifying comparisons and 23 engineering cases. The 63 prespecified replays and seven hosted report files matched byte for byte. The final archive SHA-256 is `bc5c3c5399db446e07677adc30c22ee120e3d0b88cff88b0f37f325c8928602e`. The families were disclosed and qualification used fresh registered draws. [Preregistration](WIDE_TRANSFER_ADAPTIVE_READOUT_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49053452199/artifacts/16650667782) · [Signed receipts](wide_transfer/adaptive-readout-development-signed-source-receipts.csv) · [Independent replays](wide_transfer/adaptive-readout-development-independent-replays.csv)
+
+| Inspection law | Memory-selected producer, offered gain at both late clocks | Lower lift over the matched fixed producer | Joint 80% at both clocks |
+| --- | ---: | ---: | ---: |
+| Stationary | 92.06% | 20.21 points | Pass |
+| Dynamics | 90.26% | 47.31–49.24 points | Pass |
+| Objective | 90.70–91.24% | 44.43–52.68 points | Pass |
+| Observation | 24.70–34.60% | −28.68 to −22.54 points | Miss |
+| Actions | 24.83–34.22% | −28.97 to −22.51 points | Miss |
+
+Four of eight gates passed. The learner met the initial producer discovery requirement, preserved native and membrane gain within the five-point margin, and passed the stationary and refusal checks. It missed overall inspection gain, the required four-law lift, fresh producer recovery, and the all-condition harm gate. The primary arm met joint 80% in 12 of 15 ordinary conditions and joint 90% in zero. All three paired adaptation nominations and six adverse unconditional checks passed. The positive stationary, dynamics, and objective comparisons identify the benefit of adaptive acquisition with matched training data. [Verified cells](wide_transfer/adaptive-readout-development-cells.csv) · [Registered verdict](wide_transfer/adaptive-readout-development-verdict.json)
+
+The primary arm recorded zero raw operational losses, fresh assessment harms, or paid losses. At the sampled checkpoint, 181 exposed observation draws and 183 exposed action draws left conditional harm upper bounds of 5.66% and 5.60%, respectively. Both conditions passed at the final clock. In the three prespecified inspection replay shards, 37 of 64 action draws and 38 of 64 observation draws started a repair and never reached the readout fit. Their alarms came about 16,200 interactions after the edit, with about 9,560 protected interactions available for the first repair. Successful repairs had about 17,000 available. Three draws per law raised no alarm by the cutoff. Every draw in this sample that reached the fit obtained a fresh release. This separates failure to obtain fresh evidence from failure of a fitted policy's entry audit. [Repair budget diagnosis](wide_transfer/adaptive-inspection-recovery-diagnostic.csv) · [Signed replay reproduction](wide_transfer/adaptive_inspection_recovery_diagnostic.py)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
