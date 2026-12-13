@@ -87,6 +87,8 @@ on:
       - 'wide_transfer/supplier-additive-bound.csv'
       - 'wide_transfer/supplier_visit_weighting_diagnostic.py'
       - 'wide_transfer/supplier-visit-weighting-diagnostic.csv'
+      - 'wide_transfer/differential_readout_recurrence.py'
+      - 'wide_transfer/differential-readout-recurrence.csv'
       - 'wide_transfer/*-cells.csv'
       - 'wide_transfer/*-panel-verdict.json'
       - 'wide_transfer/*-gain-gap-attribution.csv'
@@ -212,6 +214,8 @@ jobs:
           cmp wide_transfer/supplier-visit-weighting-diagnostic.csv results/external-evidence/supplier-visit-weighting-diagnostic.csv
           python -m wide_transfer.supplier_additive_bound --output results/external-evidence/supplier-additive-bound.csv
           cmp wide_transfer/supplier-additive-bound.csv results/external-evidence/supplier-additive-bound.csv
+          python -m wide_transfer.differential_readout_recurrence --output results/external-evidence/differential-readout-recurrence.csv
+          cmp wide_transfer/differential-readout-recurrence.csv results/external-evidence/differential-readout-recurrence.csv
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: wide-transfer-external-evidence

@@ -54,6 +54,7 @@ PANELS = (
     ('recurrent-archive-transfer', 'archive_transform', 'operational mixture'),
     ('persistent-event-external', 'portfolio_cumulative', 'operational mixture'),
     ('combined-external', 'combined_evidence', 'operational mixture'),
+    ('cyclic-archive-external', 'archive_rotation', 'operational mixture'),
 )
 TARGETS = (80, 90)
 FLAGS = ('risk_pass', 'oracle_80', 'oracle_90', 'oracle_80_shortfall', 'oracle_90_shortfall')
