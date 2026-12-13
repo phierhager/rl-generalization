@@ -45,10 +45,11 @@ jobs:
           python - <<'PY'
           import json
           import os
+          from importlib import import_module
           from pathlib import Path
-          from wide_transfer import repeated_readout_external_panel as registration
           from wide_transfer.readout_boundary_study import matrix
 
+          registration = import_module(os.environ['REGISTRATION'])
           with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
               print('matrix=' + json.dumps(matrix(registration)), file=output)
               print('families=' + json.dumps({'family': list(registration.FAMILIES)}), file=output)

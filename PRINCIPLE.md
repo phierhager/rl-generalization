@@ -676,6 +676,16 @@ For a frozen policy with checked commitment cues, let $M_t$ indicate that an ord
 
 In identical native humanoid histories, the coverage check detected 47 of 48 timing edits and the deployed return monitor detected one. An observable prerequisite of the deployed action can move much more sharply than its aggregate return. A change that preserves commitment coverage and changes the return or the meaning of a reading still requires other evidence. Positive gain and harm limits remain properties of the full policy and its deployment law. [Authenticated shadow replay](RESULTS.md#the-commitment-record-exposed-the-missed-timing-change)
 
+### Convert repair delay into a bound on early improvement
+
+Suppose the assessment clock is uniform over the first $W$ charged interactions after an edit. Before a new controller can be released, the best available policy offers normalized gain at most $g_0$. After release, even an oracle can offer at most the operational assignment share $q$. If the new controller first becomes available after $D$ interactions, the early gain is bounded by
+
+$$
+g_0\frac{\min(D,W)}{W}+q\left(1-\frac{\min(D,W)}{W}\right).
+$$
+
+The bound applies draw by draw for an assessment clock chosen independently of the online chronology. When $g_0=0$, a target of 80% at 95% assignment over a 16,384-interaction window leaves only 2,587 interactions until oracle release. Selection, refitting, and audit time all enter the same delay. An earlier alarm can help while a fixed independent entry schedule still limits the gain achievable immediately after an edit. [Signed early-clock calculation](RESULTS.md#delay-came-primarily-from-refitting-after-a-detected-edit)
+
 ## Audit a deviation where it can change an action
 
 If two controllers share every action until a fixed trigger, they reach that trigger with the same probability $p$ under the same law. On trajectories where the trigger never occurs they have equal return distributions. The gain between them is therefore $p$ times the difference in expected return conditional on reaching the trigger. When $p>0$, fresh comparisons among triggered episodes can identify the sign of the improvement without mixing it with episodes on which the edit cannot act. Estimating the unconditional magnitude also requires estimating reach probability. The comparison remains conditional on the evidence law, and a rare trigger still costs interaction to reach. [Triggered audit comparison](wide_transfer/triggered_audit_development.py)

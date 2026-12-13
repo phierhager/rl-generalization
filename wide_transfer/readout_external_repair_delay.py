@@ -10,11 +10,19 @@ from confirmatory.study import write_csv
 from wide_transfer import readout_role_repair as repair
 from wide_transfer import repeated_readout_evidence as repeated
 from wide_transfer import repeated_readout_external_panel as panel
+from wide_transfer.guarded_transfer import OPERATIONAL
 from wide_transfer.observable_cycle_archive_diagnostic import source_rows
+from wide_transfer.recurrent_context_transfer_evaluation import EARLY_WINDOW
 
 
 SHARDS = 0, 31, 63
 ARM = 'recurring_cues_accumulated'
+
+
+def optimistic_early(incumbent, delay):
+    """Give the incumbent all time before release and the oracle the remainder."""
+    stale_share = min(delay, EARLY_WINDOW)/EARLY_WINDOW
+    return stale_share*incumbent+(1-stale_share)*OPERATIONAL
 
 
 def explain(row):
@@ -30,10 +38,16 @@ def explain(row):
     calibration = [role.cue for role in roles].index(panel.TASKS[row['family']].anchor)
     complete, = fit['warm_full_resets']
     omissions = fit['warm_omissions']
+    assessed = row['arms'][ARM]['scores']['final']['incumbent']
+    floor = row['baseline']['value']
+    gain = assessed['operation']*(assessed['value']-floor)/(row['ceiling']-floor)
+    wait, entry = alarm-switch, renewal['finish']-renewal['audit']['start']
     return dict(all_full=min(complete) == repair.CHECK_RESETS, warm_validated=fit['warm_validated'],
                 calibration_hit=omissions[calibration] > 0, report_hit=omissions[1-calibration] > 0,
-                alarm=alarm-switch, released=renewal['finish']-switch, repair=renewal['finish']-alarm,
-                entry=renewal['finish']-renewal['audit']['start'], warm_check=fit['warm_revalidation_charge'])
+                alarm=wait, released=renewal['finish']-switch, repair=renewal['finish']-alarm,
+                entry=entry, warm_check=fit['warm_revalidation_charge'], stale_offered_gain=gain,
+                instantaneous_oracle_after_alarm=optimistic_early(gain, wait),
+                oracle_after_fixed_entry=optimistic_early(gain, wait+entry))
 
 
 def report(archives, receipts, output):
@@ -57,7 +71,9 @@ def report(archives, receipts, output):
                             calibration_only_hits=counts[True, False], report_only_hits=counts[False, True],
                             both_hits=counts[True, True], clean_absences=counts[False, False],
                             **{f'mean_{name}_charge': mean(row[name] for row in records)
-                               for name in ('alarm', 'released', 'repair', 'entry', 'warm_check')}))
+                               for name in ('alarm', 'released', 'repair', 'entry', 'warm_check')},
+                            **{name: mean(row[name] for row in records) for name in ('stale_offered_gain',
+                               'instantaneous_oracle_after_alarm', 'oracle_after_fixed_entry')}))
     write_csv(output, summary)
 
 
