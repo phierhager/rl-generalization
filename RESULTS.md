@@ -4163,6 +4163,10 @@ The frame timing lift had a simultaneous paired lower bound of 53.76 oracle poin
 
 Zero of three nominated early cells and zero of 30 ordinary late cells cleared either joint target. Only the frame family cleared the early matched lift gate. Ordinary preservation, stationary alarm control, adverse unconditional safety, and both refusal gates passed. Neither arm recorded fresh harm, operational loss, or paid loss in any family. Conditional harm remained unresolved in the two families with zero exposure. The external ledger now contains 50 panels and 750 ordinary conditions. One panel has met all its qualification gates. [Registered verdict](wide_transfer/live-readout-commitment-external-panel-verdict.json) · [External ledger](wide_transfer/protected-research-ledger.json)
 
+#### Transition credit found policies in the two previously unresolved control families
+
+The fixed-law study verified 4,864 paired draws and 38 independent scientific replays. Localizing terminal payoff to inferred resets cleared the joint 80% gain and 5% harm gate in all five ordinary assembly laws. Grid dispatch released in all ordinary draws, with mean offered gain of 83.28%–84.26% and gain lower bounds of 75.97%–76.97%. The aggregate study failed its adverse safety gate because below-floor raw outcomes occurred during protected fitting. [Verified result and failed gates](WIDE_TRANSFER_TRANSITION_CREDIT_RESULTS.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
