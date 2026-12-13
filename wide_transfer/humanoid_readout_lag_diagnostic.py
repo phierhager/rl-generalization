@@ -3,6 +3,7 @@
 import argparse
 from csv import DictReader
 from itertools import product
+from math import log, log1p
 from pathlib import Path
 from statistics import mean
 
@@ -21,6 +22,16 @@ from wide_transfer.scope_monitor_tasks import FAST
 
 SHARDS = 0, 31, 63
 ARM, FAMILY = ARMS[-1], panel.NATIVE
+POWER = .80
+
+
+def minimum_return_requests(actual, threshold):
+    if actual is None or not actual < threshold < 1.:
+        return None
+    mixing = (threshold-actual)/(1.-actual)
+    information = -log1p(-mixing)
+    decision = POWER*log(POWER/MONITOR_TAIL)+(1.-POWER)*log((1.-POWER)/(1.-MONITOR_TAIL))
+    return decision/information
 
 
 def exact_return(rules):
@@ -71,6 +82,7 @@ def examine(row):
     return dict(draw=row['draw'], viable=True, alarm=alarm, active=active,
                 anchor=anchor, checked_lags=lags, exact_edited_return=expected,
                 marginal_null_holds=expected is not None and expected >= anchor,
+                mean_test_requests_for_80_power=minimum_return_requests(expected, anchor),
                 observed_changed_mean=mean(after) if after else None, ordinary_after=len(after))
 
 
