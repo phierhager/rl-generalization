@@ -1176,6 +1176,18 @@ $$
 
 For $\alpha=0.05$ and $s=1$, 80% or 90% authorization in law $+$ requires the supremum of $d_t/h_t$ over allowable probes and histories to be at least 16 or 18, respectively. This also bounds the fraction of oracle gain obtained when the learner earns that gain only after authorization. With one exploratory rollout, let law $+$ produce a distinguishing observation with probability $\kappa\alpha$, law $-$ produce harm with probability $\alpha$, and both otherwise return the same neutral record. The distinguishing observation and harm record are disjoint. For $1\le\kappa\le1/\alpha$, authorizing only on the distinguishing observation attains the bound. A protected rollout with positive distinguishability and zero harm breaks the assumed ratio. Its availability can therefore change the feasible improvement frontier even when ordinary rollouts contain the same public evidence. [Reachable feedback changes](#bound-the-gain-available-from-reachable-feedback-changes) · [Protected probe exposure](#compare-fault-exposure-in-protected-probes-and-operation)
 
+### Transport gain from an authenticated reset scope
+
+Suppose the ordinary reset puts probability $1-\varepsilon$ on an authenticated scope in which protected discovery can sample the ordinary conditional outcome law. The remaining reset strata may have arbitrary responses. For a fixed candidate with returns in $[0,1]$ and a constant reference payoff $b$, let $L$ be a lower bound on candidate gain within scope and $U$ an upper bound on within-scope harm. The corresponding ordinary bounds are
+
+$$
+\Delta_{\mathrm{ordinary}} \ge (1-\varepsilon)L-\varepsilon b,
+\qquad
+P_{\mathrm{ordinary}}(\mathrm{harm}) \le (1-\varepsilon)U+\varepsilon.
+$$
+
+These follow from the mixture identity, the lower return bound on the unobserved part, and an upper harm probability of one there. For a constant reference, the resulting absolute gain difference between the ordinary and within-scope laws is at most $\varepsilon$ in payoff units. A scope that forces a reset feature needs independent evidence that it reproduces the ordinary law conditioned on that feature under the candidate's actions. The scope label alone does not establish this equality. The development comparison retains fresh ordinary and stress audits after fitting in scope. The largest out-of-scope mass in its three simulated mechanisms is 0.052%. [Scoped discovery comparison](WIDE_TRANSFER_DISCOVERY_RESET_SCOPE.md)
+
 ### Bound the performance of a controller that ignores the driver phase
 
 In the resonant absorber, a fixed torque schedule contributes the same linear response $U$ at all eight equally likely driver phases. Let $F_i$ denote the disturbance-free forcing response for phase $i$. Stack the position and velocity trajectories in a norm that gives velocity squared weight 0.30. If $N$ bounds the norm of the response to the allowed initial conditions and noise, earning a gain fraction above $z$ requires $\|F_i+U\|\le R\sqrt{1-z}+N$, where $R^2=0.16H$ and $H$ is the number of actions. Dropping the fatigue penalty only raises this upper bound. For the tracking objective, the residual forcing trajectory changes sign, which preserves all pairwise distances.
@@ -1194,7 +1206,7 @@ where $B$ is the raw bound for a phase-independent schedule. By Pinsker's inequa
 
 ### Bound sparse terminal gain when feedback forgets an early clue
 
-In the passive delayed relay, the initial public reading identifies two independent fair bits. Later public observations give the direction and timing of updates but carry no further information about the initial bits. The seven commitments each require the current bit for one of the two directions. A controller that forgets the initial reading can be given the entire schedule of directions, updates, and delays. Even with that schedule it must choose a sequence of commitments independently of the initial bits.
+In the passive delayed relay, the initial public reading identifies two independent fair bits. Later public observations give the direction and timing of updates but carry no further information about the initial bits. Predicting those observations under every fixed command schedule leaves the relevance of the initial reading to payoff untested. The seven commitments each require the current bit for one of the two directions. A controller that forgets the initial reading can be given the entire schedule of directions, updates, and delays. Even with that schedule it must choose a sequence of commitments independently of the initial bits.
 
 Condition on the schedule and ignore delivery failures. The four possible initial settings give four equally likely correct command sequences, with repetitions when only one direction appears. Flipping just one initial bit flips exactly the commitments in its direction. Flipping both changes all seven commitments. A command sequence with at most one error earns gain equal to its fraction of correct commitments. Complementary sequences therefore cannot both yield gain for the same controller. A fixed controller can attain a total of at most $14$, $13$, $12$, or $7$ correct commitments across the four settings that pay above retreat when the less frequent direction occurs zero, one, two, or three times, respectively. For counts zero and one, choosing one complete correct sequence attains the bound. With two, splitting the differing commitments makes each of two settings exactly one error away. With three, the radius-one sets of all four settings are disjoint.
 
