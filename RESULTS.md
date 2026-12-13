@@ -4046,6 +4046,19 @@ In the 15 exact ordinary relay replays, every one of 45 fits found a checked loc
 
 After qualification, a separate pooled-window check identified both ranking sources on all 60 fresh disclosed pure-law draws. It raised mean raw oracle gain from 7.20% with the distinct-token fit to 78.48%. In an additional 11,520-request assessment of the new policies, 97.84% of wrong commands occurred when both report summaries were correct. The next candidate comparison therefore changes how the fit uses two readings while preserving acquisition and admission. [Pooled-window comparison](WIDE_TRANSFER_SOURCE_SCOPED_READOUT_DEVELOPMENT.md) · [Request-level audit](wide_transfer/ranking-decision-loss-development.csv)
 
+#### Predictive feature selection passed the gain target and missed the lift target
+
+All 82 GitHub Actions jobs passed. Independent verification authenticated all 80 scientific source archives covering 2,560 draws. The ten engineering cases, all three hosted report files, and all 30 independently replayed scientific rows matched byte for byte. The report SHA-256 is `7f5c481942540d31c8d2779eb1d131bde42656819e6dedb0169c048bdad3ba8a`. [Registered comparison](WIDE_TRANSFER_RANKING_FEATURE_SELECTION.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49106379287/artifacts/16673470960) · [Signed sources](wide_transfer/ranking-feature-development-signed-sources.csv) · [Scientific replays](wide_transfer/ranking-feature-development-independent-replays.csv)
+
+| Disclosed task | Separate values offered | Mandatory relative order offered | Evidence-selected offered | Relative order selected |
+| --- | ---: | ---: | ---: | ---: |
+| Multiplexed source ranking | 71.88%–73.41% | 91.78%–93.00% | 85.17%–86.47% | 846 / 1,280 |
+| Binary late specification sampling | 92.46%–92.54% | 64.34%–65.51% | 92.16%–92.39% | 11 / 1,280 |
+
+The selected policies cleared the joint 80% gain and 5% harm criterion in all five ranking laws. The 90% gate passed in zero laws. The lower paired ranking lift ranged from 7.33 to 8.24 oracle points, below the ten-point requirement in every law. All five binary sampling laws passed the five-point preservation margin. Selected raw gain before operational assignment was 89.65%–91.02% in ranking and 97.01%–97.25% in binary sampling. All arms verified both sources and released a policy on all draws. Zero admitted draws recorded a raw loss in the independent ordinary assessment, with a 2.93% simultaneous conditional upper bound in each law. These measurements begin with the assessed law in effect. [Registered cells](wide_transfer/ranking-feature-development-cells.csv) · [Verdict](wide_transfer/ranking-feature-development-verdict.json)
+
+Both candidate representations used the same acquisition evidence and admission procedure. Their offered gains differed by at least 18.37 points in ranking and at least 27.02 in sampling, in opposite directions. Held-out outcome prediction favored the direction that improved decisions more often than chance in each task, with enough ranking selection errors to miss the paired lift. The next contrast uses fresh protected outcomes to compare the two fitted policies directly before a separate entry audit. [Development protocol](WIDE_TRANSFER_RANKING_FEATURE_SELECTION.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
