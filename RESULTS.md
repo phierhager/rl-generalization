@@ -4078,6 +4078,19 @@ On 24 separate live cases, rechecking the archived producers' arrival windows re
 
 After the timing edits, early offered gain improved from zero to 58.63% in ranking and 92.14% in binary sampling. The rebound ranking controllers averaged 83.25% at the final clock. Their earlier choice of representation can limit gain even with corrected report timing. These engineering cases provide no tight harm bound. A prospective workflow tests timing repair and its limits on fresh unannounced edits. [Live registration](WIDE_TRANSFER_LIVE_READOUT_TIMING.md)
 
+#### Timing repair shortened live recovery and missed the early gain gate
+
+All 50 GitHub Actions jobs passed. Independent verification authenticated 48 scientific source archives with 1,536 fresh draws. The six engineering cases, all three hosted report files, and all 18 independently replayed scientific rows matched byte for byte. The report SHA-256 is `b610b9d0e1365454897b62a68529353f82482961d11314cacc87d6a2ec5b2d58`. [Live registration](WIDE_TRANSFER_LIVE_READOUT_TIMING.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49108488946/artifacts/16673592987) · [Signed sources](wide_transfer/live-readout-timing-signed-sources.csv) · [Scientific replays](wide_transfer/live-readout-timing-independent-replays.csv)
+
+| Disclosed dynamics edit | Median from edit to new certificate | Recertified draws | Early offered oracle gain | Final offered oracle gain |
+| --- | ---: | ---: | ---: | ---: |
+| Multiplexed source ranking | 20,906 → 7,650 | 197 → 247 of 256 | 0% → 41.18% | 66.78% → 82.64% |
+| Binary late specification sampling | 19,383.5 → 6,947 | 256 → 256 of 256 | 0% → 58.76% | 92.10% → 92.31% |
+
+Both early gain lift tests passed, with simultaneous lower gains of 30.48 and 47.16 oracle points. Stationary false alarms and late preservation passed. The timing arm recorded zero fresh harms, zero raw operational losses, and zero paid losses. The largest simultaneous conditional harm upper bound was 4.93% across the assessed ordinary clocks. Neither dynamics condition cleared the registered early 80% gate. Eight of twelve late clocks cleared the joint 80% and harm test, with zero joint 90% passes. Ranking dynamics and changed objective fell short in both late assessments. [Registered cells](wide_transfer/live-readout-timing-cells.csv) · [Verdict](wide_transfer/live-readout-timing-verdict.json)
+
+Alarm latency in the two dynamics laws stayed at the original medians of 3,184 and 2,765.5 interactions. Median charge from the alarm to the new certificate fell to 4,396 and 4,144 interactions. Of 256 timing-arm draws per family, 124 ranking draws and 163 sampling draws had obtained a fresh certificate by the early clock. Early offered gain among these draws averaged 85.01% and 92.29%. In these cohorts, gain after the novel timing edit arrived with recertification. At measured recovery times, even an optimal fresh policy delivered under the same clock would offer at most 47.72% in ranking and 54.23% in sampling on average over a fresh uniform clock. The registered assessment sampled one clock per draw. [Recovery and clock attribution](wide_transfer/live-readout-timing-attribution.csv) · [Latency bound](PRINCIPLE.md#bound-the-early-gain-that-recertification-can-deliver)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
