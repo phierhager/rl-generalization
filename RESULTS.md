@@ -3722,6 +3722,22 @@ All 48 pre-edit humanoid policies in the three prespecified dynamics shards coul
 
 For the 47 policies with the original three-delay window, a mean-only alarm with 0.25% false-alarm control and 80% detection power needs at least 228 ordinary outcomes on average across the per-policy bounds. Their recorded leases supplied about 182 comparable outcomes by the cutoff. This bound holds when the calibration guarantees only the mean and payouts in $[0,1]$. [Information bound](PRINCIPLE.md#allocate-change-detection-evidence-by-charged-interaction-time)
 
+### Discovering and accumulating recurring readings passed all development gates
+
+All 86 jobs succeeded. Independent verification authenticated 80 source and engineering archives covering 11,776 registered comparisons and 23 engineering cases. The 63 prespecified replays and seven hosted report files matched byte for byte. The final report archive SHA-256 is `8e18f4fafa41f28a4a96e17dca6abf047af0e89eff5423f54bc78780ecd92ee8`. These were fresh draws from disclosed task laws. [Preregistered comparison](WIDE_TRANSFER_REPEATED_READOUT_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49060414672/artifacts/16653134113) · [Signed sources](wide_transfer/repeated-readout-development-signed-source-receipts.csv) · [Independent replays](wide_transfer/repeated-readout-development-independent-replays.csv)
+
+| Noisy law | Frozen recovery | Discover recurrent cues, latest reading | Discover and accumulate | Lower lift from accumulation |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 46.76% | 78.69% | 91.14% | 9.50 points |
+| Dynamics | 46.76% | 72.87%–72.94% | 90.44% | 13.83–13.88 points |
+| Objective | 47.40% | 75.03% | 91.14% | 12.56 points |
+| Observation | 47.10% | 78.78% | 91.14% | 9.42 points |
+| Actions | 47.40% | 74.86% | 91.14% | 12.71 points |
+
+Every noisy law met joint 80% and harm at both late clocks, and none met joint 90%. Discovering recurring opportunities without accumulating them improved the simultaneous lower gain by 21.85–28.53 oracle points over the frozen learner. Accumulation improved again in all five laws on matched initial fitting evidence. The two new arms detected and fit the recurring evidence initially on all noisy draws. All 512 draws in each changed law had a freshly fitted active accumulated-reading policy at both late clocks, with a simultaneous lower rate of 98.26%. [Verified cells](wide_transfer/repeated-readout-development-cells.csv)
+
+All nine development gates passed, including the five-point preservation margin for native and wind gain. All 30 ordinary late safety checks and six unconditional adverse checks passed. The worst ordinary late conditional harm upper bound was 2.21%. Raw operational harm, fresh assessment harm, and paid harm were all zero. Across the full panel, 14 of 15 conditions achieved joint 80% and four reached joint 90% at both late clocks. Native dynamics remained below target. At the early clock, three conditions passed joint 80% and one passed joint 90%. The next held-out comparison tests whether the newly learned representation and its repair transfer without retuning. [Registered verdict](wide_transfer/repeated-readout-development-verdict.json) · [Reproduced source receipts](wide_transfer/repeated-readout-development-source-receipts.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
