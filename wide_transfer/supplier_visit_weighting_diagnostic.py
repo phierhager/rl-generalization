@@ -78,6 +78,12 @@ def preferred(key, law):
     return DRIVE[choice ^ int(law == 'objective')]
 
 
+def fit_signed_visits(samples, visits):
+    design = visits - visits.mean(axis=0)
+    payoff = np.array([row.raw for row in samples])
+    return np.linalg.solve(design.T @ design + .25*np.eye(len(KEYS)), design.T @ (payoff-payoff.mean()))
+
+
 def report(output):
     results = []
     for law in ('stationary', 'objective'):
@@ -86,9 +92,7 @@ def report(output):
         for count in COUNTS:
             observed = visits[:count]
             support = [{DRIVE[int(sign > 0)] for sign in column if sign} for column in observed.T]
-            design = observed - observed.mean(axis=0)
-            payoff = np.array([row.raw for row in samples[:count]])
-            weighted = np.linalg.solve(design.T @ design + .25*np.eye(len(KEYS)), design.T @ (payoff-payoff.mean()))
+            weighted = fit_signed_visits(samples[:count], observed)
             unweighted = model(samples[:count], KEYS, DRIVE)
             policies = {
                 'signed_visit_counts': {key: DRIVE[int(sign >= 0)] for key, sign in zip(KEYS, weighted, strict=True)},
