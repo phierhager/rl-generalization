@@ -4217,6 +4217,8 @@ The fourth held-out panel produced identical arm records on all 11,776 paired dr
 
 In the disclosed precedence comparison, short causal command checks supplied the same acquisition evidence to both arms and yielded no above-reference returns. Composing those assignments raised gain from zero to 94.81% in both ordinary laws, with a gain lower bound of 90.92% and conditional harm upper bounds of 1.92%. Of the assessed deviations, 96.30% went to reading-command pairs absent from the probes. All registered development gates passed. [Verified command composition](WIDE_TRANSFER_READY_SET_COMPOSITION_RESULTS.md)
 
+In disclosed thermal regulation, a separately validated numeric model raised gain from 68.22% and 67.69% to 93.91% and 94.07%. Both gain lower bounds exceeded 90%, and both conditional harm upper bounds were 1.92%. All 512 observation-recoding draws rejected the projection and used the categorical model. All nine prespecified gates passed. [Verified numeric model](WIDE_TRANSFER_PROJECTED_DELAYED_CONTROL_RESULTS.md) · [Prospective seal](WIDE_TRANSFER_VALIDATED_STRUCTURE_FREEZE.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
