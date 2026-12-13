@@ -75,6 +75,7 @@ COMPACT_PANELS = (
     ('adaptive-history-external', 'composed_feedback', 'conditional_upper'),
     ('structured-history-external', 'composed_feedback', 'conditional_upper'),
     ('validated-structure-external', 'composed_feedback', 'conditional_upper'),
+    ('causal-timing-external', 'composed_feedback', 'conditional_upper'),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
