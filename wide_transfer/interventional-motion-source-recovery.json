@@ -1,0 +1,60 @@
+{
+  "run": 49085069123,
+  "head": "b5c745281593b2b1cd320cac0f78eaceda4a3cd2",
+  "lock": "d8134dd29726aa594200a183d698932e5ed654271f03e2aa91fc8ecaf03a5fe2",
+  "retained_sources": 39,
+  "missing": [
+    {
+      "family": "native_connected_rooms",
+      "shard": 0
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 3
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 6
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 10
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 12
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 13
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 15
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 17
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 18
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 20
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 22
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 28
+    },
+    {
+      "family": "native_connected_rooms",
+      "shard": 46
+    }
+  ]
+}
