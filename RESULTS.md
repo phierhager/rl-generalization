@@ -3673,6 +3673,20 @@ Four of eight gates passed. The learner met the initial producer discovery requi
 
 The primary arm recorded zero raw operational losses, fresh assessment harms, or paid losses. At the sampled checkpoint, 181 exposed observation draws and 183 exposed action draws left conditional harm upper bounds of 5.66% and 5.60%, respectively. Both conditions passed at the final clock. In the three prespecified inspection replay shards, 37 of 64 action draws and 38 of 64 observation draws started a repair and never reached the readout fit. Their alarms came about 16,200 interactions after the edit, with about 9,560 protected interactions available for the first repair. Successful repairs had about 17,000 available. Three draws per law raised no alarm by the cutoff. Every draw in this sample that reached the fit obtained a fresh release. This separates failure to obtain fresh evidence from failure of a fitted policy's entry audit. [Repair budget diagnosis](wide_transfer/adaptive-inspection-recovery-diagnostic.csv) · [Signed replay reproduction](wide_transfer/adaptive_inspection_recovery_diagnostic.py)
 
+### A charged-clock prior detected inspection edits sooner in replay
+
+On the same three authenticated inspection shards, replay the first admitted policy's original evidence with a return monitor that mixes onset weights based on request count and elapsed charged interactions. Both use the same admitted return anchor, alarm threshold, and observed outcomes. The replay reproduced each original first alarm through the original withdrawal, or through the cutoff when there was no alarm. [Replay code](wide_transfer/readout_monitor_clock_diagnostic.py) · [Anytime argument](PRINCIPLE.md#allocate-change-detection-evidence-by-charged-interaction-time)
+
+| Law | Earlier post-edit alarms out of 64 | Mean interactions saved when earlier | Draws crossing 15,000 interactions of available fit budget |
+| --- | ---: | ---: | ---: |
+| Dynamics | 64 | 860 | 2 |
+| Objective | 62 | 426 | 1 |
+| Observation | 61 | 2,634 | 14 |
+| Actions | 61 | 2,583 | 13 |
+| Stationary | 0 | — | 0 |
+
+Neither rule alarmed on the 64 stationary histories. Under the observation and action edits, mean ordinary return during the original lease fell from 0.963 to about 0.601, against an average calibrated entry anchor of 0.716. The clock weighting also raised one action-law alarm by the cutoff on a history with no original alarm. The fit-budget calculation uses the same final budget and the earlier replayed alarm. Release quality and operating harm after a changed alarm require a new chronological evaluation. [Verified retrospective cells](wide_transfer/readout-monitor-clock-diagnostic.csv)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
