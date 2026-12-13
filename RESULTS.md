@@ -4117,6 +4117,23 @@ In sparse custody stationarity, every initial arm attempted a compact fit. The w
 
 On 576 additional fixed-witness pairs, a three-step window preserved the ordered queries, reply contents, commitments, and return under every timing edit. All literal observation traces changed. Under the objective edit, every literal observation and command path matched, while the same controller lost all improvement in escrow and custody. Thermal trim retained 48.14% of raw oracle gain under the changed objective. [Paired witness evidence](wide_transfer/readout-response-window-invariance.csv) · [Invariance principle](PRINCIPLE.md#preserve-the-decision-and-payoff-law-through-a-timing-edit)
 
+#### More reliable source acquisition made sparse policy search useful
+
+All 42 GitHub Actions jobs passed. Independent verification authenticated all 40 scientific sources with 1,280 fresh disclosed draws. The five engineering cases, all three report files and 15 independent scientific replays reproduced byte for byte. The report SHA-256 is `509fc63a3125d5c4ef1038b0704038829a9b0fe2ec17a275c85474884f472a5a`. [Disclosure and registration](WIDE_TRANSFER_READOUT_SPARSE_POLICY_DEVELOPMENT.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49116846333/artifacts/16677387668) · [Signed sources](wide_transfer/readout-sparse-policy-development-signed-sources.csv) · [Independent replays](wide_transfer/readout-sparse-policy-development-independent-replays.csv)
+
+| Disclosed custody arm | Draws with both sources per law | Approved draws per law | Offered oracle gain |
+| --- | ---: | ---: | ---: |
+| Repeated queries and randomized fit | 0 / 256 | 0 | 0% |
+| Coverage-first queries and randomized fit | 106 / 256 | 0 | 0% |
+| Coverage-first queries and complete-policy search, 24 surveys | 106 / 256 | 104–106 | 37.45%–37.81% |
+| Coverage-first queries and complete-policy search, 40 surveys | 254 / 256 | 251–253 | 89.20%–89.78% |
+
+The longer survey cleared every registered primary gate. It improved the simultaneous lower bound on two-source confirmation by 45.23 percentage points. All five pure laws passed the joint 80% gain and 5% harm test. Zero passed joint 90%. No raw loss occurred in policy screening or fresh assessments. The largest conditional harm upper bound was 2.98% per law. Mean total charge, including the independent entry audit, was 18,084–18,147 interactions with the longer survey and 10,255–10,305 with the shorter survey. The study starts in the assessed law and measures availability of gains after fitting. [Registered cells](wide_transfer/readout-sparse-policy-development-cells.csv) · [Verdict](wide_transfer/readout-sparse-policy-development-verdict.json)
+
+#### Both commitments limited escrow performance
+
+For nine preselected escrow controllers from the verified scientific replays, substitute the known-law witness command at the earlier commitment, later commitment, or both. The witness uses only reports acquired by the admitted policy. Use 64 fresh protected resets per controller and intervention, with the same seeds across interventions. Mean raw oracle-relative gain was 33.68% for the admitted policy, 49.83% with earlier replacement, 65.28% with later replacement, and 97.77% with both. The matched acquisition trajectories supplied enough information for high gain in these cases. Improving either decision by itself still left a substantial deficit from the conjunction of the two commitments. [Matched outcomes](wide_transfer/readout-escrow-stage-attribution.csv) · [Reproduction](wide_transfer/readout_escrow_stage_attribution.py)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
