@@ -1230,6 +1230,20 @@ where $\bar w$ is the mean independent terminal credit for a correct command. Ad
 
 At 95% assignment and at most two queried contexts, this ceiling is 70.82% for the four native hallways, 78.53% for the three fluid batches, and 78.02% for the three journal requests. In the boundary qualification, all 720 checked initial fits of the primary arm validated exactly two query contexts. Better summaries can improve decisions within a covered context. Reaching the target in these tasks also requires widening the set of covered contexts. [Authenticated diagnosis](RESULTS.md#the-qualified-learner-fell-short-on-interleaved-revised-and-ordered-evidence)
 
+### Align repeated evidence across a change in what the readings mean
+
+Each fluid batch has a fair material bit $B$. Before the public sensor review, a reading is $B\oplus E_i$. After the review it is $B\oplus S\oplus E_i$, where the review orientation $S$ is an independent fair bit and the errors are independent. The optimal pressure pulse depends on $B$. When the controller can align each reading using the review, the seven corrected readings each agree with $B$ with probability 0.884. A count of the corrected bits then preserves the complete Bayes decision.
+
+| Input to the known-law decoder after seven measurements | Maximum offered oracle gain |
+| --- | ---: |
+| Latest reading | 47.12% |
+| Count of the raw readings | 66.51% |
+| Raw count with the review orientation and position | 83.63% |
+| Ordered raw readings | 88.26% |
+| Count after aligning each reading to the review | 93.79% |
+
+The calculation uses the same fair initial material and review orientation as the fluid task. It applies to complete acquisition with the stated summary, 95% assignment, and the registered mean terminal credit. A current review can restore information lost by an unaligned count. Aligning each reading before compression also preserves evidence from earlier acquisition. [Exact enumeration](wide_transfer/fluid_review_information.py) · [Decision values](wide_transfer/readout-boundary-fluid-review-information.csv) · [Registered fluid task](WIDE_TRANSFER_READOUT_BOUNDARY_PANEL.md)
+
 ### Bound how often paired measurements must inform a commitment
 
 In fixed-law differential leak isolation, let $B$ be the integer background, uniform on $\{-3,\ldots,3\}$, and let $S\in\{-1,1\}$ be the fair current leak side. The bounded measurement noise leaves the calibration reading equal to $B$ after rounding. The response-only reading is $B+S$ up to the known dynamics or observation relabeling. Its two conditional supports have five overlapping values and two unique values each. The best commitment using only the response therefore succeeds with probability $9/14$. Calibration alone leaves the side uniform. Taking the difference of both readings recovers the side exactly.
