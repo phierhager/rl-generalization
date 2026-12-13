@@ -33,7 +33,7 @@ def plan():
     return recovery
 
 
-def validate(panel, row, identity):
+def adverse_witness_view(panel, row, identity):
     family, law, draw = identity
     comparison = row.get('witness')
     floor = panel.enforced_floor(family, law)
@@ -46,14 +46,14 @@ def validate(panel, row, identity):
         # Adverse cells qualify on learner risk only. Keep the raw witness outcome
         # in the archived row and use the floor only for this feasibility check.
         validation_row = dict(row, witness=dict(comparison, minimum=floor))
-    learner.validate(panel, validation_row, identity)
+    return validation_row
 
 
 def evaluate(identity, registration):
     if registration != design.__name__:
         raise ValueError('this repair only covers the registered external motion panel')
     row = design.PANEL.case(*identity)
-    validate(design.PANEL, row, identity)
+    learner.validate(design.PANEL, adverse_witness_view(design.PANEL, row, identity), identity)
     return row
 
 
