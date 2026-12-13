@@ -2,6 +2,8 @@
 
 The hosted seal reproduced the twelve original cases and nine independently authenticated engineering cases from the successful qualification. Task selection and witness checks followed that seal. The learner, interaction budgets, and scoring were already fixed. [Preselection protocol](WIDE_TRANSFER_READOUT_BOUNDARY_FREEZE.md) · [Authenticated seal](https://github.com/phierhager/rl-generalization/actions/runs/49065144337/artifacts/16655437056)
 
+The scheduler correction reproduced all 21 prior engineering digests under the same learner and scoring hashes. The initial design stopped before any registered draw ran. [Corrected seal](https://github.com/phierhager/rl-generalization/actions/runs/49066588705/artifacts/16656391909) · [Design failure](RESULTS.md#the-boundary-roster-check-caught-the-earlier-panel-import)
+
 | Family | Information before commitment | Nominated change |
 | --- | --- | --- |
 | Native interleaved memory | Two stock MiniGrid Memory hallways are live at once. Noisy starting-object readings for the two hallways arrive in a random interleaving. Each request reveals the matching hallway's upper-branch object. The irreversible direction command is scored by the native terminal result. | Exchange the two direction commands. |

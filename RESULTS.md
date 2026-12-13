@@ -3774,7 +3774,7 @@ Keeping the assessed incumbent gain until an optimistic oracle replacement gives
 
 ### The boundary roster check caught the earlier panel import
 
-The first launch failed in the design job because the matrix script loaded the earlier registration. The roster check stopped the workflow before any engineering or qualification jobs ran. The corrected script loads the registration named by the workflow. The same learner, scoring, task code and draw IDs apply. [Stopped design job](https://github.com/phierhager/rl-generalization/actions/runs/49066337817/job/150929428231) · [Boundary protocol](WIDE_TRANSFER_READOUT_BOUNDARY_FREEZE.md)
+The first launch failed in the design job because the matrix script loaded the earlier registration. The roster check stopped the workflow before any engineering or qualification jobs ran. The corrected script loads the registration named by the workflow. The same learner, scoring, task code and draw IDs apply. The corrected hosted seal matched all 21 original replay records. [Stopped design job](https://github.com/phierhager/rl-generalization/actions/runs/49066337817/job/150929428231) · [Recovered hosted seal](https://github.com/phierhager/rl-generalization/actions/runs/49066588705/artifacts/16656391909) · [Boundary protocol](WIDE_TRANSFER_READOUT_BOUNDARY_FREEZE.md)
 
 ### New public-response panel engineering
 
