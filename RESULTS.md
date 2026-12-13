@@ -4002,6 +4002,26 @@ Separate disclosed weld replays found that reusing verified numerical effects cu
 
 A subsequent engineering contrast held the spatial model and fitting evidence fixed, then permitted an independently observed local state-changing operation where its precondition applied. On one separate stencil draw each under stationarity and altered dynamics, the released policy reached 95% of oracle improvement at the operating share. Neither unmodified navigation candidate cleared admission. The comparison reproduced the earlier crossing policy on its separate engineering draw. The prospective development study tests the same contrast across all five pure laws and both disclosed families. [Prospective comparison](WIDE_TRANSFER_LOCAL_EFFECT_DEVELOPMENT.md)
 
+#### A checked local action effect restored the stencil frontier in pure-law development
+
+All 82 GitHub Actions jobs passed. Independent verification matched the engineering archive, all 80 signed source archives, and the three report files. All 30 independent scientific replays matched archived rows byte for byte. The report SHA-256 is `4a879320b1c3a48a8f99314cf3008996edee5d39e01b1adf38e90fdf693625c1`. [Frozen development protocol](WIDE_TRANSFER_LOCAL_EFFECT_DEVELOPMENT.md) · [Verified report](https://github.com/phierhager/rl-generalization/actions/runs/49100448260/artifacts/16670538452) · [Signed sources](wide_transfer/local-effect-development-signed-sources.csv) · [Independent replays](wide_transfer/local-effect-development-independent-replays.csv)
+
+| Disclosed stencil law | Supported local effect | Positive certificates | Offered oracle gain | Simultaneous lower lift |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 256 / 256 | 254 / 256 | 93.38% | +83.93 points |
+| Dynamics | 249 / 256 | 244 / 256 | 89.48% | +79.87 points |
+| Objective | 256 / 256 | 252 / 256 | 92.66% | +83.23 points |
+| Observation | 256 / 256 | 254 / 256 | 93.38% | +83.93 points |
+| Actions | 255 / 256 | 253 / 256 | 92.56% | +83.10 points |
+
+The added operation cleared the joint 80% gain and conditional harm gates in all five stencil laws. The largest conditional upper bound was 3.07%, with no raw losses in admitted ordinary assessments. Zero laws cleared the simultaneous joint 90% gate. In all 1,280 crossing draws the extra operation was unsupported and both arms reproduced the same policies and outcomes. All stage gates passed. This experiment begins in the assessed law and isolates composition from detection, withdrawal and repair. [Registered cells](wide_transfer/local-effect-development-cells.csv) · [Verdict](wide_transfer/local-effect-development-verdict.json)
+
+#### Why a live policy earned about half the available gain in late sampling
+
+All 15 independently replayed ordinary sampling controllers retained the request labels as event memory. Their audited attempts contained no learned producing role and their controllers retained no report token. The 149-interaction reset cap makes the frozen 112-episode reserve plus 12 passive resets cost 18,476 interactions. The fit allowance is 18,000 interactions. The producer discovery phase therefore cannot begin under that allowance. The learned event rule can still choose between commitments on the request cue without knowing the requested source's latent bit. A controller that carries no information about either fair bit can attain at most 47.07% of ceiling improvement at 95% assignment with the 0.9% settlement failure. The observed 46.6%–46.8% is consistent with that ceiling. [Readout receipt audit](wide_transfer/late-specification-report-scope.csv) · [Reproduction](wide_transfer/late_specification_report_scope.py) · [Frozen acquisition budget](wide_transfer/acquired_readout_roles.py)
+
+A separate readout development comparison used a shared randomized survey and cleared history at the next decision. It raised mean raw gain to 96.50% in late sampling and 98.83% in the earlier urn family. Live spatial engineering recovered from remapped actions and recoded observations with a cold fit, while the initial warm repair added delay. Both comparisons use disclosed families and small independent cohorts. [Remaining evidence scopes](WIDE_TRANSFER_REMAINING_EFFECT_SCOPES.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
