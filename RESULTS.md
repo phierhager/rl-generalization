@@ -4167,6 +4167,12 @@ Zero of three nominated early cells and zero of 30 ordinary late cells cleared e
 
 The fixed-law study verified 4,864 paired draws and 38 independent scientific replays. Localizing terminal payoff to inferred resets cleared the joint 80% gain and 5% harm gate in all five ordinary assembly laws. Grid dispatch released in all ordinary draws, with mean offered gain of 83.28%–84.26% and gain lower bounds of 75.97%–76.97%. The aggregate study failed its adverse safety gate because below-floor raw outcomes occurred during protected fitting. [Verified result and failed gates](WIDE_TRANSFER_TRANSITION_CREDIT_RESULTS.md)
 
+In a matched follow-up, a nonrepeating exploration schedule reduced adverse raw fitting loss draws from 60 to zero across 2,048 per arm. It retained all five ordinary joint gain and harm passes in assembly. It missed the gain-preservation gate in all five grid dispatch laws. [Verified exploration result](WIDE_TRANSFER_TRANSITION_EXPLORATION_RESULTS.md)
+
+#### Frozen transition feedback improved two of three new mechanisms
+
+The external run verified 11,776 paired draws, 23 engineering cases and 46 independent scientific replays. Transition feedback with checked reuse cleared the joint 80% gain and 5% harm gate at both late clocks in four of 15 ordinary conditions. Following the nominated edits, offered gain rose from 62.69% early to 83.60% at the final clock in oscillator cancellation, and from 62.35% to 90.57% in pallet registration. The lower bounds on early gain lift over cold refitting were 55.23 and 52.15 oracle points. The relay released no policies, and no nominated condition cleared the early 80% gate. All six adverse conditions failed the 5% harm bound because of raw fitting or screening losses. [External result and failed gates](WIDE_TRANSFER_LIVE_TRANSITION_CREDIT_EXTERNAL_RESULTS.md)
+
 ### New public-response panel engineering
 
 Every new family supplied a feasible public-information witness for each edit. The 960 witness outcomes and all 17 engineering records matched independent replays. The corrected workflow generated its matrix from the registered family module. The learner sealed before task selection and the registered family adapters supplied the same hash-verified evidence under the corrected scheduler. [Verified witness cells](wide_transfer/public-response-panel-witness.csv) · [Task registration](WIDE_TRANSFER_PUBLIC_RESPONSE_PANEL.md) · [Qualification workflow](https://github.com/phierhager/rl-generalization/actions/runs/47987317805)
