@@ -23,9 +23,9 @@ SOURCE = 24
 TAG = 'segment_action_counts'
 
 
-def observed_roles(paths, pooled=False):
+def observed_roles(paths, pooled=False, *, expected=SOURCE):
     """Find independently repeated boundaries and two within-segment event roles."""
-    if len(paths) != SOURCE or len({len(path) for path in paths}) != 1:
+    if len(paths) != expected or len({len(path) for path in paths}) != 1:
         return ()
     cohorts = paths[::2], paths[1::2]
     idle = [Counter(word for path in fold for word in path).most_common(1)[0][0] for fold in cohorts]
