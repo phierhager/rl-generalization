@@ -45,6 +45,17 @@ class LabeledSerial(labeled.Controller):
         return super().action(state, remaining)
 
 
+class PartialLabeledSerial(LabeledSerial):
+    def advance(self, context, command, observation):
+        _, old_pending, _, _ = context
+        state, pending, waited, invalid = super().advance(context, command, observation)
+        age, word, goal, stamps, latest, baseline = state
+        if old_pending is not None and pending is None and age and not any(word in group for group in self.responses):
+            stamps = tuple(-20 if role == old_pending else prior for role, prior in enumerate(stamps))
+            state = age, word, goal, stamps, latest, baseline
+        return state, pending, waited, invalid
+
+
 class AdjacentRequests:
     guards, table = {}, {}
 
