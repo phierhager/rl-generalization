@@ -95,6 +95,7 @@ COMPACT_PANELS = (
     ('structure-transport-external', 'transfer_watch', 'conditional_upper', 4, True),
     ('reply-composition-external', 'composition_watch', 'conditional_upper', 4, True),
     ('escalated-evidence-external', 'escalation_watch', 'conditional_upper', 4, True),
+    ('checked-completion-external', 'completion_watch', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
