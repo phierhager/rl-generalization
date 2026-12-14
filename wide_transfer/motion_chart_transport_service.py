@@ -1,5 +1,7 @@
 """Test checked motion-chart and goal transport inside the monitored learner."""
 
+from contextlib import contextmanager
+from functools import partial
 from unittest.mock import patch
 
 from wide_transfer import control_history_chart as history
@@ -103,7 +105,21 @@ def fit_capture(trials, reference, boundary, count, model, tag, seed, archive):
     return (with_count(rules, count), False) if rules else ((), False)
 
 
-def fit_local(trials, reference, commands, seed, source, archive, *, goal_geometry):
+def short_archive(trials, reference, commands, seed, plan, count, active, logs, archive):
+    if not archive or archive[0][0][0] not in (motion.events.TAG, motion.geometry.TAG, motion.history.TAG):
+        return ()
+    target = evidence.target_model(plan, count, logs, commands)
+    if target is None or trials.available() < VERIFY + motion.fitting.MIN_CHECKS:
+        return ()
+    boundary, model, tag = target
+    tester = protected.HeldCommand(active, reference.fallback, 4, f'{seed}:motion-short-check')
+    fresh = motion.cycle.interventions.histories(trials, tester, VERIFY, 'motion_short_held_check')
+    if not trials.clean or not evidence.chart_check(boundary, count, fresh, commands, model, tag):
+        return ()
+    return motion.recheck(trials, reference, motion.rebound(archive, tag, boundary, model, count))
+
+
+def fit_local(trials, reference, commands, seed, source, archive, *, goal_geometry, fast_archive=False):
     if not goal_geometry:
         return FIT(trials, reference, commands, seed, source, archive, goal_geometry=goal_geometry)
     if not trials.clean or trials.available() < UNIFORM + HELD + VERIFY:
@@ -114,6 +130,10 @@ def fit_local(trials, reference, commands, seed, source, archive, *, goal_geomet
     plan, count = identified
     active = tuple(action for action in commands if action != plan.latch)
     logs = motion.cycle.sample(trials, reference, active, seed, UNIFORM, 'event_motion_source')
+    if fast_archive and len(logs) == UNIFORM and trials.clean:
+        retained = short_archive(trials, reference, commands, seed, plan, count, active, logs, archive)
+        if retained:
+            return retained, True
     held = protected.HeldCommand(active, reference.fallback, 4, f'{seed}:motion-held-source')
     logs += motion.cycle.interventions.histories(trials, held, HELD, 'motion_held_source')
     tester = protected.HeldCommand(active, reference.fallback, 4, f'{seed}:motion-held-check')
@@ -127,8 +147,15 @@ def fit_local(trials, reference, commands, seed, source, archive, *, goal_geomet
     return fit_masked(trials, reference, plan, count, commands, active, logs, checks, archive, seed)
 
 
-def run(*args, **kwargs):
-    with (patch.object(evidence, 'short_fit', fit_local),
+@contextmanager
+def configured(*, fast_archive):
+    fit = partial(fit_local, fast_archive=True) if fast_archive else fit_local
+    with (patch.object(evidence, 'short_fit', fit),
           patch.multiple(motion, MODELS={**motion.MODELS, **ADDITIONAL}, MOTION={*motion.MOTION, *ADDITIONAL},
                          restore=restore_motion)):
+        yield
+
+
+def run(*args, fast_archive=False, **kwargs):
+    with configured(fast_archive=fast_archive):
         return replies.run(*args, **kwargs)
