@@ -79,6 +79,7 @@ COMPACT_PANELS = (
     ('exclusive-preview-external', 'composed_feedback', 'conditional_upper'),
     ('persistent-report-external', 'composed_feedback', 'conditional_upper'),
     ('source-geometry-external', 'composed_feedback', 'conditional_upper'),
+    ('terminal-structure-external', 'composed_feedback', 'conditional_upper'),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
