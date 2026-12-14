@@ -2,6 +2,8 @@
 
 Determine family novelty from prior inspection of the native task mechanism. Count changes to a horizon, reset distribution, actuator mesh, goal, or sensor as within-family conditions. For new registrations, compare the proposed native task against the original registry and related task variants below. Record the shared source when two already frozen learners are tested on new disjoint cohorts in the same family.
 
+The public-cue qualification classifies two-view tomography as a replication of interventional sensor fusion. Both acquire a noisy nuisance bit and a noisy XOR of that nuisance and the hidden target before commitment. Tomography changes the measurement repetition, the observation edit and the scoring rule. This overlap was identified after registration and before inspecting qualification outputs. The original task roster and gates remain in the registered workflow. Only the other three families contribute first-assessment conditions from this run, so the run falls short of the protocol's four-new-family design requirement. [Earlier sensor task](wide_transfer/structured_history_external_tasks.py) · [Registered comparison](WIDE_TRANSFER_PUBLIC_CUE_TRANSFER_EXTERNAL.md) · [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/49238708579)
+
 | First registration | Families | Source |
 | --- | --- | --- |
 | Earlier native transfer study | Gymnasium FrozenLake | [Original external results](RESULTS.md#transfer-to-generated-gymnasium-frozenlake-maps) |
