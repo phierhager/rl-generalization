@@ -24,11 +24,13 @@ TASKS, NOMINATIONS, REFUSAL = tasks.TASKS, tasks.NOMINATIONS, tasks.REFUSAL
 FAMILIES = {name: Family(task.horizon, task.baseline, name != REFUSAL) for name, task in TASKS.items()}
 NAMESPACE = study.NAMESPACE
 BASE = 'terminal-structure-external'
-RECEIPT, LOCK = (ROOT/'wide_transfer'/f'{BASE}-{suffix}.json' for suffix in ('seal-receipt', 'lock'))
+RECEIPT = ROOT/'wide_transfer'/f'{BASE}-seal-receipt.json'
+LOCK = ROOT/'wide_transfer'/'terminal-structure-qualification-lock.json'
 SOURCES = (
     'WIDE_TRANSFER_TERMINAL_STRUCTURE_EXTERNAL.md', 'wide_transfer/terminal_structure_external_tasks.py',
     'wide_transfer/terminal_structure_external_panel.py', f'wide_transfer/{BASE}-seal-receipt.json',
-    f'wide_transfer/{BASE}-headroom.csv',
+    f'wide_transfer/{BASE}-headroom.csv', 'wide_transfer/terminal_structure_external_runner.py',
+    '.github/workflows/wide-transfer-terminal-structure-qualification.yml',
 )
 
 
