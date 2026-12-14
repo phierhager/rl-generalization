@@ -84,6 +84,7 @@ COMPACT_PANELS = (
     ('public-cue-transfer-external', 'retained_cue_rebind_challenge', 'conditional_upper', 4, True,
      ('noisy_two_view_tomography',)),
     ('public-cue-spin-external', 'retained_cue_rebind_challenge', 'conditional_upper', 1, True),
+    ('public-segment-count-external', 'segment_counts_renewal', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
