@@ -11,6 +11,7 @@ from random import Random
 import numpy as np
 
 from confirmatory.study import write_csv
+from wide_transfer.completion_pressure import check as pressure_check
 from wide_transfer.irreversible_graph_discovery_development import Chart, Shape, local_history, possible, select_probe
 from wide_transfer.lease_retention_tasks import DRIVE
 from wide_transfer.reply_composition_external_tasks import WeightedTriangulation
@@ -26,12 +27,12 @@ TERMINAL_RELATIONS = tuple((peak, span * factor, endpoints * factor, interaction
                            for peak, span, endpoints, interaction, factor in MODELS)
 
 
-def run_trial(law, seed, choose, action_legend):
+def run_trial(law, seed, choose, action_legend, *, process=WeightedTriangulation, pressure=(False, False)):
     """Return only the observations, commands, raw terminal payoff and interaction count."""
-    world = WeightedTriangulation(seed, law)
+    world = process(seed, law)
     commands = tuple(command for command in world.actions if command != KEEP)
     palette = tuple(commands[index] for index in action_legend)
-    tape = [world.reset(law, True, (0., 0.), (False, False))]
+    tape = [world.reset(law, True, (0., 0.), pressure)]
     actions, plan, begin = [], (), None
     for age in range(world.horizon - 1):
         if begin is None:
@@ -172,7 +173,7 @@ def update_payoff_scale(lower, upper, versions, expected, observed):
     return versions & positive & (lower <= upper + 1e-12)
 
 
-def one_rollout(law, seed, legend, begin, shape, representations, selection):
+def one_rollout(law, seed, legend, begin, shape, representations, selection, *, pressure=(False, False)):
     proposal = None
     trees, plans = catalogue(shape)
 
@@ -190,7 +191,7 @@ def one_rollout(law, seed, legend, begin, shape, representations, selection):
         proposal = index, plans[index], scores
         return plans[index]
 
-    tape, commands, reward = run_trial(law, seed, choose, legend)
+    tape, commands, reward = run_trial(law, seed, choose, legend, pressure=pressure)
     conforms = True
     if proposal:
         _, plan, _ = proposal
@@ -218,13 +219,22 @@ def witness(law, seed):
     raise ValueError('the assessment witness did not terminate')
 
 
-def cell(law, draw, *, early_stop):
-    prefix = f'public-triangulation-fit:{draw}'
+def withheld(graph_charge, fit_charge=0):
+    return dict(gain=0., assessment_harms=0, assessment_contexts=ASSESSMENT, approved=False, released=False,
+                candidate_only_release=False, pressure_candidate_losses=0, pressure_sentinel_losses=0,
+                pressure_charge=0, reward_models=0, graph_spent=graph_charge, fit_spent=fit_charge)
+
+
+def cell(law, draw, *, early_stop, cohort=None, challenge=False):
+    namespace = 'public-triangulation-fit' if cohort is None else f'completion-transfer-{cohort}:triangle'
+    prefix = f'{namespace}:{draw}'
     rng = Random(prefix)
     legend = tuple(rng.sample(range(3), 3))
     begin, reference, representations, initial, graph_resets, graph_spent = identify(law, prefix, legend)
     shapes = {rep.shape for rep in representations}
     if len(shapes) != 1:
+        if challenge:
+            return withheld(graph_spent)
         raise ValueError(f'public histories failed to identify one executable shape: {law}:{draw} {shapes!r}')
     shape, = shapes
     versions = np.ones(len(MODELS), dtype=bool)
@@ -257,6 +267,8 @@ def cell(law, draw, *, early_stop):
         if early_stop and len({relation for relation, live in zip(TERMINAL_RELATIONS, versions, strict=True) if live}) == 1:
             break
     if not versions.any():
+        if challenge:
+            return withheld(graph_spent, totals['fit_spent'])
         raise ValueError(f'no admitted terminal objective explains {law}:{draw}')
     fit_resets = index + 1
 
@@ -275,11 +287,24 @@ def cell(law, draw, *, early_stop):
     approved = (len(confirmation) == CONFIRMING and min(confirmation) >= 0.
                 and sum(confirmation) / CONFIRMING >= .80 * max(upper_scale[versions])
                 and totals['confirmation_mismatch'] == 0)
+    candidate_hazards, sentinel_hazards, pressure_charge = 0, 0, 0
+    if challenge and approved:
+        def candidate(seed):
+            raw, _, _, charged = one_rollout(law, seed, legend, begin, shape, representations, controller,
+                                               pressure=(True, True))
+            return raw - reference, charged
+
+        def probe(seed, program):
+            _, applied, raw = run_trial(law, seed, timed(begin, program), legend, pressure=(True, True))
+            return raw - reference, len(applied)
+
+        candidate_hazards, sentinel_hazards, pressure_charge = pressure_check(prefix, candidate, probe)
+    released = approved and candidate_hazards == sentinel_hazards == 0
 
     returns, ceiling, blind_returns, old_returns = [], [], [], []
     previous = MODELS.index(STATIONARY)
     for index in range(ASSESSMENT):
-        reward, proposal, seed = trial('assessment', index, controller if approved else lambda _: None)
+        reward, proposal, seed = trial('assessment', index, controller if released else lambda _: None)
         returns.append(reward)
         ceiling.append(witness(law, seed) - reference)
         blind_returns.append(trial('blind', index, lambda _: fixed_tree, paired='assessment')[0])
@@ -289,6 +314,10 @@ def cell(law, draw, *, early_stop):
             totals['deployed'] += 1
             totals['unseen_tree_deployed'] += proposal[0] not in fitted_trees
     total_ceiling = sum(ceiling)
+    if challenge:
+        totals.update(released=released, candidate_only_release=approved and candidate_hazards == 0,
+                      pressure_candidate_losses=candidate_hazards, pressure_sentinel_losses=sentinel_hazards,
+                      pressure_charge=pressure_charge)
     return dict(law=law, draw=draw, fitting='sequential' if early_stop else 'fixed', begin=begin, shape=str(shape),
                 encodings=len(representations), initial_graph_candidates=initial, graph_resets=graph_resets,
                 reward_models=int(versions.sum()), fit_resets=fit_resets, approved=approved,
