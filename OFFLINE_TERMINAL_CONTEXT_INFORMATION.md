@@ -16,3 +16,17 @@ For each complete log, eliminate every table whose implied terminal outcome disa
 The two opposing rules prescribe different commitments on every context. Their logs agree whenever the same action trajectory fails in both worlds. One episode has a distinguishing outcome with probability 0.635% under independent commitments and 20.657% when the logger samples a shared table. If a protected probe can execute either of the two known tables and observe its full outcome, a single episode distinguishes them in this fixture. That probe requires the candidate class and compatible intervention.
 
 With two or more compatible tables, choose any surviving pair. It disagrees on at least one of the four contexts. If that context occurs at least three times, a single commitment sequence cannot meet the eleven-correct condition in both worlds. Before terminal feedback, the same controller sees the same history in those worlds. Even a randomized controller therefore has worst-world expected gain no greater than $(1+\Pr[\mathrm{Binomial}(12,1/4)\le2])/2$, or 69.53% of oracle gain. For the two opposing rules the bound is 50%. In this known class, an 80% guarantee conditional on the logged evidence requires identifying the decision table. Identical marginal support can correspond to very different identification costs.
+
+## Choose the next protected experiment from the surviving tables
+
+After every observed terminal outcome, choose a new whole-episode table from the sixteen possible probes. The contexts remain independent and unobserved before the table is selected. Given the surviving table set $S$ and recorded context counts $c$, each probe $g$ splits $S$ into models predicting a positive return and those predicting the reference return. These observations have deterministic membership for the specified model class. [Adaptive budget calculation](wide_transfer/protected_terminal_context_frontier.py)
+
+Let $F_n(S)$ count successful model and context-sequence combinations after $n$ more probes, with $F_0(S)$ equal to one for a singleton and zero otherwise. Maximize the sum of the two continuation counts over probe tables at every state, weighted by the number of context sequences producing each count vector. Context permutations and independent swaps of each context’s two action names reduce all 65,536 candidate subsets to 402 equivalence classes. The probability is $F_n(S)/(|S|4^{12n})$. [Reproducible budget curves](wide_transfer/protected-terminal-context-frontier.csv)
+
+| Target probability of unique identification | Uniform tables | Greedy probe | Optimal adaptive probe |
+| --- | ---: | ---: | ---: |
+| 80% | 18 | 9 | 9 |
+| 90% | 23 | 11 | 11 |
+| 95% | 27 | 12 | 11 |
+
+The greedy probe minimizes the expected size of the surviving set after one more outcome. At eleven probes, its identification probability is 94.95%, compared with 95.05% for the optimal adaptive sequence. At six probes, the corresponding probabilities are 52.21% and 54.88%. Both methods require the known outcome class and the ability to run protected trials. The uniform-probe curve agrees with the independent offline compatibility calculation.

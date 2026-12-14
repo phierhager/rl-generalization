@@ -13,6 +13,7 @@ from confirmatory.study import write_csv
 from wide_transfer import aggregate_fragment_credit as fragments
 from wide_transfer import cyclic_motion as periods
 from wide_transfer import evidence_selected_control as discovery
+from wide_transfer import packed_motion_recoding as packing
 from wide_transfer import public_rooted_role_external as design
 from wide_transfer import public_spin_structure_engineering as engineering
 from wide_transfer import readout_decision_selection as admission
@@ -28,8 +29,8 @@ OPTIONS = (fragments.REFERENCE, *((0, index) for index in range(1, len(OFFSETS) 
 
 class Feedback:
     def __init__(self, parameters):
-        radix, seam, center, scale, fit, self.commands, reference_state, self.axis = parameters
-        self.coordinate = coordinate.Coordinates(radix, seam)
+        radix, seam, center, scale, fit, self.commands, reference_state, self.axis, *encoding = parameters
+        self.coordinate = packing.Chart(radix, seam, packing.Affine(*encoding) if encoding else packing.Affine())
         self.center, self.scale = np.asarray(center), np.asarray(scale)
         drift = np.asarray(fit[:2]).T
         offsets = np.asarray(fit[2:])
@@ -69,6 +70,7 @@ class Controller:
     def __init__(self, reference, plan, model, policies, evidence, seed=None):
         self.reference, self.representation, self.fallback = reference, self, reference.fallback
         self.plan, self.feedback, self.choices = plan, Feedback(model), dict(policies)
+        self.offers = dict(enumerate((*self.feedback.commands, plan.latch)))
         self.evidence = evidence
         self.random = Random(seed) if seed is not None else None
         self.assignments = []
@@ -111,30 +113,58 @@ def restore(reference, _horizon, rules, *, evidence=False):
     return discovery.base.DeadlineController(Controller(reference, periods.Calendar(*boundary), parameters, bindings, evidence))
 
 
-def model(identity):
+def model(identity, *, affine=False):
     plan, logs, commands, charged = coordinate.recorded((*identity, True))
-    if not plan:
-        return None, None, charged
+    return plan, fit_motion(plan, logs, commands, affine=affine) if plan else None, charged
+
+
+def fit_motion(plan, logs, commands, *, affine):
     active = tuple(command for command in commands if command != plan.latch)
     folds = [{h: coordinate.blocks(logs[fold::3], plan, active, h) for h in coordinate.HORIZONS} for fold in range(3)]
     if min(len(fold[8][0]) for fold in folds) < 32:
-        return plan, None, charged
-    decoder = coordinate.search(folds, active)
+        return None
+    if affine:
+        decoder = packing.select(folds, active, plan.cues, plan.settled)
+    else:
+        base = coordinate.search(folds, active)
+        decoder = packing.Chart(base.radix, base.seam) if base else None
     if not decoder:
-        return plan, None, charged
+        return None
     combined = tuple(np.concatenate((folds[0][1][i], folds[1][1][i])) for i in range(3))
     effect = coordinate.fit(decoder, combined, len(active))
     if effect is None:
-        return plan, None, charged
+        return None
     predicted, _, persistence = coordinate.diagnose(decoder, effect, folds[2][8], len(active))
     if predicted > .10 * persistence:
-        return plan, None, charged
+        return None
     at_start = [words[age] for words, _ in logs for age in range(1, len(words), plan.period)]
     initial = (np.median(decoder.decode(np.asarray(at_start)), axis=0) - effect.center) / effect.scale
     direct = effect.coefficients[2:] - effect.coefficients[2:].mean(axis=0)
     axis = int(np.argmin(np.linalg.norm(direct, axis=0)))
-    return plan, (decoder.radix, decoder.seam, effect.center.tolist(), effect.scale.tolist(), effect.coefficients.tolist(),
-                  active, initial.tolist(), axis), charged
+    radix, seam, encoding = decoder.specification()
+    parameters = (radix, seam, tuple(effect.center.tolist()), tuple(effect.scale.tolist()),
+                  tuple(map(tuple, effect.coefficients.tolist())), active, tuple(initial.tolist()), axis)
+    return (*parameters, *encoding) if decoder.encoding.modulus else parameters
+
+
+def learn_goals(trials, reference, plan, parameters, seed, *, pooled=True):
+    cohort, gains = [], []
+    policy = Controller(reference, plan, parameters, (), True, seed=f'{seed}:assignment')
+    actor = discovery.base.DeadlineController(policy)
+    blocks = (trials.span - 2) // plan.period
+    for _ in range(TRAIN + CHECK):
+        incident = trials.sample(actor, 'feedback_goal_credit')
+        if incident is None or len(policy.assignments) != blocks:
+            return {}
+        cohort.append(tuple(policy.assignments))
+        gains.append((incident[1] - trials.floor) / (1. - trials.floor))
+    candidates = {}
+    comparisons = (('pooled', False), ('cue', True)) if pooled else (('cue', True),)
+    for key, contextual in comparisons:
+        policy, error = fragments.fit(cohort, gains, plan, OPTIONS, contextual=contextual, training=TRAIN)
+        boundary, assignments = policy[0][0][2]
+        candidates[key] = (((TAG, key, (boundary, parameters, assignments)), ()),), error
+    return candidates
 
 
 def score_goals(family, law, seed, plan, parameters, charged):
@@ -142,39 +172,30 @@ def score_goals(family, law, seed, plan, parameters, charged):
     try:
         cap, reference = world.pressure_capability(), design.reference(world)
         trials = discovery.Trials(world, cap, engineering.MAX_FIT - charged, world.baseline, lambda _: world.raw)
-        cohort, gains = [], []
-        policy = Controller(reference, plan, parameters, (), True, seed=f'{seed}:assignment')
         with patch.object(world, 'discovery_scope', True):
-            actor = discovery.base.DeadlineController(policy)
-            for _ in range(TRAIN + CHECK):
-                incident = trials.sample(actor, 'feedback_goal_credit')
-                if incident is None or len(policy.assignments) != (world.interface.horizon - 1) // plan.period:
-                    return {}, charged + world.spent
-                cohort.append(tuple(policy.assignments))
-                gains.append((incident[1] - world.baseline) / (1. - world.baseline))
-        candidates = {}
-        for key, contextual in (('pooled', False), ('cue', True)):
-            policy, error = fragments.fit(cohort, gains, plan, OPTIONS, contextual=contextual, training=TRAIN)
-            boundary, assignments = policy[0][0][2]
-            candidates[key] = (((TAG, key, (boundary, parameters, assignments)), ()),), error
+            candidates = learn_goals(trials, reference, plan, parameters, seed)
         return candidates, charged + world.spent
     finally:
         world.close()
 
 
-def case(identity):
+def case(identity, *, affine=False):
     family, law, draw = identity
     seed = f'disclosed-trailer-feedback-credit:{family}:{draw}'
-    plan, parameters, spent = model(identity)
+    plan, parameters, spent = model(identity, affine=affine)
     candidates, total = score_goals(family, law, seed, plan, parameters, spent) if parameters else ({}, spent)
     rows = []
     for arm in ('pooled', 'cue'):
         rules, error = candidates.get(arm, ((), None))
         with patch.object(admission, 'restore', restore), patch.object(admission.pressure, 'RESET_REPEATS', 16):
             result = admission.admit_and_assess(design, family, law, seed, rules, total)
-        rows.append(dict(family=family, law=law, draw=draw, arm=arm, calendar=bool(plan), validated=bool(parameters),
-                         credit_error=error, approval=result['audit']['status'], offered=result['offered'],
-                         raw_losses=result['losses'], fitting=total, charged=result['charged']))
+        row = dict(family=family, law=law, draw=draw, arm=arm, calendar=bool(plan), validated=bool(parameters),
+                   credit_error=error, approval=result['audit']['status'], offered=result['offered'],
+                   raw_losses=result['losses'], fitting=total, charged=result['charged'])
+        if affine:
+            radix, modulus = (parameters[0], packing.Affine(*parameters[8:]).modulus) if parameters else (None, None)
+            row.update(radix=radix, modulus=modulus)
+        rows.append(row)
     return rows
 
 

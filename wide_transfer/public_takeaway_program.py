@@ -40,7 +40,7 @@ def rows(histories):
                        for before, command, after in zip(words[:-1], commands, words[1:], strict=True)], dtype=np.int64)
 
 
-def trial_models(histories):
+def trial_models(histories, commands):
     finals = [Counter(words[-1] for words, _ in histories[fold::2]) for fold in (0, 1)]
     low, high = (group.most_common(1)[0] for group in finals)
     if low[0] != high[0] or min(low[1] / finals[0].total(), high[1] / finals[1].total()) < .80:
@@ -48,6 +48,12 @@ def trial_models(histories):
     zero = low[0]
     observed = rows(histories)
     if not observed.size:
+        return None, (), ()
+    folds = tuple(rows(histories[fold::2]) for fold in (0, 1))
+    idle = set(commands)
+    for before, applied, after in (fold.T for fold in folds):
+        idle = {command for command in idle if same_state(before, applied, after, zero, command)}
+    if not idle:
         return None, (), ()
     filtered = observed[(observed[:, 0] != zero) & (observed[:, 2] != zero)]
     steps = set()
@@ -61,7 +67,12 @@ def trial_models(histories):
         for step in sorted(steps):
             if np.gcd(step, modulus) == 1:
                 mappings.append((pow(step, -1, modulus), modulus))
-    return zero, mappings, tuple(rows(histories[fold::2]) for fold in (0, 1))
+    return zero, mappings, folds
+
+
+def same_state(before, actions, after, terminal, command):
+    included = (before != terminal) & (actions == command)
+    return np.count_nonzero(included) >= 32 and (before[included] == after[included]).mean() >= THRESHOLD
 
 
 def score(codec, source, actions):
@@ -93,7 +104,7 @@ def score(codec, source, actions):
 def identify(histories, commands):
     if len(histories) < 16 or len(commands) != 4:
         return None
-    zero, mappings, folds = trial_models(histories)
+    zero, mappings, folds = trial_models(histories, commands)
     if not folds:
         return None
     for (inverse, modulus), piles, maximum in product(mappings, range(2, 5), range(3, 8)):
@@ -159,11 +170,11 @@ def restore(reference, _horizon, rules, *, evidence=False):
     return discovery.base.DeadlineController(Controller(reference, rules[0][0][2], evidence))
 
 
-def choose(trials, reference, fitted):
+def choose(trials, reference, fitted, conventions=(False, True)):
     if fitted is None:
         return ()
     codec, actions = fitted
-    for reverse in (False, True):
+    for reverse in conventions:
         rules = (((TAG, 'takeaway', (astuple(codec), actions, reverse)), ()),)
         candidate = restore(reference, trials.span - 1, rules, evidence=True)
         for _ in range(SCREEN):
