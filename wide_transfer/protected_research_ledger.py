@@ -90,6 +90,7 @@ COMPACT_PANELS = (
     ('rooted-role-external', 'rooted_watch', 'conditional_upper', 4, True),
     ('checked-program-external', 'program_watch', 'conditional_upper', 4, True),
     ('shared-program-external', 'shared_watch', 'conditional_upper', 4, True),
+    ('event-motion-external', 'event_watch', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
