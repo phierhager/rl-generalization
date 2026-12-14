@@ -4309,6 +4309,8 @@ On sixteen further winding recodes, a staged survey after verified input invalid
 
 Adding unobserved full turns left all 1,024 paired reference, motion-only and candidate action-and-observation traces identical. With a 0.25% hidden turn rate per drive, the candidate still earned 88.32%–88.35% offered gain while conditional harm rose to 5.14%–5.17%. Its loss was visible at settlement alone. [Disclosed winding alias stress test](OFFLINE_WINDING_ALIAS_EVIDENCE.md)
 
+On sixteen fresh disclosed plastic-setting draws per ordinary law, randomly assigning pulse fragments and fitting their contribution to terminal gain raised offered gain from 39.53%–41.87% with pooled credit to 91.37%–93.33% with checked cue-specific credit. The same method earned 66.54%–77.53% in winding, where tracking realized motion recovered more gain. The separator retained no usable fragment interface on sixteen control draws. [Aggregate fragment credit development](WIDE_TRANSFER_AGGREGATE_FRAGMENT_DEVELOPMENT.md)
+
 On disclosed fan-out, directed probes identified 299 of 360 possible cue bindings, compared with 25 under uniform probing. Masking left the leaf effects unmeasured. In a separate fixed-law comparison, a learner that tried passive root control before fitting direct actions reached 88.29%–94.21% offered gain across the five ordinary laws. It used passive dynamics in the masked law and direct control after objective reversal. Two aliased cases still earned certificates, and small samples leave the safety and live recovery criteria open. [Rooted composition development](WIDE_TRANSFER_ROOTED_COMPOSITION_DEVELOPMENT.md)
 
 ### New public-response panel engineering
