@@ -30,6 +30,7 @@ LOCK = ROOT / f'wide_transfer/{PREFIX}-lock.json'
 SOURCES = (
     'WIDE_TRANSFER_PUBLIC_CUE_SPIN_EXTERNAL.md', '.github/workflows/wide-transfer-public-cue-spin-external.yml',
     'wide_transfer/public_cue_spin_task.py', 'wide_transfer/public_cue_spin_external.py',
+    'wide_transfer/public_cue_spin_objective_information.py',
     f'wide_transfer/{PREFIX}-headroom.csv', 'wide_transfer/public_cue_transfer_external_tasks.py',
     'wide_transfer/public_cue_transfer_external_panel.py', 'wide_transfer/public-cue-transfer-external-seal-receipt.json',
 )
