@@ -108,26 +108,29 @@ def credit_features(points, centers, metric):
     return np.exp(-np.square(offsets).sum(axis=-1) / (2. * .60 ** 2))
 
 
-def captured_features(trial, plan, reachability, targets, metric):
+def captured_features(trial, plan, reachability, targets, metric, *, capture_reader=None):
     words, commands = discovery.words_and_commands(trial, include_terminal=True)
     observations = np.zeros((len(plan.cues), len(targets)))
     episode, = events.segments(((words, commands),), plan.cues)
     for readings, actions in episode:
         if plan.latch in actions:
-            word = readings[actions.index(plan.latch)]
+            capture = actions.index(plan.latch)
+            word = readings[capture]
             if word not in (*plan.cues, plan.settled):
-                coordinate = reachability.decode(word)
-                observations[plan.cues.index(readings[0])] += credit_features(coordinate, targets, metric)
+                coordinate = (reachability.decode(word) if capture_reader is None
+                              else capture_reader(readings, actions, capture))
+                if coordinate is not None:
+                    observations[plan.cues.index(readings[0])] += credit_features(coordinate, targets, metric)
     return observations.flatten() / max(1, len(episode)), len(episode)
 
 
-def collect(trials, plan, count, spatial, targets, metric, policies):
+def collect(trials, plan, count, spatial, targets, metric, policies, *, capture_reader=None):
     records, returns = [], []
     for policy in policies:
         sample = trials.sample(policy, 'reachable_capture_credit')
         if sample is None:
             return None
-        row, blocks = captured_features(sample[0], plan, spatial, targets, metric)
+        row, blocks = captured_features(sample[0], plan, spatial, targets, metric, capture_reader=capture_reader)
         if blocks != count:
             return None
         records.append(row)
