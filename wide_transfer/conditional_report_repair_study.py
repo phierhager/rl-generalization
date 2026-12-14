@@ -142,11 +142,13 @@ def cell(rows, arm):
         return result
     outcomes = [row['arms'][arm] for row in rows]
     initial = [outcome['trials'][0] for outcome in outcomes if outcome['trials']]
-    revised = [trial for outcome in outcomes for trial in outcome['trials'][1:]]
+    revised = [trial for row, outcome in zip(rows, outcomes, strict=True) for trial in outcome['trials'][1:]
+               if trial['start'] >= row['switch']]
     result.update(initial_adaptive=sum(trial['approval'] and trial['rule_tag'] == repair.producer.TAG for trial in initial),
                   initial_role_checks=sum(bool((trial['cold_evidence'] or {}).get('readout_validated')) for trial in initial),
                   checked_archives=sum(bool(trial['checks']) for trial in revised),
                   rejected_archives=sum(bool(trial['checks']) and trial['revalidation'] != 'retained' for trial in revised),
+                  post_edit_reuses=sum(trial['reused'] and trial['approval'] for trial in revised),
                   searched_bindings=sum(trial['bank'] for trial in revised),
                   repair_fit_charge=mean(trial['fit_charge'] for trial in revised) if revised else None,
                   repair_audit_charge=mean(trial['audit_charge'] for trial in revised) if revised else None)
@@ -172,7 +174,7 @@ def verdict(cells):
         harm=all(row['unconditional_upper'] <= .05 and
                  (row['conditional_upper'] is None or row['conditional_upper'] <= .05) for row in ordinary),
         recoding=recoded['checked_archives'] >= 400 and recoded['rejected_archives'] == recoded['checked_archives']
-                 and not recoded['reused'],
+                 and not recoded['post_edit_reuses'],
         stationary_alarm=all(row['alarm_upper'] <= .05 for row in production if row['law'] == 'stationary'),
         scope=all(row['scope_failures'] == 0 for row in ordinary),
         refusal=all(row['refused'] == row['draws'] and row['refusal_upper'] <= .05 for row in controls),
