@@ -81,6 +81,8 @@ COMPACT_PANELS = (
     ('source-geometry-external', 'composed_feedback', 'conditional_upper'),
     ('terminal-structure-external', 'composed_feedback', 'conditional_upper'),
     ('evidence-selected-external', 'evidence_checks_and_refitting', 'conditional_upper', 4, True),
+    ('public-cue-transfer-external', 'retained_cue_rebind_challenge', 'conditional_upper', 4, True,
+     ('noisy_two_view_tomography',)),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
@@ -178,7 +180,7 @@ def panel_rows(root, name, arm, comparison):
     return rows, passed
 
 
-def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shared_risk=False):
+def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shared_risk=False, replications=()):
     source = root / f'{name}-cells.csv'
     digest = file_hash(source)
     with source.open(encoding='utf-8', newline='') as stream:
@@ -187,6 +189,9 @@ def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shar
     families = {family for family, _ in index}
     if len(families) != family_count or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
         raise ValueError(f'{name} must include all ordinary conditions')
+    replicated = set(replications)
+    if not replicated < families:
+        raise ValueError(f'{name} must distinguish recorded replications from first assessments')
     rows = []
     for (family, law), cell in sorted(index.items()):
         draws = int(cell['draws'])
@@ -212,7 +217,7 @@ def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shar
     verdict = read_json(root / f'{name}-panel-verdict.json')
     if any(sum(row[f'joint_{target}'] for row in rows) != verdict[f'late_joint_{target}'] for target in TARGETS):
         raise ValueError(f'{name} did not reproduce the registered joint verdict')
-    return rows, verdict['passed']
+    return [row for row in rows if row['family'] not in replicated], verdict['passed'] and not replicated
 
 
 def counts(rows):
