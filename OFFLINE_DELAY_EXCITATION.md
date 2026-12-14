@@ -29,7 +29,7 @@ The constant logger chooses an initial sign uniformly over episodes and holds it
 
 ## What the evidence permits
 
-Suppose release yields 95% of oracle improvement in the favorable system and is harmful in the adverse one. The most powerful release rule among tests with 5% adverse release probability has favorable release probability \(\Phi[D-\Phi^{-1}(.95)]\). This is an upper limit when the two laws and their parameters are known. Exact zero distance allows only chance release with the same probability in both systems. In the adverse world every release in this construction is harmful, so this limit does not satisfy a 5% harm requirement conditional on exposure.
+Suppose release yields 95% of oracle improvement in the favorable system and is harmful in the adverse one. The most powerful release rule among tests with 5% adverse release probability has favorable release probability \(\Phi[D-\Phi^{-1}(.95)]\). This is an upper limit when the two laws and their parameters are known. Exact zero distance allows only chance release with the same probability in both systems. The conditional harm probability among releases in the adverse world is 100%.
 
 At retention 0.97, drive strength 0.20 and noise standard deviation 0.35, these are the exact normalized gain ceilings.
 
