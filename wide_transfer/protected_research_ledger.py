@@ -92,6 +92,7 @@ COMPACT_PANELS = (
     ('shared-program-external', 'shared_watch', 'conditional_upper', 4, True),
     ('event-motion-external', 'event_watch', 'conditional_upper', 4, True),
     ('observed-dynamics-external', 'observed_watch', 'conditional_upper', 4, True),
+    ('structure-transport-external', 'transfer_watch', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
