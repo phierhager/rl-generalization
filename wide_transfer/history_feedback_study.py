@@ -254,14 +254,20 @@ def cell(rows, arm):
     gain_lower = bounded_lower(gain)
     forecasts = [record['fit']['forecast'] for record in selected if record['fit'].get('forecast') is not None
                  and record['fit']['forecast']['repeat'] is not None]
+    payoffs = [record['payoff']['ratio'] for record in selected if record['payoff'].get('ratio') is not None]
     result = dict(output, gain=mean(gain), gain_lower=gain_lower, approved=len(releases), scope_failures=misses,
                   raw_loss_draws=loss, conditional_upper=conditional, unconditional_upper=unconditional,
                   cost=mean(record['charged'] for record in selected),
+                  source_cost=mean(record['fit']['source_charge'] for record in selected),
+                  search_cost=mean(record['fit'].get('search_charge',0) for record in selected),
+                  selection_cost=mean(record['selection_charge'] for record in selected),
+                  forecast_assessment_cost=mean(row['diagnostic_charge'] for row in rows),
                   unsupported_deviations=sum(record['unsupported_deviations'] for record in selected),
                   assessed_actions=sum(record['assessed_actions'] for record in selected),
                   model_draws=sum(record['fit']['model']=='validated' for record in selected),
                   payoff_model_draws=sum(record['payoff']['model']=='validated' for record in selected),
                   selected_payoff_draws=sum(record['selected_model'] for record in selected),
+                  held_out_payoff_error_ratio=mean(payoffs) if payoffs else None,
                   repeated_forecast_error=mean(value['repeat'] for value in forecasts) if forecasts else None,
                   switched_forecast_error=mean(value['switch'] for value in forecasts) if forecasts else None)
     for target in (.80, .90):
