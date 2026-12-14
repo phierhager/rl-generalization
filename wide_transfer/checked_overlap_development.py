@@ -124,8 +124,8 @@ def response_map(hits, drives, vocabulary):
     return tuple(tuple(found[drive]) for drive in drives) if all(len(found[drive]) == 2 for drive in drives) else None
 
 
-def infer_responses(logs, plan, drives):
-    if len(logs) != RESPONSE:
+def infer_responses(logs, plan, drives, *, required=RESPONSE):
+    if len(logs) != required:
         return None
     halves = (response_rows(logs[::2], plan), response_rows(logs[1::2], plan))
     tables = [Counter(row[0] for row in half) for half in halves]

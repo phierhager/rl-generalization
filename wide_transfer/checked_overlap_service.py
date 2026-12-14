@@ -53,6 +53,11 @@ def reuse_goal(trials, reference, plan, count, drives, responses, archive):
     return ()
 
 
+def learn_responses(trials, reference, plan, active, drives, seed, archive):
+    logs = cycle.sample(trials, reference, active, seed, overlap.RESPONSE, 'learn_delayed_reply_roles')
+    return overlap.infer_responses(logs, plan, drives)
+
+
 def acquire(trials, reference, commands, idle, seed, source, archive):
     detected = overlap.layout(source, commands)
     if detected is None or not trials.clean or trials.available() < overlap.RESPONSE:
@@ -62,8 +67,7 @@ def acquire(trials, reference, commands, idle, seed, source, archive):
     drives = tuple(command for command in active if command != idle)
     if len(drives) != 2:
         return (), False
-    logs = cycle.sample(trials, reference, active, seed, overlap.RESPONSE, 'learn_delayed_reply_roles')
-    replies = overlap.infer_responses(logs, plan, drives)
+    replies = learn_responses(trials, reference, plan, active, drives, seed, archive)
     if replies is None:
         return (), False
     if archive:

@@ -29,3 +29,15 @@ Both live variants withdrew all eight aliased policies. The exact-policy arm kep
 The original archive rule carried a goal forward when the cue and response vocabularies still matched by identity. A second development rule enumerates the two cue orderings, the two role orderings and the two response polarities for each role. It tries the resulting distinct executable bindings on fresh protected returns and requires six checks for a retained goal to enter independent pressure admission. The fitted response roles and all release thresholds carry over unchanged. [Rebinding evaluator](wide_transfer/checked_overlap_rebinding_development.py)
 
 In 16 fresh observation-edit draws 2098730–2098745, the transformation check reused the archive in 13 cases. Mean recertification delay fell from 23,134 to 13,732 interactions. Early offered gain rose from 0.00% to 45.45%, and final gain rose from 86.01% to 90.88%. The action edit control matched exactly at 45.64% early and 90.97% final. All 16 misdirected draws ended withdrawn in both arms, with zero operating raw losses, paid losses or scope failures in the full comparison. Early recovery remains below the research target. All 96 records reproduced byte for byte. [Paired recoding results](wide_transfer/checked-overlap-rebinding-dec14.csv)
+
+## Use independent short surveys during repair
+
+For an archived reply program, fit the current associations on eight protected episodes and require the same associations on eight fresh episodes. If those checks disagree, complete the original 36-episode survey. The shorter route keeps the first-fit policy, goal rebind checks, independent pressure admission and renewal rules. [Budget comparison evaluator](wide_transfer/checked_overlap_evidence_budget.py)
+
+| Disclosed change | Full-survey early gain | Short-survey early gain | Final gain in both arms | Mean repair delay, full to short |
+| --- | ---: | ---: | ---: | ---: |
+| Observation | 70.75% | 88.34% | 94.24% | 11,770 to 9,434 interactions |
+| Objective | 47.15% | 70.75% | 94.34% | 13,056 to 10,792 interactions |
+| Actions | 70.75% | 88.44% | 94.34% | 11,381 to 9,081 interactions |
+
+In fresh draws 2098770–2098785, the two short surveys agreed on all 48 ordinary repairs. Each saved 20 response-learning episodes, and both arms reused the archive on 15 of 16 draws per law. All 16 misdirected cases ended withdrawn in both arms, before initiating a repair survey. No operating raw loss, paid loss or scope failure was observed. All 128 records independently matched byte for byte. This comparison concerns a disclosed service with already learned reply roles. Held-out transfer remains a separate test. [Matched budget comparison](wide_transfer/checked-overlap-budget-dec14.csv)
