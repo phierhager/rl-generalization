@@ -56,11 +56,11 @@ def collapse(histories, period, commands):
     return matches
 
 
-def calendar(histories, commands):
+def calendar(histories, commands, *, maximum_cues=2):
     if len(histories) < 12 or len({len(words) for words, _ in histories}) != 1:
         return None
     cue_folds = tuple({words[0] for words, _ in histories[fold::2]} for fold in (0, 1))
-    if len(cue_folds[0]) != 2 or cue_folds[0] != cue_folds[1]:
+    if not 2 <= len(cue_folds[0]) <= maximum_cues or cue_folds[0] != cue_folds[1]:
         return None
     cues = tuple(sorted(cue_folds[0]))
     clocks = {tuple(time for time, word in enumerate(words) if word in cues) for words, _ in histories}

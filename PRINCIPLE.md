@@ -24,6 +24,8 @@ If a changed reward rule preserves the action and observation transcript, a dete
 
 A shared input code also needs evidence of a shared effect. In the crossing engineering draw, the move effects supported a common geometric map across headings. An integer category that indicated the rewarding destination in one heading indicated the other terminal destination in three headings. Pooling those category labels created an ambiguous goal even though both underlying fields were observable. A transfer premise for rewards needs either a checked correspondence between the fields or independent outcome evidence for the affected decisions. [Engineering comparison](RESULTS.md#sealed-motion-transfer-engineering-on-three-new-families)
 
+For a wrapped sensor, the difference between readings identifies a real-valued increment if all admissible increments lie in an interval shorter than one revolution. Any two increments giving the same reading difference differ by an integer revolution. Motion transcripts alone cannot exclude that integer difference. In the disclosed winding stress test, a full turn added invisibly on 0.25% of drives raised conditional harm above 5%. Complete reference and motion-only logs had the same laws before and after the change. The extra turn affected payment only when the controller latched. [Matched winding alias](OFFLINE_WINDING_ALIAS_EVIDENCE.md)
+
 ## Coverage is directional
 
 Fix a finite horizon and the same start distribution. Write $\delta r$ and $\delta P$ for the change from the nominal model to a competing model. The correction to the candidate return is exactly
