@@ -15,6 +15,8 @@ Under linkage dynamics, graph discovery reached 141 fits with a positive candida
 
 Linkage archives recertified 47 graph bindings in each of the objective and command changes. The final offered gains were 9.95% and 9.39%. Under the observation edit, fresh fitting returned 12.77% late gain with zero archive recertifications. Passing-bay releases all came from the inherited service. The unsuccessful graph search increased mean stationary fitting charges from 16,125 to 21,099 interactions, while early offered gain fell from 23.14% to 18.59%. No graph candidate was queried in fan-out, passing bay or provenance. [Paired cells](wide_transfer/public-role-graph-external-cells.csv)
 
+Perfect performance on the observed final active draws would still leave every ordinary condition below 80% under its recorded assignment. In three passing-bay laws, perfect new releases on every inactive draw would also leave the observed gain below 80% if the existing releases kept their measured quality. These point calculations identify an additional controller-quality shortfall in passing bay. [Matched checkpoint attribution](wide_transfer/public-role-graph-gain-attribution.csv)
+
 ## Safety and registered gates
 
 All five ordinary passing-bay laws cleared both harm bounds, with 242–341 exposed draws and zero observed raw losses. Linkage had zero ordinary raw losses, with 133–141 exposed draws and simultaneous conditional upper bounds of 6.78%–7.18%. At the registered tail, at least 194 exposed draws with zero losses are required for a 5% conditional bound. Fan-out and provenance had no primary-arm exposures. [Exposure and harm bounds](wide_transfer/public-role-graph-external-cells.csv)
@@ -22,6 +24,12 @@ All five ordinary passing-bay laws cleared both harm bounds, with 242–341 expo
 The primary arm recorded two operational raw losses on 259 exposed draws in the misdirected passing-bay law and one on 130 exposed draws in aliased linkage. The corresponding conditional bounds were 5.55% and 9.21%. Misdirected linkage retained 141 active policies at the final clock. There were zero paid losses or scope failures in all conditions. Both unprotected controls refused on all 512 draws and spent zero interactions. [Paired cells](wide_transfer/public-role-graph-external-cells.csv)
 
 Four gates passed, covering early paired lift, stationary alarm frequency, protected scope and refusal. Nine failed, covering early and late joint qualification, cumulative and archive lift, cumulative and late preservation, harm, adverse withdrawal and adversarial detection. The compliant linkage nomination supplied the only early and cumulative gain lift large enough for their respective paired thresholds. [Full registered verdict](wide_transfer/public-role-graph-external-panel-verdict.json)
+
+## Which released policies could reach the delayed fault?
+
+Replay 32 recorded live policies per family on eight fresh pairs of neutral and forced-misdirected pressure resets. All 32 checked linkage compositions use the redirect command only at settlement. The retreat controller supplies the commands after settlement, so the composition cannot execute the later drive that triggers the misdirected fault. None of the 256 linkage pairs reached the fault pattern. In passing bay, 20 of 256 pairs reached it. All 20 forced episodes incurred a raw loss, while every paid return preserved the floor. The forced cohort measures the consequences of reaching this defined fault under the replayed policies. [Matched forced-pressure replays](wide_transfer/public-role-graph-adverse-motif.csv) · [Reproduction](wide_transfer/graph_adverse_motif_diagnostic.py)
+
+When two known laws agree up to a fault trigger, a common rollout for a fixed policy can differ only on paths that reach the trigger. With return range width $W$, their expected returns for that policy differ by at most $W$ times its trigger probability. Apply the same bound on the reference paths to bound the change in baseline-relative gain. This comparison concerns the specified fault and the tested command support. [Fault and transition definitions](wide_transfer/public_cue_transfer_external_tasks.py)
 
 ## Reproduction
 

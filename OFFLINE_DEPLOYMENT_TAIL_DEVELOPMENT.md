@@ -47,6 +47,19 @@ On the matching trajectories, require an exact one-sided harm upper bound of at 
 
 At those sample sizes, the audit's probability of releasing the policy with 12% harm is below 0.0031% in each nonzero-rate comparison. It never releases the policy in the deterministic loss world. The relevant trials cover the same temporal action pattern the deployed policy would use. Observing both actions individually, or observing repeats of the other command, leaves the delayed loss unidentified. [Reproducible calculation and horizon sweep](wide_transfer/conditional-logging-gap-dev.csv)
 
+## Where does balancing distinct commands help a whole-policy audit?
+
+Compare a uniform draw from a frozen policy bank with a logger that replays the compatible policies at each public history and samples uniformly from their distinct commands. The first design assigns probability $m/K$ to the actions of a factual path matched by $m$ of $K$ policies. The second assigns the product of the reciprocal branch counts along that path. A 50–50 reset mixture adds the two weighted path probabilities. Each factual action propensity is the ratio of the mixture's compatible path mass after that action to its mass before it. [Exact command odds](wide_transfer/contextual_logging_power.py)
+
+Use the same 12-decision gain-and-harm audit in two 13-policy fixtures. In the first, twelve policies issue the same commands in the evaluated public context. In the second, one policy leaves the target path at each decision. The candidate needs every command on its complete path. The payoff and raw-loss laws are unchanged. [Reproducible power calculation](wide_transfer/contextual-logging-power.csv)
+
+| Matching path structure | Uniform policy draw | Uniform distinct command | Half of each at reset |
+| --- | ---: | ---: | ---: |
+| Redundant on the public history | 1,074 resets | 160 resets | 282 resets |
+| Successive divergences | 1,074 resets | 340,232 resets | 2,147 resets |
+
+Entries are resets required for 90% probability of certifying the safe candidate. Uniform distinct commands increased target-path probability from $1/13$ to $1/2$ in the first fixture and reduced it to $1/4096$ in the second. The half mixture retains at least half of the uniform policy logging mass on any candidate path, including histories with sequential branching. In these six cases the chance of accepting the alternative candidate with 12% harm stayed below 0.0036%. These exact fixture results isolate contextual redundancy and sequential branching before measuring either on an external task. [Result rows](wide_transfer/contextual-logging-power.csv)
+
 ## Measure missing support in logs that randomized single decisions
 
 Restrict the available log to the passive and randomized fitting trials before the repeated-context study's whole-policy audit. On a disclosed cohort with live capped and repeating policies sharing the same fit, replay every logged command against its predecessor policy. All 8,300 fitting paths in the comparison changed at most one command. On independent assessments, measure paths where the released policy departs from the same predecessor at least twice. Such paths have zero probability under the fitted logging scheme. [Archived path and independent replay](wide_transfer/offline_repeated_path_support.py)
