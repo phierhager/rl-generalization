@@ -1,6 +1,7 @@
 """Test decision gain from fragment assignment with terminal-only outcomes."""
 
 import argparse
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from pathlib import Path
@@ -47,6 +48,17 @@ def acquire(family, law, seed):
         world.close()
 
 
+def support(examples, options, policy):
+    if not policy or not examples:
+        return dict(complete_matches=None, minimum_fragment_count=None, fixed_policy_episode_mass=None)
+    selected = dict(policy)
+    training = examples[:TRAIN]
+    frequencies = Counter(fragment for episode in training for fragment in episode)
+    complete = sum(all(fragment == selected[cue] for cue, fragment in episode) for episode in training)
+    return dict(complete_matches=complete, minimum_fragment_count=min(frequencies[item] for item in policy),
+                fixed_policy_episode_mass=len(options) ** -len(training[0]))
+
+
 def case(identity):
     family, law, draw = identity
     seed = f'disclosed-aggregate-fragment-credit:{family}:{draw}'
@@ -67,7 +79,7 @@ def case(identity):
             policy = rules[0][0][2][1] if rules else ()
             rows.append(dict(base, arm=arm, certified=result['approved'], approval=result['audit']['status'],
                              offered=result['offered'], losses=result['losses'], charged=result['charged'],
-                             program_variants=len(set(fragment for _, fragment in policy))))
+                             program_variants=len(set(fragment for _, fragment in policy)), **support(examples, options, policy)))
     return rows
 
 

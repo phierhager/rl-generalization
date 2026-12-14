@@ -4,6 +4,7 @@ from statistics import mean
 from unittest.mock import patch
 
 from wide_transfer import cyclic_motion as motion
+from wide_transfer import public_rooted_composition as composition
 from wide_transfer import public_rooted_role_transfer as rooted
 
 
@@ -64,9 +65,13 @@ class Learner(rooted.Learner):
             self.graph_archive = candidate[2]
 
     def fit(self, world, reference, capability, deadline, seed, floor, score):
-        options, status, details = super().fit(world, reference, capability, deadline, seed, floor, score)
-        if options and options[0][2][0][0][0] == motion.TAG:
-            details['route'] = motion.TAG
+        options, status, details = graph.Learner.fit(self, world, reference, capability, deadline, seed, floor, score)
+        if options:
+            header = options[0][2][0][0]
+            if header[0] == composition.TAG:
+                details.update(route=header[0], tree_mode=header[1])
+            elif header[0] == motion.TAG:
+                details['route'] = motion.TAG
         return options, status, details
 
     def discover(self, trials, reference, commands, idle, seed, archive):
@@ -175,12 +180,13 @@ class Renewal(rooted.Renewal):
 
 
 def run(world, reference, seed, floor, score, *, archive, renew, cue_watch=False, require_cues=True, motion_watch=False,
-        learner=Learner):
+        learner=Learner, renewal=Renewal, controller=restore):
     def build(*args, **kwargs):
         return learner(*args, graph_reuse=archive, graph_renewal=renew, require_cues=require_cues, **kwargs)
 
     def monitor(*args, **kwargs):
-        return Renewal(*args, cue_watch=cue_watch, motion_watch=motion_watch, **kwargs)
+        return renewal(*args, cue_watch=cue_watch, motion_watch=motion_watch, **kwargs)
 
-    with patch.multiple(graph.previous, Learner=build, restore=restore, CountRenewal=monitor if renew else graph.PREVIOUS_RENEWAL):
+    with patch.multiple(graph.previous, Learner=build, restore=controller,
+                        CountRenewal=monitor if renew else graph.PREVIOUS_RENEWAL):
         return graph.previous.run(world, reference, seed, floor, score, archive=True, renew=True)
