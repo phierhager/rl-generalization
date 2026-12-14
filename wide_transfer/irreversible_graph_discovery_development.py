@@ -68,10 +68,10 @@ def predicted(shape, chart, plan):
     return chart.apply(local_history(shape, plan)[0])
 
 
-def possible(logs):
+def possible(logs, moduli=MODULI):
     first_plan, first_words = logs[0]
     root, next_word = first_words
-    for shape, modulus in product(SHAPES, MODULI):
+    for shape, modulus in product(SHAPES, moduli):
         words, _ = local_history(shape, first_plan)
         if next_word is None or words[-1] is None or max(root, next_word) >= modulus:
             continue
