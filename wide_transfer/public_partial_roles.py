@@ -10,6 +10,7 @@ from wide_transfer import public_role_graph as graph
 
 MIN_COVERAGE = .95
 NOMINATE = composition.nominate
+GRAPH_RESPONSE_COUNTS = graph.responses
 
 
 def cooccurrences(frames, common):
@@ -98,14 +99,46 @@ def complete_fragments(histories, model):
                 first = None
 
 
-def nominate(source, responses, commands, idle, seed, *, model=None):
+def restore_single_role(histories, model, missing_words):
+    start, stop, period, groups = model
+    role = {word: index for index, words in enumerate(groups) for word in words}
+    expected = set(role.values())
+    for path, commands in histories:
+        restored = list(path)
+        for time in range(start, stop, period):
+            frame = path[time:time + period]
+            reading_roles = tuple(role.get(word) for word in frame)
+            present = set(reading_roles)
+            if len(present) == period and None in present:
+                absent, = expected - present
+                restored[time + reading_roles.index(None)] = missing_words[absent]
+        yield tuple(restored), commands
+
+
+def response_counts(histories, model, *, recover_single=False):
+    if not recover_single:
+        return GRAPH_RESPONSE_COUNTS(complete_fragments(histories, model), model)
+    # Infer the missing visit's identity from the rest of its frame after the reset.
+    # Its assigned command is usable, while its unmeasured reading remains absent.
+    missing = tuple(object() for _ in model[-1])
+    groups = tuple((*words, mark) for words, mark in zip(model[-1], missing, strict=True))
+    augmented = (*model[:3], groups)
+    restored = restore_single_role(histories, model, missing)
+    counts = GRAPH_RESPONSE_COUNTS(complete_fragments(restored, augmented), augmented)
+    for outcomes in counts.values():
+        for mark in missing:
+            outcomes.pop(mark, None)
+    return counts
+
+
+def nominate(source, responses, commands, idle, seed, *, model=None, recover_single=False):
     """Use only intact stretches of each independent response cohort."""
     if not model:
         return [], dict(graph=False)
-    response_counts, conditional_counts = graph.responses, graph.conditional_responses
+    conditional_counts = graph.conditional_responses
 
     def observed(histories, frame):
-        return response_counts(complete_fragments(histories, frame), frame)
+        return response_counts(histories, frame, recover_single=recover_single)
 
     def conditional(histories, frame, *args):
         return conditional_counts(complete_fragments(histories, frame), frame, *args)
