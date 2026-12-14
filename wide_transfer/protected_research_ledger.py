@@ -80,6 +80,7 @@ COMPACT_PANELS = (
     ('persistent-report-external', 'composed_feedback', 'conditional_upper'),
     ('source-geometry-external', 'composed_feedback', 'conditional_upper'),
     ('terminal-structure-external', 'composed_feedback', 'conditional_upper'),
+    ('evidence-selected-external', 'evidence_checks_and_refitting', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
@@ -177,14 +178,14 @@ def panel_rows(root, name, arm, comparison):
     return rows, passed
 
 
-def compact_panel_rows(root, name, arm, conditional_metric):
+def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shared_risk=False):
     source = root / f'{name}-cells.csv'
     digest = file_hash(source)
     with source.open(encoding='utf-8', newline='') as stream:
         cells = [cell for cell in DictReader(stream) if cell['arm'] == arm and cell['law'] in REGIMES]
     index = {(cell['family'], cell['law']): cell for cell in cells}
     families = {family for family, _ in index}
-    if len(families) != 3 or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
+    if len(families) != family_count or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
         raise ValueError(f'{name} must include all ordinary conditions')
     rows = []
     for (family, law), cell in sorted(index.items()):
@@ -194,12 +195,14 @@ def compact_panel_rows(root, name, arm, conditional_metric):
         row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison='operational mixture',
                    source=source.name, source_sha256=digest, draws=draws)
         for phase in PHASES:
-            harm, unconditional = (cell[f'{phase}_{metric}']
+            prefix = '' if shared_risk else f'{phase}_'
+            harm, unconditional = (cell[f'{prefix}{metric}']
                                    for metric in (conditional_metric, 'unconditional_upper'))
             risk = bool(harm) and max(float(harm), float(unconditional)) <= .05
             row[f'{phase}_risk_pass'] = risk
             for target in TARGETS:
-                gain = float(cell[f'{phase}_gain_lower']) >= target / 100
+                gain_column = f'{phase}_lower' if shared_risk else f'{phase}_gain_lower'
+                gain = float(cell[gain_column]) >= target / 100
                 row[f'{phase}_oracle_{target}'] = gain
                 if str(risk and gain) != cell[f'{phase}_joint_{target}']:
                     raise ValueError(f'{name} changed a signed gain and harm decision')
@@ -265,8 +268,9 @@ def report(root, output):
         study, passed = panel_rows(root, name, arm, comparison)
         rows.extend(study)
         qualifications[name] = passed
-    for name, arm, conditional_metric in COMPACT_PANELS:
-        study, passed = compact_panel_rows(root, name, arm, conditional_metric)
+    for panel in COMPACT_PANELS:
+        name = panel[0]
+        study, passed = compact_panel_rows(root, *panel)
         rows.extend(study)
         qualifications[name] = passed
     if len({(row['family'], row['regime']) for row in rows}) != len(rows):
