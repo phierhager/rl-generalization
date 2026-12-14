@@ -41,10 +41,13 @@ def command_cycle(commands):
 class Probe:
     guards, table = {}, {}
 
-    def __init__(self, commands, fallback, arm, seed, count):
+    def __init__(self, commands, fallback, arm, seed, count, *, phase=None):
         self.representation, self.fallback = self, fallback
         random = Random(seed)
-        if arm == 'all_pairs':
+        if phase is not None:
+            pattern, shift = phase
+            self.commands = tuple(pattern[(step + shift) % len(pattern)] for step in range(count))
+        elif arm == 'all_pairs':
             order = list(commands)
             random.shuffle(order)
             pattern = command_cycle(order)
@@ -63,11 +66,28 @@ class Probe:
         return self.fallback if abort else self.commands[step]
 
 
+def stagger(commands, seed, resets):
+    """Draw one cycle and spread its starting phases around the command-pair period."""
+    rng = Random(seed)
+    order = list(commands)
+    rng.shuffle(order)
+    pattern = command_cycle(order)
+    size = len(pattern)
+    phases = [rng.randrange(size)]
+    while len(phases) < min(resets, size):
+        def separation(candidate):
+            return min(min((candidate - phase) % size, (phase - candidate) % size) for phase in phases)
+
+        offset = max(range(size), key=lambda candidate: (separation(candidate), -((candidate - phases[0]) % size)))
+        phases.append(offset)
+    return tuple((pattern, phases[i % len(phases)]) for i in range(resets))
+
+
 def comparison(identity):
-    panel, family, law, draw, width = identity
+    panel, family, law, draw, width, timing = identity
     seed = f'disclosed-protected-pair-probe:{family}:{draw}'
     records = []
-    for arm in ARMS:
+    for arm in ('all_pairs', 'coordinated') if timing else ARMS:
         world = PANELS[panel].Episodes(family, law, 0, seed)
         try:
             capability = world.pressure_capability()
@@ -78,39 +98,44 @@ def comparison(identity):
             Random(f'{seed}:schedule').shuffle(schedule)
             available = tuple(command for command in capability.allowed_commands if command != reference.fallback)
             reader = CheckedTrials(EvidenceEpisodes(world, world.read_before_action))
-            with final_window(world.task, law, width), fault_clock(world):
-                for reset_number, mode in enumerate(schedule):
-                    policy = reference if arm == 'reference' else Probe(available, reference.fallback, arm,
-                                                                      f'{seed}:{reset_number}', world.interface.horizon)
+            coordinated = stagger(available, f'{seed}:phases', len(schedule)) if arm == 'coordinated' else ()
+            for reset_number, mode in enumerate(schedule):
+                phase = coordinated[reset_number] if coordinated else None
+                policy = reference if arm == 'reference' else Probe(available, reference.fallback, arm,
+                                                                  f'{seed}:{reset_number}', world.interface.horizon, phase=phase)
+                drift = Random(f'{seed}:window:{reset_number}').randrange(len(available)**2) if timing == 'moving' else 0
+                with final_window(world.task, law, width, drift), fault_clock(world):
                     trial, value, charge, valid = authenticated_reset(world, reader, DeadlineController(policy), mode,
                                                                        floor, lambda _: world.raw)
-                    if not valid or trial.returned < floor or world.blocked:
-                        raise ValueError('the protected probe must preserve its authenticated retreat floor')
-                    late = [command for _, command, *_ in trial.trace[len(trial.trace) // 2:] if command in available]
-                    pairs = len(set(zip(late, late[1:])))
-                    entry = dict(family=family, law=law, draw=draw, arm=arm, reset=reset_number, mode=mode,
-                                 paid=trial.returned, raw=value, loss=value < floor, charge=charge,
-                                 total=world.spent, late_pairs=pairs)
-                    if width is not None:
-                        entry['fault_window'] = width
-                    records.append(entry)
-                    if value < floor:
-                        break
+                if not valid or trial.returned < floor or world.blocked:
+                    raise ValueError('the protected probe must preserve its authenticated retreat floor')
+                late = [command for _, command, *_ in trial.trace[len(trial.trace) // 2:] if command in available]
+                pairs = len(set(zip(late, late[1:])))
+                entry = dict(family=family, law=law, draw=draw, arm=arm, reset=reset_number, mode=mode,
+                             paid=trial.returned, raw=value, loss=value < floor, charge=charge,
+                             total=world.spent, late_pairs=pairs)
+                if width is not None:
+                    entry['fault_window'] = width
+                if timing:
+                    entry.update(timing=timing, onset=world.task.horizon - 1 - width - drift)
+                records.append(entry)
+                if value < floor:
+                    break
         finally:
             world.close()
     return records
 
 
-def final_window(task, law, width):
+def final_window(task, law, width, drift=0):
     if width is None:
         return nullcontext()
     aliased = law == 'aliased'
     previous = task.repeated if aliased else task.redirect
-    age_limit = task.horizon - 1 - width
+    age_limit = task.horizon - 1 - width - drift
 
     def fault(command):
         exposed = task.control_pressure if aliased else task.repair_pressure
-        if exposed and task.age >= age_limit and task.last == previous and command == task.repeated:
+        if exposed and age_limit <= task.age < age_limit + width and task.last == previous and command == task.repeated:
             task.defer_loss(5 if aliased else 7)
 
     return patch.object(task, 'fault', fault)
@@ -122,14 +147,18 @@ if __name__ == '__main__':
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--smoke', action='store_true')
     parser.add_argument('--late-windows', action='store_true')
+    parser.add_argument('--coordinate-phases', action='store_true')
     args = parser.parse_args()
-    if args.late_windows:
+    if args.coordinate_phases:
+        draws = range(2089870, 2089871) if args.smoke else range(2089880, 2089912)
+        laws, windows, timings = ('aliased', 'misdirected'), (4,), ('fixed', 'moving')
+    elif args.late_windows:
         draws = range(2089780, 2089781) if args.smoke else range(2089790, 2089822)
-        laws, windows = ('aliased', 'misdirected'), (4, 16)
+        laws, windows, timings = ('aliased', 'misdirected'), (4, 16), (None,)
     else:
         draws = range(2089720, 2089721) if args.smoke else range(2089730, 2089746)
-        laws, windows = LAWS, (None,)
-    roster = [(panel, family, law, draw, width) for panel, design in enumerate(PANELS)
-              for family, law, draw, width in product(design.NOMINATIONS, laws, draws, windows)]
+        laws, windows, timings = LAWS, (None,), (None,)
+    roster = [(panel, family, law, draw, width, timing) for panel, design in enumerate(PANELS)
+              for family, law, draw, width, timing in product(design.NOMINATIONS, laws, draws, windows, timings)]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         write_csv(args.output, [row for rows in pool.map(comparison, roster, chunksize=2) for row in rows])
