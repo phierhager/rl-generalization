@@ -23,7 +23,7 @@ class VerifyAtEnd:
         return FAST if remaining == 2 and not abort else self.actor.action(state, remaining, abort)
 
 
-def assay(world, actor):
+def assay(world, actor, *, include_reset=False):
     capability = world.pressure_capability()
     policy = discovery.base.DeadlineController(actor)
     trials = discovery.Trials(world, capability, world.interface.horizon + 1, world.baseline, lambda _: world.raw)
@@ -33,6 +33,8 @@ def assay(world, actor):
         raise ValueError('the engineering comparison requires a complete authenticated protected reset')
     history, payout = sample
     path = tuple((command, outcome.observation) for _, command, outcome in history.trace)
+    if include_reset:
+        path = history.observation, path
     return path, (payout - world.baseline) / (world.task.ceiling - world.baseline)
 
 
