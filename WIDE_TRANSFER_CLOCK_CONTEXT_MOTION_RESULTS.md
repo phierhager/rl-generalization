@@ -1,0 +1,23 @@
+# Separating target context restores near-oracle pressure control
+
+The fixed-law comparison reached 94.40% of oracle improvement after the pressure dynamics edit. Its simultaneous gain lower bound was 86.78%, and all 256 draws released with zero operating losses and a 3.38% conditional harm upper bound. The paired lower lift over the same controller with a common setpoint was 40.25 points. The study passed eight of nine gates. The role check remained specific to the pressure family in these disclosed tasks. [Registered protocol](WIDE_TRANSFER_CLOCK_CONTEXT_MOTION_PROTOCOL.md) · [Verified verdict](wide_transfer/clock-context-motion-verdict.json)
+
+| Disclosed pressure law | Common setpoint gain | Contextual setpoint gain | Contextual gain lower bound | Paired lower lift | Released / 256 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 44.88% | 82.41% | 75.22% | +30.99 points | 256 |
+| Dynamics edit | 47.33% | 94.40% | 86.78% | +40.25 points | 256 |
+| Objective edit | 45.11% | 82.46% | 75.27% | +30.83 points | 256 |
+| Action meanings edit | 45.27% | 82.24% | 75.06% | +30.46 points | 256 |
+| Observation recoding | 0.00% | 0.00% | −3.92% | −4.96 points | 0 |
+
+Both arms used the same encoded state and fitted actuator. In all 1,024 original-coding pressure draws, the role check recovered a period of 17, a binary context and a controlled coordinate factor of 17. In edited dynamics, the independent standardized one-step error averaged 0.00556 with applied-command information and 0.09736 without it. The contextual policy used 17,262 interactions on average before assessment. The improvement isolates the decision value of the learned context within the common comparator design. [Condition table](wide_transfer/clock-context-motion-cells.csv)
+
+The failed gate required three original-coding pressure laws to clear joint 80% gain and 5% harm. Only dynamics cleared it. The stationary, objective and action conditions reached 82% point gain and lower bounds near 75%. No condition reached joint 90%. The role test declined all 256 observation recoding draws before nomination, and it recognized no usable numeric motion role in the Antichess, rotating latent and queued fracture conditions. [Verified verdict](wide_transfer/clock-context-motion-verdict.json) · [Condition table](wide_transfer/clock-context-motion-cells.csv)
+
+The contextual arm declined every adverse deployment. Its directed sentinel rejected all 256 aliased proposals and 255 of 256 misdirected proposals. The exact-policy pressure audit rejected the remaining misdirected proposal. The eight adverse activity bounds were 3.38%. Both unprotected controls refused every draw at zero charged interactions. Conditional operating harm remains unresolved in conditions without exposure. [Condition table](wide_transfer/clock-context-motion-cells.csv)
+
+The next source freeze will test the learned motion rule inside the existing checked completion portfolio with unannounced edits, pressure renewal and recertification. Fresh external environments can then assess whether the same inference and monitoring choices transfer where the controlled quantities, observation layouts and decision mechanisms differ. [Prior live qualification](WIDE_TRANSFER_CHECKED_COMPLETION_EXTERNAL_RESULTS.md)
+
+## Authentication and report recovery
+
+All 85 engineering and scientific jobs in the original workflow succeeded at registration commit `15e155dfd729642191c7de4614e7529b00402a66`. The report job used the shared harness's eight-shard default while the registration specified four. The recovery workflow used the exact registered source commit and the 84 original signed shards, setting the assembler to the registered count. It generated no new experimental data. The lock SHA-256 was `10408e9c20177c7c9e99782167d5c4d23f293c3bd3cb60e0cdf57d6aa74a64b7`. All 5,376 paired draws and three recovered report files verified. The 21 engineering histories and 42 sampled scientific histories reproduced exactly. The recovered report ZIP SHA-256 was `33d74b75f1ec33e561c972804f6c6fcf6e16192a01eeac35366cc4c2d4e75db4`. [Original workflow](https://github.com/phierhager/rl-generalization/actions/runs/49420430286) · [Report recovery workflow](https://github.com/phierhager/rl-generalization/actions/runs/49421537284) · [Recovered hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49421537284/artifacts/16823957357) · [Signed archive manifest](wide_transfer/clock-context-motion-signed-sources.csv) · [Report source receipts](wide_transfer/clock-context-motion-source-receipts.csv) · [Independent replay roster](wide_transfer/clock-context-motion-independent-replays.csv)
