@@ -45,12 +45,18 @@ def reproduce(expected):
     if first_loss is not None and len(affected) != 1:
         raise ValueError('the initial operational loss must identify its authenticated reset')
     edit = histories[-1]['switch']
+    requests = [reset for reset in result['receipt']['reset_receipts'] if first_loss is not None
+                and edit <= reset[0] < first_loss]
+    modes_before_loss = [mode for _, _, operational, mode, _ in requests if not operational]
     return dict(draw=draw, law=law, edit_clock=edit, initial_release_clock=initial['finish'],
                 initial_controller=initial['rules'][0][0][1], control_trials=modes['control'],
                 response_trials=modes['response'], combined_trials=modes['combined'],
                 ordinary_trials=modes['ordinary'], first_operational_raw_loss=first_loss,
                 delay_from_edit=first_loss - edit if first_loss is not None else None,
-                loss_mode=affected[0] if affected else None, paid_loss=result['paid'])
+                loss_mode=affected[0] if affected else None, paid_loss=result['paid'],
+                post_edit_requests_before_loss=len(requests) if first_loss is not None else None,
+                post_edit_pressure_checks=len(modes_before_loss) if first_loss is not None else None,
+                post_edit_pressure_modes=' / '.join(modes_before_loss))
 
 
 def report(source, output):
