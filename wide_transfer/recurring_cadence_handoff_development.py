@@ -21,27 +21,27 @@ RETURN_ALARMS = ('return', 'relative', 'paired_gain_drop', 'no_recent_gain')
 class Renewal(BASE_RENEWAL):
     def __init__(self, *args, capture_boundary=False, **kwargs):
         super().__init__(*args, **kwargs)
-        self.actor = None
-        self.recent = deque(maxlen=handoff.HISTORY)
+        self.cadence_policy = None
+        self.cadence_recent = deque(maxlen=handoff.HISTORY)
         self.capture_boundary = capture_boundary
 
     def remember(self, reason):
-        actor = getattr(self.actor, 'base', None)
-        self.world.cadence_monitor_handoff = self.world.spent, actor.pattern, tuple(self.recent), reason
+        actor = getattr(self.cadence_policy, 'base', None)
+        self.world.cadence_monitor_handoff = self.world.spent, actor.pattern, tuple(self.cadence_recent), reason
 
     def pair_wrapper(self, pair):
         inherited = super().pair_wrapper(pair)
 
         def monitor(native, checked, reference, policy, mode, order, score, floor):
-            if policy is not self.actor:
-                self.actor = policy
-                self.recent.clear()
+            if policy is not self.cadence_policy:
+                self.cadence_policy = policy
+                self.cadence_recent.clear()
             actor = getattr(policy, 'base', None)
             if isinstance(actor, cadence.Cadence) and mode == self.capability.catalogue.ordinary:
                 result, evidence = handoff.reference_history(inherited, native, checked, reference, policy, mode,
                                                               order, score, floor)
                 if evidence is not None:
-                    self.recent.append(evidence)
+                    self.cadence_recent.append(evidence)
                     if self.capture_boundary:
                         self.remember('ordinary_fit_boundary')
                 return result
@@ -55,7 +55,7 @@ class Renewal(BASE_RENEWAL):
         class Watch(inherited):
             def alarm(self, candidate, baseline):
                 cause = super().alarm(candidate, baseline)
-                if cause and tracker.recent:
+                if cause and tracker.cadence_recent:
                     tracker.remember(cause)
                 return cause
 

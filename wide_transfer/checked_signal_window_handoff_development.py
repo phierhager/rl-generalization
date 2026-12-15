@@ -49,22 +49,22 @@ def reference_history(paired, native, checked, reference, policy, mode, order, s
 class Renewal(BASE_RENEWAL):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.actor = None
-        self.recent = deque(maxlen=HISTORY)
+        self.readout_policy = None
+        self.readout_recent = deque(maxlen=HISTORY)
 
     def pair_wrapper(self, pair):
         inherited = super().pair_wrapper(pair)
 
         def observe(native, checked, reference, policy, mode, order, score, floor):
             actor = getattr(policy, 'base', None)
-            if policy is not self.actor:
-                self.actor = policy
-                self.recent.clear()
+            if policy is not self.readout_policy:
+                self.readout_policy = policy
+                self.readout_recent.clear()
             if mode != self.capability.catalogue.ordinary or not isinstance(actor, windows.WindowSignal):
                 return inherited(native, checked, reference, policy, mode, order, score, floor)
             result, evidence = reference_history(inherited, native, checked, reference, policy, mode, order, score, floor)
             if evidence is not None:
-                self.recent.append(evidence)
+                self.readout_recent.append(evidence)
             return result
 
         return observe
@@ -75,10 +75,10 @@ class Renewal(BASE_RENEWAL):
         class Watch(inherited):
             def alarm(self, candidate, baseline):
                 cause = super().alarm(candidate, baseline)
-                if cause and tracker.recent:
-                    actor = getattr(tracker.actor, 'base', None)
+                if cause and tracker.readout_recent:
+                    actor = getattr(tracker.readout_policy, 'base', None)
                     frame = actor.request, actor.idle, actor.command, actor.labels, actor.window
-                    tracker.world.readout_monitor_handoff = tracker.world.spent, frame, tuple(tracker.recent), cause
+                    tracker.world.readout_monitor_handoff = tracker.world.spent, frame, tuple(tracker.readout_recent), cause
                 return cause
 
         return Watch
