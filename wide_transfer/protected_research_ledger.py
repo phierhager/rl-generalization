@@ -104,6 +104,7 @@ COMPACT_PANELS = (
      ('native_pig_streak_banking',)),
     ('variable-history-native-companion', 'variable_event_and_signal', 'conditional_upper', 1, True),
     ('coherent-event-transfer-external', 'ranked_coherent_feedback', 'conditional_upper', 4, True),
+    ('coherent-window-transfer-external', 'timing_coherent_window', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
