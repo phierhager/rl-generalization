@@ -111,7 +111,14 @@ def cell(rows, arm):
     symbolic = [any(fit.get('joint_reply') for fit in row['arms'][arm]['trials']) for row in rows]
     admitted = [any(fit['approval'] and fit['route'] == portfolio.replies.TAG
                     for fit in row['arms'][arm]['trials']) for row in rows]
-    return dict(result, symbolic_attempted=sum(symbolic), symbolic_admitted=sum(admitted))
+    initial = [any(fit['approval'] and fit['route'] == portfolio.replies.TAG
+                   and fit['finish'] <= row['switch'] for fit in row['arms'][arm]['trials']) for row in rows]
+    repairs = [sum(any(fit['approval'] and fit['route'] == portfolio.replies.TAG
+                       and row['switch'] <= fit['start'] and fit['finish'] <= row['clocks'][phase]
+                       for fit in row['arms'][arm]['trials']) for row in rows) for phase in ('early', 'final')]
+    return dict(result, symbolic_attempted=sum(symbolic), symbolic_admitted=sum(admitted),
+                symbolic_initial_admitted=sum(initial), symbolic_early_repairs=repairs[0],
+                symbolic_final_repairs=repairs[1])
 
 
 def verdict(cells):

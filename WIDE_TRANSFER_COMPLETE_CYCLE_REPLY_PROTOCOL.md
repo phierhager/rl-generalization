@@ -16,6 +16,6 @@ Use the already disclosed ternary reply task at its original horizon, with seven
 | Adverse decline | At most 5% final activity by the upper bound in both adverse laws. |
 | Harm and scope | Unconditional and every estimable conditional harm upper bound at most 5%, with zero paid losses and scope failures. |
 
-Report attempts, approvals, repair timing, late gain, exposure and all failures. A fresh external transfer claim needs a separate source freeze and new selected families after this disclosed test. [Workflow](.github/workflows/wide-transfer-complete-cycle-reply.yml)
+Report discovery attempts, initial approvals, independently admitted repairs after the edit at both the early and final clocks, late gain, exposure and all failures. A fresh external transfer claim needs a separate source freeze and new selected families after this disclosed test. [Workflow](.github/workflows/wide-transfer-complete-cycle-reply.yml)
 
 In the separate engineering draw, the two arms delivered 94.3% at the final clock in all three aligned conditions. In the terminal cleanup conditions with ordinary stationary, dynamics and observation laws, the complete-cycle arm reached 94.3% and the strict arm offered zero. Both arms declined symbolic discovery under the missing interior anchor. Both padded adverse cases ended with no active policy after pressure withdrawal. The registered scientific draws test the frequency and bounds of those outcomes.
