@@ -26,11 +26,14 @@ def restore(reference, _horizon, rules, *, evidence=False):
     return replies.DeadlineController(goal.Claims(reference, commands, frame, model, chooser))
 
 
-def compare(identity, *, stop_when_identified=True):
+def compare(identity, *, stop_when_identified=True, compare_displacement=False):
     law, draw = identity
     seed = f'disclosed-joint-reply-goals:{draw}'
     results = []
-    for adaptive in (False, True):
+    arms = (('random_structural', False, False), ('adaptive', True, False))
+    if compare_displacement:
+        arms = (*arms, ('adaptive_displacement', True, True))
+    for arm, adaptive, prefer_displacement in arms:
         world = design.Episodes(FAMILY, law, 0, f'{seed}:train')
         try:
             reference, capability = design.reference(world), world.pressure_capability()
@@ -38,7 +41,8 @@ def compare(identity, *, stop_when_identified=True):
             with patch.object(world, 'discovery_scope', True):
                 frame, model, preparation = replies.fit(world, reference, capability, seed, REPLY_FIT)
                 table, search = (goal.fit(world, reference, capability, frame, model, REPLY_FIT, seed,
-                                          adaptive=adaptive, stop_when_identified=stop_when_identified) if model else
+                                          adaptive=adaptive, stop_when_identified=stop_when_identified,
+                                          prefer_displacement=prefer_displacement) if model else
                                  (None, dict(status=preparation['status'], interactions=0)))
             charged = world.spent
         finally:
@@ -59,7 +63,7 @@ def compare(identity, *, stop_when_identified=True):
         scored.pop('mode')
         if scored['charged'] > TOTAL:
             raise ValueError('release work exceeded the metered interaction budget')
-        results.append(dict(law=law, draw=draw, arm='adaptive' if adaptive else 'random_structural',
+        results.append(dict(law=law, draw=draw, arm=arm,
                             discovery=preparation['status'], discovery_charge=preparation['charge'],
                             **search, proposed=bool(rules), sentinel_status=sentinel,
                             sentinel_losses=sum(line[1] < scored['floor'] for line in trials),
@@ -74,8 +78,10 @@ if __name__ == '__main__':
     parser.add_argument('--draws', default=8, type=int)
     parser.add_argument('--laws', nargs='+', default=['observation', 'dynamics'])
     parser.add_argument('--full-query-budget', action='store_true')
+    parser.add_argument('--compare-displacement', action='store_true')
     args = parser.parse_args()
     identities = product(args.laws, range(args.first_draw, args.first_draw + args.draws))
     with ProcessPoolExecutor(max_workers=4) as pool:
-        evaluate = partial(compare, stop_when_identified=not args.full_query_budget)
+        evaluate = partial(compare, stop_when_identified=not args.full_query_budget,
+                           compare_displacement=args.compare_displacement)
         write_csv(args.output, [row for group in pool.map(evaluate, identities) for row in group])
