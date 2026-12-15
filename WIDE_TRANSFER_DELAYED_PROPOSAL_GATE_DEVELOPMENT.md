@@ -23,3 +23,5 @@ On 12 fresh disclosed draws per law, replacing the passive trigger with short pr
 | Action semantics | 31.81% | 43.94% | 48.97% |
 
 The protected probe arm preserved the other disclosed native, wake, optics, concurrent fault and lagged-feedback gains. On refractory telegraph control, it spent protected interactions without identifying a delay. Its final gain fell from 31.02% to 15.98% across ordinary laws. The staged directional arm finished one misdirected telegraph draw with an active controller. Across all arms no raw, paid or scope losses were observed and all inadequate-protection draws refused before interaction. This is disclosed development on draws 2265200–2265211. [Live comparison](wide_transfer/protected_delay_admission_development.py) · [Live records](wide_transfer/protected-delay-admission-development.csv)
+
+Independent execution reproduced all 1,836 live records byte for byte. The SHA-256 digest was `9c3baf8ed9f39a009fc1636bb3bd517cbebdfd6ec6ed970fe218e0e09378b84c`.
