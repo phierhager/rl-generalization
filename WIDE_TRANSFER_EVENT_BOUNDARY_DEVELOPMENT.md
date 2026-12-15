@@ -29,3 +29,16 @@ On fresh draws 2221900–2221907, both arms use the checked event to start rando
 | Investment action edit | 0.00% | 44.55% | 8/8 |
 
 The two arms had equal gains and approvals in all 48 fixed-opening pairs. The variable openings left the full-multiset learner with more distinct fitted keys and no certified gain. In the disclosed variants, the omitted waits leave the productive transitions unchanged. Fresh whole-policy evidence verified the resulting gain, with zero assessed raw losses. All 192 records reproduced independently. The rate of gain under the new key is below the 80% target. [Checked continuation outcomes](wide_transfer/event-preview-replay-development.csv)
+
+## Nominate the action as well as the event
+
+The earlier detector pooled active commands and used the lowest-numbered active command for its independent pulse. On disclosed variable-opening Banqi and network investment, we masked one command so that it behaved like waiting. Which command was masked was hidden from both learners. The command-specific arm used the same balanced randomized histories and compared each command with waiting in both folds. It then ran the same independent pulse and reference checks. Test stationary and observation recoding with fresh draws 2229100–2229107 and 24 separate reference assessments per nomination. [Prototype](wide_transfer/action_specific_event_development.py) · [First masked-command comparison](wide_transfer/action-specific-event-development.csv)
+
+The first command-specific comparison recovered 40 of 64 masked openings, versus two for the original detector, and found 22 of 32 intact openings versus 32. Some intervention histories include events that were reached by an earlier changed action. Restricting nominations to events seen in at least ten of twelve passive reference histories tests whether that requirement preserves first-decision power. On the fresh cohort 2229200–2229207, compare all three methods on the same draws.
+
+| Openings | Pooled events and lowest-numbered active command | Command-specific evidence | Command-specific evidence on reference histories |
+| --- | ---: | ---: | ---: |
+| Intact | 30/32 | 18/32 | 30/32 |
+| One inactive command | 0/64 | 34/64 | 58/64 |
+
+Every approved nomination from the reference-history method matched the exact opening on all 24 held-out histories. In the masked conditions it spent a mean of 8,578 interactions, versus 6,836 for the original detector and 8,765 for command-specific discovery without the restriction. The additional evidence improved the identification of a usable first decision. The comparison does not establish terminal gain or external transfer. All 576 records from both cohorts and the matched ablation reproduced independently. [Matched action-specific ablation](wide_transfer/action-specific-event-matched-development.csv) · [Reference-history comparison](wide_transfer/reference-context-event-development.csv)
