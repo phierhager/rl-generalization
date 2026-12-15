@@ -2,6 +2,8 @@
 
 When can a policy trained on offline trajectories improve by taking actions absent from the log? This project measures the frontier between policy displacement and reliable gain over a reference policy. The first experiment varies action coverage, source-to-target transfer, plan duration, and search budget. The second tests whether planning around interactions between deviations can move the frontier outward. [Initial protocol](PROTOCOL.md) · [Follow-up protocol](BLOCK_PROTOCOL.md) · [Results](RESULTS.md)
 
+For delayed noisy replies, some logging patterns leave distinct decoders observationally equivalent despite covering each channel and action. An exact comparison measures how joint readouts change the identification budget and bounds the best decision quality when two decoders give the same offline evidence. [Reply identification analysis](OFFLINE_REPLY_IDENTIFICATION.md)
+
 ## Online generalization study
 
 The online study tests whether a learner can use protected probes to resolve uncertainty about the decisions that matter. It learns predictive states from interaction, validates frozen controllers against a fallback, and compares their returns with an exact oracle in held-out tasks. [Protocol and acceptance criteria](ONLINE_PROTOCOL.md)
