@@ -33,7 +33,7 @@ def choose(mapping, maximum_rate):
     return max(feasible)
 
 
-def evaluate(histories, shocks, eta):
+def log_measurements(histories, shocks, eta):
     survivors = np.ones(len(known.TABLES), dtype=bool)
     triggered = observed = 0
     for count in range(known.PREFIXES[-1] + 1):
@@ -49,7 +49,11 @@ def evaluate(histories, shocks, eta):
         if count not in known.PREFIXES:
             continue
         admitted_models = known.TABLES[survivors]
-        mapping = known.consensus(admitted_models)
+        yield count, known.consensus(admitted_models), len(admitted_models), triggered, observed
+
+
+def evaluate(histories, shocks, eta):
+    for count, mapping, models, triggered, observed in log_measurements(histories, shocks, eta):
         bounds = (observed / triggered if triggered else 0.,
                   upper_binomial(observed, triggered, ALPHA) if triggered else 1.)
         for arm, maximum in zip(ARMS, bounds, strict=True):
@@ -57,18 +61,23 @@ def evaluate(histories, shocks, eta):
             ordinary, stress, reach = known.nominal_and_stressed(candidate)
             harm = float(reach) * eta
             gain = float(ordinary) + eta * float(stress - ordinary)
-            yield dict(arm=arm, logs=count, loss_rate=eta, models=len(admitted_models), covered_triggers=triggered,
+            yield dict(arm=arm, logs=count, loss_rate=eta, models=models, covered_triggers=triggered,
                        observed_losses=observed, rate_upper=maximum, coverage=maximum >= eta,
                        selected=candidate != known.SAFE, actual_gain=gain, announced_gain_lower=lower,
                        actual_harm=harm, announced_harm_upper=upper, exceeds_harm=harm > float(known.HARM_CAP))
 
 
-def study(first, draws):
+def matched_logs(first, draws, namespace):
     for draw, logger in product(range(first, first + draws), known.LOGGERS):
-        seed = f'{NAMESPACE}:{draw}'
+        seed = f'{namespace}:{draw}'
         histories = tuple(known.logs(seed, logger))
         rng = Random(f'{seed}:terminal-fault')
         shocks = tuple(rng.random() for _ in histories)
+        yield draw, logger, histories, shocks
+
+
+def study(first, draws):
+    for draw, logger, histories, shocks in matched_logs(first, draws, NAMESPACE):
         for eta in LOSS_RATES:
             for result in evaluate(histories, shocks, eta):
                 yield dict(draw=draw, logger=logger, **result)
