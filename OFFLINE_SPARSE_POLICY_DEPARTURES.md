@@ -38,3 +38,17 @@ A second fixture combines additive gain, higher-order terminal interactions and 
 | 32 | 11.31% | 23.05% | 4.19% |
 
 The moment method certified a single-decision substitution. The direct method selected the same two-decision substitution at all three horizons, with true gain 27 points and true harm between 3.15% and 3.46%. At 4,096 trajectories it certified a single substitution at horizons eight and sixteen. The shorter logs left several planned candidates unresolved. This example tests a fixed synthetic logging law and one alternative decision rule. It requires supported alternate actions, and the finite-log gain remains constrained by the size of the verified departure. [Paired records and enumeration](wide_transfer/sparse-intervention-development.csv)
+
+## Trigger a bounded intervention on observed history
+
+A frozen trigger can choose when to intervene using the public history before the action. Write the choice at time $t$ as $I_t(H_t)$. The density ratio is $L=\prod_t(1+I_t\delta_t)$. If the trigger permits at most $k$ substitutions on any trajectory, the signed expansion has no terms of order above $k$. If the logging probability of a supported alternative is at least $p_{\min}$, then $L\le p_{\min}^{-k}$ and $\operatorname{Var}_b(L)\le p_{\min}^{-k}-1$. The latter follows from $\mathbb E_b[L]=1$ and $L^2\le p_{\min}^{-k}L$. The range and variance bounds depend on the number of interventions even at long horizons. Independently validated triggers still need enough observations to distinguish their gain and harm. [Triggered certificate](wide_transfer/event_triggered_offline_certificate.py)
+
+In a synthetic log, each episode has one productive event at a random public time. The first-clock candidate can act at time zero. The all-event candidate forces the favorable action at the event and has true harm of 5.60%. A third candidate acts only when the event has a fixed public group indicator. It gains 16.80 payout points with true harm of 3.58%. All three candidates replace at most one decision. The validation accounts for choosing among them. [Fixed candidate experiment](wide_transfer/event_triggered_offline_development.py)
+
+| Horizon with 16,384 logged trajectories | First-clock gain lower bound | Group-triggered gain lower bound | Group-triggered harm upper bound |
+| --- | ---: | ---: | ---: |
+| 16 | 0.57% | 15.02% | 4.00% |
+| 64 | −1.59% | 15.68% | 4.17% |
+| 256 | −1.65% | 15.93% | 4.54% |
+
+The group-triggered rule certified at all three horizons. The all-event rule failed the harm gate in every case. At 4,096 logged trajectories all three group-triggered harm bounds remained above 5%. The longer horizon stretches the delay to the event without increasing the number of decisions altered by the candidate. [Logged evidence and exact gains](wide_transfer/event-triggered-offline-development.csv)
