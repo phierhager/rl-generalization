@@ -102,6 +102,7 @@ COMPACT_PANELS = (
     ('public-history-reuse-external', 'public_history_reuse', 'conditional_upper', 4, True),
     ('variable-history-transfer-external', 'variable_event_and_signal', 'conditional_upper', 4, True,
      ('native_pig_streak_banking',)),
+    ('variable-history-native-companion', 'variable_event_and_signal', 'conditional_upper', 1, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
