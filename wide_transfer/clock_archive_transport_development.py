@@ -88,6 +88,27 @@ def rules_for(archive, delays, transitions, commands):
     return tuple((((learner.TAG, True, (*metadata, body)), ()),) for body in sorted(table))
 
 
+def check_programs(trials, reference, seed, programs, archived_gain, counts):
+    counts['compatible_transports'] += len(programs)
+    votes = [[] for _ in programs]
+    schedule = list(range(len(programs))) * REPEATS if len(programs) > 1 else []
+    Random(f'{seed}:archive-program-crossover').shuffle(schedule)
+    for index in schedule:
+        actor = clock.restore(reference, trials.span - 1, programs[index], evidence=True)
+        sample = trials.sample(actor, 'protected_clock_archive_assignment')
+        if sample is None:
+            return ()
+        votes[index].append(sample[1])
+    winner = max(range(len(programs)), key=lambda index: mean(votes[index]) if votes[index] else 0.)
+    actor = clock.restore(reference, trials.span - 1, programs[winner], evidence=True)
+    screen = trials.gather(actor, live.SCREEN, 'independent_clock_archive_return')
+    retain = max(archived_gain * live.slot.RETAINED, live.slot.MIN_GAIN * (1. - trials.floor))
+    if len(screen) == live.SCREEN and mean(raw for _, raw in screen) - trials.floor >= retain:
+        counts['transport_nominations'] += 1
+        return programs[winner]
+    return ()
+
+
 def transport(trials, reference, capability, seed, archive, counts):
     reserved = (MAX_MAPS * REPEATS + live.SCREEN + live.slot.RESERVE) * trials.span
     probes = (SOURCE + SELECT + VERIFY) * min(trials.span, learner.PULSE_STEPS + 2)
@@ -113,24 +134,7 @@ def transport(trials, reference, capability, seed, archive, counts):
         programs = rules_for(archive[0], delays, transitions, commands)
         if not programs:
             return ()
-        counts['compatible_transports'] += len(programs)
-        votes = [[] for _ in programs]
-        schedule = list(range(len(programs))) * REPEATS if len(programs) > 1 else []
-        Random(f'{seed}:archive-program-crossover').shuffle(schedule)
-        for index in schedule:
-            actor = clock.restore(reference, trials.span - 1, programs[index], evidence=True)
-            sample = trials.sample(actor, 'protected_clock_archive_assignment')
-            if sample is None:
-                return ()
-            votes[index].append(sample[1])
-        winner = max(range(len(programs)), key=lambda index: mean(votes[index]) if votes[index] else 0.)
-        actor = clock.restore(reference, trials.span - 1, programs[winner], evidence=True)
-        screen = trials.gather(actor, live.SCREEN, 'independent_clock_archive_return')
-        retain = max(archive[1] * live.slot.RETAINED, live.slot.MIN_GAIN * (1. - trials.floor))
-        if len(screen) == live.SCREEN and mean(raw for _, raw in screen) - trials.floor >= retain:
-            counts['transport_nominations'] += 1
-            return programs[winner]
-        return ()
+        return check_programs(trials, reference, seed, programs, archive[1], counts)
     finally:
         counts['transport_charge'] += trials.world.spent - start
 
