@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -117,17 +118,17 @@ def assess(family, law, seed, table):
         world.close()
 
 
-def evaluate(identity):
+def evaluate(identity, *, repeats=REPEATS):
     family, law, draw = identity
     seed = f'disclosed-terminal-occupancy:{family}:{draw}'
     world = disclosed.Episodes(family, law, 0, seed)
     try:
         cap, reference = world.pressure_capability(), disclosed.reference(world)
         commands = tuple(command for command in cap.allowed_commands if command != reference.fallback)
-        count = len(WIDTHS) * REPEATS + len(commands) * CHECK + CHECK
+        count = len(WIDTHS) * repeats + len(commands) * CHECK + CHECK
         trials = evidence.Trials(world, cap, count * (world.interface.horizon + 1), world.baseline, lambda _: world.raw)
         rng = Random(f'{seed}:assignment')
-        widths = list(WIDTHS) * REPEATS
+        widths = list(WIDTHS) * repeats
         rng.shuffle(widths)
         with patch.object(world, 'discovery_scope', True):
             bank = [tuple(rng.choice(commands) for _ in range(width)) for width in widths]
@@ -157,8 +158,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--first-draw', type=int, required=True)
     parser.add_argument('--draws', type=int, default=8)
+    parser.add_argument('--repeats', type=int, default=REPEATS)
+    parser.add_argument('--wave-only', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    cohort = product(disclosed.NOMINATIONS, ORDINARY, range(args.first_draw, args.first_draw + args.draws))
+    names = (disclosed.tasks.WAVE,) if args.wave_only else tuple(disclosed.NOMINATIONS)
+    cohort = product(names, ORDINARY, range(args.first_draw, args.first_draw + args.draws))
+    run = partial(evaluate, repeats=args.repeats)
     with ProcessPoolExecutor(max_workers=4) as pool:
-        write_csv(args.output, list(pool.map(evaluate, cohort)))
+        write_csv(args.output, list(pool.map(run, cohort)))
