@@ -96,15 +96,15 @@ def fallback(trials, reference, capability, seed, archive, *, captured, censored
         return BASE_FALLBACK(trials, reference, capability, seed, archive, captured=captured, **options)
 
 
-def run(design, identity, arm):
+def run(design, identity, arm, *, portfolio_arm=portfolio.FRESH, namespace=NAMESPACE):
     counts = dict(frame=0, sources=0, fit=0, offers=0, nominations=0, archive=0, charge=0)
     if arm == REFERENCE:
-        return portfolio.run(design, identity, portfolio.FRESH, NAMESPACE), counts
+        return portfolio.run(design, identity, portfolio_arm, namespace), counts
     routes = (*portfolio.baseline.prior.DECLARED_ROUTES, TAG)
     adapted = partial(fallback, censored_arm=arm, censored_counts=counts)
     with (patch.multiple(portfolio, restore=restore, fallback=adapted),
           patch.object(portfolio.baseline.prior, 'DECLARED_ROUTES', routes)):
-        return portfolio.run(design, identity, portfolio.FRESH, NAMESPACE), counts
+        return portfolio.run(design, identity, portfolio_arm, namespace), counts
 
 
 def compare(identity):
