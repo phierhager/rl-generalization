@@ -12,7 +12,7 @@ from confirmatory.study import write_csv
 from wide_transfer.pressure_memory_information_controls import majority
 
 
-def solver(errors, allowance):
+def solver(errors, allowance, *, dependence_robust=False):
     odds = tuple(log((1 - error) / error) for error in errors)
 
     @cache
@@ -34,7 +34,11 @@ def solver(errors, allowance):
         @cache
         def best(counts, remaining):
             left, right = probabilities(counts)
-            confidence = .5 + .5 * abs((2 * left - 1) * (2 * right - 1))
+            error_left, error_right = min(left, 1-left), min(right, 1-right)
+            if dependence_robust:
+                confidence = max(.5, 1 - error_left - error_right)
+            else:
+                confidence = 1 - error_left - error_right + 2 * error_left * error_right
             options = [(confidence, 0.)]
             if remaining:
                 for alternatives in choices(counts):
@@ -94,13 +98,17 @@ def rows():
         threshold = target ** (1 / rounds)
         optimize = solver(errors, allowance)
         adaptive = least_expected_queries(optimize, threshold)
+        robust = least_expected_queries(solver(errors, allowance, dependence_robust=True), threshold)
         options = fixed_options(errors, allowance)
         _, total, left, right = next(point for point in options if point[0] >= threshold)
         fixed_expected = fixed_mixture(options, threshold)
         if adaptive > fixed_expected + 1e-6:
             raise ValueError('the adaptive optimum must contain all fixed mixtures')
+        if robust + 1e-6 < adaptive:
+            raise ValueError('the dependence-robust terminal score cannot reduce required evidence')
         yield dict(error_first=errors[0], error_second=errors[1], trajectory_target=target, split_goal=threshold,
                    adaptive_queries=rounds * adaptive, fixed_queries=rounds * total,
+                   dependence_robust_queries=rounds * robust,
                    randomized_fixed_queries=rounds * fixed_expected,
                    fixed_first_per_split=left, fixed_second_per_split=right, maximum_per_split=allowance)
 
