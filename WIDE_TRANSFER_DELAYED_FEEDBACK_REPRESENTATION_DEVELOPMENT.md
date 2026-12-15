@@ -21,3 +21,15 @@ The live delay route uses 32 randomized fitting and eight independent calibratio
 The new route made no nominations in either of the other disclosed families. Every adverse primary condition had zero final active controllers. One misdirected telegraph draw had a raw operating loss in both arms. No arm recorded a paid loss or scope failure. The three difficult lagged-feedback edits needed a median 15,816.5 interactions to recertify. These 12-draw live comparisons measure disclosed development behavior. They provide point gains and observed losses.
 
 Independent executions reproduced 360 rows for the main representation comparison, 360 rows at the smaller budget, 120 rows in the constant-command control, and 504 rows in the live comparison. The respective SHA-256 digests are `0fe0649a349fd98ce298cd218a1ab63504623a8556d3ef558a57b9702288f26f`, `6ca88d616f07fe6c6a388cdd07d9d211aa0faf6962fd76555219ff35feae51a4`, `3e0dea33dbb992d04ddf4c526d1f847ce632cbdc24a1654386dfe35b10a38356`, and `3da14dc6739a8cd12fd2bf2a93a49ee5d68849065800876b2f64c86212e1c4ce`. The draw ranges are 2261200–2261211, 2261300–2261311 for both budget arms, and 2261400–2261411 for live operation.
+
+## Use payoff comparisons to resolve compatible state assignments
+
+After a change, several mappings of the archived readout can preserve every checked modal command transition. The repair tests the possible policy assignments one connected state group at a time, compares full returns, and screens the selected composition before its independent audit. A third arm also checks whether the active controller's entire observation alphabet disappeared during a complete authenticated operating pair. The graph-based shortcut proposed live repairs in 35 of 36 lagged-feedback draws after objective, observation and action edits. [Graph reassignment and structural watch](wide_transfer/delayed_feedback_graph_repair_development.py)
+
+| Lagged-feedback edit | Early gain with a fresh fit | With graph reassignment | With readout watch and reassignment | Final gain with both |
+| --- | ---: | ---: | ---: | ---: |
+| Objective | 7.75% | 15.57% | 15.57% | 93.65% |
+| Observation | 7.72% | 15.52% | 46.71% | 93.42% |
+| Action semantics | 7.75% | 15.57% | 15.57% | 93.65% |
+
+In the observation edit, the combined checks brought median recertification from 16,294.5 to 12,329 interactions. The graph route used independent outcome evidence after identifying the compatible assignments. All 756 rows in this additional disclosed comparison matched an independent execution on draws 2261500–2261511, with SHA-256 `e5a26163f31469aa649d9ebd8c94e32e4a3eefa88b8427c59e5634ee8ba08ff6`.
