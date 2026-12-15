@@ -23,3 +23,15 @@ The unmatched chart failed verification and fell back. The two negative controls
 Suppose an archived reading has clock phase $x_t \equiv t+\theta\pmod p$. Under the correct candidate multiplicative inverse modulo $M$, the decoded reading before choosing its origin equals $z_t=(x_t+b)\bmod M$ for some unknown shift $b$. The residue $z_t-t\pmod p$ takes at most two values. If both occur, the lower numeric readings come from the wrapped region, and the residue of the upper group exceeds the lower residue by $M\pmod p$. A candidate origin between the two ordered groups therefore restores the phase across the observed histories. When $M$ is a multiple of $p$, the phase alone cannot locate the origin. The context and action-response checks provide further constraints. [Chart construction](wide_transfer/clock_recoding_development.py)
 
 Run a paired calibration pilot on 32 fresh disclosed pressure traces with synthetic affine recodings at four distinct moduli. Use a new scale and offset per draw, and an independent verification stream. Twenty-four calibration trials either continued to the full horizon or took authenticated retreat after four learned clock cycles. Every short history matched the corresponding prefix of its paired full history. Both arms recovered equivalent charts on all 32 verification streams. The short arm used 1,680 charged interactions for calibration, compared with 3,288 for the full arm. The independent verification used 1,096 interactions per draw. This 48.9% saving measures chart discovery on the disclosed plant. Both executions reproduced all 64 records byte for byte. [Prefix pilot](wide_transfer/clock_recoding_prefix_development.py) · [Paired records](wide_transfer/clock-recoding-prefix-pilot-dec15.csv)
+
+## Reuse calibration traces after a live observation change
+
+On twelve fresh disclosed draws with an unannounced observation recoding, compare the frozen live portfolio, a decoder that collects a fresh full motion survey, and a decoder that refits from its short calibration traces before screening the contextual targets. Both decoder arms retain the independent directed pressure test and whole-policy admission. [Disclosed live pilot](wide_transfer/clock_recoding_live_development.py)
+
+| Arm | Mean early gain | Mean final gain | Decoder recertifications | Median edit-to-approval time |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen live portfolio | 0.00% | 7.91% | 0 / 12 | — |
+| Full rediscovery | 0.00% | 76.32% | 11 / 12 | 25,436 interactions |
+| Short-trace reuse | 0.00% | 76.02% | 11 / 12 | 15,572 interactions |
+
+Among the decoder recertifications, median fitting charge fell from 17,730 to 7,866 interactions. Reusing the measured histories moved recertification 9,864 interactions earlier at the median. The live evidence still arrived after the early checkpoint on every draw. All three arms recorded zero raw or paid operating losses and zero scope failures. [Paired live outcomes](wide_transfer/clock-recoding-live-pilot-dec15.csv)
