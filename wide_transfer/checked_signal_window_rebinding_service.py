@@ -21,12 +21,16 @@ MINIMUM_WINDOW_LIFT = .05
 QUERY_ACCURACY = .90
 
 
-def train(trials, reference, cap, seed, archive, accelerated):
+def train(trials, reference, cap, seed, archive, accelerated, *, paired_screen=False):
     needed = 3 * signal.SURVEY + windows.FIT + windows.SCREEN
     if archive or trials.available() < needed:
         return previous.LEGACY_TRAIN(trials, reference, cap, seed, archive, accelerated)
     frame = windows.survey(trials, reference, cap)
-    proposals, scores, _ = windows.fit(trials, reference, frame, seed)
+    return choose(trials, reference, frame, seed, paired_screen=paired_screen)
+
+
+def choose(trials, reference, frame, seed, *, paired_screen=False):
+    proposals, scores, _ = windows.fit(trials, reference, frame, seed, paired_screen=paired_screen)
     adaptive = proposals.get('adaptive')
     if not adaptive:
         return (), 'window_unresolved', False

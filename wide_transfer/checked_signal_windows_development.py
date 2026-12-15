@@ -42,6 +42,10 @@ def channel_evidence(trials, reference, idle, request, command, count, stage):
     if observed is None:
         return None
     histories = [sequence(words, idle, request) for words in observed[0]]
+    return assess_channel(histories)
+
+
+def assess_channel(histories):
     if min(map(len, histories)) < prior.MIN_READS:
         return (), 0.
     first, second = (set().union(*histories[offset::2]) for offset in range(2))
@@ -141,7 +145,7 @@ def rules_for(frame, window, table):
     return (((TAG, window, (frame, tuple(table))), ()),)
 
 
-def fit(trials, reference, frame, seed):
+def fit(trials, reference, frame, seed, *, paired_screen=False):
     if frame is None or trials.available() < FIT + SCREEN:
         return {}, {}, 0
     request, idle, channel, labels, commands = frame
@@ -157,6 +161,14 @@ def fit(trials, reference, frame, seed):
     candidates = [select(source, index, options)[0] for index in range(len(WINDOWS))]
     scores = [select(screening, index, (table,))[1] for index, table in enumerate(candidates)]
     chosen = max(range(len(scores)), key=scores.__getitem__)
+    if paired_screen and chosen and scores[0] > 0.:
+        for offset in range(2):
+            fold = screening[offset::2]
+            _, fixed = select(fold, 0, (candidates[0],))
+            _, adaptive = select(fold, chosen, (candidates[chosen],))
+            if adaptive <= fixed:
+                chosen = 0
+                break
     choices = dict(fixed=0, adaptive=chosen)
     plans = {arm:rules_for(frame, WINDOWS[index], candidates[index]) for arm, index in choices.items() if scores[index] > 0.}
     return plans, dict(zip(WINDOWS, scores, strict=True)), len(source)+len(screening)
