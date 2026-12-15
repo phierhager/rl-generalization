@@ -127,9 +127,7 @@ def assess(family, law, seed, records, gaps):
         world.close()
 
 
-def summary(identity):
-    family, law, draw = identity
-    seed = f'{NAMESPACE}:{family}:{draw}'
+def matched_fits(family, law, seed, levels):
     design = prior.design
     world = design.Episodes(family, law, 0, seed)
     fits = [], []
@@ -146,9 +144,9 @@ def summary(identity):
             raise ValueError('the disclosed schedule comparison requires three active commands')
         programs = tuple(first + second for first, second in product(permutations(commands), repeat=2))
         rng = Random(f'{seed}:program-assignment')
-        trials = prior.trials_for(world, len(programs)*max(LEVELS))
+        trials = prior.trials_for(world, len(programs)*max(levels))
         with patch.object(world, 'discovery_scope', True):
-            for repeat in range(1, max(LEVELS)+1):
+            for repeat in range(1, max(levels)+1):
                 order = list(programs)
                 rng.shuffle(order)
                 for program in order:
@@ -157,11 +155,17 @@ def summary(identity):
                         raise ValueError('each comparison requires the full shared protected schedule fit')
                     trial, value = outcome
                     fits[repeat % 2].append((program, trial.observation[0], value))
-                if repeat in LEVELS:
+                if repeat in levels:
                     stages.append((repeat, world.spent-passive_charge, tuple(tuple(fold) for fold in fits)))
     finally:
         world.close()
+    return programs, stages, passive_charge, (period, alignment, gaps)
 
+
+def summary(identity):
+    family, law, draw = identity
+    seed = f'{NAMESPACE}:{family}:{draw}'
+    programs, stages, passive_charge, (period, alignment, gaps) = matched_fits(family, law, seed, LEVELS)
     rows = []
     for repeat, charge, folds in stages:
         records = folds[0]+folds[1]
