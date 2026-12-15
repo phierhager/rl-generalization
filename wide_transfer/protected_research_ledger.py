@@ -99,6 +99,7 @@ COMPACT_PANELS = (
     ('clock-context-motion-external', 'clock_motion_watch', 'conditional_upper', 4, True),
     ('randomized-motion-transfer-external', 'pulse_witness_live', 'conditional_upper', 4, True),
     ('delayed-joint-reply-external', 'delayed_motion_and_replies', 'conditional_upper', 4, True),
+    ('public-history-reuse-external', 'public_history_reuse', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
