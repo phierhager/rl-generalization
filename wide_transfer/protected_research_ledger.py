@@ -106,6 +106,7 @@ COMPACT_PANELS = (
     ('coherent-event-transfer-external', 'ranked_coherent_feedback', 'conditional_upper', 4, True),
     ('coherent-window-transfer-external', 'timing_coherent_window', 'conditional_upper', 4, True),
     ('pressure-memory-transfer-external', 'checked_pressure_and_memory', 'conditional_upper', 4, True),
+    ('return-map-transfer-external', 'return_map', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
