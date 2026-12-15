@@ -100,6 +100,8 @@ COMPACT_PANELS = (
     ('randomized-motion-transfer-external', 'pulse_witness_live', 'conditional_upper', 4, True),
     ('delayed-joint-reply-external', 'delayed_motion_and_replies', 'conditional_upper', 4, True),
     ('public-history-reuse-external', 'public_history_reuse', 'conditional_upper', 4, True),
+    ('variable-history-transfer-external', 'variable_event_and_signal', 'conditional_upper', 4, True,
+     ('native_pig_streak_banking',)),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
