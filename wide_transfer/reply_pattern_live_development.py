@@ -25,6 +25,10 @@ TAG, NAMESPACE = 'checked_joint_reply_pattern', 'disclosed-live-joint-reply-patt
 RECHECK = 6
 
 
+def pattern_counts():
+    return dict(checked_alphabets=0, pattern_charge=0, archive_charge=0, nominations=0, rechecks=0)
+
+
 class CheckedPattern(patterns.PatternReader):
     def __init__(self, reference, frame, commands, labels, table):
         super().__init__(reference, frame, commands, labels, (patterns.FULL, (), dict(table)))
@@ -145,10 +149,10 @@ def fallback(trials, reference, capability, seed, archive, *, captured, pattern_
     return BASE_COLLECT(trials, reference, capability, seed, None, **options)
 
 
-def evaluate(panel, identity, arm):
-    counts = dict(checked_alphabets=0, pattern_charge=0, archive_charge=0, nominations=0, rechecks=0)
+def run_case(panel, identity, arm, namespace):
+    counts = pattern_counts()
     if arm == ARMS[0]:
-        result = portfolio.evaluate(panel, identity, portfolio.PRIMARY, NAMESPACE)
+        result = portfolio.evaluate(panel, identity, portfolio.PRIMARY, namespace)
     else:
         captured = defaultdict(lambda: {'survey': []})
         gather = pure.probe.gather
@@ -165,8 +169,17 @@ def evaluate(panel, identity, arm):
               patch.object(prior, 'DECLARED_ROUTES', (*prior.DECLARED_ROUTES, TAG)),
               patch.object(portfolio.programs, 'BASE_RESTORE', restore),
               patch.object(replies, 'BASE_COLLECT', partial(fallback, captured=captured, pattern_stats=counts))):
-            result = portfolio.evaluate(panel, identity, portfolio.PRIMARY, NAMESPACE)
+            result = portfolio.evaluate(panel, identity, portfolio.PRIMARY, namespace)
     trace, = result['arms'].values()
+    if not trace.get('refused'):
+        trace['joint_reply_patterns'] = counts
+    return result
+
+
+def evaluate(panel, identity, arm):
+    result = run_case(panel, identity, arm, NAMESPACE)
+    trace, = result['arms'].values()
+    counts = trace.get('joint_reply_patterns') or pattern_counts()
     approved = [row for row in trace.get('trials', ()) if row['approval'] and row['route'] == TAG]
     repairs = [row['finish'] - result['switch'] for row in approved if row['start'] >= result['switch']]
     return dict(family=identity[0], law=identity[1], draw=identity[2], arm=arm, **counts,
