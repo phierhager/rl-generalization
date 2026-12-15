@@ -122,19 +122,24 @@ def reconsider(trials, reference, capability, seed, archive, *, captured, stats,
     return live.BASE_FALLBACK(trials, reference, capability, seed, None, **options)
 
 
+def operate(design, identity, namespace, arm):
+    prior = live.portfolio.combined.baseline.prior
+    context_evidence = dict(checked_context=0, context_nominations=0)
+    route = partial(reconsider, allow_context_delay=arm != ARMS[0], directed=arm == DIRECTIONAL,
+                    context_evidence=context_evidence)
+    with (patch.multiple(live, restore=restore, reconsider=route),
+          patch.object(prior, 'DECLARED_ROUTES', (*prior.DECLARED_ROUTES, TAG))):
+        result, stats = live.run(design, identity, live.PRIMARY, namespace)
+    return result, dict(**stats, **context_evidence)
+
+
 def compare(identity, *, trial_design=False):
     cohort, law, draw = identity
     design = model.make_design(cohort)
-    prior = live.portfolio.combined.baseline.prior
     rows, shared = [], None
     arms = (*ARMS, DIRECTIONAL) if trial_design else ARMS
     for arm in arms:
-        context_evidence = dict(checked_context=0, context_nominations=0)
-        route = partial(reconsider, allow_context_delay=arm != ARMS[0], directed=arm == DIRECTIONAL,
-                        context_evidence=context_evidence)
-        with (patch.multiple(live, restore=restore, reconsider=route),
-              patch.object(prior, 'DECLARED_ROUTES', (*prior.DECLARED_ROUTES, TAG))):
-            result, stats = live.run(design, (model.FAMILY, law, draw), live.PRIMARY, f'{NAMESPACE}:{cohort}')
+        result, stats = operate(design, (model.FAMILY, law, draw), f'{NAMESPACE}:{cohort}', arm)
         trace, = result.pop('arms').values()
         if shared is not None and shared != result:
             raise ValueError('pair all live contexts and clocks within the contrast')
@@ -143,7 +148,7 @@ def compare(identity, *, trial_design=False):
         repaired = [item['finish'] - edit for item in trace['trials']
                     if item['approval'] and item['route'] == TAG and item['start'] >= edit]
         final = live.slot.routes.active_route(dict(result, arms={arm: trace}), arm, 'final')
-        rows.append(dict(cohort=cohort, law=law, draw=draw, arm=arm, **stats, **context_evidence,
+        rows.append(dict(cohort=cohort, law=law, draw=draw, arm=arm, **stats,
                          early=clocks['early']['gain'], final=clocks['final']['gain'],
                          repaired=min(repaired, default=None), active=clocks['final']['active'],
                          delay_final=final == TAG,
