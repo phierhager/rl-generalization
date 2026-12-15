@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import product
 from pathlib import Path
 from statistics import mean
@@ -40,7 +41,8 @@ def fit(episodes, spec, delay, basis):
     payoffs = np.array([payout for _, _, payout in episodes])
     for repeat, (words, commands, _) in enumerate(episodes):
         for age, action in enumerate(commands):
-            word = feedback.current_state(words[age], commands[max(0, age - delay):age], spec.dynamics)
+            latency = delay.get(words[age], 0) if isinstance(delay, dict) else delay
+            word = feedback.current_state(words[age], commands[max(0, age - latency):age], spec.dynamics)
             active = spec.terms.get((word, action))
             if active is not None:
                 rows[repeat][:, active] += basis[age, :, None] / len(commands)
@@ -75,15 +77,16 @@ class ClockActor(feedback.Actor):
         return max(self.spec.commands, key=lambda command: sum(weights[self.spec.terms[word, command]]))
 
 
-def compare(identity):
+def compare(identity, *, fit_episodes=FIT, check_episodes=CHECK):
     family, law, draw = identity
     seed = f'disclosed-clock-return-features:{family}:{draw}'
+    required = fit_episodes + check_episodes
     episodes, commands, charge, scope = feedback.gather(
-        disclosed, family, law, f'{seed}:fitting', FIT + CHECK,
+        disclosed, family, law, f'{seed}:fitting', required,
         lambda available, fallback: feedback.Uniform(available, fallback, f'{seed}:fitting'))
-    if len(episodes) != FIT + CHECK:
+    if len(episodes) != required:
         raise ValueError('both fits need the same authenticated complete episodes')
-    learning, checking = episodes[:FIT], episodes[FIT:]
+    learning, checking = episodes[:fit_episodes], episodes[fit_episodes:]
     labels = {word for path, _, _ in learning for word in path}
     tables = [feedback.transition_map(feedback.transition_rows(learning, delay), 8) for delay in feedback.DELAYS]
     checked = [feedback.predict_score(feedback.transition_rows(checking, delay), transition, len(labels))
@@ -109,8 +112,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--first-draw', type=int, required=True)
     parser.add_argument('--draws', type=int, default=12)
+    parser.add_argument('--fit-episodes', type=int, default=FIT)
+    parser.add_argument('--check-episodes', type=int, default=CHECK)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if min(args.fit_episodes, args.check_episodes) < 1:
+        parser.error('fit and validation both require protected outcomes')
     roster = product(FAMILIES, REGIMES, range(args.first_draw, args.first_draw + args.draws))
     with ProcessPoolExecutor(max_workers=4) as pool:
-        write_csv(args.output, [row for group in pool.map(compare, roster) for row in group])
+        check = partial(compare, fit_episodes=args.fit_episodes, check_episodes=args.check_episodes)
+        write_csv(args.output, [row for group in pool.map(check, roster) for row in group])
