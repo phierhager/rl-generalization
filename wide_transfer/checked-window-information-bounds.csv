@@ -1,0 +1,17 @@
+commitment_upper,exact_gain,information_cells,law,raw_gain_upper,representation,task,worlds
+0.5,1/2,3,stationary,0.5,final_phase,phase_slip_order,12
+0.5,1/2,6,stationary,0.5,last_two_phases,phase_slip_order,12
+0.75,3/4,9,stationary,0.75,first_and_last_phases,phase_slip_order,12
+0.75,3/4,7,stationary,0.75,unordered_phase_values,phase_slip_order,12
+1.0,1,12,stationary,1.0,ordered_phase_values,phase_slip_order,12
+0.5,1/2,3,objective,0.5,final_phase,phase_slip_order,12
+0.75,3/4,6,objective,0.75,last_two_phases,phase_slip_order,12
+0.75,3/4,9,objective,0.75,first_and_last_phases,phase_slip_order,12
+0.75,3/4,7,objective,0.75,unordered_phase_values,phase_slip_order,12
+1.0,1,12,objective,1.0,ordered_phase_values,phase_slip_order,12
+0.75,,,stationary,,offers_without_preview_rank_1,irrevocable_rank_selection,
+0.5928571428571429,,,stationary,,offers_without_preview_rank_2,irrevocable_rank_selection,
+0.5928571428571429,,,stationary,,offers_without_preview_rank_3,irrevocable_rank_selection,
+0.75,,,stationary,,offers_without_preview_rank_4,irrevocable_rank_selection,
+0.6714285714285714,77476445987/420175000000,,stationary,0.1843908989992265,all_offer_histories_without_previews,irrevocable_rank_selection,
+1.0,1,,stationary,1.0,previews_and_offer_histories,irrevocable_rank_selection,
