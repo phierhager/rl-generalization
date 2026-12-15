@@ -1,9 +1,9 @@
 edit,established_final_shortfall,families,final_only_joint,gain_threshold,lost_joint,lost_only_gain,missed_final_gain,new_joint,retained_joint,stationary_joint
-actions,8,304,5,80,29,27,24,4,55,84
-observation,17,304,7,80,42,41,35,2,42,84
-dynamics,39,304,1,80,49,48,48,4,35,84
-objective,30,304,1,80,53,46,52,3,31,84
-actions,0,304,0,90,2,2,2,1,16,18
-observation,1,304,0,90,3,2,3,2,15,18
-dynamics,2,304,0,90,5,5,5,0,13,18
-objective,2,304,0,90,5,4,5,1,13,18
+actions,8,308,5,80,29,27,24,4,55,84
+observation,17,308,7,80,42,41,35,2,42,84
+dynamics,39,308,1,80,49,48,48,4,35,84
+objective,30,308,1,80,53,46,52,3,31,84
+actions,0,308,0,90,2,2,2,1,16,18
+observation,1,308,0,90,3,2,3,2,15,18
+dynamics,2,308,0,90,5,5,5,0,13,18
+objective,2,308,0,90,5,4,5,1,13,18
