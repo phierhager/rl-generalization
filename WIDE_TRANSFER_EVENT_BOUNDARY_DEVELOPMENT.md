@@ -14,3 +14,18 @@ In the first cohort, draws 2221600–2221607, the event learner identified the v
 | Variable investment | 0/24 | 9/24 | 24/24 |
 
 The second cohort used fresh draws 2221700–2221707 under stationary, recoded observation and remapped action laws. It located all 3,072 held-out openings with the balanced event survey. That survey charged 8,712 interactions per Banqi draw and 9,000 per investment draw. Each family supplied a different event predicate. Banqi opened after departing its repeated waiting symbol. The investment task displayed a distinctive commitment symbol. This experiment measures boundary identification. The charged interactions count toward the budget of any later continuation fit. All paired rows reproduced independently. [Balanced survey records](wide_transfer/balanced-event-boundary-development.csv)
+
+## Reuse a continuation when idle time varies
+
+On fresh draws 2221900–2221907, both arms use the checked event to start random protected actions. They share the remaining fitting budget. The first arm keys a continuation by the complete multiset of observations before the event. The second omits the most frequent intervening observation from the reference histories. Both keep the opening and final prefix readings, check the exact public continuation after the event, and use independent pressure and gain admission. The transformation pools histories with different counts of the inferred waiting symbol. [Paired workflow implementation](wide_transfer/event_preview_replay_development.py)
+
+| Variable opening | Gain using all preview readings | Gain omitting repeated waits | Approvals after omitting waits |
+| --- | ---: | ---: | ---: |
+| Banqi stationary | 0.00% | 28.90% | 8/8 |
+| Banqi observation edit | 0.00% | 28.90% | 8/8 |
+| Banqi action edit | 0.00% | 31.16% | 8/8 |
+| Investment stationary | 0.00% | 45.27% | 8/8 |
+| Investment observation edit | 0.00% | 45.27% | 8/8 |
+| Investment action edit | 0.00% | 44.55% | 8/8 |
+
+The two arms had equal gains and approvals in all 48 fixed-opening pairs. The variable openings left the full-multiset learner with more distinct fitted keys and no certified gain. In the disclosed variants, the omitted waits leave the productive transitions unchanged. Fresh whole-policy evidence verified the resulting gain, with zero assessed raw losses. All 192 records reproduced independently. The rate of gain under the new key is below the 80% target. [Checked continuation outcomes](wide_transfer/event-preview-replay-development.csv)

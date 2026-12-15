@@ -43,7 +43,7 @@ def panel(jittered):
         with patch.multiple(design, TASKS=JITTERED, FAMILIES=families):
             return design.Episodes(family, law, switch, seed)
 
-    return SimpleNamespace(Episodes=episodes, reference=design.reference)
+    return SimpleNamespace(Episodes=episodes, reference=design.reference, ceiling=design.ceiling)
 
 
 def events(words):

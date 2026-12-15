@@ -35,9 +35,35 @@ def case(horizon, count):
                    certified=book.gain_lower > 0. and book.harm_upper <= .05)
 
 
+def conditional_case(count):
+    horizon = 64
+    rng = np.random.default_rng(2221980+count)
+    rare = rng.random(count) < .12
+    arrivals = rng.integers(horizon, size=count)
+    event = np.arange(horizon)[None, :] == arrivals[:, None]
+    positive = rng.random((count, horizon)) < .5
+    at_event = positive[np.arange(count), arrivals]
+    payouts = .5 + (2*at_event.astype(float)-1)*.24
+    risk = np.where(rare, np.where(at_event, .16, .015), np.where(at_event, .022, .004))
+    harms = rng.random(count) < risk
+    log = np.full(event.shape, .5)
+    groups = (('rare_event', rare, .12, .16, .03064), ('common_event', ~rare, .88, .022, .02986))
+    for name, visible, chance, conditional, absolute in groups:
+        selected = event & visible[:, None]
+        proof = validate(payouts, harms, log, positive, selected, max_changes=1, minimum=.5,
+                         alpha=.025, conditional=True)
+        yield dict(candidate=name, trajectories=count, gain=.24*chance, harm=absolute,
+                   conditional_harm=conditional, gain_lower=proof.gain_lower, harm_upper=proof.harm_upper,
+                   exposure_lower=proof.exposure_lower, conditional_upper=proof.conditional_harm_upper)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--conditional', action='store_true')
     args = parser.parse_args()
-    trials = product((16, 64, 256), (4096, 16384))
-    write_csv(args.output, [row for setting in trials for row in case(*setting)])
+    if args.conditional:
+        write_csv(args.output, [row for size in (512, 4096, 32768) for row in conditional_case(size)])
+    else:
+        trials = product((16, 64, 256), (4096, 16384))
+        write_csv(args.output, [row for setting in trials for row in case(*setting)])

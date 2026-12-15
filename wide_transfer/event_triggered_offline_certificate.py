@@ -12,9 +12,11 @@ class Evidence:
     gain_lower: float
     harm_upper: float
     max_weight: float
+    exposure_lower: float | None = None
+    conditional_harm_upper: float | None = None
 
 
-def validate(payout, harm, logger, alternative, selected, *, max_changes, minimum, alpha=.05):
+def validate(payout, harm, logger, alternative, selected, *, max_changes, minimum, alpha=.05, conditional=False):
     """The caller supplies a pathwise limit and a support bound for its frozen policy.
 
     Selectors act before observing the current action or outcome. They can depend on the
@@ -41,7 +43,16 @@ def validate(payout, harm, logger, alternative, selected, *, max_changes, minimu
     joint = weights.prod(axis=1)
     if not np.isfinite(maximum) or not np.all(joint <= maximum*(1.+1e-12)):
         raise ValueError('the trajectory weighting exceeds its declared pathwise envelope')
-    gain, uncertainty = estimate((joint-1)*payout, maximum/2, alpha/2)
-    harm_mean, margin = estimate(joint*harm, maximum/2, alpha/2)
+    tail = alpha / (4 if conditional else 2)
+    gain, uncertainty = estimate((joint-1)*payout, maximum/2, tail)
+    harm_mean, margin = estimate(joint*harm, maximum/2, tail)
     lower = max(-1., min(1., gain-uncertainty)) if max_changes else 0.
-    return Evidence(lower, min(1., harm_mean+margin), maximum)
+    result = Evidence(lower, min(1., harm_mean+margin), maximum)
+    if not conditional:
+        return result
+    exposed = joint * selected.any(axis=1)
+    mass, slack = estimate(exposed, maximum/2, tail)
+    mass_lower = max(0., min(1., mass-slack))
+    joint_harm, slack = estimate(exposed*harm, maximum/2, tail)
+    exposure_risk = min(1., (joint_harm+slack)/mass_lower) if mass_lower else None
+    return Evidence(result.gain_lower, result.harm_upper, maximum, mass_lower, exposure_risk)
