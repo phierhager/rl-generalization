@@ -1,5 +1,6 @@
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 
 const WIDTH = 4;
 const BASE = 3;
@@ -203,16 +204,20 @@ function report(seed, repeats) {
   return {exact, cells};
 }
 
-const [output, inputSeed, inputEpisodes = '4096'] = process.argv.slice(2);
-const seed = Number(inputSeed);
-const episodes = Number(inputEpisodes);
-if (!output || !Number.isSafeInteger(seed) || !Number.isSafeInteger(episodes) || episodes < 1) {
-  throw Error('Usage: node offline_reply_identification.mjs OUTPUT SEED [EPISODES]');
+export {BASE, WIDTH, WORDS, TRUE_BOOK, BALLS, BITS, perfectBooks, shuffled};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [output, inputSeed, inputEpisodes = '4096'] = process.argv.slice(2);
+  const seed = Number(inputSeed);
+  const episodes = Number(inputEpisodes);
+  if (!output || !Number.isSafeInteger(seed) || !Number.isSafeInteger(episodes) || episodes < 1) {
+    throw Error('Usage: node offline_reply_identification.mjs OUTPUT SEED [EPISODES]');
+  }
+  const result = report(seed, episodes);
+  mkdirSync(output, {recursive: true});
+  const keys = Object.keys(result.cells[0]);
+  const lines = result.cells.map(row => keys.map(key => row[key]).join(','));
+  writeFileSync(join(output, 'reply-identification.csv'), [keys.join(','), ...lines, ''].join('\n'));
+  writeFileSync(join(output, 'reply-identification-exact.json'), JSON.stringify(result.exact, null, 2) + '\n');
 }
-const result = report(seed, episodes);
-mkdirSync(output, {recursive: true});
-const keys = Object.keys(result.cells[0]);
-const lines = result.cells.map(row => keys.map(key => row[key]).join(','));
-writeFileSync(join(output, 'reply-identification.csv'), [keys.join(','), ...lines, ''].join('\n'));
-writeFileSync(join(output, 'reply-identification-exact.json'), JSON.stringify(result.exact, null, 2) + '\n');
 
