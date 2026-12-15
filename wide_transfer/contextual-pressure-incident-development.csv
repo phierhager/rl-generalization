@@ -1,0 +1,5 @@
+active,alarm_cause,arm,cumulative,draw,earliest_pressure,early,exposed,family,final,first_alarm,initial,law,paid,post_edit_pressure,pre_alarm,pressure_charge,pressure_resets,raw,sampled,scope,switch
+False,raw_loss,paired_pressure,0.00013564947139344379,2268465,,0.0,True,irreversible_pigment_binding_hidden_delay,0.0,330,27324,aliased,False,,False,0,0,True,0.0,False,31642
+False,command_pair_pressure_loss,staggered_pressure,0.0015308322405198072,2268465,30591,0.0,True,irreversible_pigment_binding_hidden_delay,0.0,2122,27324,aliased,False,2122,False,148,2,False,0.0,False,31642
+False,raw_loss,randomized_pressure,0.00013564947139344379,2268465,,0.0,True,irreversible_pigment_binding_hidden_delay,0.0,330,27324,aliased,False,,False,0,0,True,0.0,False,31642
+False,raw_loss,tighter_staggered_pressure,-0.0015516357421875,2268465,28655,0.0,True,irreversible_pigment_binding_hidden_delay,0.0,330,27324,aliased,False,,False,363,3,True,0.0,False,31642
