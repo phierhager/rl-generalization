@@ -37,37 +37,51 @@ OFFERS, LOT = tuple(range(7)), 4
 
 
 @cache
-def completions(seen):
-    other = tuple(value for value in OFFERS if value not in seen)
-    return tuple(tuple(sorted((*seen, *tail))) for tail in combinations(other, LOT - len(seen)))
+def completions(required):
+    other = tuple(value for value in OFFERS if value not in required)
+    return tuple(tuple(sorted((*required, *tail))) for tail in combinations(other, LOT - len(required)))
 
 
 @cache
-def stopping_probability(seen, rank):
-    possible = completions(seen)
+def stopping_probability(seen, rank, preview=()):
+    possible = completions(tuple(sorted(set(seen) | set(preview))))
     immediate = Fraction(sum(sample[rank] == seen[-1] for sample in possible), len(possible)) if seen else Fraction(0)
     if len(seen) == LOT:
         return immediate
-    available = tuple(value for value in OFFERS if value not in seen)
-    defer = sum(stopping_probability((*seen, value), rank) for value in available) / len(available)
+    counts = Counter(value for sample in possible for value in sample if value not in seen)
+    defer = sum(Fraction(count, counts.total()) * stopping_probability((*seen, value), rank, preview)
+                for value, count in counts.items())
     return max(immediate, defer)
 
 
 def rank_rows():
     results = [stopping_probability((), rank) for rank in range(LOT)]
-    average = sum(results) / LOT
-    payout = Fraction(84, 100) * average ** IrreversibleRank.groups + Fraction(16, 100) * average
     for rank, result in enumerate(results, 1):
         yield dict(task='irrevocable_rank_selection', law='stationary', representation=f'offers_without_preview_rank_{rank}',
                    commitment_upper=float(result))
-    yield dict(task='irrevocable_rank_selection', law='stationary', representation='all_offer_histories_without_previews',
-               commitment_upper=float(average), raw_gain_upper=float(payout), exact_gain=str(payout))
-    yield dict(task='irrevocable_rank_selection', law='stationary', representation='previews_and_offer_histories',
-               commitment_upper=1., raw_gain_upper=1., exact_gain='1')
+    for size in range(LOT + 1):
+        previews = tuple(combinations(OFFERS, size))
+        average = sum(stopping_probability((), rank, preview) for rank, preview in product(range(LOT), previews))
+        average /= LOT * len(previews)
+        payout = Fraction(84, 100) * average ** IrreversibleRank.groups + Fraction(16, 100) * average
+        yield dict(task='irrevocable_rank_selection', law='stationary', representation=f'offer_history_and_{size}_preview_values',
+                   commitment_upper=float(average), raw_gain_upper=float(payout), exact_gain=str(payout))
+
+
+def rank_memory():
+    choices = tuple(combinations(OFFERS, LOT))
+    single = max(len({preview[rank] for preview in choices}) for rank in range(LOT))
+    both = max(len({(preview[rank], preview[LOT - 1 - rank]) for preview in choices}) for rank in range(LOT))
+    yield dict(task='irrevocable_rank_selection', law='stationary', representation='known_rank_before_encoding',
+               information_cells=single, fixed_bits=(single - 1).bit_length())
+    yield dict(task='irrevocable_rank_selection', law='objective', representation='known_rank_either_objective_after_encoding',
+               information_cells=both, fixed_bits=(both - 1).bit_length())
+    yield dict(task='irrevocable_rank_selection', law='all_ranks', representation='unknown_rank_at_encoding',
+               information_cells=len(choices), fixed_bits=(len(choices) - 1).bit_length())
 
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--output', type=Path, required=True)
     args = cli.parse_args()
-    write_csv(args.output, [*phase_rows(), *rank_rows()])
+    write_csv(args.output, [*phase_rows(), *rank_rows(), *rank_memory()])

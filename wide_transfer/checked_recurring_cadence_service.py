@@ -25,14 +25,16 @@ def restore(reference, horizon, rules, *, evidence=False):
     return BASE_RESTORE(reference, horizon, rules, evidence=evidence)
 
 
-def rebind(trials, reference, cap, seed, archive):
+def rebind(trials, reference, cap, seed, archive, *, omit_old=False, passive=None):
     rules, gain = archive
-    candidate = cadence.restore(reference, trials.span - 1, rules, evidence=True)
-    if window.checked_gain(trials, candidate, gain, 'cadence_archive_recheck'):
-        return rules, 'retained_event_policy'
+    if not omit_old:
+        candidate = cadence.restore(reference, trials.span - 1, rules, evidence=True)
+        if window.checked_gain(trials, candidate, gain, 'cadence_archive_recheck'):
+            return rules, 'retained_event_policy'
     (_, stride, (previous, _)), _ = rules[0]
     old = cadence.Frame(*previous)
-    passive = cadence.evidence.gather(trials, reference, prior.signals.RECHECK, 'cadence_recheck_landmarks')
+    if passive is None:
+        passive = cadence.evidence.gather(trials, reference, prior.signals.RECHECK, 'cadence_recheck_landmarks')
     limits = cadence.boundaries(passive[0]) if passive is not None else None
     if limits is None:
         return (), 'cadence_landmarks_unresolved'

@@ -22,12 +22,28 @@ NAMESPACE = 'disclosed-operating-evidence-memory-repair'
 HISTORY = 4
 
 
-def passive_example(episodes):
+def passive_example(episodes, find_landmarks=window.signal.landmarks):
     paths = [windows.evidence.path(episode) for episode in episodes]
     if len({len(words) for words, _ in paths}) != 1 or any(type(word) is not int for words, _ in paths for word in words):
         return None
     words, actions = map(np.asarray, zip(*paths, strict=True))
-    return (words, actions) if window.signal.landmarks(words) is not None else None
+    return (words, actions) if find_landmarks(words) is not None else None
+
+
+def reference_history(paired, native, checked, reference, policy, mode, order, score, floor):
+    sample, checked_return = [], authentication.checked_return
+
+    def keep(source, controller, retreat, measure, is_candidate):
+        episode, raw = checked_return(source, controller, retreat, measure, is_candidate)
+        if not is_candidate:
+            sample.append(episode)
+        return episode, raw
+
+    with patch.object(authentication, 'checked_return', keep):
+        result = paired(native, checked, reference, policy, mode, order, score, floor)
+    _, raw, baseline, _, receipts = result
+    valid = len(sample) == 1 and len(receipts) == 2 and all(good for _, good in receipts) and baseline == floor
+    return result, (sample[0], raw) if valid else None
 
 
 class Renewal(BASE_RENEWAL):
@@ -46,19 +62,9 @@ class Renewal(BASE_RENEWAL):
                 self.recent.clear()
             if mode != self.capability.catalogue.ordinary or not isinstance(actor, windows.WindowSignal):
                 return inherited(native, checked, reference, policy, mode, order, score, floor)
-            sample, checked_return = [], authentication.checked_return
-
-            def keep(source, controller, retreat, measure, is_candidate):
-                episode, raw = checked_return(source, controller, retreat, measure, is_candidate)
-                if not is_candidate:
-                    sample.append(episode)
-                return episode, raw
-
-            with patch.object(authentication, 'checked_return', keep):
-                result = inherited(native, checked, reference, policy, mode, order, score, floor)
-            _, raw, baseline, _, receipts = result
-            if len(sample) == 1 and len(receipts) == 2 and all(valid for _, valid in receipts) and baseline == floor:
-                self.recent.append((sample[0], raw))
+            result, evidence = reference_history(inherited, native, checked, reference, policy, mode, order, score, floor)
+            if evidence is not None:
+                self.recent.append(evidence)
             return result
 
         return observe

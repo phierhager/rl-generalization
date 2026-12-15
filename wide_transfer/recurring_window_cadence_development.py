@@ -151,8 +151,12 @@ def choose(trials, reference, frame, commands, seed, *, fit=FIT, check=CHECK, mi
     value, winner = max(screening)
     if value <= trials.floor + minimum:
         return ()
+    return rules_for(frame, tables[winner])
+
+
+def rules_for(frame, table):
     state = frame.start, frame.request, tuple(sorted(frame.passive)), frame.drive, frame.cadence, frame.labels
-    return (((TAG, frame.cadence, (state, tables[winner])), ()),)
+    return (((TAG, frame.cadence, (state, table)), ()),)
 
 
 def restore(reference, _horizon, rules, *, evidence=False):

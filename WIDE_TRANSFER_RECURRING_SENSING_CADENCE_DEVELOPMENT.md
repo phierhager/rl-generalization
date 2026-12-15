@@ -19,3 +19,14 @@ An eight-draw matched live test adds the checked cadence to the existing coheren
 | Action meanings | 11.88% | 94.51% | 14,821.5 |
 
 The reference supplied zero receiver gain, and the recurring route served all eight final draws in every ordinary receiver law. The same implementation reproduced the existing beacon outcomes across all seven laws on matched draws. Both adverse receiver laws initially released all eight policies under the pre-edit law and ended fully inactive after the change. Every fixed-law and live record reproduced exactly. No arm recorded raw losses, paid losses or scope failures. Early gain and the simultaneous 5% harm target remain unverified. [Live records](wide_transfer/checked-recurring-cadence-live-development.csv)
+
+## Spend fewer fitting resets after withdrawal
+
+Test the six maps in a seeded order and advance the first map that clears the archive threshold on two fresh complete returns. Check it on six additional protected returns before the independent pressure and gain admission. If none of the early checks qualifies, use the ordinary full screen when budget permits. Across twelve fresh matched draws per law, the smaller search improved early gain after every edit, while all ordinary final gains were 94.59% and both adverse laws ended inactive. All 168 records reproduced exactly. [Priority map checks](wide_transfer/recurring_cadence_early_rebind_development.py) · [Matched records](wide_transfer/recurring-cadence-early-rebind-development.csv)
+
+| Receiver edit | Full screen early gain | Priority search early gain | Full screen / priority median repair interactions |
+| --- | ---: | ---: | ---: |
+| Dynamics | 7.83% | 31.34% | 13,923 / 12,696.5 |
+| Objective | 0.00% | 15.67% | 14,889.5 / 13,412 |
+| Observations | 15.67% | 39.25% | 13,407 / 12,180.5 |
+| Action meanings | 0.00% | 15.67% | 14,889.5 / 13,341 |
