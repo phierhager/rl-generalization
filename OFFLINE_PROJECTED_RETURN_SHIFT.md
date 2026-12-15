@@ -1,0 +1,29 @@
+# Bound the return error of the decision taken after model search
+
+An accurate model on its logs can fail on a selected sequence even if its measured local effects are exactly correct. Let $P$ be the logging law for complete trajectories. Let $Q$ and $B$ be the laws induced by the proposed and reference policies in the same environment. Suppose the relevant likelihood ratios with respect to $P$ exist. In a controlled process with known policies, their values are products of action propensity ratios on the logged public history. Write $W=(dQ-dB)/dP$, and let $e$ be the error in a frozen bounded return forecast. The error in the predicted gain is $\mathbb E_P[We]$.
+
+Suppose validation gives simultaneous bounds $b_j$ on the residual coefficients in resolved orthonormal directions $\phi_j$, and an upper bound $\sigma$ on the root mean square residual in the remaining directions. Writing $\Pi$ for projection onto the resolved span gives
+
+$$
+U(Q,B)=\sum_j b_j|\mathbb E_P[W\phi_j]|+\sigma\lVert W-\Pi W\rVert_{L^2(P)}.
+$$
+
+The first term follows from the coefficient intervals. The second is Cauchy–Schwarz on the unresolved component. Over a residual ball without payoff constraints, taking the residual opposite the unresolved density direction attains the second term. For a positive predicted gain, a policy with $U/\widehat G<1$ has positive lower gain under the validated bounds. A shared unsupported trajectory mass can be treated through a separate bound on its contribution to the difference. When support is missing and cannot be constrained, the residual bound from the logs supplies no credit for those consequences. [Common-prefix structural bounds](PRINCIPLE.md#coverage-is-directional) · [Paired trajectory evidence](PRINCIPLE.md#compare-policies-on-the-trajectory-mass-where-they-differ)
+
+## An exact finite-horizon example
+
+Consider $H$ binary commands. The reference and logger choose fair independent commands. The proposed policy selects the model's preferred sign independently with probability $(1+s)/2$. The forecast is additive, with predicted gain $0.24s$. The intercept and all single-command effects are given exactly. The root mean square error allowance for higher-order interactions is 1% of the normalized return range. The squared unresolved density norm is $(1+s^2)^H-1-Hs^2$. This follows by expanding the product of the independent command likelihood ratios and removing the constant and degree-one terms. Every trajectory has logging support, and increasing $H$ makes a high-tilt plan concentrate on paths that account for very little validation mass.
+
+The second calculation uses the independently known return range $[0,1]$. Under this symmetric setup, averaging any feasible residual over command permutations preserves the target return and reduces its squared norm. This reduces bounded residual search to $H+1$ counts of favorable signs. A convex dual gives a lower gain bound at every feasible multiplier. Evaluate both bounds on the same grid with spacing 0.005.
+
+| Decisions | Largest tilt with a positive projected bound | Largest tilt certified with bounded payouts | Tilt maximizing the bounded lower gain | Highest bounded lower gain |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 1.000 | 1.000 | 1.000 | 20.68% |
+| 8 | 1.000 | 1.000 | 0.750 | 12.52% |
+| 16 | 0.640 | 0.665 | 0.430 | 6.99% |
+| 32 | 0.390 | 0.410 | 0.260 | 4.03% |
+| 64 | 0.240 | 0.250 | 0.155 | 2.30% |
+
+At sixteen decisions, the fully optimized plan predicts 24 points of gain. A bounded alternative payoff law agrees with every additive effect, changes the logger's root mean square return by only 0.289%, and gives that plan zero return, a 50-point loss relative to the reference. Construct it by projecting the indicator of the one greedy sequence off the intercept and single-command effects, then scaling its residual until the greedy return reaches zero. The projected bound certifies smaller tilts from the same evidence. [Deterministic comparisons](wide_transfer/projected-return-shift.csv) · [Calculation and bounded alternative](wide_transfer/projected_return_shift.py)
+
+With noisy payouts, held-out squared prediction error upper-bounds squared conditional-mean error because it includes payout variance. In a new study, frozen candidates and separate validation could measure this error budget, test whether it orders actual baseline-relative failures across search budgets, and compare its predicted frontier with observed whole-policy returns. A harm certificate can apply the same contrast to a separately defined binary loss outcome and use its own validated residual bounds.
