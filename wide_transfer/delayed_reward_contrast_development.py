@@ -93,7 +93,7 @@ def policy_bank(design, seed):
     return tuple(map(dict, sorted(policies)))
 
 
-def fit(trials, reference, commands, seed, arm):
+def fit(trials, reference, commands, seed, arm, *, extend_below=None, reserve=0):
     model = direct.identify(trials, reference, commands, seed)
     if model is None:
         return (), False, 1.
@@ -101,33 +101,41 @@ def fit(trials, reference, commands, seed, arm):
     spec = ReturnDesign(commands, transitions)
     initial = spec.variance()
     trained = []
-    full = LONG if arm == ARMS[-1] else SHORT
     uniform = DeadlineController(Uniform(commands, reference.fallback, f'{seed}:uniform-returns'))
     policies = policy_bank(spec, seed) if arm == ARMS[1] else ()
     forecasts = np.array([spec.forecast(policy, trials.span - 1) for policy in policies])
-    for index in range(full):
-        actor = uniform
-        if policies and index % 4:
-            winner = int(np.argmax(spec.information(forecasts)))
-            actor = DeadlineController(feedback.Actor(reference.fallback, delay, policies[winner], transitions))
-        measured = trials.sample(actor, 'protected_directional_reward_fit')
-        if measured is None:
-            break
-        episode, raw = measured
-        words, pressed = feedback.evidence.words_and_commands(episode, include_terminal=True)
-        trained.append((words, pressed, raw - trials.floor))
-        spec.record(words, pressed, delay)
-    ratio = spec.variance() / initial
-    if len(trained) != full:
-        return (), True, ratio
     model_counts = {key: Counter({following: 1}) for key, following in transitions.items()}
-    policy, _ = feedback.make_policy(spec.words, commands, model_counts, trained, delay)
-    actor = DeadlineController(feedback.Actor(reference.fallback, delay, policy, transitions))
-    evaluated = trials.gather(actor, graph.SCREEN, 'fresh_directional_return_check')
-    if (len(evaluated) == graph.SCREEN
-            and mean(raw for _, raw in evaluated) - trials.floor >= live.slot.MIN_GAIN * (1. - trials.floor)):
-        return (delay, policy, transitions), True, ratio
-    return (), True, ratio
+    first = LONG if arm == ARMS[-1] else SHORT
+    checkpoints = (first, LONG) if extend_below is not None and first < LONG else (first,)
+    width = 1. - trials.floor
+    best, best_gain = (), live.slot.MIN_GAIN * width
+    for target in checkpoints:
+        remaining = target - len(trained)
+        if trials.available() < remaining + graph.SCREEN + reserve:
+            break
+        for index in range(len(trained), target):
+            actor = uniform
+            if policies and index % 4:
+                winner = int(np.argmax(spec.information(forecasts)))
+                actor = DeadlineController(feedback.Actor(reference.fallback, delay, policies[winner], transitions))
+            measured = trials.sample(actor, 'protected_directional_reward_fit')
+            if measured is None:
+                return (), True, spec.variance() / initial
+            episode, raw = measured
+            words, pressed = feedback.evidence.words_and_commands(episode, include_terminal=True)
+            trained.append((words, pressed, raw - trials.floor))
+            spec.record(words, pressed, delay)
+        policy, _ = feedback.make_policy(spec.words, commands, model_counts, trained, delay)
+        actor = DeadlineController(feedback.Actor(reference.fallback, delay, policy, transitions))
+        evaluated = trials.gather(actor, graph.SCREEN, 'fresh_directional_return_check')
+        if len(evaluated) != graph.SCREEN:
+            return (), True, spec.variance() / initial
+        gain = mean(raw for _, raw in evaluated) - trials.floor
+        if gain >= best_gain:
+            best, best_gain = (delay, policy, transitions), gain
+        if extend_below is not None and best_gain >= extend_below * width:
+            break
+    return best, True, spec.variance() / initial
 
 
 def proposals(design, family, law, seed, arm):
