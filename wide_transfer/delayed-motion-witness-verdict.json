@@ -1,0 +1,1 @@
+{"gates": {"adverse_abstention": true, "delayed_response": true, "emitter_preservation": false, "measured_harm": false, "paired_lift": true, "placebo": true, "refusal": true, "scope_and_budget": true, "shear_joint_80": false, "unrelated_preservation": true}, "ordinary_joint_80": 3, "ordinary_joint_90": 0, "passed": false}
