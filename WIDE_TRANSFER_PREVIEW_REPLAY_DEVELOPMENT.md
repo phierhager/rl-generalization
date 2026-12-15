@@ -1,0 +1,20 @@
+# Check whether public preview order prevents trajectory reuse
+
+The disclosed native Banqi and network investment tasks produced near-oracle protected trajectories before the frozen portfolio learned a useful policy. This stage diagnostic supplies the exact opening time of the scored decisions. It tests how much gain becomes available once a policy can recognize when a recorded continuation is relevant. [External engineering histories](DELAYED_JOINT_REPLY_EXTERNAL_ENGINEERING.md) · [Context coverage calculation](CONTEXTUAL_REWARD_DISCOVERY.md)
+
+Both arms share the same protected trajectories. The reference acts until the supplied boundary and uniformly chosen commands follow. The first arm indexes a successful continuation by its literal preview. The second keeps the first and final preview symbols and uses the multiset of intervening symbols. For each observed key, retain the continuation with the highest observed protected return. The fitted policy uses the reference on a new key or after any departure from the stored continuation's public observations. It faces the existing command-pair pressure precheck and fresh whole-policy entry. The known boundary comes from the task declaration. All keys, commands, and policy return evidence come from interactions. [Diagnostic implementation](wide_transfer/preview_replay_development.py)
+
+Each arm fit on up to 20,000 interactions. The two fits received 163 source episodes per Banqi draw and 158 per investment draw. Draws 2221200–2221207 were fresh, with eight matched draws per family and law. Gains below include the 95% operating share.
+
+| Task and law | Ordered gain | Multiset gain | Multiset approvals |
+| --- | ---: | ---: | ---: |
+| Native Banqi stationary | 49.57% | 49.57% | 8/8 |
+| Native Banqi objective | 47.28% | 47.28% | 8/8 |
+| Native Banqi observations | 49.57% | 49.57% | 8/8 |
+| Native Banqi actions | 48.55% | 48.55% | 8/8 |
+| Network investment stationary | 0.00% | 61.65% | 8/8 |
+| Network investment objective | 0.00% | 58.92% | 8/8 |
+| Network investment observations | 0.00% | 61.65% | 8/8 |
+| Network investment actions | 0.00% | 59.67% | 8/8 |
+
+In network investment, all 158 ordered previews on each draw were distinct. The multiset key grouped them into 58.88 contexts on average, and both arms had the same recorded payoff maxima. Collapsing the preview order was sufficient to turn those trajectories into deployable continuations under independent entry. Banqi's preview order supplied no additional aliasing, and the same best-trajectory lookup reached at most 49.57% mean gain. Both families remained below the 80% target. All 128 rows reproduced independently. The assessments recorded zero raw losses, with only eight draws per exposed cell. This test starts fresh within each law and supplies the decision boundary from the disclosed task. [Paired records](wide_transfer/preview-replay-development.csv)
