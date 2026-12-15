@@ -24,6 +24,8 @@ TAG = 'checked_complete_variable_event_program'
 combined = portfolio.timing.portfolio
 existing = combined.events.reconsider
 base_restore = combined.restore
+base_window_fit = portfolio.archive.BASE_RECONSIDER
+window_fallback = portfolio.timing.BASE_COLLECT
 slot = combined.slot
 QUOTIENT_PREVIEW, QUOTIENT_SCREEN = 8, 4
 
@@ -128,26 +130,35 @@ def integrate(next_route, trials, reference, capability, seed, archive, *, captu
     return existing(additional, trials, reference, capability, seed, archive, captured=captured, stats=stats, **options)
 
 
-def run(design, identity, arm):
+def extend_windows(trials, reference, capability, seed, archive, *, captured, variable_counts, budget, adjustable,
+                   rebind, **options):
+    additional = partial(reconsider, window_fallback, captured=captured, budget=budget, adjustable=adjustable,
+                         rebind=rebind, variable_counts=variable_counts)
+    with patch.object(portfolio.timing, 'BASE_COLLECT', additional):
+        return base_window_fit(trials, reference, capability, seed, archive, captured=captured, **options)
+
+
+def run(design, identity, arm, namespace=NAMESPACE, *, after_windows=False):
     counts = dict(variable_signature=0, complete_trials=0, budget_declines=0, nominations=0, rechecked=0, charge=0)
     if arm == REFERENCE:
-        return portfolio.run(design, identity, portfolio.REBIND, NAMESPACE), counts
+        return portfolio.run(design, identity, portfolio.REBIND, namespace), counts
     if arm == REBIND:
         counts.update(rebind_trials=0, rebinds=0)
-    added = partial(integrate, variable_counts=counts, budget=FITTING[arm],
-                    adjustable=arm in (ADAPTIVE, REBIND), rebind=arm == REBIND)
+    options = dict(variable_counts=counts, budget=FITTING[arm], adjustable=arm in (ADAPTIVE, REBIND), rebind=arm == REBIND)
+    extension = (patch.object(portfolio.archive, 'BASE_RECONSIDER', partial(extend_windows, **options)) if after_windows
+                 else patch.object(combined.events, 'reconsider', partial(integrate, **options)))
     routes = (*combined.baseline.prior.DECLARED_ROUTES, TAG)
-    with (patch.object(portfolio.timing, 'BASE_RESTORE', restore), patch.object(combined.events, 'reconsider', added),
+    with (patch.object(portfolio.timing, 'BASE_RESTORE', restore), extension,
           patch.object(combined.baseline.prior, 'DECLARED_ROUTES', routes)):
-        return portfolio.run(design, identity, portfolio.REBIND, NAMESPACE), counts
+        return portfolio.run(design, identity, portfolio.REBIND, namespace), counts
 
 
-def compare(identity, arms=ARMS):
+def compare(identity, arms=ARMS, *, after_windows=False):
     family, law, draw = identity
     design = variable.PANELS.get(family, variable.events_panel)
     results, shared, baseline = [], None, None
     for arm in arms:
-        record, counts = run(design, identity, arm)
+        record, counts = run(design, identity, arm, after_windows=after_windows)
         trace, = record.pop('arms').values()
         if shared is None:
             shared, baseline = record, trace
@@ -179,6 +190,7 @@ if __name__ == '__main__':
     variant = cli.add_mutually_exclusive_group()
     variant.add_argument('--adaptive', action='store_true')
     variant.add_argument('--rebind', action='store_true')
+    cli.add_argument('--after-windows', action='store_true')
     args = cli.parse_args()
     cases = ((family, law, draw) for family, draw in product(args.families, range(args.first_draw, args.first_draw + args.draws))
              for law in variable.PANELS.get(family, variable.events_panel).regimes(family))
@@ -188,5 +200,5 @@ if __name__ == '__main__':
     if args.rebind:
         arms = REFERENCE, ADAPTIVE, REBIND
     with ProcessPoolExecutor(max_workers=4) as pool:
-        evaluate = partial(compare, arms=arms)
+        evaluate = partial(compare, arms=arms, after_windows=args.after_windows)
         write_csv(args.output, [row for group in pool.map(evaluate, cases) for row in group])
