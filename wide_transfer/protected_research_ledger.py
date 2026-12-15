@@ -113,7 +113,8 @@ COMPACT_PANELS = (
     ('commitment-slot-transfer-external', 'complete_replay_48', 'conditional_upper', 4, True),
     ('contextual-portfolio-transfer-external', 'contextual_reply_fallback', 'conditional_upper', 4, True),
     ('completed-window-transfer-external', 'completed_windows_with_rebind', 'conditional_upper', 4, True),
-    ('variable-commitment-transfer-external', 'variable_program_quotient_rebind', 'conditional_upper', 4, True, (),
+    ('variable-commitment-transfer-external', 'variable_program_quotient_rebind', 'conditional_upper', 4, True,
+     ('continuous_bistable_flexure_control',),
      ('native_pathfinding_two_agent_congestion', 'irreversible_component_pool_partition')),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',

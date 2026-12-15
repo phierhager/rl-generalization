@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from functools import partial
 from itertools import product
 from pathlib import Path
@@ -116,13 +117,23 @@ def extend(trials, reference, capability, seed, archive, *, captured, stats, **o
         return BASE_EXTENSION(trials, reference, capability, seed, archive, captured=captured, **options)
 
 
-def run(design, identity, arm, namespace=NAMESPACE):
-    stats = dict(fit_trials=0, delay_checks=0, last_delay=0, nominations=0, archive_rechecks=0, charge=0)
-    if arm == REFERENCE:
-        return portfolio.run(design, identity, portfolio.REBIND, namespace, after_windows=True)[0], stats
+@contextmanager
+def checked_delay_route(stats):
     prior = portfolio.combined.baseline.prior
     with (patch.multiple(portfolio, restore=restore, extend_windows=partial(extend, stats=stats)),
           patch.object(prior, 'DECLARED_ROUTES', (*prior.DECLARED_ROUTES, TAG))):
+        yield
+
+
+def delay_counts():
+    return dict(fit_trials=0, delay_checks=0, last_delay=0, nominations=0, archive_rechecks=0, charge=0)
+
+
+def run(design, identity, arm, namespace=NAMESPACE):
+    stats = delay_counts()
+    if arm == REFERENCE:
+        return portfolio.run(design, identity, portfolio.REBIND, namespace, after_windows=True)[0], stats
+    with checked_delay_route(stats):
         return portfolio.run(design, identity, portfolio.REBIND, namespace, after_windows=True)[0], stats
 
 
