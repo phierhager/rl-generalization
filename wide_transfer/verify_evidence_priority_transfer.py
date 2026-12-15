@@ -98,9 +98,11 @@ if __name__ == '__main__':
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         measured = list(pool.map(replay, CASES))
     check_readiness(measured)
+    destination = args.prepare_replays or args.output
+    destination.parent.mkdir(parents=True, exist_ok=True)
     if args.prepare_replays:
-        write_json(args.prepare_replays, measured)
+        write_json(destination, measured)
     elif json.loads(json.dumps(measured)) == read_json(REPLAYS):
-        write_json(args.output, dict(learner=seal, replays=measured))
+        write_json(destination, dict(learner=seal, replays=measured))
     else:
         raise ValueError('the hosted disclosed replays differ from the preselection seal')
