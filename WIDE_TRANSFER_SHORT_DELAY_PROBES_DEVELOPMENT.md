@@ -1,0 +1,21 @@
+# Separate the evidence for action delay and terminal gain
+
+This disclosed study varies the interventions on an existing lagged-feedback process. In the quiet variant, the target is constant within each reset. The passive reference therefore reveals little about occupancy changes. The intervention applies independently randomized commands for at most 32 steps and then retreats. Eight scoped episodes train a delay predictor and four independently check it. A positive delay margin permits a complete return fit. The usual held-back gain and pressure audit governs deployment. [Runnable comparison](wide_transfer/delayed_feedback_excitation_development.py)
+
+| Quiet lagged-feedback law | Passive gate final gain | Protected probe early gain | Protected probe final gain |
+| --- | ---: | ---: | ---: |
+| Stationary | 1.29% | 93.52% | 93.52% |
+| Dynamics | 5.40% | 93.00% | 93.00% |
+| Objective | 5.22% | 0.00% | 84.54% |
+| Observation | 6.10% | 0.00% | 84.76% |
+| Action semantics | 2.67% | 5.05% | 78.34% |
+
+The short probes cost a mean 442 interactions per quiet condition, before the separate complete return fit. The ordinary lagged-feedback process and concurrent fault isolation had identical outcomes with and without the new gate. The refractory telegraph process spent 408 interactions per draw on probes, nominated no delayed controllers, and fell from 15.05% to 11.55% final gain averaged across its five ordinary and two adverse laws. Across all 672 arm records, the observed raw, paid, and scope loss counts were zero. All adverse final active counts were zero. These are 12-draw disclosed comparisons.
+
+## Direct protected comparisons of reachable goals
+
+The cheaper return proposal learns command transitions from 16 short protected episodes. It constructs shortest-path policies within observed mutually reachable components, compares their terminal returns with two protected repetitions per variant, and uses a separate four-episode screen for the combined choice. A fresh set of fixed-law resets scores the proposal quality. The randomized reference fits terminal returns on 32 full episodes and uses eight more to choose a delay. [Runnable comparison](wide_transfer/delayed_feedback_goal_trials_development.py)
+
+The direct proposal used 44.37% fewer fitting and screening interactions in ordinary lagged feedback. It proposed a controller in all 60 draws and reached 88.61% mean screened proposal gain across the five laws. The randomized fit reached 98.41%. Short predictive checks declined to propose a delay-aware controller for either concurrent fault isolation or refractory telegraph control. The randomized fits reached 51.51% and 47.06% in those families. A usable delayed transition model permits a cheaper targeted return test, with lower attained gain here. Live admission and recertification require a separate evaluation.
+
+Independent runs reproduced all 672 live records from draws 2261900–2261911 and all 360 fixed-law records from draws 2262600–2262611. The SHA-256 digests are `fbc2655ac5af3be0e6f3a1e9c314262accb5affd8e5ac3ea7a4fd6477face21f` and `9be4bd7b651f879d73ed05b5e994bf672c7566315e32c55c1bc41c1cd7321e2a`. [Live records](wide_transfer/short-delay-probe-development.csv) · [Fixed-law records](wide_transfer/protected-goal-comparison-development.csv)
