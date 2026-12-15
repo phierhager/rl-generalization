@@ -43,7 +43,10 @@ def search(trials, reference, cap, seed, ranked, reference_context):
     passive = trajectory.gather(trials, reference, earlier.PASSIVE, 'preview_reference')
     if passive is None:
         return None, None
-    idle, = set(map(int, passive[1].ravel()))
+    controls = set(map(int, passive[1].ravel()))
+    if len(controls) != 1:
+        return None, None
+    idle, = controls
     commands = tuple(action for action in cap.allowed_commands if action != reference.fallback)
     exploration = event.BalancedSurvey(reference, commands, idle, f'{seed}:balanced-interventions')
     logged = trajectory.gather(trials, exploration, earlier.RANDOM, 'preview_unstructured')
