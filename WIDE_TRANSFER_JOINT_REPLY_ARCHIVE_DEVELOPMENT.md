@@ -1,0 +1,15 @@
+# Reuse checked reply structure after a change
+
+The joint-reply learner learned useful decisions from scratch in the disclosed ternary task. A new comparison measures whether a prior certificate can reduce the experience required after a change. It rechecks the clock and selectively omits each archived query to verify the corresponding delayed reply. It then fits and checks a current decoder and tries to rebind the old decision rule. Independent policy gain and pressure audits govern every renewed approval. [Fresh-fit results](WIDE_TRANSFER_PUBLIC_JOINT_REPLY_DEVELOPMENT.md) · [Archive implementation](wide_transfer/public_joint_reply_archive.py)
+
+In twelve preliminary draws, nine started with an admitted archive. Rebinding the query-specific labels released seven of those nine after both the observation and action edits. The respective median charges to approval were 12,192 and 11,938 interactions. The dynamics edit preserved the acquisition schedule while changing which latent coordinates its replies reported. Only one archived proposal was admitted there, at 56.79% offered gain in that draw. This distinguishes the checked timing relation from its decision meaning. [Preliminary paired histories](wide_transfer/public-joint-reply-archive-pilot-dec15.csv)
+
+In a fresh cohort of sixteen draws, thirteen started with an admitted archive. The revised check permits reply-coordinate permutations when the individual public alphabets match and the joint code changes. It considers only permutations compatible with the current and archived books. If the archived hypotheses cannot support a positive gain check, it opens the full goal hypothesis set and reuses the current-law terminal query evidence. This stage tests observable evidence and does not receive the edit label. [Repair comparison](wide_transfer/public_joint_reply_archive_check.py) · [Fresh paired results](wide_transfer/public-joint-reply-archive-backoff-dec15.csv)
+
+| Edit among the thirteen archive-eligible draws | Cold offered gain | Label-only archive gain | Archive with expanded search gain | Median charge to approval with expanded search |
+| --- | ---: | ---: | ---: | ---: |
+| Observation | 65.33% | 94.38% | 94.38% | 11,557 |
+| Dynamics | 65.33% | 0.00% | 93.32% | 12,065 |
+| Action meanings | 84.11% | 72.61% | 79.87% | 11,811 |
+
+The revised dynamics rule released all thirteen eligible draws. Ten cleared the archive itself, and three needed the broader search. Cold approval in dynamics cost a median 17,717 interactions across admitted draws. Including the three starts without an archive gives 75.83% offered gain for the revised dynamics strategy. After action remapping, the quicker proposal path still gave up 4.24 points of mean gain relative to the cold arm among archive-eligible draws. The aliased world had the same thirteen neutral nominations as dynamics, and the independent sentinel blocked every one. These are small disclosed fixed-law trials with zero observed raw losses, and their uncertainty intervals leave the 5% harm target unresolved. [Outcome and charge data](wide_transfer/public-joint-reply-archive-backoff-dec15.csv)

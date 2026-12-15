@@ -1,6 +1,7 @@
 """Discover joint delayed readouts from protected public histories."""
 
 from dataclasses import dataclass
+from functools import cache
 from itertools import permutations, product
 from random import Random
 
@@ -35,18 +36,22 @@ class Frame:
 class TimedProbe:
     guards, table = {}, {}
 
-    def __init__(self, reference, commands, seed, frame=None):
+    def __init__(self, reference, commands, seed, frame=None, *, evidence=True):
         self.reference, self.commands, self.fallback = reference, commands, reference.fallback
         self.frame, self.representation = frame, self
         self.random = Random(seed)
         self.queries = {reply.query: reply.command for reply in frame.replies} if frame else {}
+        self.evidence = evidence
+
+    def reading(self, observation):
+        return observation[0] if self.evidence else observation
 
     def start(self, observation):
-        return 0, self.reference.representation.start(observation[0])
+        return 0, self.reference.representation.start(self.reading(observation))
 
     def advance(self, state, action, observation):
         age, original = state
-        return age + 1, self.reference.representation.advance(original, action, observation[0])
+        return age + 1, self.reference.representation.advance(original, action, self.reading(observation))
 
     def action(self, state, remaining, abort=False):
         if abort:
@@ -167,6 +172,7 @@ def read_frame(words, frame):
     return np.stack(slots, axis=-1)
 
 
+@cache
 def perfect_books():
     squares = [sum(rows, ()) for rows in product(tuple(permutations(ALPHABET)), repeat=3)
                if all(len(set(column)) == 3 for column in zip(*rows, strict=True))]
@@ -175,25 +181,40 @@ def perfect_books():
                  for first, second in product(squares, repeat=2) if len(set(zip(first, second, strict=True))) == 9)
 
 
-def fit_book(readouts):
-    """Propose a radius-one decoder and falsify its forbidden outputs on fresh resets."""
+def nominate_book(readouts):
     if readouts is None or readouts.shape[-1] != len(WORDS[0]):
         return None
-    train, held = readouts[:FIT_RESETS], readouts[FIT_RESETS:]
-    alphabets = tuple(tuple(map(int, np.unique(train[..., index]))) for index in range(train.shape[-1]))
+    alphabets = tuple(tuple(map(int, np.unique(readouts[..., index]))) for index in range(readouts.shape[-1]))
     if any(len(alphabet) != len(ALPHABET) for alphabet in alphabets):
         return None
     observed_symbols = tuple(dict(zip(alphabet, ALPHABET, strict=True)) for alphabet in alphabets)
-    try:
-        train_words, held_words = (set(encode(word, observed_symbols) for batch in group for word in batch)
-                                  for group in (train, held))
-    except KeyError:
-        return None
+    train_words = {encode(word, observed_symbols) for batch in readouts for word in batch}
     candidates = [book for book in perfect_books() if train_words.isdisjoint(book)]
-    if len(candidates) != 1 or not held_words.isdisjoint(candidates[0]) or len(held_words) < 32:
+    if len(candidates) != 1:
         return None
     codebook = tuple(sorted(candidates[0]))
     return alphabets, codebook
+
+
+def verified_book(model, held):
+    if model is None or held is None:
+        return False
+    alphabets, book = model
+    mappings = tuple(dict(zip(alphabet, ALPHABET, strict=True)) for alphabet in alphabets)
+    try:
+        observed = {encode(word, mappings) for batch in held for word in batch}
+    except KeyError:
+        return False
+    return len(observed) >= 32 and observed.isdisjoint(book)
+
+
+def fit_book(readouts):
+    """Propose a radius-one decoder and falsify its forbidden outputs on fresh resets."""
+    if readouts is None:
+        return None
+    train, held = readouts[:FIT_RESETS], readouts[FIT_RESETS:]
+    model = nominate_book(train)
+    return model if verified_book(model, held) else None
 
 
 def encode(word, mappings):

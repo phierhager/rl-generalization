@@ -78,6 +78,12 @@ class Rules:
         keep = self.lower <= self.upper
         self.tables, self.lower, self.upper = self.tables[keep], self.lower[keep], self.upper[keep]
 
+    def reuse(self, visits, positive):
+        self.begin(True)
+        for request, word, action in visits:
+            self.counts += self.tables[:, request, word] == action
+        self.observe(positive)
+
     def best(self):
         weights = (self.upper - self.lower + 1).astype(np.int64)
         votes = np.stack([np.tensordot(weights, self.tables == command, axes=(0, 0))
@@ -86,8 +92,8 @@ class Rules:
 
 
 class Claims(replies.TimedProbe):
-    def __init__(self, reference, commands, frame, model, choose):
-        super().__init__(reference, commands, None, frame)
+    def __init__(self, reference, commands, frame, model, choose, *, evidence=True):
+        super().__init__(reference, commands, None, frame, evidence=evidence)
         alphabets, book = model
         read = replies.decoder(model)
         public_book = [tuple(alphabet[index] for alphabet, index in zip(alphabets, word, strict=True))
@@ -101,13 +107,14 @@ class Claims(replies.TimedProbe):
 
     def start(self, observation):
         self.visited = 0
-        return super().start(observation), (None,) * len(self.frame.replies), observation[0]
+        self.choices = []
+        return super().start(observation), (None,) * len(self.frame.replies), self.reading(observation)
 
     def advance(self, state, action, observation):
         underlying, memory, _ = state
         advanced = super().advance(underlying, action, observation)
         phase = advanced[0] % self.frame.period
-        current = observation[0]
+        current = self.reading(observation)
         if phase == 0:
             memory = (None,) * len(self.frame.replies)
         elif phase in self.slot and current not in self.frame.observed[phase]:
@@ -127,12 +134,14 @@ class Claims(replies.TimedProbe):
                 else:
                     action = self.choose(request, word, self.visited)
                 self.visited += 1
+                self.choices.append((request, word, action))
                 return self.commands[action]
         return super().action(underlying, remaining, abort)
 
 
 def fit(world, reference, capability, frame, model, cutoff, seed, *,
-        adaptive, stop_when_identified=True, prefer_displacement=False, hypotheses=None, max_queries=None):
+        adaptive, stop_when_identified=True, prefer_displacement=False, hypotheses=None, max_queries=None,
+        inherited=(), records=None):
     commands = tuple(sorted(set(capability.allowed_commands) - {reference.fallback}))
     requests = frame.observed[frame.request]
     if not 3 <= len(commands) <= 4 or len(requests) != len(frame.replies) or len(requests) != 4:
@@ -140,9 +149,11 @@ def fit(world, reference, capability, frame, model, cutoff, seed, *,
     trials = replies.evidence.Trials(world, capability, cutoff, world.baseline, lambda _: world.raw)
     cycles = world.interface.horizon // frame.period
     active = Rules(model[1], requests, commands, cycles, seed, hypotheses)
+    for visits, positive in inherited:
+        active.reuse(visits, positive)
     actor = Claims(reference, commands, frame, model, active.choose)
     assignment = Random(f'{seed}:displacement-probes')
-    positives, visited, first_positive, unresolved = 0, 0, None, 0
+    positives, visited, first_positive, unresolved = sum(outcome for _, outcome in inherited), 0, None, 0
     while len(active.tables) and trials.available() and (max_queries is None or visited + unresolved < max_queries):
         active.begin(adaptive)
         actor.prefer_displacement = adaptive and prefer_displacement and not positives and assignment.random() < .75
@@ -154,6 +165,8 @@ def fit(world, reference, capability, frame, model, cutoff, seed, *,
             continue
         visited += 1
         positive = observed[1] > trials.floor
+        if records is not None:
+            records.append((tuple(actor.choices), positive))
         if positive:
             if first_positive is None:
                 first_positive = visited
