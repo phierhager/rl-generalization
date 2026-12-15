@@ -80,8 +80,8 @@ def collect(trials, reference, cap, seed, archive, *, use_signal, window_counts)
     return BASE_COLLECT(trials, reference, cap, seed, None, use_signal=use_signal, window_counts=window_counts)
 
 
-def evaluate(identity, *, enable, namespace=NAMESPACE):
-    design = disclosed.panel(identity[0])
+def evaluate(identity, *, enable, namespace=NAMESPACE, design=None):
+    design = design or disclosed.panel(identity[0])
     if not enable:
         return service.evaluate(design, identity, service.PRIMARY, namespace)
     routes = (*service.learner.prior.DECLARED_ROUTES, TAG)
