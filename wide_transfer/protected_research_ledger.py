@@ -113,6 +113,8 @@ COMPACT_PANELS = (
     ('commitment-slot-transfer-external', 'complete_replay_48', 'conditional_upper', 4, True),
     ('contextual-portfolio-transfer-external', 'contextual_reply_fallback', 'conditional_upper', 4, True),
     ('completed-window-transfer-external', 'completed_windows_with_rebind', 'conditional_upper', 4, True),
+    ('variable-commitment-transfer-external', 'variable_program_quotient_rebind', 'conditional_upper', 4, True, (),
+     ('native_pathfinding_two_agent_congestion', 'irreversible_component_pool_partition')),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
@@ -210,7 +212,8 @@ def panel_rows(root, name, arm, comparison):
     return rows, passed
 
 
-def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shared_risk=False, replications=()):
+def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shared_risk=False,
+                       replications=(), invalid_gain=()):
     source = root / f'{name}-cells.csv'
     digest = file_hash(source)
     with source.open(encoding='utf-8', newline='') as stream:
@@ -219,9 +222,9 @@ def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shar
     families = {family for family, _ in index}
     if len(families) != family_count or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
         raise ValueError(f'{name} must include all ordinary conditions')
-    replicated = set(replications)
-    if not replicated < families:
-        raise ValueError(f'{name} must distinguish recorded replications from first assessments')
+    excluded = set(replications) | set(invalid_gain)
+    if not excluded < families or set(replications) & set(invalid_gain):
+        raise ValueError(f'{name} must distinguish replications, invalid gain assessments and first assessments')
     rows = []
     for (family, law), cell in sorted(index.items()):
         draws = int(cell['draws'])
@@ -247,7 +250,7 @@ def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shar
     verdict = read_json(root / f'{name}-panel-verdict.json')
     if any(sum(row[f'joint_{target}'] for row in rows) != verdict[f'late_joint_{target}'] for target in TARGETS):
         raise ValueError(f'{name} did not reproduce the registered joint verdict')
-    return [row for row in rows if row['family'] not in replicated], verdict['passed'] and not replicated
+    return [row for row in rows if row['family'] not in excluded], verdict['passed'] and not excluded
 
 
 def counts(rows):

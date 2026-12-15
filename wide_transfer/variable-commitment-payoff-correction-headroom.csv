@@ -1,0 +1,11 @@
+charged,family,law,oracle,reference,relative_gain,resets,witness
+30720,irreversible_component_pool_partition,stationary,0.974,0.224,1.0,128,0.974
+30720,irreversible_component_pool_partition,dynamics,0.974,0.224,1.0,128,0.974
+30720,irreversible_component_pool_partition,objective,0.974,0.224,1.0,128,0.974
+30720,irreversible_component_pool_partition,observation,0.974,0.224,1.0,128,0.974
+30720,irreversible_component_pool_partition,actions,0.974,0.224,1.0,128,0.974
+30976,native_pathfinding_two_agent_congestion,stationary,0.973,0.223,1.0,128,0.973
+30976,native_pathfinding_two_agent_congestion,dynamics,0.973,0.223,1.0,128,0.973
+30976,native_pathfinding_two_agent_congestion,objective,0.973,0.223,1.0,128,0.973
+30976,native_pathfinding_two_agent_congestion,observation,0.973,0.223,1.0,128,0.973
+30976,native_pathfinding_two_agent_congestion,actions,0.973,0.223,1.0,128,0.973
