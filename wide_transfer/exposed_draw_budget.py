@@ -4,6 +4,7 @@ import argparse
 from math import ceil, log
 from pathlib import Path
 
+from scipy.special import logsumexp
 from scipy.stats import binom
 
 from confirmatory.study import write_csv
@@ -34,10 +35,11 @@ def minimum_world_draws(exposed, probability, assurance):
 def report():
     exposures = needed_exposures(TAIL, HARM)
     for probability in PROBABILITIES:
+        log_probability = logsumexp(binom.logpmf(range(exposures, REGISTERED + 1), REGISTERED, probability))
         yield dict(exposure_probability=probability, registered_draws=REGISTERED, confidence_tail=TAIL,
                    conditional_harm_target=HARM, zero_loss_exposures_required=exposures,
                    expected_draws_to_exposure_count=exposures / probability,
-                   probability_exposure_count_in_registered_draws=float(binom.sf(exposures - 1, REGISTERED, probability)),
+                   log10_probability_enough_exposures=float(log_probability / log(10)),
                    draws_for_95pct_exposure_count=minimum_world_draws(exposures, probability, AVAILABILITY))
 
 
