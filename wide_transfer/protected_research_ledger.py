@@ -116,6 +116,7 @@ COMPACT_PANELS = (
     ('variable-commitment-transfer-external', 'variable_program_quotient_rebind', 'conditional_upper', 4, True,
      ('continuous_bistable_flexure_control',),
      ('native_pathfinding_two_agent_congestion', 'irreversible_component_pool_partition')),
+    ('structural-reply-recovery-external', 'checked_reply_repair_and_delayed_feedback', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
