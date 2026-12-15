@@ -118,6 +118,7 @@ COMPACT_PANELS = (
      ('native_pathfinding_two_agent_congestion', 'irreversible_component_pool_partition')),
     ('structural-reply-recovery-external', 'checked_reply_repair_and_delayed_feedback', 'conditional_upper', 4, True),
     ('protected-excitation-external', 'protected_delay_excitation', 'conditional_upper', 4, True),
+    ('contextual-delay-transfer-external', 'locally_checked_directional_returns', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
