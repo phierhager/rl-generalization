@@ -50,21 +50,23 @@ def diagnostics(group):
                 **{f'{phase}_routes': json.dumps(counts, sort_keys=True) for phase, counts in active_routes.items()})
 
 
-def observations(source):
+def observations(source, *, protected=None, arms=study.ARMS, draws=study.DRAWS, conditions=28):
+    if protected is None:
+        protected = {family for family, spec in FAMILIES.items() if spec.qualified}
     groups, seen = defaultdict(list), set()
     for shard in sorted(source.glob('*.jsonl.gz')):
         with gzip.open(shard, 'rt', encoding='utf-8') as stream:
             for line in stream:
                 row = json.loads(line)
                 identity = row['family'], row['law'], row['draw']
-                if identity in seen or set(row['arms']) != set(study.ARMS):
+                if identity in seen or set(row['arms']) != set(arms):
                     raise ValueError('need one authenticated four-arm row per registered identity')
                 seen.add(identity)
-                if FAMILIES[row['family']].qualified:
+                if row['family'] in protected:
                     for arm, outcome in row['arms'].items():
                         groups[(*identity[:2], arm)].append((row, outcome))
-    if len(groups) != 112 or any(len(group) != len(study.DRAWS) for group in groups.values()):
-        raise ValueError('need all 112 protected condition-arm trajectories')
+    if len(groups) != conditions * len(arms) or any(len(group) != len(draws) for group in groups.values()):
+        raise ValueError('need the complete registered condition and arm roster')
     for (family, law, arm), group in sorted(groups.items()):
         snapshot = {f'{phase}_{metric}': value for phase in timing.PHASES
                     for metric, value in timing.snapshot(group, phase).items()}
@@ -75,5 +77,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('verified_sources', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--randomized-live', action='store_true')
     args = parser.parse_args()
-    write_csv(args.output, list(observations(args.verified_sources)))
+    settings = {}
+    if args.randomized_live:
+        from wide_transfer import randomized_motion_live_study as live
+        settings = dict(protected=set(live.FAMILIES) - {live.REFUSAL}, arms=live.ARMS, draws=live.DRAWS,
+                        conditions=len(live.matrix(1)) - len(live.LAWS[live.REFUSAL]))
+    write_csv(args.output, list(observations(args.verified_sources, **settings)))
