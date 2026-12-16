@@ -121,6 +121,7 @@ COMPACT_PANELS = (
     ('contextual-delay-transfer-external', 'locally_checked_directional_returns', 'conditional_upper', 4, True),
     ('clock-pressure-transfer-external', 'clock_plan_spread_pressure', 'conditional_upper', 4, True),
     ('matched-pressure-transfer-external', 'spread_common_probe_sequence', 'conditional_upper', 4, True),
+    ('repeated-history-transfer-external', 'repeated_history_commands', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',

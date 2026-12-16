@@ -8,6 +8,8 @@ Compare uniform probing, one-step mutual information about the full model, one-s
 
 Use 1,024 paired model draws and budgets of eight, 16 and 24 probes. Require the paired rule to release on at least 80% of favorable masked draws by 24 probes and exceed one-step decision targeting by at least 20 points in both masked settings. Require zero releases in the aliased design, and report direct-design gain preservation and the false-release rate in every cell. This test supplies the finite model and probe set. Inferring a sufficiently complete set from public experience is a separate problem. [Implementation](wide_transfer/decision_relevant_probe_selection.py)
 
+Under the declared uniform mixture, an eliminated model has posterior mass below \(0.05/|\mathcal M|\). At a release, summing this bound over harmful models yields a conditional harm bound of 2.5% in these balanced model sets. This mixture calculation and the per-model false-release guarantee concern different populations. The mixture bound uses the same data-generating prior as the simulation.
+
 ## Results
 
 The paired rule passed both masked-design targets and made zero releases under aliasing. In the masked design, a single strong probe initially reveals nothing about the gain sign. Selecting a pair identifies the binding and the masked signal together. With five strong nuisance bits, the full-model rule spent its budget on other distinctions and certified zero favorable draws by 24 probes. [All probe budgets](wide_transfer/decision-relevant-probe-selection.csv)
