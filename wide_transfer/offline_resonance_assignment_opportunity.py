@@ -19,6 +19,19 @@ GRADE = Fraction(1_983, 2_000)
 REGIMES = ('shared_tone_binding', 'separate_tone_binding', 'separate_tone_and_role_binding')
 
 
+def report_group_discovery(resets):
+    """Bound recovery of all report groups when the observation windows are supplied."""
+    def dominant(probability):
+        return sum(comb(5, count) * probability ** count * (1-probability) ** (5-count)
+                   for count in range(3, 6))
+
+    error = Fraction(37, 1_000)
+    majority = (dominant(1-error) + 2*dominant(error/2)) / TONES
+    cross_pairs = comb(ROLES, 2) * TONES ** 2
+    missing = cross_pairs * (1-majority ** 2) ** (resets*GROUPS)
+    return max(Fraction(0), 1-missing)
+
+
 def convolve(first, second):
     result = Counter()
     for hits, frequency in first.items():
@@ -116,3 +129,4 @@ if __name__ == '__main__':
     args = cli.parse_args()
     write_csv(args.output, [outcomes(kind) for kind in REGIMES])
     write_csv(args.excluded_models, [restrict_shared(kind) for kind in REGIMES])
+    print(f'16-reset report group recovery lower bound = {float(report_group_discovery(16)):.10f}')

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from csv import DictReader
 from hashlib import sha256
 import gzip
@@ -41,6 +42,45 @@ def support(trial, requests):
     return 'zero_propensity' if conflict else 'compatible'
 
 
+@contextmanager
+def capture_final(evidence):
+    """Record complete protected final-assessment requests while retaining the original scorer."""
+    summarize = terminal.summarize
+
+    def capture_summary(task, condition, seed, history, change, clocks):
+        final_rules = terminal.live_at(history['timeline'], clocks['final'])
+        original_score = terminal.score
+
+        def capture_score(scored_task, scored_law, scored_seed, rules):
+            reset = terminal.authenticated_reset
+
+            def capture_reset(native, checked, policy, mode, floor, score):
+                choose, requests = policy.action, []
+
+                def record(*args):
+                    command = choose(*args)
+                    requests.append(command)
+                    return command
+
+                with patch.object(policy, 'action', record):
+                    result = reset(native, checked, policy, mode, floor, score)
+                if len(requests) != len(result[0].trace):
+                    raise ValueError('one authenticated request is needed per recorded step')
+                evidence.append((*result, tuple(requests)))
+                return result
+
+            if rules == final_rules:
+                with patch.object(terminal, 'authenticated_reset', capture_reset):
+                    return original_score(scored_task, scored_law, scored_seed, rules)
+            return original_score(scored_task, scored_law, scored_seed, rules)
+
+        with patch.object(terminal, 'score', capture_score):
+            return summarize(task, condition, seed, history, change, clocks)
+
+    with patch.object(terminal, 'summarize', capture_summary):
+        yield
+
+
 def replay(line):
     row = json.loads(line)
     identity = row['family'], row['law'], row['draw']
@@ -59,39 +99,7 @@ def replay(line):
                 or event['mode'] != 'complete' or not event['accepted']):
             continue
         evidence = []
-        summarize = terminal.summarize
-
-        def capture_summary(task, condition, seed, history, change, clocks):
-            final_rules = terminal.live_at(history['timeline'], clocks['final'])
-            original_score = terminal.score
-
-            def capture_score(scored_task, scored_law, scored_seed, rules):
-                reset = terminal.authenticated_reset
-
-                def capture_reset(native, checked, policy, mode, floor, score):
-                    choose, requests = policy.action, []
-
-                    def record(*args):
-                        command = choose(*args)
-                        requests.append(command)
-                        return command
-
-                    with patch.object(policy, 'action', record):
-                        result = reset(native, checked, policy, mode, floor, score)
-                    if len(requests) != len(result[0].trace):
-                        raise ValueError('one authenticated request is needed per recorded step')
-                    evidence.append((*result, tuple(requests)))
-                    return result
-
-                if rules == final_rules:
-                    with patch.object(terminal, 'authenticated_reset', capture_reset):
-                        return original_score(scored_task, scored_law, scored_seed, rules)
-                return original_score(scored_task, scored_law, scored_seed, rules)
-
-            with patch.object(terminal, 'score', capture_score):
-                return summarize(task, condition, seed, history, change, clocks)
-
-        with patch.object(terminal, 'summarize', capture_summary):
+        with capture_final(evidence):
             header, trace = design.study.collect(design, identity, arm, design.study.NAMESPACE)
         if (json.loads(json.dumps(header)) != {key: value for key, value in row.items() if key != 'arms'}
                 or json.loads(json.dumps(trace)) != signed or len(evidence) != terminal.ASSESSMENTS):
