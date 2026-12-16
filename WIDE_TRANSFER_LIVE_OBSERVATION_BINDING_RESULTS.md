@@ -1,0 +1,12 @@
+# Checked observation repair transferred through live admission in two disclosed families
+
+The checked binding rule passed all five preregistered development gates. Relative screening raised final oracle gain by 24.60 points in material tempering and 51.31 points in stack balance after unannounced observation changes, compared with refitting from the same experience. It preserved final gain under the stack objective edit. The largest declining observation cell under relative screening was redundant placement, which moved from 46.87% to 42.45%. [Frozen protocol](WIDE_TRANSFER_LIVE_OBSERVATION_BINDING_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49735145501/artifacts/16970641031)
+
+| Observation edit | Refit final | Binding final | Binding with relative screen final | Relative-screen early | Relative-screen cumulative | Fresh bound approvals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Material tempering | 50.80% | 77.51% | 75.40% | 29.61% | 47.01% | 5 |
+| Stack balance | 39.41% | 90.72% | 90.72% | 23.57% | 49.10% | 6 |
+
+The relative screen kept all eight stack observation histories eligible for a fresh approval, with average first approval 14,175 interactions after the edit. It approved 15 bound repairs across observation cells, compared with 23 for binding alone. In tomography, binding alone fell 11.64 points below refitting and relative screening narrowed the decline to 1.36 points. Cascade suppression produced zero bound approvals, and vane regulation used the fresh fit. These outcomes distinguish late restoration of value from fast recovery and place limits on which observation changes the procedure can handle. [All cell estimates](wide_transfer/observation-binding-live-development-cells.csv)
+
+Each arm had 320 exposed histories across its 42 protected conditions and zero recorded operating, paid, assessment or scope losses. Both inadequate-protection controls refused before any interaction. The sample had eight draws per condition. All ten Actions jobs passed. The verifier authenticated all nine zipped draw artifacts and the report, then compared the 132 hosted engineering arm records and all 1,056 scientific arm records against independently reproduced service trace hashes. The registered study was development on already assessed families. [Verified outcomes](wide_transfer/observation-binding-live-development-outcomes.csv) · [Authentication](wide_transfer/observation-binding-live-development-verification.json)
