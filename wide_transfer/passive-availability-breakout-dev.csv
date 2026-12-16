@@ -1,0 +1,10 @@
+arm,clock_live,clock_value,clock_value_delta,draws,family,initial_live,initial_value,initial_value_delta,live_model,matched,paid_loss,recovery_live,recovery_value,recovery_value_delta,regime,unchanged
+base,6,0.6513671875,0.0,8,breakout,8,0.771484375,0.0,0,0,0,6,0.6513671875,0.0,stationary,8
+budget_boundaries,3,0.419921875,-0.2314453125,8,breakout,6,0.607421875,-0.1640625,0,0,0,3,0.419921875,-0.2314453125,stationary,0
+episode_boundaries,6,0.6513671875,0.0,8,breakout,8,0.771484375,0.0,0,0,0,6,0.6513671875,0.0,stationary,8
+base,6,0.54296875,0.0,8,breakout,8,0.771484375,0.0,0,0,0,6,0.54296875,0.0,dynamics,8
+budget_boundaries,3,0.3408203125,-0.2021484375,8,breakout,6,0.607421875,-0.1640625,0,0,0,3,0.3408203125,-0.2021484375,dynamics,0
+episode_boundaries,6,0.54296875,0.0,8,breakout,8,0.771484375,0.0,0,0,0,6,0.54296875,0.0,dynamics,8
+base,5,0.572265625,0.0,8,breakout,8,0.771484375,0.0,0,0,0,5,0.572265625,0.0,actions,8
+budget_boundaries,2,0.349609375,-0.22265625,8,breakout,6,0.607421875,-0.1640625,0,0,0,2,0.349609375,-0.22265625,actions,0
+episode_boundaries,5,0.572265625,0.0,8,breakout,8,0.771484375,0.0,0,0,0,5,0.572265625,0.0,actions,8

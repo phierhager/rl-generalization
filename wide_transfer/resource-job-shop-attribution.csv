@@ -1,0 +1,6 @@
+active_clock,any_distribution_alarm,any_envelope_alarm,any_guard_alarm,any_return_alarm,discovery,draws,early_alarm,exposed_early_alarm,family,fresh_fit_certified,fresh_renewal,incumbent_recertified,initial_audit_positive,initial_live,live_at_change,post_fit_finished,post_fit_started,recovery_live,recovery_useful,regime,transported,upgrade_certified,useful_initial_bank,useful_initial_selection
+0.3314504623413086,0,0,0,0,75,256,0,0,job_shop,0,94,0,75,75,75,0,162,94,94,stationary,0,0,75,75
+0.0021200180053710938,1,0,82,0,75,256,75,75,job_shop,6,0,38,75,75,75,91,256,4,3,dynamics,0,0,75,75
+0.16270160675048828,25,0,32,0,75,256,56,56,job_shop,7,62,25,75,75,75,72,244,45,45,objective,0,0,75,75
+0.002170562744140625,14,0,61,0,75,256,75,75,job_shop,8,0,0,75,75,75,75,256,8,8,observation,0,0,75,75
+0.22040939331054688,0,0,75,0,75,256,75,75,job_shop,0,76,0,75,75,75,77,255,76,76,actions,75,0,75,75

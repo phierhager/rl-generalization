@@ -1,0 +1,7 @@
+arm,clock_live,clock_value,clock_value_declined,clock_value_difference,clock_value_improved,completed_floor_events,distribution_alarms,draws,family,final_live,final_value,final_value_declined,final_value_difference,final_value_improved,fresh_certificate,guard_alarms,has_paid_loss,initially_certified,middle_live,middle_value,paid_losses,regime,return_alarms
+registered,8,0.7250558035714285,,,,0,0,8,graph_coloring,8,0.7250558035714285,,,,0,0,0,8,8,0.7250558035714285,0,stationary,0
+retain_after_paid_failure,8,0.7250558035714285,0,0.0,0,0,0,8,graph_coloring,8,0.7250558035714285,0,0.0,0,0,0,0,8,8,0.7250558035714285,0,stationary,0
+registered,0,0.25,,,,0,0,8,graph_coloring,0,0.25,,,,4,12,0,8,0,0.25,0,dynamics,0
+retain_after_paid_failure,0,0.25,0,0.0,0,215,1,8,graph_coloring,3,0.389501953125,0,0.13950195312500002,3,4,8,0,8,0,0.25,0,dynamics,0
+registered,2,0.36690150669642857,,,,0,0,8,graph_coloring,8,0.7250558035714285,,,,8,8,0,8,0,0.25,0,actions,0
+retain_after_paid_failure,2,0.36690150669642857,0,0.0,0,0,0,8,graph_coloring,8,0.7250558035714285,0,0.0,0,8,8,0,8,0,0.25,0,actions,0

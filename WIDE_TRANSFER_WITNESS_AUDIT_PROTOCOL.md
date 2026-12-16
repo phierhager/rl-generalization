@@ -1,0 +1,15 @@
+# Measure candidate availability at the protected admission boundary
+
+In the latest external panel, three of four families made zero deployments although their independent public witnesses reached the full oracle improvement. The concurrent-fault family deployed in only part of its roster and averaged at most 19.95% offered gain. This follow-up asks how much of the gap survives when a feasible policy is already available. It uses the four now disclosed families and new draws. [Verified external qualification](WIDE_TRANSFER_EVIDENCE_PRIORITY_EXTERNAL_RESULTS.md)
+
+Compare three services on the same hidden interaction-time changes and recovery clocks.
+
+- The learned service uses the original frozen evidence-prioritized learner.
+- The immediate witness service supplies the current-law public witness when an ordinary fit is requested. It pays for the same precertification command-pair challenge and independent pressure and gain audit as any executable candidate.
+- The delayed witness service runs and charges the original fit before supplying the same witness at that boundary. A completed challenge from that attempt provides its existing evidence. A failed challenge, invalid scope or exhausted budget withholds entry.
+
+Every arm retains the original retreat contract, independent pressure and gain audit, monitoring, operating share, and release clocks. The two witness services obtain the current law only when constructing the candidate for a fitting request. During execution each witness uses public observations and retreats on readings outside its known encoding. Each subsequent proposal requires a new fitting request. The witness arms are diagnostic controls with supplied candidate knowledge. [Implementation](wide_transfer/witness_audit_boundary.py)
+
+Use 256 matched draws per condition, 2245000–2245255, including all five ordinary laws, both adverse laws per family and both refusal modes. Engineering uses draw 2244999. The 120 scientific shards each cover 64 draws. Compare simultaneous conditional and unconditional harm bounds at the original error allowance. Record joint 80% and 90% counts at the nominated early clock and both late clocks, delayed admission, stationary alarms, adverse withdrawal, paid losses, scope, and zero-spend refusal.
+
+The first contrast counts ordinary conditions where the immediately supplied witness lifts final offered gain by at least ten percentage points on the paired lower bound. The second counts nominated edits where it lifts early offered gain by at least ten points over supplying the witness after the original charged fit. An early shortfall even with the immediate witness directs attention to detection, auditing or later operating losses. A gap from adding the discovery charge measures the role of candidate search in time to recertification. Assess all arms with fresh independent resets and authenticate the hosted archives and replays before reporting either count. [Locked workflow](.github/workflows/wide-transfer-witness-audit-boundary.yml)

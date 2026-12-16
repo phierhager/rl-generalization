@@ -1,0 +1,62 @@
+name: Assess whether live alarms track the incumbent's value loss
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-live-consequences.yml'
+      - 'wide_transfer/live_change_consequences.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MPLBACKEND: Agg
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - family: breakout
+            source: 47768616239
+            prefix: live-response-shard-breakout
+          - family: space_invaders
+            source: 47776878824
+            prefix: certified-feedback-shard-space_invaders
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/live-response-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.source }}
+          pattern: ${{ matrix.prefix }}-*
+          path: results/source
+      - env:
+          FAMILY: ${{ matrix.family }}
+        run: |
+          python -m wide_transfer.live_change_consequences --family "$FAMILY" \
+            --input results/source --output results/report
+          cat results/report/consequences.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: live-consequences-${{ matrix.family }}
+          path: results/report/
+          if-no-files-found: error

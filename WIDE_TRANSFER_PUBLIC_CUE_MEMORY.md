@@ -1,0 +1,20 @@
+# Test whether retaining a public cue improves decision making
+
+In the held-out evaluation, the learner found almost no usable proposal for convention teaching. For renewal races, its categorical transition planner stayed below 46% of oracle gain. Both settings can present a brief reading before the learner must sustain a command. A development check on four fresh draws per law found substantially higher gain when the controller carried a reading forward. The experiment tests whether that advantage requires remembering which reading appeared once repeated commands and paid search opportunities are available to the controls. Both families have been disclosed. [Held-out results](WIDE_TRANSFER_EVIDENCE_SELECTED_EXTERNAL_RESULTS.md)
+
+Start each arm from the same 24 individually authenticated neutral trajectories with nonrepeating commands. The cue learner ranks transient pairs of public readings by their neighboring readings and checks agreement on a second source fold. It keeps at most three nominated pairs. The candidate policy receives public readings and legal commands. Hidden roles, clocks, labels and true bindings stay with the evaluator. [Cue learner](wide_transfer/public_cue_memory.py)
+
+Compare four controllers.
+
+- Categorical transition graph. Use shared terminal returns and public transitions to form up to three plans with backup depths one, four and twelve.
+- Current cue. Bind each reading of a pair to a distinct command and use the binding while that reading is visible.
+- Constant after cue. Let either reading trigger the same command, which persists until the episode ends. Include the option to alternate with another command.
+- Retained cue. Bind each reading to a distinct command and carry the last binding across intervening readings. Use the same options for repetition or alternation as the constant control.
+
+Give each nonempty bank exactly 72 ordinary protected queries, allocated as evenly as possible in randomized order. Give up to three finalists another 12 independently sequenced queries in total. Stop if authentication fails or a query falls below the reference floor. The total acquisition and search cap is 22,528 charged actions per arm. Then use the existing independent sequential gain check and 16 repetitions per pressure mode. Assess gain on a separate ordinary trajectory set and include abstention at zero gain. [Metered comparison](wide_transfer/public_cue_memory_study.py)
+
+Use fresh paired draws 2053000–2053511, with engineering draw 2052999. Register all five ordinary laws and both adverse laws in each disclosed family. Include both unprotected refusal conditions. Each law is fixed for the entire draw, including the observation and action recoding conditions. Recoding here tests cold inference under different symbols. The experiment does not test change detection or recertification after an unknown change. [Registered workflow](.github/workflows/wide-transfer-public-cue-memory.yml)
+
+Require a simultaneous lower bound of 80% oracle improvement in all ten ordinary conditions. Require a simultaneous paired lift of at least 20 oracle percentage points over each of the three controls in at least four of five laws per family. Both recoding laws must reach joint 80% gain and 5% harm and preserve the 20-point advantage over the constant sustained-command control. Report 90% attainment as well.
+
+Use the existing bounded lower interval with a one-sided tail of 0.0005 for gain and paired differences and exact one-sided binomial bounds with tail 0.00005 for risks. Define assessment harm per draw as any ordinary raw return below the reference among the independent assessment resets for an admitted controller. Bound exposure risk both over all draws and conditional on admission when the denominator is positive. Require both upper bounds at most 5% in every family-law condition. Require the upper bound on admission in adverse laws at most 5%. Report pressure rejections, scope failures, source and screening charges, cue proposals, and positive screening returns. Require valid scope and zero-spend refusal. [Registered scoring](wide_transfer/public_cue_memory_study.py)

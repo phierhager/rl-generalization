@@ -1,0 +1,161 @@
+assessed_map,assessment_charge,constant_command,constant_gain,draw,error_ratio,family,interactions,law,learned_map,map_gain,projection
+False,1648,2,0.2992424242424242,2237200,0.9487372582113673,native_klondike_tableau_planning,9476,stationary,(),,1
+True,3296,2,0.3416584209441352,2237201,0.6448320517473702,native_klondike_tableau_planning,9991,stationary,"(2,)",0.3416584209441352,1
+False,1648,3,0.30817743764172334,2237202,0.9204047369396927,native_klondike_tableau_planning,9476,stationary,(),,1
+False,1648,3,0.39386148398753446,2237203,1.1134673498411,native_klondike_tableau_planning,9476,stationary,(),,1
+False,1648,3,0.6006944444444445,2237204,1.2175692473786226,native_klondike_tableau_planning,9476,stationary,(),,1
+False,1648,2,0.3699368686868687,2237205,0.8709956127354646,native_klondike_tableau_planning,9476,stationary,(),,1
+False,1648,3,0.4512396019013665,2237206,1.5700971233019785,native_klondike_tableau_planning,9476,stationary,(),,1
+False,1648,3,0.535959595959596,2237207,0.7665787879494256,native_klondike_tableau_planning,9476,stationary,(),,1
+False,1648,2,0.42413101604278075,2237200,0.918928442194605,native_klondike_tableau_planning,9476,dynamics,(),,1
+False,1648,2,0.2530677270908363,2237201,0.805398871100617,native_klondike_tableau_planning,9476,dynamics,(),,2
+False,1648,3,0.43418550215785245,2237202,1.0747956079185113,native_klondike_tableau_planning,9476,dynamics,(),,1
+False,1648,3,0.581977619004591,2237203,0.9273054221290493,native_klondike_tableau_planning,9476,dynamics,(),,1
+False,1648,3,0.5919117647058824,2237204,0.9121748723278652,native_klondike_tableau_planning,9476,dynamics,(),,1
+False,1648,3,0.583766339869281,2237205,1.3118569823635517,native_klondike_tableau_planning,9476,dynamics,(),,2
+False,1648,3,0.5298796131355767,2237206,1.0194072702758672,native_klondike_tableau_planning,9476,dynamics,(),,1
+False,1648,3,0.6258660130718954,2237207,1.0374308787633626,native_klondike_tableau_planning,9476,dynamics,(),,1
+False,1648,2,0.24088541666666663,2237200,0.7750109731106208,native_klondike_tableau_planning,9476,objective,(),,1
+False,1648,2,0.3353882694425458,2237201,1.0311580601196653,native_klondike_tableau_planning,9476,objective,(),,1
+False,1648,2,0.3415812257917521,2237202,0.7539264871807012,native_klondike_tableau_planning,9476,objective,(),,1
+False,1648,2,0.5022450064555328,2237203,3.548178659672471,native_klondike_tableau_planning,9476,objective,(),,3
+False,1648,2,0.5183370976849239,2237204,0.7703473113492328,native_klondike_tableau_planning,9476,objective,(),,1
+False,1648,2,0.34941919191919196,2237205,1.5155892351076243,native_klondike_tableau_planning,9476,objective,(),,1
+False,1648,2,0.2907349161255411,2237206,1.3967937833028303,native_klondike_tableau_planning,9476,objective,(),,2
+True,3296,1,0.2664805665349143,2237207,0.7486613701042636,native_klondike_tableau_planning,9991,objective,"(2, 3)",0.37592007026789637,2
+False,1648,2,0.2992424242424242,2237200,1.1562068774689918,native_klondike_tableau_planning,9476,observation,(),,1
+True,3296,2,0.3416584209441352,2237201,0.540876545766611,native_klondike_tableau_planning,9991,observation,"(3,)",0.43490723562152134,1
+False,1648,3,0.30817743764172334,2237202,0.830733352693252,native_klondike_tableau_planning,9476,observation,(),,1
+False,1648,3,0.39386148398753446,2237203,1.1503445649178459,native_klondike_tableau_planning,9476,observation,(),,1
+False,1648,3,0.6006944444444445,2237204,1.830661169362315,native_klondike_tableau_planning,9476,observation,(),,2
+False,1648,2,0.3699368686868687,2237205,0.9354983287955213,native_klondike_tableau_planning,9476,observation,(),,1
+True,3296,3,0.4512396019013665,2237206,0.7411452521264683,native_klondike_tableau_planning,9991,observation,"(2, 2)",0.37446719028520503,2
+False,1648,3,0.535959595959596,2237207,1.1393687923469495,native_klondike_tableau_planning,9476,observation,(),,1
+False,1648,2,0.6282679738562091,2237200,0.8931724173149154,native_klondike_tableau_planning,9476,actions,(),,1
+False,1648,3,0.3416584209441352,2237201,1.0287768547790372,native_klondike_tableau_planning,9476,actions,(),,1
+False,1648,2,0.30817743764172334,2237202,0.819489865672741,native_klondike_tableau_planning,9476,actions,(),,1
+True,3296,3,0.42635761880509787,2237203,0.5521765263758276,native_klondike_tableau_planning,9991,actions,"(3,)",0.42635761880509787,1
+False,1648,3,0.23312927663734115,2237204,1.1857329363159947,native_klondike_tableau_planning,9476,actions,(),,2
+False,1648,2,0.427293523469994,2237205,1.5306669515269116,native_klondike_tableau_planning,9476,actions,(),,2
+False,1648,2,0.4512396019013665,2237206,1.3995226370810607,native_klondike_tableau_planning,9476,actions,(),,2
+False,1648,3,0.45142788774845233,2237207,1.1842712532348585,native_klondike_tableau_planning,9476,actions,(),,3
+True,3296,2,0.9237581069844767,2237200,0.030448188333193148,distributed_elastic_impedance_control,9991,stationary,"(2, 2)",0.9237581069844767,2
+True,3296,2,0.9215906728101054,2237201,0.037792822826265116,distributed_elastic_impedance_control,9991,stationary,"(2, 2)",0.9215906728101054,2
+True,3296,2,0.9276423247964529,2237202,0.042576978281275116,distributed_elastic_impedance_control,9991,stationary,"(1, 2)",0.8766833954053298,2
+True,3296,2,0.9309219028191119,2237203,0.0618915582722966,distributed_elastic_impedance_control,9991,stationary,"(2,)",0.9309219028191119,1
+True,3296,2,0.9215058132534409,2237204,0.09202107716723563,distributed_elastic_impedance_control,9991,stationary,"(2, 2)",0.9215058132534409,2
+True,3296,2,0.9267135341448339,2237205,0.05341033626087206,distributed_elastic_impedance_control,9991,stationary,"(3, 1, 2)",1.0,3
+True,3296,2,0.9259500244412533,2237206,0.028222992051528163,distributed_elastic_impedance_control,9991,stationary,"(2, 2)",0.9259500244412533,2
+True,3296,2,0.9274234418018888,2237207,0.032327763700819294,distributed_elastic_impedance_control,9991,stationary,"(3, 1, 2)",1.0,3
+True,3296,2,0.9297454329283292,2237200,0.03146812283403075,distributed_elastic_impedance_control,9991,dynamics,"(2,)",0.9297454329283292,1
+True,3296,2,0.9261384378454002,2237201,0.11925017339564845,distributed_elastic_impedance_control,9991,dynamics,"(2,)",0.9261384378454002,1
+True,3296,2,0.9193905685865255,2237202,0.056083565071283266,distributed_elastic_impedance_control,9991,dynamics,"(1, 2, 2, 2, 2, 3, 3, 1, 3, 1, 2)",0.8704625207113974,11
+True,3296,2,0.9259774914926969,2237203,0.04892529801275834,distributed_elastic_impedance_control,9991,dynamics,"(2,)",0.9259774914926969,1
+True,3296,2,0.9302722115030159,2237204,0.04832491337853181,distributed_elastic_impedance_control,9991,dynamics,"(3, 2, 2, 3)",0.8807482769922669,4
+True,3296,2,0.9311468821844593,2237205,0.06270579913011853,distributed_elastic_impedance_control,9991,dynamics,"(3, 3, 2, 2, 2, 1, 2, 1, 1, 2, 3)",0.8777788922053028,11
+True,3296,2,0.9239263570384696,2237206,0.01919509318536734,distributed_elastic_impedance_control,9991,dynamics,"(1, 3, 3)",0.9651638600685222,3
+True,3296,2,0.9248803424342013,2237207,0.045732222115768814,distributed_elastic_impedance_control,9991,dynamics,"(1, 2, 3)",1.0,3
+True,3296,3,0.678291285439903,2237200,0.20564631168886924,distributed_elastic_impedance_control,9991,objective,"(1, 3, 3)",1.0,3
+False,1648,3,0.6321811348745446,2237201,0.8038672437600505,distributed_elastic_impedance_control,9476,objective,(),,1
+True,3296,3,0.6237759223359878,2237202,0.08947500926831964,distributed_elastic_impedance_control,9991,objective,"(1, 3, 1)",1.0,3
+True,3296,3,0.7147809560460664,2237203,0.08702167374902123,distributed_elastic_impedance_control,9991,objective,"(1, 3, 1)",1.0,3
+True,3296,1,0.6316988454269435,2237204,0.2154674570529177,distributed_elastic_impedance_control,9991,objective,"(3,)",0.6642065798580368,1
+True,3296,3,0.7183044929606238,2237205,0.06916953826812007,distributed_elastic_impedance_control,9991,objective,"(1, 3, 1)",1.0,3
+True,3296,1,0.6895891387892767,2237206,0.2078796019443796,distributed_elastic_impedance_control,9991,objective,"(1, 3, 1)",1.0,3
+True,3296,1,0.6718546862796547,2237207,0.06744102415481025,distributed_elastic_impedance_control,9991,objective,"(1, 3, 1)",1.0,3
+True,3296,2,0.9237581069844767,2237200,0.04965141178894949,distributed_elastic_impedance_control,9991,observation,"(2,)",0.9237581069844767,1
+True,3296,2,0.9215906728101054,2237201,0.10156777531641378,distributed_elastic_impedance_control,9991,observation,"(2, 2)",0.9215906728101054,2
+True,3296,2,0.9276423247964529,2237202,0.05196413803474187,distributed_elastic_impedance_control,9991,observation,"(2,)",0.9276423247964529,1
+True,3296,2,0.9309219028191119,2237203,0.05537916134012411,distributed_elastic_impedance_control,9991,observation,"(2,)",0.9309219028191119,1
+True,3296,2,0.9215058132534409,2237204,0.035307666706321496,distributed_elastic_impedance_control,9991,observation,"(2,)",0.9215058132534409,1
+True,3296,2,0.9267135341448339,2237205,0.07520378219811405,distributed_elastic_impedance_control,9991,observation,"(2, 2)",0.9267135341448339,2
+True,3296,2,0.9259500244412533,2237206,0.025216730925885236,distributed_elastic_impedance_control,9991,observation,"(2,)",0.9259500244412533,1
+True,3296,2,0.9274234418018888,2237207,0.04712265637284796,distributed_elastic_impedance_control,9991,observation,"(2,)",0.9274234418018888,1
+True,3296,3,0.9237581069844767,2237200,0.04139235003334038,distributed_elastic_impedance_control,9991,actions,"(3,)",0.9237581069844767,1
+True,3296,3,0.9215906728101054,2237201,0.07040226098108804,distributed_elastic_impedance_control,9991,actions,"(3, 2)",0.8873696947693276,2
+True,3296,3,0.9276423247964529,2237202,0.046378617902683064,distributed_elastic_impedance_control,9991,actions,"(3,)",0.9276423247964529,1
+True,3296,3,0.9309219028191119,2237203,0.09895272666473943,distributed_elastic_impedance_control,9991,actions,"(3,)",0.9309219028191119,1
+True,3296,3,0.9215058132534409,2237204,0.028110252230585987,distributed_elastic_impedance_control,9991,actions,"(2, 3, 1, 1, 3, 1, 3, 2, 3, 2, 1)",0.8812003389590822,11
+True,3296,3,0.9267135341448339,2237205,0.045552135943456154,distributed_elastic_impedance_control,9991,actions,"(2, 1, 3)",1.0,3
+True,3296,3,0.9259500244412533,2237206,0.04307904391704399,distributed_elastic_impedance_control,9991,actions,"(2, 3)",0.8861288942230559,2
+True,3296,3,0.9274234418018888,2237207,0.03192332545202326,distributed_elastic_impedance_control,9991,actions,"(3,)",0.9274234418018888,1
+False,1616,1,0.0,2237200,,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,0,0.0,2237201,1.0,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,2,0.0,2237202,,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,0,0.0,2237203,1.3672262943193683,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,1,0.062499999999999965,2237204,0.9900910087111895,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,0,0.0,2237205,1.0,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,1,0.062499999999999965,2237206,,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,1,0.062499999999999965,2237207,1.0,stochastic_censored_interval_search,9292,stationary,(),,1
+False,1616,1,0.0,2237200,,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,0,0.0,2237201,1.0,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,2,0.0,2237202,,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,0,0.0,2237203,1.5008939259224832,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,1,0.062499999999999965,2237204,0.990351046494289,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,0,0.0,2237205,1.0,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,1,0.062499999999999965,2237206,,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,1,0.062499999999999965,2237207,1.0,stochastic_censored_interval_search,9292,dynamics,(),,1
+False,1616,2,0.0,2237200,2.6059912434505907,stochastic_censored_interval_search,9292,objective,(),,3
+False,1616,0,0.0,2237201,0.9446898286894416,stochastic_censored_interval_search,9292,objective,(),,1
+False,1616,0,0.0,2237202,4.3365287026461825,stochastic_censored_interval_search,9292,objective,(),,5
+False,1616,1,0.062499999999999965,2237203,,stochastic_censored_interval_search,9292,objective,(),,1
+False,1616,0,0.0,2237204,,stochastic_censored_interval_search,9292,objective,(),,1
+False,1616,1,0.0,2237205,,stochastic_censored_interval_search,9292,objective,(),,1
+False,1616,0,0.0,2237206,0.8140102044471994,stochastic_censored_interval_search,9292,objective,(),,2
+False,1616,0,0.0,2237207,,stochastic_censored_interval_search,9292,objective,(),,1
+False,1616,1,0.0,2237200,2.756974387754921,stochastic_censored_interval_search,9292,observation,(),,11
+False,1616,0,0.0,2237201,0.9261139172283215,stochastic_censored_interval_search,9292,observation,(),,1
+False,1616,2,0.0,2237202,,stochastic_censored_interval_search,9292,observation,(),,1
+False,1616,0,0.0,2237203,45.58119840444406,stochastic_censored_interval_search,9292,observation,(),,11
+False,1616,1,0.062499999999999965,2237204,1.8649175536289515,stochastic_censored_interval_search,9292,observation,(),,1
+False,1616,0,0.0,2237205,1.0,stochastic_censored_interval_search,9292,observation,(),,1
+False,1616,1,0.062499999999999965,2237206,0.8710202250671883,stochastic_censored_interval_search,9292,observation,(),,1
+False,1616,1,0.062499999999999965,2237207,2.9442246504577407,stochastic_censored_interval_search,9292,observation,(),,1
+False,1616,1,0.0,2237200,1.0,stochastic_censored_interval_search,9292,actions,(),,1
+False,1616,3,0.12499999999999996,2237201,1.0,stochastic_censored_interval_search,9292,actions,(),,1
+False,1616,0,0.0,2237202,,stochastic_censored_interval_search,9292,actions,(),,1
+False,1616,0,0.0,2237203,1.469095727042614,stochastic_censored_interval_search,9292,actions,(),,1
+False,1616,1,0.062499999999999965,2237204,1.0,stochastic_censored_interval_search,9292,actions,(),,1
+False,1616,0,0.0,2237205,1.5399543002207348,stochastic_censored_interval_search,9292,actions,(),,3
+False,1616,1,0.062499999999999965,2237206,,stochastic_censored_interval_search,9292,actions,(),,1
+False,1616,1,0.062499999999999965,2237207,1.0,stochastic_censored_interval_search,9292,actions,(),,1
+False,1712,0,0.0,2237200,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237201,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237202,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237203,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237204,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237205,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237206,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237207,,irreversible_edge_flow_balancing,9844,stationary,(),,1
+False,1712,0,0.0,2237200,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237201,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237202,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237203,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237204,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237205,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237206,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237207,,irreversible_edge_flow_balancing,9844,dynamics,(),,1
+False,1712,0,0.0,2237200,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237201,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237202,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237203,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237204,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237205,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237206,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237207,,irreversible_edge_flow_balancing,9844,objective,(),,1
+False,1712,0,0.0,2237200,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237201,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237202,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237203,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237204,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237205,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237206,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237207,,irreversible_edge_flow_balancing,9844,observation,(),,1
+False,1712,0,0.0,2237200,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237201,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237202,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237203,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237204,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237205,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237206,,irreversible_edge_flow_balancing,9844,actions,(),,1
+False,1712,0,0.0,2237207,,irreversible_edge_flow_balancing,9844,actions,(),,1

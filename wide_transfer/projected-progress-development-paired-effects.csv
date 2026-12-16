@@ -1,0 +1,7 @@
+control,draws,family,minimum_preservation,p,passes,rotated_lift,wins
+axis_progress,32,perishable_reservation_matching,0.0,0.999998721992597,False,0.001171875,4
+direct_return,32,perishable_reservation_matching,0.0,0.999998721992597,False,0.001171875,4
+axis_progress,32,stick_slip_harvester,0.0,0.9999999997671694,False,-0.011430266593744357,1
+direct_return,32,stick_slip_harvester,0.0,0.9999999997671694,False,0.0032044770618984016,1
+axis_progress,32,delayed_erasure_link,0.0,0.9999903494026512,False,0.0087890625,5
+direct_return,32,delayed_erasure_link,0.0,0.9999903494026512,False,0.0087890625,5

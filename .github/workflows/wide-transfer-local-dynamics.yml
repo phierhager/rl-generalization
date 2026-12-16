@@ -1,0 +1,52 @@
+name: Develop local dynamics identification and planning
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-local-dynamics.yml'
+      - 'wide_transfer/local_dynamics_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [point_mass, ball_in_cup]
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/envelope-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt
+      - name: Compare pooled and reset-specific dynamics under independent audit
+        env:
+          WIDE_LOCAL_FAMILY: ${{ matrix.family }}
+          WIDE_LOCAL_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.local_dynamics_development --family "$WIDE_LOCAL_FAMILY" \
+            --shard "$WIDE_LOCAL_SHARD" --output results/wide-local-dynamics
+          cat results/wide-local-dynamics/local-dynamics.csv
+          cat results/wide-local-dynamics/local-dynamics.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-local-dynamics-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-local-dynamics/
+          if-no-files-found: error

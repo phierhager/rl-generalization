@@ -1,0 +1,9 @@
+shard,arm,base_unsupported,base_value,candidate_unsupported,candidate_value,certified,draws,family,point_gain,proposed,released_value
+1,strict_peers,0.0,0.2587890625,0.0,0.2587890625,0,8,doorkey,0.0,1,0.2587890625
+1,compatible_peers,0.0,0.2587890625,0.0,0.2587890625,0,8,doorkey,0.0,1,0.2587890625
+0,strict_peers,0.0,0.7216796875,0.0,0.7216796875,0,8,taxi,0.0,0,0.7216796875
+0,compatible_peers,0.0,0.7216796875,0.0006345177664974619,0.7216796875,0,8,taxi,0.0,3,0.7216796875
+0,strict_peers,0.0,0.2646484375,0.0,0.2646484375,0,8,doorkey,0.0,1,0.2646484375
+0,compatible_peers,0.0,0.2646484375,0.0,0.2646484375,0,8,doorkey,0.0,4,0.2646484375
+1,strict_peers,0.0,0.7919921875,0.0,0.7919921875,0,8,taxi,0.0,0,0.7919921875
+1,compatible_peers,0.0,0.7919921875,0.0,0.7919921875,0,8,taxi,0.0,0,0.7919921875

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,double_pendulum,relative_feedback,0.0,stationary,0.0,0.02885497034687104,0,256
+initial reward discovered,initial,double_pendulum,relative_feedback,,stationary,,,0,0
+all draws,active,double_pendulum,relative_feedback,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,double_pendulum,relative_feedback,,stationary,,,0,0
+active at the comparison time,early,double_pendulum,relative_feedback,,stationary,,,0,0
+all draws,discovered,double_pendulum,relative_feedback,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial reward discovered,initial,double_pendulum,relative_feedback,,dynamics,,,0,0
+all draws,active,double_pendulum,relative_feedback,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,double_pendulum,relative_feedback,,dynamics,,,0,0
+active at the edit,early,double_pendulum,relative_feedback,,dynamics,,,0,0
+early alarm while active,after_alarm,double_pendulum,relative_feedback,,dynamics,,,0,0
+repair attempted,certified,double_pendulum,relative_feedback,,dynamics,,,0,0
+fresh repair proof,repaired_active,double_pendulum,relative_feedback,,dynamics,,,0,0
+active at recovery,repaired_active,double_pendulum,relative_feedback,,dynamics,,,0,0
+active at recovery,renewed_active,double_pendulum,relative_feedback,,dynamics,,,0,0
+all draws,discovered,double_pendulum,relative_feedback,0.0,objective,0.0,0.02885497034687104,0,256
+initial reward discovered,initial,double_pendulum,relative_feedback,,objective,,,0,0
+all draws,active,double_pendulum,relative_feedback,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,double_pendulum,relative_feedback,,objective,,,0,0
+active at the edit,early,double_pendulum,relative_feedback,,objective,,,0,0
+early alarm while active,after_alarm,double_pendulum,relative_feedback,,objective,,,0,0
+repair attempted,certified,double_pendulum,relative_feedback,,objective,,,0,0
+fresh repair proof,repaired_active,double_pendulum,relative_feedback,,objective,,,0,0
+active at recovery,repaired_active,double_pendulum,relative_feedback,,objective,,,0,0
+active at recovery,renewed_active,double_pendulum,relative_feedback,,objective,,,0,0
+all draws,discovered,double_pendulum,relative_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial reward discovered,initial,double_pendulum,relative_feedback,,observation,,,0,0
+all draws,active,double_pendulum,relative_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,double_pendulum,relative_feedback,,observation,,,0,0
+active at the edit,early,double_pendulum,relative_feedback,,observation,,,0,0
+early alarm while active,after_alarm,double_pendulum,relative_feedback,,observation,,,0,0
+repair attempted,certified,double_pendulum,relative_feedback,,observation,,,0,0
+fresh repair proof,repaired_active,double_pendulum,relative_feedback,,observation,,,0,0
+active at recovery,repaired_active,double_pendulum,relative_feedback,,observation,,,0,0
+active at recovery,renewed_active,double_pendulum,relative_feedback,,observation,,,0,0
+all draws,discovered,double_pendulum,relative_feedback,0.0,actions,0.0,0.02885497034687104,0,256
+initial reward discovered,initial,double_pendulum,relative_feedback,,actions,,,0,0
+all draws,active,double_pendulum,relative_feedback,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,double_pendulum,relative_feedback,,actions,,,0,0
+active at the edit,early,double_pendulum,relative_feedback,,actions,,,0,0
+early alarm while active,after_alarm,double_pendulum,relative_feedback,,actions,,,0,0
+repair attempted,certified,double_pendulum,relative_feedback,,actions,,,0,0
+fresh repair proof,repaired_active,double_pendulum,relative_feedback,,actions,,,0,0
+active at recovery,repaired_active,double_pendulum,relative_feedback,,actions,,,0,0
+active at recovery,renewed_active,double_pendulum,relative_feedback,,actions,,,0,0

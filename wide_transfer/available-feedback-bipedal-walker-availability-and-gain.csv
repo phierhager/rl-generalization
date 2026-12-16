@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+255,0.8779296875,0.8813725490196078,256,bipedal_walker,available_feedback,stationary
+156,0.429931640625,0.7055288461538461,256,bipedal_walker,available_feedback,dynamics
+24,0.02734375,0.2916666666666667,256,bipedal_walker,available_feedback,objective
+60,0.1236572265625,0.5276041666666667,256,bipedal_walker,available_feedback,observation
+99,0.30419921875,0.7866161616161617,256,bipedal_walker,available_feedback,actions

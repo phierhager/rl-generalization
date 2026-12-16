@@ -1,0 +1,6 @@
+active_clock,any_distribution_alarm,any_envelope_alarm,any_guard_alarm,any_return_alarm,discovery,draws,early_alarm,exposed_early_alarm,family,fresh_fit_certified,fresh_renewal,incumbent_recertified,initial_audit_positive,initial_live,live_at_change,post_fit_finished,post_fit_started,recovery_live,recovery_useful,regime,transported,upgrade_certified,useful_initial_bank,useful_initial_selection
+0.0,0,0,0,0,228,256,0,0,freeway,0,0,0,0,0,0,0,256,0,0,stationary,0,0,0,0
+0.0,0,0,0,0,228,256,0,0,freeway,0,0,0,0,0,0,0,256,0,0,dynamics,0,0,0,0
+0.0,0,0,0,0,228,256,0,0,freeway,0,0,0,0,0,0,0,256,0,0,objective,0,0,0,0
+0.0,0,0,0,0,228,256,0,0,freeway,0,0,0,0,0,0,0,256,0,0,observation,0,0,0,0
+0.0,0,0,0,0,228,256,0,0,freeway,0,0,0,0,0,0,0,256,0,0,actions,0,0,0,0

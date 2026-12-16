@@ -1,0 +1,5 @@
+combined_trials,control_trials,delay_from_edit,draw,edit_clock,first_operational_raw_loss,initial_controller,initial_release_clock,law,loss_mode,ordinary_trials,paid_loss,post_edit_pressure_checks,post_edit_pressure_modes,post_edit_requests_before_loss,response_trials
+16,16,9591,2030687,32900,42491,validated_wrapped_coordinate_plan,28122,aliased,ordinary,4,False,2,control / response,37,16
+16,16,,2030687,32900,,validated_wrapped_coordinate_plan,28122,dynamics,,4,False,,,,16
+16,16,4368,2030712,34370,38738,validated_wrapped_coordinate_plan,28122,aliased,ordinary,4,False,0,,17,16
+16,16,,2030712,34370,,validated_wrapped_coordinate_plan,28122,dynamics,,4,False,,,,16

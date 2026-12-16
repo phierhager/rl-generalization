@@ -1,0 +1,2 @@
+-r live-response-requirements.txt
+open_spiel==1.6.15

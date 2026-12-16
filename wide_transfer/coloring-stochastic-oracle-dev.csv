@@ -1,0 +1,5 @@
+arm,draws,exact_mean,expected_lower,expected_upper,family,mean_steps,realized_mean,regime
+registered_witness,64,1.0,0.9399366676807404,1.0,graph_coloring,9,1.0,stationary
+optimal,64,1.0,0.9399366676807404,1.0,graph_coloring,9,1.0,stationary
+registered_witness,64,0.8516377999231729,0.8029018938541412,0.8658629506826401,graph_coloring,8.625,0.79140625,dynamics
+optimal,64,0.8516377999231729,0.8029018938541412,0.8658629506826401,graph_coloring,8.8125,0.8642578125,dynamics

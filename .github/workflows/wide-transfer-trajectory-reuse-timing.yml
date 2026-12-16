@@ -1,0 +1,51 @@
+name: Measure how quickly shared trajectories support a gain certificate
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-trajectory-reuse-timing.yml'
+      - 'wide_transfer/trajectory_reuse_timing.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  MPLBACKEND: Agg
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        family: [breakout, inventory_lost_sales, reacher]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/live-response-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+        run: python -m wide_transfer.trajectory_reuse_timing --family "$FAMILY" --shard "$SHARD" --output results/trajectory-reuse-timing
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: trajectory-reuse-timing-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/trajectory-reuse-timing/
+          if-no-files-found: error

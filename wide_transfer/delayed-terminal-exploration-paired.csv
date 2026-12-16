@@ -1,0 +1,7 @@
+control,draws,family,lift,losses,p,passed,wins
+uniform,8,open_spiel_hanabi,0.0,0,1.0,False,0
+random_deferral,8,open_spiel_hanabi,0.0,0,1.0,False,0
+uniform,8,chaotic_synchronization,0.0,0,1.0,False,0
+random_deferral,8,chaotic_synchronization,0.0,0,1.0,False,0
+uniform,8,delayed_diagnosis,0.0052734375,4,0.63671875,False,4
+random_deferral,8,delayed_diagnosis,-0.0263671875,6,0.96484375,False,2

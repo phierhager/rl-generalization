@@ -1,0 +1,173 @@
+name: Recover missing eighth-panel draws in smaller batches
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-repeated-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  missing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    outputs:
+      shards: ${{ steps.find.outputs.shards }}
+    steps:
+      - name: Wait for original FetchSlide shards and identify missing archives
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WIDE_REPEATED_REPOSITORY: ${{ github.repository }}
+        run: |
+          for attempt in $(seq 1 36); do
+            if gh api "repos/$WIDE_REPEATED_REPOSITORY/actions/runs/47701350817/jobs?per_page=100" |
+              jq -e '.jobs | map(select(.name | startswith("held-out (fetch_slide,"))) | length == 32 and all(.[]; .status == "completed")' >/dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 36 ]; then
+              echo 'Original FetchSlide jobs have not reached terminal states.' >&2
+              exit 1
+            fi
+            sleep 20
+          done
+          gh api "repos/$WIDE_REPEATED_REPOSITORY/actions/runs/47701350817/artifacts?per_page=100" > /tmp/repeated-source.json
+          python - <<'PY'
+          import json, os
+          with open('/tmp/repeated-source.json') as source:
+              actual = {a['name'] for a in json.load(source)['artifacts'] if not a['expired']}
+          families = ('fetch_slide',)
+          missing = [{'family': family, 'shard': shard + shift}
+                     for family in families for shard in range(32)
+                     if f'repeated-action-panel-shard-{family}-{shard}' not in actual
+                     for shift in (0, 32)]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('shards=' + json.dumps(missing, separators=(',', ':')) + '\n')
+          PY
+
+  recover:
+    needs: missing
+    if: needs.missing.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        item: ${{ fromJSON(needs.missing.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/repeated-action-requirements.txt
+      - run: python -m pip install -r wide_transfer/repeated-action-requirements.txt
+      - name: Run the allocated half of a missing sealed shard
+        env:
+          WIDE_RECOVERY_FAMILY: ${{ matrix.item.family }}
+          WIDE_RECOVERY_SHARD: ${{ matrix.item.shard }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from wide_transfer import repeated_action_study as study
+          assert study.SHARDS == 32
+          study.SHARDS = 64
+          study.generate(os.environ['WIDE_RECOVERY_FAMILY'], int(os.environ['WIDE_RECOVERY_SHARD']),
+                         Path('results/repeated-action-recovery'), False)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: repeated-action-recovery-${{ matrix.item.family }}-${{ matrix.item.shard }}
+          path: results/repeated-action-recovery/
+          if-no-files-found: error
+
+  report:
+    needs: [missing, recover]
+    if: always() && needs.missing.result == 'success' && (needs.recover.result == 'success' || needs.recover.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Confirm the original Cube and Asterix archives are present
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WIDE_REPEATED_REPOSITORY: ${{ github.repository }}
+        run: |
+          for attempt in $(seq 1 24); do
+            if gh api "repos/$WIDE_REPEATED_REPOSITORY/actions/runs/47701350817/artifacts?per_page=100" |
+              jq -e '[.artifacts[] | select(.expired == false) | .name | select(test("^repeated-action-panel-shard-(cube|asterix)-[0-9]+$"))] | unique | length == 64' >/dev/null; then
+              exit 0
+            fi
+            sleep 20
+          done
+          echo 'An original Cube or Asterix archive is still missing.' >&2
+          exit 1
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: repeated-action-panel-shard-*
+          github-token: ${{ github.token }}
+          run-id: 47701350817
+          path: results/original-shards
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        if: needs.recover.result == 'success'
+        with:
+          pattern: repeated-action-recovery-*
+          path: results/reblocked-shards
+      - name: Verify the complete set of originally registered draws
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from shutil import copyfile
+          from wide_transfer import repeated_action_study as study
+          original = {p.name: p for p in Path('results/original-shards').rglob('*.jsonl.gz')}
+          recovered = {p.name: p for p in Path('results/reblocked-shards').rglob('*.jsonl.gz')}
+          combined = Path('results/verified-shards')
+          combined.mkdir(parents=True, exist_ok=True)
+          selected = []
+          for family in study.FAMILIES:
+              for shard in range(study.SHARDS):
+                  name = f'{family}-{shard}.jsonl.gz'
+                  if name in original:
+                      selected.append(original[name])
+                  else:
+                      selected.extend([recovered[name], recovered[f'{family}-{shard + study.SHARDS}.jsonl.gz']])
+          for path in selected:
+              copyfile(path, combined / path.name)
+              metadata = path.with_suffix('.json')
+              copyfile(metadata, combined / metadata.name)
+          study.summarize(combined, Path('results/repeated-action-panel'))
+          PY
+          cat results/repeated-action-panel/cells.csv
+          cat results/repeated-action-panel/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: repeated-action-registered-report
+          path: |
+            results/repeated-action-panel/
+            wide_transfer/repeated-action-panel-lock.json
+          if-no-files-found: error

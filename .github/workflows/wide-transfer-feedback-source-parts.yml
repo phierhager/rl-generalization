@@ -1,0 +1,75 @@
+name: Export oversized registered Space Invaders sources for independent replay
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-feedback-source-parts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        shard: [12, 22]
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47776878824
+          name: certified-feedback-shard-space_invaders-${{ matrix.shard }}
+          path: results/source
+      - id: verified
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from os import environ
+          from pathlib import Path
+
+          root = Path("results/source")
+          source, = root.glob("*.jsonl.gz")
+          receipt = source.with_suffix(".json")
+          expected = json.loads(receipt.read_text())["sha256"]
+          complete = hashlib.sha256()
+          parts = Path("results/parts")
+          count = 0
+          with source.open("rb") as stream:
+              while block := stream.read(16 * 1024 * 1024):
+                  folder = parts / str(count)
+                  folder.mkdir(parents=True)
+                  (folder / "source.part").write_bytes(block)
+                  complete.update(block)
+                  count += 1
+          if complete.hexdigest() != expected or not 1 <= count <= 3:
+              raise ValueError("unexpected source receipt or compressed source size")
+          (parts / "0" / receipt.name).write_bytes(receipt.read_bytes())
+          with Path(environ["GITHUB_OUTPUT"]).open("a") as output:
+              print(f"count={count}", file=output)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: certified-feedback-source-space_invaders-${{ matrix.shard }}-0
+          path: results/parts/0/
+          compression-level: 0
+          if-no-files-found: error
+      - if: steps.verified.outputs.count >= 2
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: certified-feedback-source-space_invaders-${{ matrix.shard }}-1
+          path: results/parts/1/
+          compression-level: 0
+          if-no-files-found: error
+      - if: steps.verified.outputs.count >= 3
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: certified-feedback-source-space_invaders-${{ matrix.shard }}-2
+          path: results/parts/2/
+          compression-level: 0
+          if-no-files-found: error

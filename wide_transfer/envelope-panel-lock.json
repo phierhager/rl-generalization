@@ -1,0 +1,9 @@
+{
+  "learner_commit": "f71f39d181d7df17d8a67b30cf23401b8f50a1c9",
+  "sources": {
+    "WIDE_TRANSFER_ENVELOPE_PANEL.md": "d28012821f93b7391064996efc788db1ec4e0800db0d766630a0d4dab52d9aa2",
+    "wide_transfer/envelope-requirements.txt": "a6154c3becf8c83f1e956da96ee7efaa545e0d57a53c9463ceae4e76d8357fcb",
+    "wide_transfer/envelope_panel.py": "19adee9cbe2f865cfe8e5cda4ee8a14997d7365608fb44a463d18a5220c21cd7",
+    "wide_transfer/envelope_study.py": "4aceb86c9670557767bfb87d97e2b2be0c949fa526045015cedbacc96cc2b388"
+  }
+}

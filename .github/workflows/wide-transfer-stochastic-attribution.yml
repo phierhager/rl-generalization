@@ -1,0 +1,49 @@
+name: Verify the tenth-panel Maze checkpoint
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-stochastic-attribution.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: stochastic-panel-shard-maze-*
+          github-token: ${{ github.token }}
+          run-id: 47711962704
+          path: results/maze-source-shards
+      - name: Verify the sealed Maze draws and count the stages reached
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from wide_transfer import stochastic_study
+          from wide_transfer.continual_attribution import analyze
+
+          analyze(stochastic_study, 'maze', Path('results/maze-source-shards'), Path('results/maze-checkpoint'))
+          PY
+          cat results/maze-checkpoint/cells.csv
+          cat results/maze-checkpoint/attribution.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: stochastic-attribution-maze
+          path: results/maze-checkpoint/
+          if-no-files-found: error

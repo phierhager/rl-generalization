@@ -1,0 +1,9 @@
+# Prospective study of choosing timed repairs from the observed failure
+
+Two held-out interaction-time studies reached the recovery threshold in complementary horizon-128 gated routing cells. Direct repair cleared the goal-change cell on replication. Preserving productive checks and probing uncovered cues cleared the response reversal cell. This study tests a single repair rule that chooses its search from the location of the guard failure without access to the cause of the shift. [Direct replication](RESULTS.md#independent-interaction-time-recovery-replication) · [Coverage results](RESULTS.md#carrying-forward-productive-routes-during-recovery)
+
+## Design and acceptance
+
+- Use seeds 491000–493047 in both controlled families, at horizons 16, 64, and 128, for the shifted goal and response reversal. Compare direct repair with adaptive repair. Match all preparation, monitor, and confirmation streams within a draw. Preserve the 2,048-interaction change point, scheduled expiry, and 1,024-interaction recovery budget.
+- After a contradiction at the expected terminal outcome of a segment, use the direct rule that prioritizes local changes in action timing. After an earlier contradiction, carry forward productive checks and allow suffix trials on uncovered cues. Use that coverage rule also when a cue is uncovered without a guard contradiction. Both methods use the previous fit, prefix selection, independent return audit, and 224-interaction cap for monitoring and repair.
+- Require a simultaneous lower bound of at least 0.80 of shifted oracle gain across all 12 changed cells for the adaptive rule. Compute empirical Bernstein bounds with the one-sided 5% tail divided over the 12 cells for each arm. Report paired gain contrasts with the same adjustment. Require fallback within 256 interactions and simultaneous per-draw and conditional upper harm bounds of at most 5% in both audit phases. [Workflow](.github/workflows/warm-adaptive.yml)

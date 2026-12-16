@@ -1,0 +1,9 @@
+shard,active_clock,arm,draws,envelope_alarm,family,live_at_change,live_at_recovery,paired_delta,transported,value
+0,0.052001953125,no_transport,8,0,taxi,6,0,,0,0.25
+0,0.2881317138671875,transport,8,0,taxi,6,4,0.298828125,4,0.548828125
+0,0.4214019775390625,no_transport,8,0,reacher,6,3,,0,0.2822265625
+0,0.5014495849609375,transport,8,0,reacher,6,4,0.029296875,3,0.3115234375
+1,0.08392333984375,no_transport,8,0,taxi,8,0,,0,0.25
+1,0.31060791015625,transport,8,0,taxi,8,4,0.3544921875,4,0.6044921875
+1,0.318389892578125,no_transport,8,0,reacher,5,3,,0,0.30859375
+1,0.336334228515625,transport,8,0,reacher,5,3,-0.0029296875,6,0.3056640625

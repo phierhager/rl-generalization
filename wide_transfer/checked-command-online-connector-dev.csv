@@ -1,0 +1,11 @@
+arm,clock_live,clock_value,clock_value_declined,clock_value_delta,clock_value_improved,draws,family,final_live,final_scored,final_value,final_value_declined,final_value_delta,final_value_improved,initial_live,initial_scored,initial_value,initial_value_declined,initial_value_delta,initial_value_improved,middle_value,middle_value_declined,middle_value_delta,middle_value_improved,offered,paid_loss,potential_harm,regime
+availability_memory,0,0.25,,,,8,connector,0,0,0.25,,,,0,0,0.25,,,,0.25,,,,0,0,0,stationary
+checked_command_value,0,0.25,0,0.0,0,8,connector,0,0,0.25,0,0.0,0,0,0,0.25,0,0.0,0,0.25,0,0.0,0,0,0,0,stationary
+availability_memory,0,0.25,,,,8,connector,0,0,0.25,,,,0,0,0.25,,,,0.25,,,,0,0,0,dynamics
+checked_command_value,0,0.25,0,0.0,0,8,connector,0,0,0.25,0,0.0,0,0,0,0.25,0,0.0,0,0.25,0,0.0,0,0,0,0,dynamics
+availability_memory,0,0.25,,,,8,connector,0,0,0.25,,,,0,0,0.25,,,,0.25,,,,0,0,0,objective
+checked_command_value,0,0.25,0,0.0,0,8,connector,0,0,0.25,0,0.0,0,0,0,0.25,0,0.0,0,0.25,0,0.0,0,0,0,0,objective
+availability_memory,0,0.25,,,,8,connector,0,0,0.25,,,,0,0,0.25,,,,0.25,,,,0,0,0,observation
+checked_command_value,0,0.25,0,0.0,0,8,connector,0,0,0.25,0,0.0,0,0,0,0.25,0,0.0,0,0.25,0,0.0,0,0,0,0,observation
+availability_memory,0,0.25,,,,8,connector,0,0,0.25,,,,0,0,0.25,,,,0.25,,,,0,0,0,actions
+checked_command_value,0,0.25,0,0.0,0,8,connector,0,0,0.25,0,0.0,0,0,0,0.25,0,0.0,0,0.25,0,0.0,0,0,0,0,actions

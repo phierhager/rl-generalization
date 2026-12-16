@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,insert_peg,certified_feedback,0.9453125,stationary,0.8832594619966265,0.9806217867334227,242,256
+initial reward discovered,initial,insert_peg,certified_feedback,0.3512396694214876,stationary,0.2549352423383891,0.4567916939276038,85,242
+all draws,active,insert_peg,certified_feedback,0.33203125,stationary,0.24010766448456386,0.43382925433471914,85,256
+initial certificate,at_edit,insert_peg,certified_feedback,0.07058823529411765,stationary,0.011896073479157096,0.20608651008681683,6,85
+active at the comparison time,early,insert_peg,certified_feedback,0.8333333333333334,stationary,0.16061885715119756,0.9999073859666573,5,6
+all draws,discovered,insert_peg,certified_feedback,0.9453125,dynamics,0.8832594619966265,0.9806217867334227,242,256
+initial reward discovered,initial,insert_peg,certified_feedback,0.3512396694214876,dynamics,0.2549352423383891,0.4567916939276038,85,242
+all draws,active,insert_peg,certified_feedback,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,insert_peg,certified_feedback,0.07058823529411765,dynamics,0.011896073479157096,0.20608651008681683,6,85
+active at the edit,early,insert_peg,certified_feedback,0.8333333333333334,dynamics,0.16061885715119756,0.9999073859666573,5,6
+early alarm while active,after_alarm,insert_peg,certified_feedback,1.0,dynamics,0.22332919422076195,1.0,5,5
+repair attempted,certified,insert_peg,certified_feedback,0.0,dynamics,0.0,0.77667080577924,0,5
+fresh repair proof,repaired_active,insert_peg,certified_feedback,,dynamics,,,0,0
+active at recovery,repaired_active,insert_peg,certified_feedback,,dynamics,,,0,0
+active at recovery,renewed_active,insert_peg,certified_feedback,,dynamics,,,0,0
+all draws,discovered,insert_peg,certified_feedback,0.9453125,objective,0.8832594619966265,0.9806217867334227,242,256
+initial reward discovered,initial,insert_peg,certified_feedback,0.3512396694214876,objective,0.2549352423383891,0.4567916939276038,85,242
+all draws,active,insert_peg,certified_feedback,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,insert_peg,certified_feedback,0.07058823529411765,objective,0.011896073479157096,0.20608651008681683,6,85
+active at the edit,early,insert_peg,certified_feedback,0.8333333333333334,objective,0.16061885715119756,0.9999073859666573,5,6
+early alarm while active,after_alarm,insert_peg,certified_feedback,1.0,objective,0.22332919422076195,1.0,5,5
+repair attempted,certified,insert_peg,certified_feedback,0.0,objective,0.0,0.77667080577924,0,5
+fresh repair proof,repaired_active,insert_peg,certified_feedback,,objective,,,0,0
+active at recovery,repaired_active,insert_peg,certified_feedback,,objective,,,0,0
+active at recovery,renewed_active,insert_peg,certified_feedback,,objective,,,0,0
+all draws,discovered,insert_peg,certified_feedback,0.9453125,observation,0.8832594619966265,0.9806217867334227,242,256
+initial reward discovered,initial,insert_peg,certified_feedback,0.3512396694214876,observation,0.2549352423383891,0.4567916939276038,85,242
+all draws,active,insert_peg,certified_feedback,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,insert_peg,certified_feedback,0.07058823529411765,observation,0.011896073479157096,0.20608651008681683,6,85
+active at the edit,early,insert_peg,certified_feedback,0.8333333333333334,observation,0.16061885715119756,0.9999073859666573,5,6
+early alarm while active,after_alarm,insert_peg,certified_feedback,1.0,observation,0.22332919422076195,1.0,5,5
+repair attempted,certified,insert_peg,certified_feedback,0.0,observation,0.0,0.77667080577924,0,5
+fresh repair proof,repaired_active,insert_peg,certified_feedback,,observation,,,0,0
+active at recovery,repaired_active,insert_peg,certified_feedback,,observation,,,0,0
+active at recovery,renewed_active,insert_peg,certified_feedback,,observation,,,0,0
+all draws,discovered,insert_peg,certified_feedback,0.9453125,actions,0.8832594619966265,0.9806217867334227,242,256
+initial reward discovered,initial,insert_peg,certified_feedback,0.3512396694214876,actions,0.2549352423383891,0.4567916939276038,85,242
+all draws,active,insert_peg,certified_feedback,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,insert_peg,certified_feedback,0.07058823529411765,actions,0.011896073479157096,0.20608651008681683,6,85
+active at the edit,early,insert_peg,certified_feedback,0.8333333333333334,actions,0.16061885715119756,0.9999073859666573,5,6
+early alarm while active,after_alarm,insert_peg,certified_feedback,1.0,actions,0.22332919422076195,1.0,5,5
+repair attempted,certified,insert_peg,certified_feedback,0.0,actions,0.0,0.77667080577924,0,5
+fresh repair proof,repaired_active,insert_peg,certified_feedback,,actions,,,0,0
+active at recovery,repaired_active,insert_peg,certified_feedback,,actions,,,0,0
+active at recovery,renewed_active,insert_peg,certified_feedback,,actions,,,0,0

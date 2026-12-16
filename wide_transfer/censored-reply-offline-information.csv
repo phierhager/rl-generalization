@@ -1,0 +1,17 @@
+ambiguous_pair_maximin_timed,format,log_total_variation,logger,probes,same_format_known_law_accuracy,schedule,timed_accuracy_under_hidden_swap,timed_known_law_accuracy
+749/1500,receipt_symbol,0,reference_only,1,499/750,early_cutoff,251/1500,499/750
+749/1500,receipt_symbol,166/375,uniform_terminal_actions,1,499/750,early_cutoff,251/1500,499/750
+749/1500,arrival_history,0,reference_only,1,499/750,early_cutoff,251/1500,499/750
+749/1500,arrival_history,166/375,uniform_terminal_actions,1,499/750,early_cutoff,251/1500,499/750
+499/750,receipt_symbol,0,reference_only,1,499/750,one_completed_window,1/3,374/375
+499/750,receipt_symbol,0,uniform_terminal_actions,1,499/750,one_completed_window,1/3,374/375
+499/750,arrival_history,0,reference_only,1,374/375,one_completed_window,1/3,374/375
+499/750,arrival_history,166/375,uniform_terminal_actions,1,374/375,one_completed_window,1/3,374/375
+31249999/46875000,receipt_symbol,0,reference_only,3,31249999/46875000,three_completed_same_source,1/3,23437499/23437500
+31249999/46875000,receipt_symbol,0,uniform_terminal_actions,3,31249999/46875000,three_completed_same_source,1/3,23437499/23437500
+31249999/46875000,arrival_history,0,reference_only,3,23437499/23437500,three_completed_same_source,1/3,23437499/23437500
+31249999/46875000,arrival_history,1736111/3906250,uniform_terminal_actions,3,23437499/23437500,three_completed_same_source,1/3,23437499/23437500
+249749/375000,receipt_symbol,0,reference_only,2,186751/187500,two_completed_different_sources,124751/375000,187249/187500
+249749/375000,receipt_symbol,166/375,uniform_terminal_actions,2,186751/187500,two_completed_different_sources,124751/375000,187249/187500
+249749/375000,arrival_history,0,reference_only,2,187249/187500,two_completed_different_sources,124751/375000,187249/187500
+249749/375000,arrival_history,20833/46875,uniform_terminal_actions,2,187249/187500,two_completed_different_sources,124751/375000,187249/187500

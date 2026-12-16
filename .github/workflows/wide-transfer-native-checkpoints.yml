@@ -1,0 +1,100 @@
+name: Verify completed rings and Job Shop families
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-native-checkpoints.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: hungarian_rings
+            prefix: replanning-shard-hungarian_rings-
+            run: 47734524522
+            shards: 64
+          - family: job_shop
+            prefix: resource-shard-job_shop-
+            run: 47727788412
+            shards: 32
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Wait for the complete registered family
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ matrix.run }}
+          SHARD_PREFIX: ${{ matrix.prefix }}
+          EXPECTED_SHARDS: ${{ matrix.shards }}
+        run: |
+          for check in $(seq 1 60); do
+            count=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" | \
+              jq -s --arg prefix "$SHARD_PREFIX" '[.[].artifacts[] | select(.expired == false and (.name | startswith($prefix)))] | length')
+            if [ "$count" -eq "$EXPECTED_SHARDS" ]; then
+              exit 0
+            fi
+            sleep 30
+          done
+          printf 'Available registered shards: %s of %s\n' "$count" "$EXPECTED_SHARDS"
+          exit 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: ${{ matrix.prefix }}*
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          path: results/checkpoint-source
+      - if: matrix.family == 'job_shop'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: resource-matched-oracle
+          github-token: ${{ github.token }}
+          run-id: 47728927631
+          path: results/checkpoint-optima
+      - name: Verify original budgets and reconcile the full family under its registered multiplicity
+        env:
+          CHECKPOINT_FAMILY: ${{ matrix.family }}
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from wide_transfer import replanning_study, resource_study
+          from wide_transfer.continual_attribution import analyze
+
+          family = environ['CHECKPOINT_FAMILY']
+          panel = {'hungarian_rings': replanning_study, 'job_shop': resource_study}[family]
+          analyze(panel, family, Path('results/checkpoint-source'), Path('results/native-checkpoint'))
+          PY
+          cat results/native-checkpoint/attribution.csv >> "$GITHUB_STEP_SUMMARY"
+      - name: Compare with the exact instance-matched Job Shop optima
+        if: matrix.family == 'job_shop'
+        run: |
+          python -m wide_transfer.resource_oracle compare --input results/checkpoint-source \
+            --optima results/checkpoint-optima/native-oracle-draws.csv \
+            --output results/native-checkpoint/oracle-margins.csv
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verified-family-${{ matrix.family }}
+          path: results/native-checkpoint/
+          if-no-files-found: error

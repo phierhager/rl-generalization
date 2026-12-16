@@ -1,0 +1,7 @@
+arm,draws,eligible_with_zero_fit,finish_by_early,first_approved,law,max_fit_charge_for_point_80,max_fit_charge_for_point_90,median_audit,median_complete,median_delay,median_fit
+fresh_reply_structure,512,499,98,509,actions,1339,478,5980,14683,2143,6555
+rechecked_reply_structure,512,497,59,507,actions,1339,471,5980,15375,2148,7245
+fresh_reply_structure,512,499,98,509,objective,1339,478,5980,14678,2143,6555
+rechecked_reply_structure,512,500,359,510,objective,1339,478,5980.0,10774.0,2145.5,2645.0
+fresh_reply_structure,512,500,98,510,observation,1359,497,5980.0,14684.0,2145.5,6555.0
+rechecked_reply_structure,512,498,59,508,observation,1339,476,5980.0,15374.0,2149.0,7245.0

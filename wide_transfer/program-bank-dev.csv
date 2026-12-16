@@ -1,0 +1,4 @@
+bank_best_fixed,bank_oracle,conditioned_approved,conditioned_release,conditioned_value,draws,family,fit_interactions,positive_oracle,positive_programs,programs,shortlisted_oracle,static_approved,static_release,static_value
+0.7109375,0.90234375,8,0.546875,0.546875,8,ball_in_cup,7149.5,0.78515625,7.0,45.0,0.578125,8,0.43359375,0.43359375
+0.29296875,0.328125,0,0.25,0.25,8,point_mass,7979.375,0.25,0.75,50.0,0.25,0,0.25,0.25
+0.57421875,1.0,8,0.484375,0.484375,8,reacher,7149.375,0.875,9.5,50.0,0.66015625,7,0.40625,0.41796875

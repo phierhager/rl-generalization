@@ -1,0 +1,9 @@
+{
+  "development_commit": "08ca0b7f4cae371a500e334e1ca7c20b5ed4c309",
+  "sources": {
+    "WIDE_TRANSFER_ENVELOPE_FREEZE.md": "6df921a1a61301c79e48d530f5770a1fe7da5f41f95c5800839044dfc17b0c8c",
+    "wide_transfer/envelope_learner.py": "7571b5d28068fb110f00e7d91dd4149d8f3bc871c8ad72b9d0c32f268b334e9f",
+    "wide_transfer/tests/test_envelope_learner.py": "99cae3675826ec4e81239f1af2f29acf36732b1fd17db7ef9ce7846ab83f3dbc",
+    "wide_transfer/verify_envelope.py": "2f0a7b738d4f707050f5b1aec964334b2c6b9333948f892bc71fed2e7862ca50"
+  }
+}

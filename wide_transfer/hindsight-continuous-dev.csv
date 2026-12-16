@@ -1,0 +1,10 @@
+approved,arm,draws,family,normalized_released_gain,queries,released,successful_trials,uncovered,value
+8,checked_continuation,8,ball_in_cup,0.296875,0.0,0.47265625,5.25,0.0,0.47265625
+8,successful_hindsight,8,ball_in_cup,0.140625,1124.125,0.35546875,5.25,27.5,0.35546875
+7,all_hindsight,8,ball_in_cup,0.18359375,1180.375,0.3876953125,5.25,25.875,0.3935546875
+3,checked_continuation,8,point_mass,0.00390625,0.0,0.2529296875,0.625,0.0,0.2529296875
+3,successful_hindsight,8,point_mass,0.00390625,0.0,0.2529296875,0.625,0.0,0.2529296875
+2,all_hindsight,8,point_mass,0.0078125,348.125,0.255859375,0.625,19.75,0.255859375
+8,checked_continuation,8,reacher,0.328125,0.0,0.49609375,10.875,0.0,0.49609375
+8,successful_hindsight,8,reacher,0.296875,997.75,0.47265625,10.875,22.5,0.47265625
+8,all_hindsight,8,reacher,0.3515625,973.25,0.513671875,10.875,20.75,0.513671875

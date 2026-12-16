@@ -1,0 +1,58 @@
+name: Reassess the discovered landing on fresh and perturbed episodes
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-discovered-landing-replay.yml'
+      - 'wide_transfer/discovered_landing_replay.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        regime: [stationary, dynamics, objective, observation, actions, perturbations]
+        shard: [0, 1, 2, 3]
+        exclude:
+          - regime: perturbations
+            shard: 1
+          - regime: perturbations
+            shard: 2
+          - regime: perturbations
+            shard: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/replanning-requirements.txt
+      - env:
+          WIDE_LANDING_REGIME: ${{ matrix.regime }}
+          WIDE_LANDING_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.discovered_landing_replay --regime "$WIDE_LANDING_REGIME" --shard "$WIDE_LANDING_SHARD" \
+            --output results/discovered-landing-replay
+          cat results/discovered-landing-replay/discovered-landing-replay.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: discovered-landing-replay-${{ matrix.regime }}-${{ matrix.shard }}
+          path: results/discovered-landing-replay/
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+{
+  "learnerFreeze": "eb1cf0b947acaaf52730563fe0ab52074e779188",
+  "sources": {
+    ".github/workflows/wide-transfer-available-feedback-panel.yml": "cd41f565676eb1cee434f1306c83e5675d4633fa258ed5b435a9e2e88b450613",
+    "WIDE_TRANSFER_AVAILABLE_FEEDBACK_PANEL.md": "c2a68177edb336b0eedacfab50bcc7a41c19584095c6ac80e36301efcee1db94",
+    "wide_transfer/available-feedback-learner-lock.json": "6eff8841070546d904864c40a7c617955c062385d0f46b89ce7387413f221a7f",
+    "wide_transfer/available-feedback-requirements.txt": "90b5298c9bac2c257331cb54db6e46163511d9e2a65d018b03ff875fb971cd68",
+    "wide_transfer/available_feedback_panel.py": "b6a1531c95ea54a0d0f2467163d4e41a8659402f175fd733d495fd472043cae4",
+    "wide_transfer/available_feedback_study.py": "1053367c60fe612b8c032fd88006c45b5b25ee8fd2ecbedc62217c539cf04b03",
+    "wide_transfer/available_feedback_witness.py": "8b6ed70dd937ec5099367b9a5738b9e0d2ffb72cd0bd49bfc331740867611ae0",
+    "wide_transfer/live_response_mechanisms.py": "fe319cb12df471f73bface926c4f3caca1c1932febd0d2cff8c15e580d261d6b"
+  }
+}

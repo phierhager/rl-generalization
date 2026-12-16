@@ -1,0 +1,17 @@
+shard,approved,arm,discovery,draws,family,gain,value
+0,0,checked_drift,3,8,point_mass,0.0,0.25
+0,0,local_drift,3,8,point_mass,0.0,0.25
+0,0,typed,3,8,point_mass,0.0,0.2529296875
+0,1,pooled_drift,3,8,point_mass,0.00390625,0.2529296875
+0,7,typed,8,8,ball_in_cup,0.2109375,0.4140625
+0,8,checked_drift,8,8,ball_in_cup,0.15234375,0.3642578125
+0,8,local_drift,8,8,ball_in_cup,0.15234375,0.3642578125
+0,8,pooled_drift,8,8,ball_in_cup,0.140625,0.35546875
+1,1,checked_drift,3,8,point_mass,0.00390625,0.255859375
+1,1,local_drift,3,8,point_mass,0.00390625,0.255859375
+1,1,pooled_drift,3,8,point_mass,0.00390625,0.2587890625
+1,1,typed,3,8,point_mass,0.0,0.25
+1,7,typed,8,8,ball_in_cup,0.05859375,0.3056640625
+1,8,checked_drift,8,8,ball_in_cup,0.0859375,0.314453125
+1,8,local_drift,8,8,ball_in_cup,0.0859375,0.314453125
+1,8,pooled_drift,8,8,ball_in_cup,0.09375,0.3203125

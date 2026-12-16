@@ -1,0 +1,7 @@
+control,draws,family,losses,mean_lift,p,passed,wins
+archived,16,chaotic_synchronization,0,0.0,1.0,False,0
+additive,16,chaotic_synchronization,0,0.0,1.0,False,0
+archived,16,delayed_diagnosis,0,0.0,1.0,False,0
+additive,16,delayed_diagnosis,0,0.0,1.0,False,0
+archived,16,open_spiel_hanabi,0,0.0,1.0,False,0
+additive,16,open_spiel_hanabi,0,0.0,1.0,False,0

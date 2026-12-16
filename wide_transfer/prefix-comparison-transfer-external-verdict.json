@@ -1,0 +1,1 @@
+{"fitted_ordinary": 4575, "gates": {"cross_family": true, "pooled_error": true, "refusal": true, "scope": true, "sign_preservation": true}, "passed": true, "pooled_relative_mse_lift": 0.6179263567724878, "supported": ["irreversible_two_pass_material_tempering", "irreversible_stochastic_redundant_placement"]}

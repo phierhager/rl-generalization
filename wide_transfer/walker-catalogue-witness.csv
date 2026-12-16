@@ -1,0 +1,16 @@
+arm,draws,family,gains,lower,progress,regime,value
+registered,64,bipedal_walker,0,0.25,-2.5572635289281607,stationary,0.25
+pulse_dither,64,bipedal_walker,60,0.8243570625782013,2.473467066884041,stationary,0.953125
+continuous,64,bipedal_walker,64,0.9245888888835907,2.5277734994888306,stationary,1.0
+registered,64,bipedal_walker,0,0.25,-2.3639320489019156,dynamics,0.25
+pulse_dither,64,bipedal_walker,1,0.25,-1.51721884123981,dynamics,0.26171875
+continuous,64,bipedal_walker,63,0.8913514912128448,2.528975263237953,dynamics,0.98828125
+registered,64,bipedal_walker,0,0.25,-2.5572635289281607,objective,0.25
+pulse_dither,64,bipedal_walker,55,0.7377739697694778,3.4015117809176445,objective,0.89453125
+continuous,64,bipedal_walker,61,0.8446220010519028,3.524473287165165,objective,0.96484375
+registered,64,bipedal_walker,0,0.25,-2.5572635289281607,observation,0.25
+pulse_dither,64,bipedal_walker,60,0.8243570625782013,2.473467066884041,observation,0.953125
+continuous,64,bipedal_walker,64,0.9245888888835907,2.5277734994888306,observation,1.0
+registered,64,bipedal_walker,0,0.25,-2.5572635289281607,actions,0.25
+pulse_dither,64,bipedal_walker,60,0.8243570625782013,2.473467066884041,actions,0.953125
+continuous,64,bipedal_walker,64,0.9245888888835907,2.5277734994888306,actions,1.0

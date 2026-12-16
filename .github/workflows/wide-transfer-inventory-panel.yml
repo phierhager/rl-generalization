@@ -1,0 +1,122 @@
+name: Test sealed transfer on stochastic inventory
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-inventory-panel.yml'
+      - 'wide_transfer/inventory-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m wide_transfer.inventory_study smoke --output results/inventory-smoke
+
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: hubbs5/or-gym
+          ref: 0b18d16e569e2db70e83f09e867b53bdb4b87298
+          path: inventory-native-reference
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/typed-requirements.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt gymnasium==1.2.3
+      - name: Check the port against native timing and reproduce the exact benchmark
+        run: |
+          python -m wide_transfer.inventory_reference --upstream inventory-native-reference
+          python -m wide_transfer.inventory_study witness --output results/inventory-oracle/witness.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: inventory-native-oracle
+          path: results/inventory-oracle/
+          if-no-files-found: error
+
+  held-out:
+    needs: [adapter, oracle]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+                16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - env:
+          WIDE_INVENTORY_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.inventory_study generate --shard "$WIDE_INVENTORY_SHARD" --output results/inventory-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: inventory-shard-${{ matrix.shard }}
+          path: results/inventory-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: inventory-shard-*
+          path: results/inventory-shards
+      - name: Verify the registered comparison and both harm bounds
+        run: |
+          python -m wide_transfer.inventory_study summarize --input results/inventory-shards --output results/inventory
+          cat results/inventory/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: inventory-registered-report
+          path: |
+            results/inventory/
+            wide_transfer/inventory-panel-lock.json
+          if-no-files-found: error

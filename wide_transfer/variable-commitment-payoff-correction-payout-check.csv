@@ -1,0 +1,11 @@
+corrected_at_ceiling,corrected_mean,family,law,old_at_ceiling,old_mean,programs
+0,0.2981197940360171,native_pathfinding_two_agent_congestion,stationary,64,1.0,64
+0,0.22866664045483925,native_pathfinding_two_agent_congestion,dynamics,64,1.0,64
+0,0.5361381179191318,native_pathfinding_two_agent_congestion,objective,64,1.0,64
+0,0.3226378685433406,native_pathfinding_two_agent_congestion,observation,64,1.0,64
+0,0.28355463504993444,native_pathfinding_two_agent_congestion,actions,64,1.0,64
+0,0.705035131304257,irreversible_component_pool_partition,stationary,62,0.96875,64
+0,0.6939714090207134,irreversible_component_pool_partition,dynamics,64,1.0,64
+0,0.7211235704653627,irreversible_component_pool_partition,objective,64,1.0,64
+0,0.677963961941063,irreversible_component_pool_partition,observation,64,1.0,64
+0,0.6555048580271642,irreversible_component_pool_partition,actions,64,1.0,64

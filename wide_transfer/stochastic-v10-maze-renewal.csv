@@ -1,0 +1,5 @@
+draws,draws_with_fresh_release,draws_with_retained_release,family,first_alarm_types,mean_alarm_to_retained_release_capped,median_alarm,median_first_fresh_release_capped,median_start_of_retained_release_capped,regime
+256,250,210,maze,guard=256,7739.7578125,10.0,49.5,7868.0,dynamics
+256,227,162,maze,guard=256,6306.5859375,5.0,5037.5,5110.5,objective
+256,240,240,maze,distribution=28 guard=228,7834.6171875,1.0,7812.5,7814.0,observation
+256,256,253,maze,guard=256,1853.98046875,1.0,1185.0,1186.0,actions

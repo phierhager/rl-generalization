@@ -1,0 +1,17 @@
+# Held-out test of two feedback corrections
+
+The learner, evidence collection, protected controls and assessment were sealed and verified before task inspection. The two arms share the entire fit through screening possible feedback corrections. Only the choice between the strongest supported correction and its composition with a second correction differs. [Prospective freeze](WIDE_TRANSFER_FEEDBACK_COMPOSITION_FREEZE.md) · [Verified hosted seal](https://github.com/phierhager/rl-generalization/actions/runs/48743682215/artifacts/16500186675)
+
+| Mechanism | Maximum horizon | Dynamics and feedback |
+| --- | ---: | --- |
+| OpenSpiel Reconnaissance Blind Chess | 42 | Short native sense-and-capture positions have hidden kings on either side of the board. Native capture determines the credited outcome. Sampled ranks change when a later move is useful. |
+| Continuous kite trim | 44 | Nonlinear wind torque, angular velocity and line tension evolve between commands. Tension shifts the opportunity time. Trim changes affect lift and tension at delayed checks. |
+| Stochastic bond percolation | 45 | Latent edges open and close in two clusters under changing weather. Local reinforcement changes subsequent connectivity. The payout arrives after the network has evolved. |
+
+The three adapters expose a common protected macro-command interface with delayed terminal rewards. The native chess episodes evaluate tactical commands on sampled positions. Each family has two brief later readings in variable order and at variable ages. A response can help on one reading and do nothing on the other. Repeated commands can cause raw loss in two separately stressed directions, with the payout floor enforced during fitting. The learner observes public readings and sees the terminal consequence. The goal, action and observation edits retain their distinct roles. [Task definitions](wide_transfer/feedback_composition_tasks.py)
+
+On 128 independent adapter draws per law, the two-cue witness added 0.174, 0.163 and 0.174 raw payout in the dynamics regimes, respectively, over the better single-cue witness on each matched draw and pressure stratum. Its full dynamics gain over retreat was 0.699, 0.678 and 0.690. All ordinary laws had positive witnessed gain. The early and late repeated-command probes confirmed both fault directions. [Fixed comparisons](wide_transfer/feedback-composition-headroom.csv)
+
+The new tasks also expose a limit of the starting policy class. Before a repair, it can issue commands only at the three nominal ages. Those commands earn at most 0.400 raw gain. The independent stationary witnesses earn at least 0.727 with the two later decisions. At 95% use the starting policy can therefore offer at most 50.9% of the oracle upper-bound gain in a stationary law with no repair. The stationary false-alarm and joint gain gates remain part of the registered verdict. [Starting command bank](wide_transfer/observed_decision_transfer.py)
+
+Use paired draws 1148800 through 1150847 and engineering identity 1151199. The 144 eligible shards and eight refusal shards cover 47,104 aligned cases across two arms. The two refusal laws omit or falsely declare a protection floor. Use the same 67,584 interactions and 95% operational assignment as the preceding panel. [Panel registration](wide_transfer/feedback_composition_panel.py) · [Actions workflow](.github/workflows/wide-transfer-feedback-composition-panel.yml)

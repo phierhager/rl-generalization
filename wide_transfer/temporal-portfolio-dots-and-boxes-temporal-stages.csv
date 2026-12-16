@@ -1,0 +1,6 @@
+assignment_clock,assignment_cutoff,assignment_initial,assignment_offered,calibrated_before_edit,draws,early_structural_release,family,regime,structural_repair_attempted,window_clock,window_final,window_initial,window_offered
+0,0,0,0,4,256,0,dots_and_boxes,stationary,0,0,0,0,0
+0,0,0,0,4,256,0,dots_and_boxes,dynamics,0,0,0,0,0
+0,0,0,0,4,256,0,dots_and_boxes,objective,0,0,0,0,0
+0,0,0,0,4,256,0,dots_and_boxes,observation,0,0,0,0,0
+0,0,0,0,4,256,0,dots_and_boxes,actions,0,0,0,0,0

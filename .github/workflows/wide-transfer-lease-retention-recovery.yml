@@ -1,0 +1,162 @@
+name: Recover the original metered lease evaluation
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'wide_transfer/lease-retention-recovery-run.json'
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  ORIGINAL_RUN: '48890050525'
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+
+jobs:
+  recover-plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.partition.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/lease-retention-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/lease-retention-native-requirements.txt
+      - id: partition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL_RUN/jobs?per_page=100" > original-jobs.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from confirmatory.study import read_json
+          from wide_transfer.lease_retention_recovery import ORIGINAL_RUN, design, plan
+
+          def request():
+              path = Path('wide_transfer/lease-retention-recovery-run.json')
+              return read_json(path)
+
+          if request() != dict(original_run=ORIGINAL_RUN, original_lock=design.lock()):
+              raise ValueError('the recovery request must preserve the original task and learner locks')
+          jobs = [job for page in read_json(Path('original-jobs.json')) for job in page['jobs']]
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              print('matrix=' + json.dumps(plan(jobs)), file=output)
+          PY
+
+  recover-shard:
+    needs: recover-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 30
+      matrix: ${{ fromJSON(needs.recover-plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/lease-retention-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/lease-retention-native-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+        run: python -m wide_transfer.lease_retention_recovery generate --family "$FAMILY" --shard "$SHARD" --output results/recovered
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: lease-retention-recovered-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/recovered/
+          if-no-files-found: error
+
+  family-report:
+    needs: recover-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [highway_crossing, saltwater_intrusion, stochastic_consensus, consensus_unprotected]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/lease-retention-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/lease-retention-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.ORIGINAL_RUN }}
+          pattern: lease-retention-shard-${{ matrix.family }}-*
+          path: results/qualification/
+      - if: matrix.family == 'highway_crossing'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: lease-retention-recovered-shard-highway_crossing-*
+          path: results/qualification/
+      - env:
+          FAMILY: ${{ matrix.family }}
+        run: python -m wide_transfer.lease_retention_study --registration wide_transfer.lease_retention_panel family-report --family "$FAMILY" --source results/qualification --output results/family
+      - if: matrix.family == 'highway_crossing'
+        run: |
+          mkdir -p results/exceptions
+          python -m wide_transfer.lease_retention_recovery exceptions --source results/qualification --output results/exceptions/witness-exceptions.csv
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: lease-retention-recovery-family-${{ matrix.family }}
+          path: results/family/
+          if-no-files-found: error
+      - if: matrix.family == 'highway_crossing'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: lease-retention-witness-exceptions
+          path: results/exceptions/
+          if-no-files-found: error
+
+  report:
+    needs: family-report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/lease-retention-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/lease-retention-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: lease-retention-recovery-family-*
+          path: results/family/
+      - run: python -m wide_transfer.lease_retention_study --registration wide_transfer.lease_retention_panel assemble --source results/family --output results/report
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: lease-retention-witness-exceptions
+          path: results/report/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: lease-retention-report-recovered
+          path: results/report/
+          if-no-files-found: error

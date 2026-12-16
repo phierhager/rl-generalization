@@ -1,0 +1,1 @@
+{"adverse_safety_pass": 6, "component_pass": true, "conditions": 15, "control_pass": 2, "drift_families_pass": 3, "final_ordinary_safety": 15, "joint_80": 4, "joint_90": 0, "passed": false, "preserved_final": 15, "retained_adverse_families": 3, "same_families_pass": 3, "sampled_dynamics_pass": 3, "stationary_pass": 3}

@@ -1,0 +1,15 @@
+# Completed exploratory plans expose payoff without supplying a controller
+
+Irreversible triangulation supplied zero initial certificates in the held-out reply-composition qualification. To locate the shortfall, count complete plans and usable payoffs in the two prespecified scientific replays for each protected law. Record only the learner's existing protected acquisition episodes. The instrumented runs reproduce the same 14 authenticated four-arm outcomes. [Held-out result](WIDE_TRANSFER_REPLY_COMPOSITION_EXTERNAL_RESULTS.md) · [Passive replay](wide_transfer/triangulation_completion_diagnostics.py)
+
+The monitored arm collected 336 acquisition episodes across the two initial fits. All completed the polygon, 124 earned positive gain, and seven earned at least 80% of the payoff-ceiling improvement. The terminal planner's acquisition phase alone had 50 positive outcomes and two at the 80% threshold in 144 episodes. The seven laws shared these initial episodes before the edit. These counts show that the learner had useful complete examples and failed to turn them into an approved controller. [Authenticated acquisition counts](wide_transfer/triangulation-completion-diagnostics-dec14.csv)
+
+An exact separate calculation enumerates all 2,187 legal command sequences, including multiplicity for commands that lead to the same one of 157 trees. Score their expected gain across 256 fresh public weight vectors. The fixed-plan comparison chooses one tree per law using complete outcome labels from 128 separate weight vectors. The transported-plan comparison solves the original objective per vector and then executes that tree under the new law. Normalize by each vector's oracle improvement and keep the same legal move catalogue. [Enumeration](wide_transfer/triangulation_complete_plan_development.py) · [Complete outcomes](wide_transfer/triangulation-complete-plan-development-dec14.csv)
+
+| Law | Mean gain of uniform legal trees | Positive uniform trees | Uniform trees at 80% gain | Best fixed tree from labeled fit | Original-optimal tree |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 13.29% | 31.90% | 3.92% | 32.98% | 100.00% |
+| Changed chord costs | 1.63% | 2.93% | 0.98% | 9.70% | 44.11% |
+| Bottleneck objective | 65.74% | 100.00% | 26.06% | 76.25% | 96.56% |
+
+An independent explicit enumeration matched the measured probabilities and mean gains on 48 cells. The bottleneck objective changes the return of 98.09% of random complete trees while the original optimal tree stays near the current oracle. Changed chord costs leave 68.68% of random complete trees unchanged, largely at the payoff floor, and cut the old tree's gain to 44.11%. The rate of visible differences in a generic log can order changes differently from their consequences for the original optimum. The enumeration supplies the graph and both reward laws and measures behavior under ordinary completed plans. [All paired contrasts](wide_transfer/triangulation-complete-plan-development-dec14.csv)

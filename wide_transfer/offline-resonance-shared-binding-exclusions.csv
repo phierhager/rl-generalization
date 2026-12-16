@@ -1,0 +1,4 @@
+mean_best_gain,prior_model,shared_candidates,sixteen_shared_queries_find_payoff,worlds,worlds_where_all_queries_fail,worlds_where_best_shared_reaches_80,worst_best_gain
+0.9915,shared_tone_binding,6,0.9461937842251839,6,0,6,0.9915
+0.12258371437280902,separate_tone_binding,6,0.22611775065809628,216,0,6,0.00045336076817558297
+0.03386353071178174,separate_tone_and_role_binding,6,0.08161490105790606,1296,72,6,0.0

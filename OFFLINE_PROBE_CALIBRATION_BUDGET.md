@@ -1,0 +1,19 @@
+# When protected probes save certification interactions
+
+A protected check can reduce the interaction cost of measuring harm when it is much cheaper than a full policy trial, has high detection probability for gain-reversing failures, and rarely flags safe behavior. The earlier calculation assumed that detection probability was known. Here we charge for measuring it on separate positive controls whose consequences are known. [Known-power calculation](OFFLINE_FALSIFICATION_POWER.md)
+
+Fix the candidate and the diagnostic before collecting evidence. Let \(H\) denote candidate harm and \(D\) a contradiction reported by the diagnostic. Let \(s_C\) be its detection probability on the positive controls, and justify a bound \(P(D=1\mid H=1)\ge s_C-\delta\) for the target. For independent control and target episodes, use an exact one-sided lower confidence bound \(L_C\) for \(s_C\) and upper bound \(U_D\) for the target flag rate. Allocate half the error budget to each. With the resulting joint confidence, \(P(H)\le U_D/(L_C-\delta)\) if \(L_C>\delta\). With \(L_C\le\delta\), the diagnostic supplies no harm bound below one. The calculation follows from \(P(D=1)\ge P(D=1\mid H=1)P(H)\) and counts whole episodes when reports share hidden state.
+
+Plan both sample sizes before observing either stream. For each assumed control sensitivity and target flag rate, choose a control detection threshold and a target flag allowance that each pass with probability at least \(\sqrt{0.90}\). Independent streams give at least 90% joint pass probability under those specified planning rates. Minimize the total number of episodes under that allocation, with a 4,096-episode ceiling. The calculated release rule still uses the observed counts. Compare with an exact direct harm audit at the same confidence in the favorable case of zero harms. The example costs are 16 interactions per control or target probe and 128 per direct audit episode.
+
+| Control detection | Transport allowance | Target flags | Controls | Target probes | Protected interactions | Direct audit interactions |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 90% | 0 points | 0% | 79 | 329 | 6,528 | 24,832 |
+| 90% | 20 points | 0% | 111 | 434 | 8,720 | 24,832 |
+| 90% | 20 points | 0.2% | 144 | 677 | 13,136 | 24,832 |
+| 90% | 20 points | 1.5% | 656 | 2,844 | 56,000 | 24,832 |
+| 50% | 20 points | 0% | 458 | 1,248 | 27,296 | 24,832 |
+
+These rows use the study's one-sided tail probability of \(5\times10^{-5}\) and a 5% harm limit. At 90% control detection and a 20-point allowance, a 0.2% target flag rate still saves 47% of the hypothetical audit budget. Raising flags to 1.5% makes the probe route more than twice as costly under the same planning rule. The comparison concerns evidence for a harm probability. A positive expected-gain certificate still requires a separate lower bound on gain. The assumed costs and rates are planning inputs and were never supplied to the registered learner. [Calculation](wide_transfer/probe_calibration_budget.py) · [All 54 scenarios](wide_transfer/probe-calibration-budget-dec14.csv)
+
+The critical premise is the transport allowance. For example, a justified bound on total variation between the positive-control and target harmful episode laws for the diagnostic's inputs gives a bound on the loss in detection probability for the same diagnostic. Unlabeled target episodes cannot themselves verify this premise. A target world with hidden irreversible failures and the same protected histories as a safe world has identical probe evidence while reversing candidate value. Collecting additional controls for the already visible failure modes leaves the hidden mechanism compatible. A shorter certificate thus depends on measuring decision-relevant failure modes or finding a trusted protected test that directly exercises the unresolved consequence. [Transfer limits with aliased histories](OFFLINE_DECISION_QUERIES.md)

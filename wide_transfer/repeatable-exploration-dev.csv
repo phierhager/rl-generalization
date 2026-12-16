@@ -1,0 +1,10 @@
+approved,arm,capped_first_reward,discoveries,draws,family,fit_steps,gain,programs,released,repeated_successes,reward_programs,value
+8,fixed_programs,659,8,8,ball_in_cup,7249.625,0.24609375,22.0,0.4345703125,0.5,5.0,0.4345703125
+8,mean_novelty,659,8,8,ball_in_cup,7292.0,0.31640625,22.0,0.4873046875,0.375,5.25,0.4873046875
+8,repeatable_novelty,659,8,8,ball_in_cup,7390.375,0.23828125,22.0,0.4287109375,0.5,4.25,0.4287109375
+0,fixed_programs,5869.375,3,8,point_mass,7994.625,0.0,25.0,0.25,0.0,0.5,0.255859375
+0,mean_novelty,5875.375,3,8,point_mass,7991.5,0.0,25.0,0.25,0.0,0.625,0.2529296875
+0,repeatable_novelty,6383,2,8,point_mass,7997.0,0.0,25.0,0.25,0.0,0.5,0.2529296875
+8,fixed_programs,899.125,8,8,reacher,7162.875,0.24609375,25.0,0.4345703125,0.75,9.0,0.4345703125
+8,mean_novelty,1005.25,8,8,reacher,7169.625,0.2109375,25.0,0.408203125,1.25,8.875,0.408203125
+8,repeatable_novelty,1076.375,8,8,reacher,7206.875,0.24609375,25.0,0.4345703125,1.125,8.5,0.4345703125

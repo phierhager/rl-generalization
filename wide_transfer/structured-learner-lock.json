@@ -1,0 +1,13 @@
+{
+  "development_run": 47692923584,
+  "sources": {
+    ".github/workflows/wide-transfer-structured-freeze.yml": "06b2f1756cb74135d2252fd9f8c2d74c5154413d7d4daee1cc7be9d0ee150425",
+    "WIDE_TRANSFER_STRUCTURED_FREEZE.md": "056cb0971e8df3f602705dd8bd68f916ddd464b264c20ca4851c50d049faca35",
+    "wide_transfer/spatial_goal.py": "00303c2049b59f9ee9d326f7bf01b6e3bcd847a2ac62993918d0360d7ddecf5b",
+    "wide_transfer/structured_decisions.py": "66d2dc1d53f0086c30ec870e67705e28ae50cc5f33a512a6d5b65b632108b4b3",
+    "wide_transfer/structured_evaluation.py": "eea466560b171ab9491f14b5a098202a7d2b843f8df624c798d2e78a1e3c7c1a",
+    "wide_transfer/structured_fit.py": "088b5faf109d7ddc14b4d392861269e08088e73918f83aa9e54fdf93c8c60468",
+    "wide_transfer/tests/test_structured_fit.py": "31303e0460882ab466f06308f95f9db38c83c041fb8673e06a67afe91a9ec400",
+    "wide_transfer/verify_structured.py": "bd4fcaeaa4c011ff8ce7d50ec22320cf61e5bc438b00f033f913c72f36ffc02f"
+  }
+}

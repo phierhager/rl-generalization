@@ -1,0 +1,14 @@
+{
+  "freezeCommit": "e814f58dc0e367ae76627404df82aabb0d824a12",
+  "learnerFreezeCommit": "335fc0182d259152320988e92856405f8a0f9b90",
+  "sources": {
+    ".github/workflows/wide-transfer-resource-panel.yml": "412777df0c6a30b9a60c420012efcb6f11efaf91b476d607cf7df3e26146a34b",
+    "WIDE_TRANSFER_RESOURCE_FREEZE.md": "9c83c7a2f8a4c228a4e3a9853b7220e6e6ab616aefb1ed0827263fbd44dde15b",
+    "WIDE_TRANSFER_RESOURCE_PANEL.md": "d3db21755cfd7db3f97a5d8ab5a17aa8a2fe63a9cdcb5838f60faff48bcd99fe",
+    "wide_transfer/archive-learner-lock.json": "c9f4d4bd35b05f7f9b89b2cd2e3a01acc59985448b01525ec5fc751e4f6a8656",
+    "wide_transfer/resource_panel.py": "af9f12f7c0dfe672c3b7a70393b1d8783931ff38d6ed03084ed44d532f88418e",
+    "wide_transfer/resource_study.py": "1ecb334d8f81f646d6ef2d9bc8c33a87daac037de4c4d24acb5862e21cbad5b5",
+    "wide_transfer/resource_witness.py": "79899af0f354fbbeb8705791cbab3d6e47c0d93212ee9bf4b4e681865b7e6830",
+    "wide_transfer/stochastic-requirements.txt": "40455b80d5d4e4159ee92ba645547815e272f021c5c4a36d8d32f2f0ad6f2f8a"
+  }
+}

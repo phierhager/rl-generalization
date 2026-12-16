@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,steps,upper,value
+64,hopper,2,0.25000062584877014,stationary,138.71875,1.0,0.2734375
+64,hopper,0,0.25,dynamics,141,1.0,0.25
+64,hopper,0,0.25,objective,141,1.0,0.25
+64,hopper,2,0.25000062584877014,observation,138.71875,1.0,0.2734375
+64,hopper,0,0.25,actions,141,1.0,0.25

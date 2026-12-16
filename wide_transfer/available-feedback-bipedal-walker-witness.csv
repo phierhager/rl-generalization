@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,upper,value
+64,bipedal_walker,0,0.25,stationary,1.0,0.25
+64,bipedal_walker,0,0.25,dynamics,1.0,0.25
+64,bipedal_walker,0,0.25,objective,1.0,0.25
+64,bipedal_walker,0,0.25,observation,1.0,0.25
+64,bipedal_walker,0,0.25,actions,1.0,0.25

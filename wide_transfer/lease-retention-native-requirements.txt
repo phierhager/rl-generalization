@@ -1,0 +1,6 @@
+-r ../confirmatory/requirements-core.txt
+gymnasium==1.2.3
+highway-env==1.10.2
+matplotlib==3.11.2
+pandas==3.1.2
+pygame==2.6.1

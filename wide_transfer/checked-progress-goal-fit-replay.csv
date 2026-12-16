@@ -1,0 +1,7 @@
+discovery,draw,eligible_fields,exact_replay,family,initial_certificate,outcome,persistent_fields,positive_discovery,positive_validation,trajectories,trials,validation_error
+49,1056500,0,True,gyroscopic_pointing,False,no persistent field separates positive terminal from reset,0,1,1,97,2991,
+54,1056501,0,True,gyroscopic_pointing,True,no persistent field separates positive terminal from reset,0,1,0,108,3069,
+210,1056500,2,True,latent_collateral_allocation,True,failed independent goal validation,2,46,49,420,713,0.1699201419698314
+120,1056501,2,True,latent_collateral_allocation,True,failed independent goal validation,2,26,15,239,1776,0.30288461538461536
+1621,1056500,1,True,open_spiel_othello,False,failed independent goal validation,1,1,0,3242,6807,1.0
+1606,1056501,0,True,open_spiel_othello,False,one payout class in discovery,0,0,0,3211,6840,

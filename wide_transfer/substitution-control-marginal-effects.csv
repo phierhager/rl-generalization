@@ -1,0 +1,16 @@
+family,mean_single_loss,mean_two_interaction,regime
+open_spiel_othello,0.012044270833333334,-0.012369791666666666,stationary
+open_spiel_othello,0.0361328125,0.0224609375,dynamics
+open_spiel_othello,0.016276041666666668,0.0,objective
+open_spiel_othello,0.033854166666666664,0.027018229166666668,observation
+open_spiel_othello,0.007161458333333333,-0.017578125,actions
+gyroscopic_pointing,0.0,0.0,stationary
+gyroscopic_pointing,-0.0003255208333333333,-0.0006510416666666666,dynamics
+gyroscopic_pointing,0.0009765625,0.0016276041666666667,objective
+gyroscopic_pointing,0.0,0.0,observation
+gyroscopic_pointing,0.0,0.0,actions
+latent_collateral_allocation,0.0009941797771742592,-0.0018800785336393888,stationary
+latent_collateral_allocation,0.0017865133413043977,0.0032821051596249244,dynamics
+latent_collateral_allocation,0.00036479703352337915,-0.00012477042575419957,objective
+latent_collateral_allocation,-0.0038075451009575672,-0.0032837280959354094,observation
+latent_collateral_allocation,0.00098701815768596,-0.0018661755558905778,actions

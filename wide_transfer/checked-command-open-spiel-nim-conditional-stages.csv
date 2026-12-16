@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,open_spiel_nim,checked_command,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_nim,checked_command,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,open_spiel_nim,checked_command,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,open_spiel_nim,checked_command,0.80078125,stationary,0.7092725750329889,0.874535837644878,205,256
+active at the comparison time,early,open_spiel_nim,checked_command,0.18536585365853658,stationary,0.10696615722722609,0.28697309568567264,38,205
+all draws,discovered,open_spiel_nim,checked_command,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_nim,checked_command,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,open_spiel_nim,checked_command,0.7421875,dynamics,0.6448661329249696,0.8252462258548986,190,256
+initial certificate,at_edit,open_spiel_nim,checked_command,0.80078125,dynamics,0.7092725750329889,0.874535837644878,205,256
+active at the edit,early,open_spiel_nim,checked_command,0.3170731707317073,dynamics,0.21683274490059878,0.4307410672342824,65,205
+early alarm while active,after_alarm,open_spiel_nim,checked_command,0.9076923076923077,dynamics,0.7367876199599503,0.9843243268309833,59,65
+repair attempted,certified,open_spiel_nim,checked_command,0.9901960784313726,dynamics,0.9072186825497193,0.9999945518782359,101,102
+fresh repair proof,repaired_active,open_spiel_nim,checked_command,0.900990099009901,dynamics,0.7696947849476939,0.9720228982037905,91,101
+active at recovery,repaired_active,open_spiel_nim,checked_command,0.4789473684210526,dynamics,0.36085692913878514,0.5987017190807903,91,190
+active at recovery,renewed_active,open_spiel_nim,checked_command,1.0,dynamics,0.9613178064719723,1.0,190,190
+all draws,discovered,open_spiel_nim,checked_command,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_nim,checked_command,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,open_spiel_nim,checked_command,0.03125,objective,0.007091967601288825,0.0838210050635726,8,256
+initial certificate,at_edit,open_spiel_nim,checked_command,0.80078125,objective,0.7092725750329889,0.874535837644878,205,256
+active at the edit,early,open_spiel_nim,checked_command,0.4682926829268293,objective,0.35505008922217585,0.583858690304105,96,205
+early alarm while active,after_alarm,open_spiel_nim,checked_command,0.78125,objective,0.620030156880322,0.898522262100776,75,96
+repair attempted,certified,open_spiel_nim,checked_command,0.30392156862745096,objective,0.1690165074869805,0.4675934165121097,31,102
+fresh repair proof,repaired_active,open_spiel_nim,checked_command,0.0967741935483871,objective,0.005164248715623301,0.37446218931449005,3,31
+active at recovery,repaired_active,open_spiel_nim,checked_command,0.375,objective,0.022092565279615353,0.8945089864769509,3,8
+active at recovery,renewed_active,open_spiel_nim,checked_command,1.0,objective,0.39182391247416687,1.0,8,8
+all draws,discovered,open_spiel_nim,checked_command,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_nim,checked_command,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,open_spiel_nim,checked_command,0.0078125,observation,0.00013192682561461938,0.04569646920522252,2,256
+initial certificate,at_edit,open_spiel_nim,checked_command,0.80078125,observation,0.7092725750329889,0.874535837644878,205,256
+active at the edit,early,open_spiel_nim,checked_command,1.0,observation,0.9640967568437644,1.0,205,205
+early alarm while active,after_alarm,open_spiel_nim,checked_command,0.4975609756097561,observation,0.38302447301067283,0.6122761937126799,102,205
+repair attempted,certified,open_spiel_nim,checked_command,0.00980392156862745,observation,5.448121764057745e-06,0.09278131745028113,1,102
+fresh repair proof,repaired_active,open_spiel_nim,checked_command,1.0,observation,0.0005555555555555556,1.0,1,1
+active at recovery,repaired_active,open_spiel_nim,checked_command,0.5,observation,0.0002778163687451491,0.9997221836312549,1,2
+active at recovery,renewed_active,open_spiel_nim,checked_command,1.0,observation,0.023570226039551584,1.0,2,2
+all draws,discovered,open_spiel_nim,checked_command,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_nim,checked_command,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,open_spiel_nim,checked_command,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,open_spiel_nim,checked_command,0.80078125,actions,0.7092725750329889,0.874535837644878,205,256
+active at the edit,early,open_spiel_nim,checked_command,0.5951219512195122,actions,0.479030375129084,0.7042405101750218,122,205
+early alarm while active,after_alarm,open_spiel_nim,checked_command,0.6557377049180327,actions,0.5051577061334445,0.7871871322990486,80,122
+repair attempted,certified,open_spiel_nim,checked_command,0.0,actions,0.0,0.07085057242100558,0,102
+fresh repair proof,repaired_active,open_spiel_nim,checked_command,,actions,,,0,0
+active at recovery,repaired_active,open_spiel_nim,checked_command,,actions,,,0,0
+active at recovery,renewed_active,open_spiel_nim,checked_command,,actions,,,0,0

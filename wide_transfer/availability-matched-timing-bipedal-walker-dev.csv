@@ -1,0 +1,7 @@
+arm,clock_live,clock_value,draws,family,initial_live,initial_value,live_model,matched,paid_loss,recovery_live,recovery_value,regime,unchanged
+base,6,0.794921875,8,bipedal_walker,8,0.958984375,0,0,0,5,0.7041015625,stationary,8
+budget_boundaries,6,0.794921875,8,bipedal_walker,8,0.958984375,0,0,0,5,0.7041015625,stationary,8
+base,7,0.5810546875,8,bipedal_walker,8,0.958984375,0,0,0,6,0.578125,dynamics,8
+budget_boundaries,7,0.5810546875,8,bipedal_walker,8,0.958984375,0,0,0,6,0.578125,dynamics,8
+base,5,0.6484375,8,bipedal_walker,8,0.958984375,0,0,0,5,0.712890625,actions,8
+budget_boundaries,5,0.6484375,8,bipedal_walker,8,0.958984375,0,0,0,5,0.712890625,actions,8

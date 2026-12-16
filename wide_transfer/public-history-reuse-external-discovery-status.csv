@@ -1,0 +1,91 @@
+arm,clock_motion_status,family,fit_attempts,joint_reply,law,preview_replay
+frozen_delayed_portfolio,{},acoustic_localization_unprotected,0,{},misdeclared,{}
+public_history_reuse,{},acoustic_localization_unprotected,0,{},misdeclared,{}
+spaced_reply_service,{},acoustic_localization_unprotected,0,{},misdeclared,{}
+frozen_delayed_portfolio,{},acoustic_localization_unprotected,0,{},unspecified,{}
+public_history_reuse,{},acoustic_localization_unprotected,0,{},unspecified,{}
+spaced_reply_service,{},acoustic_localization_unprotected,0,{},unspecified,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},actions,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,798,{},actions,"{""boundary_unresolved"": 792, ""preview_candidate"": 1}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},actions,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},aliased,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,899,{},aliased,"{""boundary_unresolved"": 878, ""preview_candidate"": 1, ""probe_budget"": 5}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},aliased,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},dynamics,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,799,{},dynamics,"{""boundary_unresolved"": 791, ""preview_candidate"": 1, ""probe_budget"": 1}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},dynamics,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},misdirected,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,863,{},misdirected,"{""boundary_unresolved"": 845, ""preview_candidate"": 1, ""probe_budget"": 6}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},misdirected,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},objective,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,796,{},objective,"{""boundary_unresolved"": 792, ""preview_candidate"": 1}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},objective,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},observation,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,1024,{},observation,"{""boundary_unresolved"": 1023, ""preview_candidate"": 1}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},observation,{}
+frozen_delayed_portfolio,{},asynchronous_censored_acoustic_localization,1024,{},stationary,{}
+public_history_reuse,{},asynchronous_censored_acoustic_localization,799,{},stationary,"{""boundary_unresolved"": 791, ""preview_candidate"": 1, ""probe_budget"": 1}"
+spaced_reply_service,{},asynchronous_censored_acoustic_localization,1024,{},stationary,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},actions,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1024,{},actions,"{""preview_candidate"": 1016, ""unresolved_preview_candidate"": 8}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},actions,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},aliased,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1024,{},aliased,"{""preview_candidate"": 992, ""retained_preview_policy"": 3, ""unresolved_preview_candidate"": 5}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},aliased,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},dynamics,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1024,{},dynamics,"{""marker_unresolved"": 1, ""preview_candidate"": 1011, ""probe_budget"": 2, ""retained_preview_policy"": 4, ""unresolved_preview_candidate"": 6}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},dynamics,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},misdirected,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1024,{},misdirected,"{""preview_candidate"": 997, ""retained_preview_policy"": 3, ""unresolved_preview_candidate"": 5}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},misdirected,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},objective,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1024,{},objective,"{""preview_candidate"": 1019, ""unresolved_preview_candidate"": 5}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},objective,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},observation,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1024,{},observation,"{""boundary_unresolved"": 77, ""preview_candidate"": 939, ""unresolved_preview_candidate"": 8}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},observation,{}
+frozen_delayed_portfolio,{},irreversible_noncommutative_permutation_assembly,1024,{},stationary,{}
+public_history_reuse,{},irreversible_noncommutative_permutation_assembly,1016,{},stationary,"{""boundary_unresolved"": 1, ""marker_unresolved"": 2, ""preview_candidate"": 984, ""probe_budget"": 4, ""retained_preview_policy"": 19, ""unresolved_preview_candidate"": 6}"
+spaced_reply_service,{},irreversible_noncommutative_permutation_assembly,1024,{},stationary,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},actions,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},actions,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},actions,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},aliased,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},aliased,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},aliased,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},dynamics,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},dynamics,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},dynamics,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},misdirected,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},misdirected,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},misdirected,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},objective,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},objective,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},objective,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},observation,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},observation,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},observation,{}
+frozen_delayed_portfolio,{},native_mancala_extra_turn_sowing,1024,{},stationary,{}
+public_history_reuse,{},native_mancala_extra_turn_sowing,1024,{},stationary,"{""boundary_unresolved"": 1024}"
+spaced_reply_service,{},native_mancala_extra_turn_sowing,1024,{},stationary,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,800,{},actions,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,797,{},actions,"{""boundary_unresolved"": 44, ""marker_unresolved"": 739}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,800,{},actions,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,554,{},aliased,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,555,{},aliased,"{""boundary_unresolved"": 31, ""marker_unresolved"": 514}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,554,{},aliased,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,535,{},dynamics,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,532,{},dynamics,"{""boundary_unresolved"": 31, ""marker_unresolved"": 500}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,535,{},dynamics,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,937,{},misdirected,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,928,{},misdirected,"{""boundary_unresolved"": 39, ""marker_unresolved"": 817, ""probe_budget"": 1}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,937,{},misdirected,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,534,{},objective,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,534,{},objective,"{""boundary_unresolved"": 31, ""marker_unresolved"": 502}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,534,{},objective,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,1024,{},observation,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,1024,{},observation,"{""boundary_unresolved"": 53, ""marker_unresolved"": 971}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,1024,{},observation,{}
+frozen_delayed_portfolio,{},stochastic_stick_slip_positioning,535,{},stationary,{}
+public_history_reuse,{},stochastic_stick_slip_positioning,533,{},stationary,"{""boundary_unresolved"": 31, ""marker_unresolved"": 501}"
+spaced_reply_service,{},stochastic_stick_slip_positioning,535,{},stationary,{}

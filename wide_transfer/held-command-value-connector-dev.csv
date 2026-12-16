@@ -1,0 +1,10 @@
+approved,arm,assessed,available,changed,draws,family,held_command_check,regime,released,released_declined,released_difference,released_improved
+6,availability_memory,0.2646484375,0,0,8,connector,0,stationary,0.2587890625,,,
+6,aligned_fields,0.2646484375,0,0,8,connector,0,stationary,0.2587890625,0,0.0,0
+6,shuffled_fields,0.2646484375,0,0,8,connector,0,stationary,0.2587890625,0,0.0,0
+5,availability_memory,0.267578125,0,0,8,connector,0,observation,0.267578125,,,
+5,aligned_fields,0.267578125,0,0,8,connector,0,observation,0.267578125,0,0.0,0
+5,shuffled_fields,0.267578125,0,0,8,connector,0,observation,0.267578125,0,0.0,0
+4,availability_memory,0.267578125,0,0,8,connector,0,dynamics,0.26171875,,,
+4,aligned_fields,0.267578125,0,0,8,connector,0,dynamics,0.26171875,0,0.0,0
+4,shuffled_fields,0.267578125,0,0,8,connector,0,dynamics,0.26171875,0,0.0,0

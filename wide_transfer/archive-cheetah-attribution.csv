@@ -1,0 +1,6 @@
+active_clock,any_distribution_alarm,any_envelope_alarm,any_guard_alarm,any_return_alarm,discovery,draws,early_alarm,exposed_early_alarm,family,fresh_fit_certified,fresh_renewal,incumbent_recertified,initial_audit_positive,initial_live,live_at_change,post_fit_finished,post_fit_started,recovery_live,recovery_useful,regime,transported,upgrade_certified,useful_initial_bank,useful_initial_selection
+0.3062138557434082,0,0,0,9,80,256,0,0,cheetah,1,107,8,79,79,78,94,246,75,75,stationary,0,0,77,77
+0.05624532699584961,9,0,0,78,80,256,26,25,cheetah,0,8,10,79,79,78,16,256,0,0,dynamics,0,0,77,77
+0.043856143951416016,7,0,0,74,80,256,28,27,cheetah,0,0,0,79,79,78,4,256,0,0,objective,0,0,77,77
+0.1961355209350586,1,0,0,44,80,256,11,10,cheetah,1,60,7,79,79,78,50,247,45,45,observation,0,0,77,77
+0.11476755142211914,7,0,0,75,80,256,26,25,cheetah,0,39,3,79,79,78,48,251,35,35,actions,44,0,77,77

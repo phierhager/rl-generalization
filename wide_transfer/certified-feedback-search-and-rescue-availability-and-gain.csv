@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+225,0.1484130859375,0.1688611111111111,256,search_and_rescue,certified_feedback,stationary
+11,0.014208984374999999,0.3306818181818182,256,search_and_rescue,certified_feedback,dynamics
+1,0.0014892578124999997,0.3812499999999999,256,search_and_rescue,certified_feedback,objective
+6,0.010791015625,0.4604166666666667,256,search_and_rescue,certified_feedback,observation
+2,0.0025390624999999997,0.32499999999999996,256,search_and_rescue,certified_feedback,actions

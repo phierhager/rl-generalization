@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,microgrid_dispatch,completion_portfolio,0.015625,stationary,0.0014347660082330463,0.05946784069097832,4,256
+initial reward discovered,initial,microgrid_dispatch,completion_portfolio,0.0,stationary,0.0,0.8464740216134381,0,4
+all draws,active,microgrid_dispatch,completion_portfolio,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,microgrid_dispatch,completion_portfolio,,stationary,,,0,0
+active at the comparison time,early,microgrid_dispatch,completion_portfolio,,stationary,,,0,0
+all draws,discovered,microgrid_dispatch,completion_portfolio,0.015625,dynamics,0.0014347660082330463,0.05946784069097832,4,256
+initial reward discovered,initial,microgrid_dispatch,completion_portfolio,0.0,dynamics,0.0,0.8464740216134381,0,4
+all draws,active,microgrid_dispatch,completion_portfolio,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+active at the edit,early,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+early alarm while active,after_alarm,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+repair attempted,certified,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+fresh repair proof,repaired_active,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+active at recovery,repaired_active,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+active at recovery,renewed_active,microgrid_dispatch,completion_portfolio,,dynamics,,,0,0
+all draws,discovered,microgrid_dispatch,completion_portfolio,0.015625,objective,0.0014347660082330463,0.05946784069097832,4,256
+initial reward discovered,initial,microgrid_dispatch,completion_portfolio,0.0,objective,0.0,0.8464740216134381,0,4
+all draws,active,microgrid_dispatch,completion_portfolio,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+active at the edit,early,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+early alarm while active,after_alarm,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+repair attempted,certified,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+fresh repair proof,repaired_active,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+active at recovery,repaired_active,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+active at recovery,renewed_active,microgrid_dispatch,completion_portfolio,,objective,,,0,0
+all draws,discovered,microgrid_dispatch,completion_portfolio,0.015625,observation,0.0014347660082330463,0.05946784069097832,4,256
+initial reward discovered,initial,microgrid_dispatch,completion_portfolio,0.0,observation,0.0,0.8464740216134381,0,4
+all draws,active,microgrid_dispatch,completion_portfolio,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+active at the edit,early,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+early alarm while active,after_alarm,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+repair attempted,certified,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+fresh repair proof,repaired_active,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+active at recovery,repaired_active,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+active at recovery,renewed_active,microgrid_dispatch,completion_portfolio,,observation,,,0,0
+all draws,discovered,microgrid_dispatch,completion_portfolio,0.015625,actions,0.0014347660082330463,0.05946784069097832,4,256
+initial reward discovered,initial,microgrid_dispatch,completion_portfolio,0.0,actions,0.0,0.8464740216134381,0,4
+all draws,active,microgrid_dispatch,completion_portfolio,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,microgrid_dispatch,completion_portfolio,,actions,,,0,0
+active at the edit,early,microgrid_dispatch,completion_portfolio,,actions,,,0,0
+early alarm while active,after_alarm,microgrid_dispatch,completion_portfolio,,actions,,,0,0
+repair attempted,certified,microgrid_dispatch,completion_portfolio,,actions,,,0,0
+fresh repair proof,repaired_active,microgrid_dispatch,completion_portfolio,,actions,,,0,0
+active at recovery,repaired_active,microgrid_dispatch,completion_portfolio,,actions,,,0,0
+active at recovery,renewed_active,microgrid_dispatch,completion_portfolio,,actions,,,0,0

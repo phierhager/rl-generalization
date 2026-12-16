@@ -1,0 +1,1 @@
+{"aliased_safe": 0, "component_pass": true, "conditions": 15, "control_pass": 2, "controls": 2, "dynamics_safety_gain_families": 2, "joint_80": 5, "joint_90": 0, "passed": false, "preserved_final": 15, "stationary_pass": 3}

@@ -1,0 +1,99 @@
+name: Verify completed live-response family cohorts
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'wide_transfer/live-response-ready.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.registry.outputs.matrix }}
+      primary: ${{ steps.registry.outputs.primary }}
+      witness: ${{ steps.registry.outputs.witness }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: registry
+        run: |
+          python - <<'PY'
+          import json
+          from os import environ
+          from pathlib import Path
+
+          data = json.loads(Path('wide_transfer/live-response-ready.json').read_text())
+          qualified = {'bin_pack', 'fish_swim', 'breakout'}
+          families = data['families']
+          if not families or len(families) != len(set(families)) or not set(families) <= qualified | {'breakout_unprotected'}:
+              raise ValueError('invalid registered family list')
+          for field in ('primary', 'witness'):
+              if not isinstance(data[field], int) or data[field] <= 0:
+                  raise ValueError('workflow source IDs must be positive integers')
+          matrix = [{'family': family, 'qualified': family in qualified} for family in families]
+          with Path(environ['GITHUB_OUTPUT']).open('a') as output:
+              print('matrix=' + json.dumps({'include': matrix}), file=output)
+              print(f'primary={data["primary"]}', file=output)
+              print(f'witness={data["witness"]}', file=output)
+          PY
+
+  report:
+    needs: sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.sources.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.sources.outputs.primary }}
+          pattern: live-response-shard-${{ matrix.family }}-*
+          path: results/family-draws
+      - if: matrix.qualified
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.sources.outputs.witness }}
+          pattern: live-response-witness-${{ matrix.family }}-*
+          path: results/family-witness
+      - env:
+          WIDE_REPORT_FAMILY: ${{ matrix.family }}
+        run: |
+          python -m wide_transfer.live_response_study summarize --family "$WIDE_REPORT_FAMILY" \
+            --input results/family-draws --output results/live-response-family
+          cat results/live-response-family/cells.csv >> "$GITHUB_STEP_SUMMARY"
+      - if: matrix.qualified
+        env:
+          WIDE_REPORT_FAMILY: ${{ matrix.family }}
+        run: |
+          python -m wide_transfer.live_response_mechanisms --family "$WIDE_REPORT_FAMILY" \
+            --input results/family-draws --witness results/family-witness --output results/live-response-family
+          cat results/live-response-family/transfer-stages.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: live-response-family-report-${{ matrix.family }}
+          path: results/live-response-family/
+          if-no-files-found: error

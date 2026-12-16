@@ -1,0 +1,5 @@
+family,quantity,value
+latent_response_latency,normalized raw gain upper bound with no timing information,0.0546875
+nonrepeating_logging,one-step command correlation in nats,0.2876820724517808
+nonrepeating_logging,two-step command correlation in nats,0.01737200037967128
+nonrepeating_logging,previous over current command prediction lift for a true two-step effect in nats,0.2703100720721095

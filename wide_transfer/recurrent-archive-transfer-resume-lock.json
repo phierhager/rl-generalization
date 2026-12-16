@@ -1,0 +1,82 @@
+[
+  {
+    "family": "native_cargo_carriage",
+    "shard": 0
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 4
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 5
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 9
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 11
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 12
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 14
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 15
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 20
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 25
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 31
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 34
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 39
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 41
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 43
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 47
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 57
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 59
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 60
+  },
+  {
+    "family": "native_cargo_carriage",
+    "shard": 63
+  }
+]

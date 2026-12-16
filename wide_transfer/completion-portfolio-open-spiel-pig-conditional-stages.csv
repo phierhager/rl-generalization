@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,open_spiel_pig,completion_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_pig,completion_portfolio,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,open_spiel_pig,completion_portfolio,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+initial certificate,at_edit,open_spiel_pig,completion_portfolio,0.9803921568627451,stationary,0.9338983377834937,0.9974437091271449,250,255
+active at the comparison time,early,open_spiel_pig,completion_portfolio,0.0,stationary,0.0,0.02953716109461262,0,250
+all draws,discovered,open_spiel_pig,completion_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_pig,completion_portfolio,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,open_spiel_pig,completion_portfolio,0.984375,dynamics,0.9405321593090219,0.998565233991767,252,256
+initial certificate,at_edit,open_spiel_pig,completion_portfolio,0.9803921568627451,dynamics,0.9338983377834937,0.9974437091271449,250,255
+active at the edit,early,open_spiel_pig,completion_portfolio,0.008,dynamics,0.0001350992130230224,0.046771477641673324,2,250
+early alarm while active,after_alarm,open_spiel_pig,completion_portfolio,1.0,dynamics,0.023570226039551584,1.0,2,2
+repair attempted,certified,open_spiel_pig,completion_portfolio,1.0,dynamics,0.023570226039551584,1.0,2,2
+fresh repair proof,repaired_active,open_spiel_pig,completion_portfolio,1.0,dynamics,0.023570226039551584,1.0,2,2
+active at recovery,repaired_active,open_spiel_pig,completion_portfolio,0.007936507936507936,dynamics,0.00013402493309152825,0.04640756627675248,2,252
+active at recovery,renewed_active,open_spiel_pig,completion_portfolio,1.0,dynamics,0.9706937916176904,1.0,252,252
+all draws,discovered,open_spiel_pig,completion_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_pig,completion_portfolio,0.99609375,objective,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,open_spiel_pig,completion_portfolio,0.9375,objective,0.8728398903822636,0.9759415799480181,240,256
+initial certificate,at_edit,open_spiel_pig,completion_portfolio,0.9803921568627451,objective,0.9338983377834937,0.9974437091271449,250,255
+active at the edit,early,open_spiel_pig,completion_portfolio,0.004,objective,2.222837264385414e-06,0.03883619665764766,1,250
+early alarm while active,after_alarm,open_spiel_pig,completion_portfolio,1.0,objective,0.0005555555555555556,1.0,1,1
+repair attempted,certified,open_spiel_pig,completion_portfolio,0.7916666666666666,objective,0.4439661639228775,0.9709287644874004,19,24
+fresh repair proof,repaired_active,open_spiel_pig,completion_portfolio,0.8421052631578947,objective,0.45166722776513735,0.9914018774884321,16,19
+active at recovery,repaired_active,open_spiel_pig,completion_portfolio,0.06666666666666667,objective,0.025693448848689085,0.13531872791518593,16,240
+active at recovery,renewed_active,open_spiel_pig,completion_portfolio,0.9625,objective,0.9046818364890044,0.9904973360428393,231,240
+all draws,discovered,open_spiel_pig,completion_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_pig,completion_portfolio,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,open_spiel_pig,completion_portfolio,0.97265625,observation,0.9220127907982422,0.9945878814213489,249,256
+initial certificate,at_edit,open_spiel_pig,completion_portfolio,0.9803921568627451,observation,0.9338983377834937,0.9974437091271449,250,255
+active at the edit,early,open_spiel_pig,completion_portfolio,1.0,observation,0.9704628389053875,1.0,250,250
+early alarm while active,after_alarm,open_spiel_pig,completion_portfolio,1.0,observation,0.9704628389053875,1.0,250,250
+repair attempted,certified,open_spiel_pig,completion_portfolio,0.9960159362549801,observation,0.9613158024562087,0.9999977860186512,250,251
+fresh repair proof,repaired_active,open_spiel_pig,completion_portfolio,0.992,observation,0.9532285223583269,0.999864900786977,248,250
+active at recovery,repaired_active,open_spiel_pig,completion_portfolio,0.9959839357429718,observation,0.961010605188178,0.9999977682356883,248,249
+active at recovery,renewed_active,open_spiel_pig,completion_portfolio,0.9759036144578314,observation,0.9260208889699877,0.9960035611521855,243,249
+all draws,discovered,open_spiel_pig,completion_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,open_spiel_pig,completion_portfolio,0.99609375,actions,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,open_spiel_pig,completion_portfolio,0.91015625,actions,0.8377624473817473,0.958104291803227,233,256
+initial certificate,at_edit,open_spiel_pig,completion_portfolio,0.9803921568627451,actions,0.9338983377834937,0.9974437091271449,250,255
+active at the edit,early,open_spiel_pig,completion_portfolio,1.0,actions,0.9704628389053875,1.0,250,250
+early alarm while active,after_alarm,open_spiel_pig,completion_portfolio,1.0,actions,0.9704628389053875,1.0,250,250
+repair attempted,certified,open_spiel_pig,completion_portfolio,0.976,actions,0.9263091455358885,0.9960196770788091,244,250
+fresh repair proof,repaired_active,open_spiel_pig,completion_portfolio,0.9549180327868853,actions,0.8945580629281049,0.9865167689827276,233,244
+active at recovery,repaired_active,open_spiel_pig,completion_portfolio,1.0,actions,0.9683422327938624,1.0,233,233
+active at recovery,renewed_active,open_spiel_pig,completion_portfolio,0.9613733905579399,actions,0.9019085166887422,0.9902082439534772,224,233

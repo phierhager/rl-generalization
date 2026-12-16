@@ -1,0 +1,127 @@
+name: Compare whole plans and composed decision support
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths: ['wide_transfer/policy-support-composition-lock.json']
+
+permissions:
+  contents: read
+
+env:
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  STUDY: wide_transfer.policy_support_composition
+
+jobs:
+  engineering:
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from wide_transfer.policy_support_composition import matrix
+
+          jobs = [dict(family=job['task'], law=job['law'], shard=job['shard']) for job in matrix()]
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              print('matrix=' + json.dumps({'include': jobs}), file=output)
+          PY
+      - run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          from wide_transfer import policy_support_composition as study
+
+          for job in study.matrix(1):
+              subprocess.run([sys.executable, '-m', study.__name__, 'generate', '--family', job['task'],
+                              '--law', job['law'], '--shard', '0', '--engineering',
+                              '--output', 'results/engineering'], check=True)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: policy-support-composition-engineering
+          path: results/engineering/
+          if-no-files-found: error
+
+  comparison:
+    needs: engineering
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix: ${{ fromJSON(needs.engineering.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+          LAW: ${{ matrix.law }}
+          SHARD: ${{ matrix.shard }}
+        run: python -m "$STUDY" generate --family "$FAMILY" --law "$LAW" --shard "$SHARD" --output results/source
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: policy-support-composition-source-${{ matrix.family }}-${{ matrix.law }}-${{ matrix.shard }}
+          path: results/source/
+          if-no-files-found: error
+
+  report:
+    needs: comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: policy-support-composition-source-*
+          path: results/sources/
+      - run: python -m "$STUDY" assemble --source results/sources --output results/report
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: policy-support-composition-development-report
+          path: results/report/
+          if-no-files-found: error

@@ -1,0 +1,9 @@
+actions_per_event,additive_lift,comparison,directional_charge,directional_resets,full_table_charge,interaction_norm,projected_error,radius,record,true_lift,uniform_support_charge,wanted_cells
+4,0.06000000000000005,irrelevant,,,,0.12,0.0,,example,0.06000000000000005,,
+4,0.06000000000000005,reverses_gain,,,,0.12000000000000005,-0.1200000000000001,,example,-0.06000000000000005,,
+4,,same_first_command,990139,7894,2777280,,,0.049986761494264294,budget,,1336040,8
+4,,both_commands_change,1020493,7897,1852224,,,0.04998074006424142,budget,,1143608,10
+8,,same_first_command,1379600,10755,14530048,,,0.049977116643875955,budget,,3264352,16
+8,,both_commands_change,2388581,17789,12455680,,,0.049977321997194256,budget,,4744520,26
+16,,same_first_command,1655053,12379,75755520,,,0.049961329427676296,budget,,7628160,32
+16,,both_commands_change,3497140,24313,70686720,,,0.04996419761591077,budget,,13781456,58

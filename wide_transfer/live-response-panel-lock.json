@@ -1,0 +1,11 @@
+{
+  "learnerFreezeCommit": "8f5d6b41567cba70c35ed7cf18d2c145aafed4f5",
+  "sources": {
+    ".github/workflows/wide-transfer-live-response-panel.yml": "2dff268f1ee41ca7d6ec78cea6000ec1645fddcd7866bea75ffd7cb749538df5",
+    "WIDE_TRANSFER_LIVE_RESPONSE_PANEL.md": "f51b016585b8d249942abc282f566ae0839093fd4b80ba95a3f9516bc0d3ec4a",
+    "wide_transfer/live-response-learner-lock.json": "82d7b2a5c655a6dbf72fb3c04786526ba0dcc3095103479038ec03e032e89b3a",
+    "wide_transfer/live-response-requirements.txt": "6cc6cd836fbe76a072abe207fc20aba083d7ccff621e9da83e173aa5fbe39596",
+    "wide_transfer/live_response_panel.py": "e6f6e0063d605d37f3fa299c511b5e6eb960bcda9c56476332026222c9df87bb",
+    "wide_transfer/live_response_study.py": "9c71d8ff1657986091622e19d1e0e544995d4f630bd5ce5109ca3659336bbb75"
+  }
+}

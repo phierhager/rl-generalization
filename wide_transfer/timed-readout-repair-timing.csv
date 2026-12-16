@@ -1,0 +1,7 @@
+arm,draws,family,incumbent_at_edit,law,matched_readout_programs,mean_between_attempts,mean_delay,mean_detect,mean_discovery,mean_entry_audit,mean_failed_attempts,mean_fit,mean_pressure_screen,minimum_remaining,post_edit_releases,same_delays,same_producer_commands,same_surveyed_tokens,timed_releases,timely,timely_without_detection
+archived_portfolio,48,conditional_inspection,48,objective,0,0,22762,9370,8928,3348,0,0,1116,12648,2,0,0,0,2,0,2
+readout_portfolio,48,conditional_inspection,48,objective,30,0,27856,9424,6564,3348,0,7404,1116,9672,31,17,17,17,31,0,1
+archived_portfolio,48,membrane_separation,48,dynamics,0,,,,,,,,,,0,0,0,0,0,0,0
+readout_portfolio,48,membrane_separation,48,dynamics,48,0,23669.1875,3209.1875,8184,3348,0,7812,1116,20460,48,0,48,1,48,0,0
+archived_portfolio,48,native_ant_scout,48,actions,0,0,20632.846153846152,3858.6923076923076,9145.23076923077,2772,0,3269.5384615384614,1587.3846153846155,12936,13,0,0,0,13,3,6
+readout_portfolio,48,native_ant_scout,48,actions,48,0,18330.333333333332,2622.3333333333335,5852,2772,0,6160,924,15708,48,48,48,48,48,0,48

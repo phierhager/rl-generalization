@@ -1,0 +1,9 @@
+approved,arm,discovered,draws,family,global_probes,global_rewards,mean_common_rewards,mean_released,regime
+1,clock_archive,1,8,cheetah,1016,0,0.125,0.291015625,observation
+1,feedback_archive,1,8,cheetah,1016,0,0.125,0.291015625,observation
+1,feedback_random,1,8,cheetah,1016,0,0.125,0.291015625,observation
+7,ordinary,7,8,cheetah,0,0,0.125,0.583984375,observation
+2,clock_archive,2,8,cheetah,1016,0,0.25,0.3408203125,stationary
+2,feedback_archive,2,8,cheetah,1016,0,0.25,0.3408203125,stationary
+2,feedback_random,2,8,cheetah,1016,0,0.25,0.3408203125,stationary
+8,ordinary,8,8,cheetah,0,0,0.25,0.6572265625,stationary

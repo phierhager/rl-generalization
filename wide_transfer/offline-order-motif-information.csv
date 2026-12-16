@@ -1,0 +1,4 @@
+correctness,normalized_gain,normalized_mean_gain,policy,positive,positive_probability
+1,987/1000,0.987,retain motif order,1,1.0
+1/3,329/145800,0.0022565157750342934,keep only completed counts,17/6561,0.002591068434689834
+1/4,10857/32768000,0.000331329345703125,uniform command at commitment,25/65536,0.0003814697265625

@@ -1,0 +1,5 @@
+ambiguous_decisions,arm,draws,fraction_of_oracle_gain,fraction_of_oracle_gain_lower,largest_belief,mode,optimal_action_conflicts,successes,value
+0,full_state,128,0.9931243260988685,0.9299535778878967,1,observation,0,124,0.9765625
+14.4921875,public_belief,128,0.9931243260988685,0.9299535778878967,33.03125,observation,3.96875,124,0.9765625
+0,full_state,128,0.9931243260988685,0.9299535778878967,1,stationary,0,124,0.9765625
+14.4921875,public_belief,128,0.9931243260988685,0.9299535778878967,33.03125,stationary,3.96875,124,0.9765625

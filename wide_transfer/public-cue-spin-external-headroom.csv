@@ -1,0 +1,6 @@
+charged,family,law,oracle,reference,relative_gain,resets,witness
+28160,quench_controlled_spin_relaxation,stationary,0.974,0.224,0.9893357246650679,128,0.9660017934988009
+28160,quench_controlled_spin_relaxation,dynamics,0.974,0.224,0.9901414913025834,128,0.9666061184769376
+28160,quench_controlled_spin_relaxation,objective,0.974,0.224,0.9895799505280919,128,0.9661849628960689
+28160,quench_controlled_spin_relaxation,observation,0.974,0.224,0.9889589418812945,128,0.9657192064109709
+28160,quench_controlled_spin_relaxation,actions,0.974,0.224,0.9908851374148754,128,0.9671638530611565

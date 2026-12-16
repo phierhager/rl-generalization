@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+247,0.8427734375,0.8734817813765182,256,oshi_zumo,motion_portfolio,stationary
+245,0.84765625,0.8857142857142857,256,oshi_zumo,motion_portfolio,dynamics
+203,0.3680419921875,0.4641317733990148,256,oshi_zumo,motion_portfolio,objective
+220,0.6417236328125,0.7467329545454545,256,oshi_zumo,motion_portfolio,observation
+227,0.7525634765625,0.8487059471365639,256,oshi_zumo,motion_portfolio,actions

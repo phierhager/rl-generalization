@@ -1,0 +1,107 @@
+name: Action-response external panel
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-transport-panel.yml'
+      - 'wide_transfer/transport-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [finger, taxi, cliff]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/envelope-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt
+      - run: python -m unittest discover -s wide_transfer/tests -q
+      - name: Verify native adapters on an unregistered draw
+        env:
+          WIDE_TRANSPORT_FAMILY: ${{ matrix.family }}
+        run: python -m wide_transfer.transport_study smoke --family "$WIDE_TRANSPORT_FAMILY" --output results/transport-smoke
+
+  held-out:
+    needs: adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        family: [finger, taxi, cliff]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/envelope-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt
+      - name: Run registered draws with the frozen learner
+        env:
+          WIDE_TRANSPORT_FAMILY: ${{ matrix.family }}
+          WIDE_TRANSPORT_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.transport_study generate --family "$WIDE_TRANSPORT_FAMILY" \
+            --shard "$WIDE_TRANSPORT_SHARD" --output results/transport-panel-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: transport-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/transport-panel-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: transport-panel-shard-*
+          path: results/transport-panel-shards
+      - name: Verify registered draws and compare action-change recovery
+        run: |
+          python -m wide_transfer.transport_study summarize --input results/transport-panel-shards \
+            --output results/transport-panel
+          cat results/transport-panel/cells.csv
+          cat results/transport-panel/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: transport-registered-report
+          path: |
+            results/transport-panel/
+            wide_transfer/transport-panel-lock.json
+          if-no-files-found: error

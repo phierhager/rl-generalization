@@ -1,0 +1,10 @@
+family,arm,draws,approved,eligible,fit_steps,reward_programs,reachable_states,value,released,forecast_stops
+ball_in_cup,reset_program,8,8,8,7366.5,5.375,7277.625,0.4873046875,0.4873046875,0.0
+ball_in_cup,checked_continuation,8,8,8,7366.5,5.375,7277.625,0.513671875,0.513671875,0.0
+ball_in_cup,reverse_graph,8,6,8,7366.5,5.375,7277.625,0.2734375,0.267578125,0.96484375
+point_mass,reset_program,8,0,2,8029.75,0.25,1561.875,0.25,0.25,0.0
+point_mass,checked_continuation,8,0,2,8029.75,0.25,1561.875,0.25,0.25,0.0
+point_mass,reverse_graph,8,1,2,8029.75,0.25,1561.875,0.25,0.25,0.09375
+reacher,reset_program,8,8,8,7281.875,10.0,7102.25,0.466796875,0.466796875,0.0
+reacher,checked_continuation,8,8,8,7281.875,10.0,7102.25,0.5107421875,0.5107421875,0.0
+reacher,reverse_graph,8,8,8,7281.875,10.0,7102.25,0.2998046875,0.2998046875,0.8828125

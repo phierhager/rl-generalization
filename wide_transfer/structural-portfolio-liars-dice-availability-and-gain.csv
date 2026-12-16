@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,0.7830810546875,0.7830810546875,256,liars_dice,structural_portfolio,stationary
+255,0.722412109375,0.7252450980392157,256,liars_dice,structural_portfolio,dynamics
+253,0.5015869140625,0.5075345849802372,256,liars_dice,structural_portfolio,objective
+20,0.0498046875,0.6375,256,liars_dice,structural_portfolio,observation
+31,0.0443115234375,0.3659274193548387,256,liars_dice,structural_portfolio,actions

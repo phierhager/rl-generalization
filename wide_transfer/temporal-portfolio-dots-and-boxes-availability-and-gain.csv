@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+95,0.010986328125,0.029605263157894735,256,dots_and_boxes,temporal_portfolio,stationary
+0,0.0,,256,dots_and_boxes,temporal_portfolio,dynamics
+0,0.0,,256,dots_and_boxes,temporal_portfolio,objective
+0,0.0,,256,dots_and_boxes,temporal_portfolio,observation
+0,0.0,,256,dots_and_boxes,temporal_portfolio,actions

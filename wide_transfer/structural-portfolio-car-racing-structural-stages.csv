@@ -1,0 +1,6 @@
+assignment_clock,assignment_cutoff,assignment_initial,assignment_offered,draws,early_structural_release,family,regime,structural_repair_attempted
+0,0,0,0,256,0,car_racing,stationary,0
+0,0,0,0,256,0,car_racing,dynamics,0
+0,0,0,0,256,0,car_racing,objective,0
+0,0,0,0,256,0,car_racing,observation,0
+0,0,0,0,256,0,car_racing,actions,0

@@ -1,0 +1,7 @@
+family,arm,draws,approved,protected_spent,demonstrations,anchors,value,released,switches,retreats
+ball_in_cup,reset_only,8,8,7486.25,4.875,56.5,0.44921875,0.44921875,0.0,0.0
+ball_in_cup,checked_continuation,8,8,7486.25,4.875,56.5,0.47265625,0.47265625,7.41015625,0.6015625
+point_mass,reset_only,8,2,7967.375,0.75,9.625,0.26171875,0.25,0.0,0.0
+point_mass,checked_continuation,8,2,7967.375,0.75,9.625,0.26171875,0.25,0.0,0.0
+reacher,reset_only,8,8,6872.25,11.75,180.625,0.490234375,0.490234375,0.0,0.0
+reacher,checked_continuation,8,8,6872.25,11.75,180.625,0.5078125,0.5078125,11.50390625,0.5078125

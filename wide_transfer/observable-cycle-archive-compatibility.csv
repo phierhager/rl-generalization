@@ -1,0 +1,5 @@
+draws,law,median_current_labels,median_old_labels,median_shared_labels,rotation_matches,rotations,same_period,unchanged_phase_map
+512,dynamics,44.0,50.0,7.0,512,"{""4"": 512}",512,0
+512,objective,49.0,50.0,44.0,512,"{""4"": 512}",512,0
+512,observation,28.0,50.0,8.0,512,"{""5"": 512}",512,0
+512,actions,49.0,50.0,44.0,512,"{""4"": 512}",512,0

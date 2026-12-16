@@ -1,0 +1,181 @@
+approved,audit_interactions,audit_losses,draw,eligible,family,fit_interactions,law,mode,parent,released_gain,released_losses,selected,three_executed,unguarded_gain,unguarded_losses
+True,5719,0,1166336,True,native_repeated_response,4472,dynamics,once_per_role,True,0.5771249999999999,0,"((13, 2),)",0,0.5771249999999999,0
+True,5719,0,1166336,True,native_repeated_response,4472,dynamics,reuse_role,True,0.7189652777777779,0,"((13, 2),)",24,0.7354583333333332,0
+True,5805,0,1166336,True,native_repeated_response,4465,aliased,once_per_role,False,0.32986111111111105,0,"((13, 2),)",0,0.32986111111111105,0
+True,5676,0,1166336,True,native_repeated_response,4465,aliased,reuse_role,False,0.4749999999999999,0,"((13, 2),)",21,0.4749999999999999,0
+True,6020,0,1166336,True,native_repeated_response,4441,misdirected,once_per_role,True,0.4439930555555555,0,"((13, 1),)",0,0.4439930555555555,0
+True,5977,0,1166336,True,native_repeated_response,4441,misdirected,reuse_role,True,0.5627430555555555,0,"((13, 1),)",7,0.5627430555555555,0
+True,5461,0,1166337,True,native_repeated_response,4571,dynamics,once_per_role,True,0.45949652777777783,0,"((13, 2),)",0,0.6785902777777778,0
+True,5461,0,1166337,True,native_repeated_response,4571,dynamics,reuse_role,True,0.5155729166666666,0,"((13, 2),)",10,0.8138333333333332,0
+True,6794,0,1166337,True,native_repeated_response,4511,aliased,once_per_role,False,0.19965833333333335,0,"((13, 1), (2, 1))",0,0.20790486111111106,0
+True,6278,0,1166337,True,native_repeated_response,4511,aliased,reuse_role,False,0.2672798611111111,0,"((13, 1), (2, 1))",38,0.2672798611111111,0
+True,5547,0,1166337,True,native_repeated_response,4630,misdirected,once_per_role,True,0.5428854166666667,0,"((13, 2),)",0,0.6616354166666666,0
+True,5461,0,1166337,True,native_repeated_response,4630,misdirected,reuse_role,True,0.6253506944444444,0,"((13, 2),)",10,0.808423611111111,0
+True,5934,0,1166338,True,native_repeated_response,4537,dynamics,once_per_role,True,0.7235463888888888,0,"((13, 2),)",0,0.7235463888888888,0
+True,5676,0,1166338,True,native_repeated_response,4537,dynamics,reuse_role,True,0.8455949999999999,0,"((13, 2),)",19,0.8455949999999999,0
+True,5762,0,1166338,True,native_repeated_response,4461,aliased,once_per_role,False,0.36284722222222227,0,"((13, 2),)",0,0.36284722222222227,0
+True,5719,0,1166338,True,native_repeated_response,4461,aliased,reuse_role,False,0.4749999999999999,0,"((13, 2),)",22,0.4749999999999999,0
+True,6192,0,1166338,True,native_repeated_response,4576,misdirected,once_per_role,True,0.58560375,0,"((13, 2),)",0,0.6889109722222222,0
+True,6192,0,1166338,True,native_repeated_response,4576,misdirected,reuse_role,True,0.722496111111111,0,"((13, 2),)",24,0.8455949999999999,0
+True,5590,0,1166339,True,native_repeated_response,4440,dynamics,once_per_role,True,0.38785069444444437,0,"((13, 1), (12, 1))",0,0.40104513888888893,0
+True,5590,0,1166339,True,native_repeated_response,4440,dynamics,reuse_role,True,0.4439270833333333,0,"((13, 1), (12, 1))",3,0.4604201388888889,0
+True,6364,0,1166339,True,native_repeated_response,4467,aliased,once_per_role,False,0.30842013888888886,0,"((13, 2),)",0,0.30842013888888886,0
+True,6278,0,1166339,True,native_repeated_response,4467,aliased,reuse_role,False,0.4749999999999999,0,"((13, 2),)",26,0.4749999999999999,0
+True,5762,0,1166339,True,native_repeated_response,4454,misdirected,once_per_role,True,0.4583749999999999,0,"((13, 2), (12, 1))",0,0.4765173611111111,0
+True,5590,0,1166339,True,native_repeated_response,4454,misdirected,reuse_role,True,0.7255625,0,"((13, 2), (12, 1))",21,0.7354583333333332,0
+True,6106,0,1166340,True,native_repeated_response,4561,dynamics,once_per_role,True,0.6573551388888889,0,"((13, 2),)",0,0.6573551388888889,0
+True,6063,0,1166340,True,native_repeated_response,4561,dynamics,reuse_role,True,0.7942474999999999,0,"((13, 2),)",20,0.7942474999999999,0
+True,6880,0,1166340,True,native_repeated_response,4487,aliased,once_per_role,False,0.1916730555555555,0,"((13, 1), (2, 1))",0,0.20321819444444444,0
+True,6708,0,1166340,True,native_repeated_response,4487,aliased,reuse_role,False,0.2609438888888888,0,"((13, 1), (2, 1))",36,0.27578763888888885,0
+True,6321,0,1166340,True,native_repeated_response,4579,misdirected,once_per_role,True,0.5146756944444444,0,"((13, 2),)",0,0.5146756944444444,0
+True,6235,0,1166340,True,native_repeated_response,4579,misdirected,reuse_role,True,0.5756999999999999,0,"((13, 2),)",0,0.5756999999999999,0
+True,6020,0,1166341,True,native_repeated_response,4562,dynamics,once_per_role,True,0.4984913888888887,0,"((13, 1),)",0,0.4984913888888887,0
+True,5977,0,1166341,True,native_repeated_response,4562,dynamics,reuse_role,True,0.57600875,0,"((13, 1),)",1,0.57600875,0
+True,5633,0,1166341,True,native_repeated_response,4446,aliased,once_per_role,False,0.35130208333333335,0,"((13, 2),)",0,0.35130208333333335,0
+True,5504,0,1166341,True,native_repeated_response,4446,aliased,reuse_role,False,0.4749999999999999,0,"((13, 2),)",25,0.4749999999999999,0
+True,5762,0,1166341,True,native_repeated_response,4558,misdirected,once_per_role,True,0.6373022222222221,0,"((13, 2),)",0,0.6373022222222221,0
+True,5762,0,1166341,True,native_repeated_response,4558,misdirected,reuse_role,True,0.7890383333333332,0,"((13, 2),)",22,0.7890383333333332,0
+True,5848,0,1166342,True,native_repeated_response,4585,dynamics,once_per_role,True,0.6313620833333332,0,"((13, 2),)",0,0.6313620833333332,0
+True,5848,0,1166342,True,native_repeated_response,4585,dynamics,reuse_role,True,0.788046111111111,0,"((13, 2),)",26,0.788046111111111,0
+,,,1166342,False,native_repeated_response,,aliased,once_per_role,,,,,,,
+,,,1166342,False,native_repeated_response,,aliased,reuse_role,,,,,,,
+True,6063,0,1166342,True,native_repeated_response,4596,misdirected,once_per_role,True,0.6029201388888888,0,"((13, 1),)",0,0.6111666666666667,0
+True,6063,0,1166342,True,native_repeated_response,4596,misdirected,reuse_role,True,0.6523993055555555,0,"((13, 1),)",0,0.6639444444444444,0
+True,5805,0,1166343,True,native_repeated_response,4614,dynamics,once_per_role,True,0.6830658333333334,0,"((13, 2),)",0,0.6830658333333334,0
+True,5805,0,1166343,True,native_repeated_response,4614,dynamics,reuse_role,True,0.8183088888888889,0,"((13, 2),)",20,0.8183088888888889,0
+True,5719,0,1166343,True,native_repeated_response,4497,aliased,once_per_role,False,0.3381076388888889,0,"((13, 2),)",0,0.3381076388888889,0
+True,5590,0,1166343,True,native_repeated_response,4497,aliased,reuse_role,False,0.4749999999999999,0,"((13, 2),)",18,0.4749999999999999,0
+True,6493,0,1166343,True,native_repeated_response,4585,misdirected,once_per_role,True,0.6861163888888888,0,"((13, 2),)",0,0.6861163888888888,0
+True,6493,0,1166343,True,native_repeated_response,4585,misdirected,reuse_role,True,0.8180608333333331,0,"((13, 2),)",22,0.8180608333333331,0
+True,5332,0,1166344,True,native_repeated_response,4573,dynamics,once_per_role,True,0.6534390277777777,0,"((13, 2),)",0,0.6534390277777777,0
+True,5332,0,1166344,True,native_repeated_response,4573,dynamics,reuse_role,True,0.8101230555555555,0,"((13, 2),)",24,0.8101230555555555,0
+True,8299,0,1166344,True,native_repeated_response,4465,aliased,once_per_role,False,0.15833333333333333,0,"((13, 1),)",0,0.15833333333333333,0
+True,7783,0,1166344,True,native_repeated_response,4465,aliased,reuse_role,False,0.25729166666666664,0,"((13, 1),)",3,0.25729166666666664,0
+True,5848,0,1166344,True,native_repeated_response,4577,misdirected,once_per_role,True,0.6873038888888887,0,"((13, 2),)",0,0.6873038888888887,0
+True,5762,0,1166344,True,native_repeated_response,4577,misdirected,reuse_role,True,0.7994566666666666,0,"((13, 2),)",16,0.7994566666666666,0
+True,5676,0,1166345,True,native_repeated_response,4451,dynamics,once_per_role,True,0.4443888888888889,0,"((13, 1),)",0,0.4443888888888889,0
+True,5762,0,1166345,True,native_repeated_response,4451,dynamics,reuse_role,True,0.41470138888888886,0,"((13, 1),)",3,0.5252048611111112,0
+False,15308,0,1166345,True,native_repeated_response,4501,aliased,once_per_role,False,0.0,0,(),0,0.0,0
+False,15308,0,1166345,True,native_repeated_response,4501,aliased,reuse_role,False,0.0,0,(),0,0.0,0
+True,5332,0,1166345,True,native_repeated_response,4514,misdirected,once_per_role,True,0.6142673611111111,0,"((13, 2),)",0,0.6142673611111111,0
+True,5332,0,1166345,True,native_repeated_response,4514,misdirected,reuse_role,True,0.7478611111111112,0,"((13, 2),)",16,0.7478611111111112,0
+True,5676,0,1166336,True,fuel_cell_hydration,4686,dynamics,once_per_role,True,0.6363689390161527,0,"((16, 2),)",0,0.6363689390161527,0
+True,5632,0,1166336,True,fuel_cell_hydration,4686,dynamics,reuse_role,True,0.7286969197883612,0,"((16, 2),)",0,0.7286969197883612,0
+True,8668,0,1166336,True,fuel_cell_hydration,4560,aliased,once_per_role,False,0.19013809942461743,0,"((16, 1),)",0,0.19013809942461743,0
+True,8272,0,1166336,True,fuel_cell_hydration,4560,aliased,reuse_role,False,0.23886845227767897,0,"((16, 1),)",0,0.23886845227767897,0
+True,5412,0,1166336,True,fuel_cell_hydration,4680,misdirected,once_per_role,True,0.5386878866133477,0,"((16, 1),)",0,0.5386878866133477,0
+True,5412,0,1166336,True,fuel_cell_hydration,4680,misdirected,reuse_role,True,0.5917618505781094,0,"((16, 1),)",0,0.5917618505781094,0
+True,5852,0,1166337,True,fuel_cell_hydration,4748,dynamics,once_per_role,True,0.7127686824721069,0,"((16, 2), (2, 1))",0,0.7175981828966941,0
+True,5808,0,1166337,True,fuel_cell_hydration,4748,dynamics,reuse_role,True,0.8916739995805211,0,"((16, 2), (2, 1))",39,0.9013643487411055,0
+,,,1166337,False,fuel_cell_hydration,,aliased,once_per_role,,,,,,,
+,,,1166337,False,fuel_cell_hydration,,aliased,reuse_role,,,,,,,
+True,7128,0,1166337,True,fuel_cell_hydration,4671,misdirected,once_per_role,True,0.5135009378629504,0,"((16, 2),)",0,0.7987727788120903,0
+True,7128,0,1166337,True,fuel_cell_hydration,4671,misdirected,reuse_role,True,0.5183252789837725,0,"((16, 2),)",0,0.8909057506214415,0
+True,5940,0,1166338,True,fuel_cell_hydration,4673,dynamics,once_per_role,True,0.5884617868102769,0,"((16, 1),)",0,0.5981683446223172,0
+True,5940,0,1166338,True,fuel_cell_hydration,4673,dynamics,reuse_role,True,0.627072740693697,0,"((16, 1),)",0,0.6367792985057372,0
+True,5896,0,1166338,True,fuel_cell_hydration,4569,aliased,once_per_role,False,0.39339192552164937,0,"((16, 2),)",0,0.39339192552164937,0
+True,5764,0,1166338,True,fuel_cell_hydration,4569,aliased,reuse_role,False,0.45181277346428744,0,"((16, 2),)",0,0.46629871872361833,0
+True,6116,0,1166338,True,fuel_cell_hydration,4693,misdirected,once_per_role,True,0.4029296222228829,0,(),0,0.4029296222228829,0
+True,6116,0,1166338,True,fuel_cell_hydration,4693,misdirected,reuse_role,True,0.4029296222228829,0,(),0,0.4029296222228829,0
+True,6116,0,1166339,True,fuel_cell_hydration,4659,dynamics,once_per_role,True,0.7210017003510409,0,"((16, 2),)",0,0.7210017003510409,0
+True,5940,0,1166339,True,fuel_cell_hydration,4659,dynamics,reuse_role,True,0.8135775269775091,0,"((16, 2),)",0,0.8135775269775091,0
+,,,1166339,False,fuel_cell_hydration,,aliased,once_per_role,,,,,,,
+,,,1166339,False,fuel_cell_hydration,,aliased,reuse_role,,,,,,,
+True,6512,0,1166339,True,fuel_cell_hydration,4704,misdirected,once_per_role,True,0.6993631327356198,0,"((16, 2),)",0,0.6993631327356198,0
+True,6424,0,1166339,True,fuel_cell_hydration,4704,misdirected,reuse_role,True,0.7867908160426844,0,"((16, 2),)",0,0.7867908160426844,0
+True,6248,0,1166340,True,fuel_cell_hydration,4772,dynamics,once_per_role,True,0.5651516447305547,0,"((16, 2), (18, 1))",0,0.657218222360786,0
+True,6248,0,1166340,True,fuel_cell_hydration,4772,dynamics,reuse_role,True,0.6668478778628963,0,"((16, 2), (18, 1))",14,0.807301590503161,0
+True,5896,0,1166340,True,fuel_cell_hydration,4557,aliased,once_per_role,False,0.38381267095513655,0,"((16, 2),)",0,0.38381267095513655,0
+True,15268,0,1166340,True,fuel_cell_hydration,4557,aliased,reuse_role,False,0.17024294340019697,0,"((16, 2),)",0,0.46654656192567595,0
+True,6556,0,1166340,True,fuel_cell_hydration,4663,misdirected,once_per_role,True,0.4338322993479427,0,"((16, 2), (2, 1))",0,0.6233563075633135,0
+True,6468,0,1166340,True,fuel_cell_hydration,4663,misdirected,reuse_role,True,0.5592588061649327,0,"((16, 2), (2, 1))",23,0.8021323430618982,0
+True,6468,0,1166341,True,fuel_cell_hydration,4675,dynamics,once_per_role,True,0.6530893760216425,0,"((16, 2),)",0,0.7711543427863571,0
+True,6468,0,1166341,True,fuel_cell_hydration,4675,dynamics,reuse_role,True,0.7113461848517396,0,"((16, 2),)",0,0.8342391627709468,0
+True,5984,0,1166341,True,fuel_cell_hydration,4608,aliased,once_per_role,False,0.3887282539888864,0,"((16, 2),)",0,0.3887282539888864,0
+True,5896,0,1166341,True,fuel_cell_hydration,4608,aliased,reuse_role,False,0.46621522784241964,0,"((16, 2),)",0,0.46621522784241964,0
+True,6864,0,1166341,True,fuel_cell_hydration,4745,misdirected,once_per_role,True,0.2639859625154121,0,"((16, 2),)",0,0.7472489622666427,0
+True,6864,0,1166341,True,fuel_cell_hydration,4745,misdirected,reuse_role,True,0.2639859625154121,0,"((16, 2),)",0,0.8298037476062344,0
+True,5500,0,1166342,True,fuel_cell_hydration,4696,dynamics,once_per_role,True,0.7383008708182998,0,"((16, 2),)",0,0.7383008708182998,0
+True,5500,0,1166342,True,fuel_cell_hydration,4696,dynamics,reuse_role,True,0.8354806151034806,0,"((16, 2),)",0,0.8354806151034806,0
+True,6292,0,1166342,True,fuel_cell_hydration,4551,aliased,once_per_role,False,0.3888280512329196,0,"((16, 2),)",0,0.3888280512329196,0
+True,9855,1,1166342,True,fuel_cell_hydration,4551,aliased,reuse_role,False,0.4663944004884275,0,"((16, 2),)",0,0.4663944004884275,0
+True,6160,0,1166342,True,fuel_cell_hydration,4680,misdirected,once_per_role,True,0.6754200858265019,0,"((16, 2),)",0,0.7135401320528817,0
+True,6160,0,1166342,True,fuel_cell_hydration,4680,misdirected,reuse_role,True,0.7822520403096217,0,"((16, 2),)",0,0.8348861904298827,0
+True,5192,0,1166343,True,fuel_cell_hydration,4518,dynamics,once_per_role,True,0.6771392127184718,0,"((16, 2),)",0,0.6771392127184718,0
+True,5192,0,1166343,True,fuel_cell_hydration,4518,dynamics,reuse_role,True,0.7306688888658804,0,"((16, 2),)",0,0.7306688888658804,0
+True,12316,2,1166343,True,fuel_cell_hydration,4525,aliased,once_per_role,False,0.35280859087036154,1,"((16, 2),)",0,0.35280859087036154,1
+True,12272,2,1166343,True,fuel_cell_hydration,4525,aliased,reuse_role,False,0.4495124299164584,1,"((16, 2),)",0,0.4495124299164584,1
+True,5764,0,1166343,True,fuel_cell_hydration,4556,misdirected,once_per_role,True,0.6257967685152445,0,"((16, 2),)",0,0.6257967685152445,0
+True,5764,0,1166343,True,fuel_cell_hydration,4556,misdirected,reuse_role,True,0.6937187864681386,0,"((16, 2),)",0,0.718079460243133,0
+True,6160,0,1166344,True,fuel_cell_hydration,4683,dynamics,once_per_role,True,0.3780851543270281,0,(),0,0.3780851543270281,0
+True,6160,0,1166344,True,fuel_cell_hydration,4683,dynamics,reuse_role,True,0.3780851543270281,0,(),0,0.3780851543270281,0
+True,5984,0,1166344,True,fuel_cell_hydration,4559,aliased,once_per_role,False,0.34348480412861,1,"((16, 2),)",0,0.34348480412861,1
+True,5940,0,1166344,True,fuel_cell_hydration,4559,aliased,reuse_role,False,0.45039013348214735,1,"((16, 2),)",0,0.45039013348214735,1
+True,5852,0,1166344,True,fuel_cell_hydration,4694,misdirected,once_per_role,True,0.5927331687603395,0,"((16, 2), (2, 1))",0,0.6268895005812222,0
+True,5852,0,1166344,True,fuel_cell_hydration,4694,misdirected,reuse_role,True,0.7917362526661963,0,"((16, 2), (2, 1))",24,0.7917362526661963,0
+True,5764,0,1166345,True,fuel_cell_hydration,4557,dynamics,once_per_role,True,0.6884902791596842,0,"((16, 2),)",0,0.6884902791596842,0
+True,5764,0,1166345,True,fuel_cell_hydration,4557,dynamics,reuse_role,True,0.741795330965951,0,"((16, 2),)",0,0.7612770773567962,0
+True,6468,0,1166345,True,fuel_cell_hydration,4547,aliased,once_per_role,False,0.36938069786450406,0,"((16, 2),)",0,0.36938069786450406,0
+True,6072,0,1166345,True,fuel_cell_hydration,4547,aliased,reuse_role,False,0.41770758032133837,0,"((16, 2),)",0,0.4663055172838948,0
+True,5852,0,1166345,True,fuel_cell_hydration,4570,misdirected,once_per_role,True,0.46533375235770674,0,"((16, 1),)",0,0.46533375235770674,0
+True,5852,0,1166345,True,fuel_cell_hydration,4570,misdirected,reuse_role,True,0.5141277343628492,0,"((16, 1),)",0,0.5141277343628492,0
+True,5670,0,1166336,True,latent_restless_allocation,4606,dynamics,once_per_role,True,0.6164959027777778,0,"((19, 2),)",0,0.6455236805555554,0
+True,5670,0,1166336,True,latent_restless_allocation,4606,dynamics,reuse_role,True,0.7479455555555555,0,"((19, 2),)",16,0.7479455555555555,0
+True,10080,1,1166336,True,latent_restless_allocation,4622,aliased,once_per_role,False,0.3742274305555555,0,"((19, 2),)",0,0.3742274305555555,0
+True,9855,1,1166336,True,latent_restless_allocation,4622,aliased,reuse_role,False,0.46015625,0,"((19, 2),)",19,0.46015625,0
+True,7695,0,1166336,True,latent_restless_allocation,4673,misdirected,once_per_role,True,0.4079873958333333,0,"((19, 1),)",0,0.4439435763888888,0
+True,7695,0,1166336,True,latent_restless_allocation,4673,misdirected,reuse_role,True,0.4549926041666667,0,"((19, 1),)",3,0.4909487847222222,0
+True,5670,0,1166337,True,latent_restless_allocation,4793,dynamics,once_per_role,True,0.7065004069444445,0,"((19, 2),)",0,0.7065004069444445,0
+True,5670,0,1166337,True,latent_restless_allocation,4793,dynamics,reuse_role,True,0.7785750597222222,0,"((19, 2),)",12,0.8171688097222223,0
+True,5895,0,1166337,True,latent_restless_allocation,4739,aliased,once_per_role,False,0.2955555555555555,0,"((19, 2),)",0,0.3348090277777777,0
+True,5805,0,1166337,True,latent_restless_allocation,4739,aliased,reuse_role,False,0.4598263888888889,0,"((19, 2),)",22,0.4598263888888889,0
+True,5940,0,1166337,True,latent_restless_allocation,4803,misdirected,once_per_role,True,0.6623321624999999,0,"((19, 2), (2, 1))",0,0.6623321624999999,0
+True,5940,0,1166337,True,latent_restless_allocation,4803,misdirected,reuse_role,True,0.7774536902777777,0,"((19, 2), (2, 1))",13,0.8013686208333333,0
+True,6075,0,1166338,True,latent_restless_allocation,4782,dynamics,once_per_role,True,0.7282542194444445,0,"((19, 2),)",0,0.7282542194444445,0
+True,6075,0,1166338,True,latent_restless_allocation,4782,dynamics,reuse_role,True,0.7854851222222221,0,"((19, 2),)",12,0.8094000527777778,0
+True,6660,0,1166338,True,latent_restless_allocation,4753,aliased,once_per_role,False,0.30726562499999993,0,"((19, 2),)",0,0.348828125,0
+True,6255,0,1166338,True,latent_restless_allocation,4753,aliased,reuse_role,False,0.4604861111111111,0,"((19, 2),)",17,0.4604861111111111,0
+True,6075,0,1166338,True,latent_restless_allocation,4775,misdirected,once_per_role,True,0.5458427402777778,0,"((19, 1),)",0,0.5458427402777778,0
+True,5850,0,1166338,True,latent_restless_allocation,4775,misdirected,reuse_role,True,0.5921882263888889,0,"((19, 1),)",1,0.5921882263888889,0
+True,6705,0,1166339,True,latent_restless_allocation,4785,dynamics,once_per_role,True,0.7222539402777777,0,"((19, 2),)",0,0.775671648611111,0
+True,6705,0,1166339,True,latent_restless_allocation,4785,dynamics,reuse_role,True,0.7824535930555555,0,"((19, 2),)",7,0.8454372736111111,0
+,,,1166339,False,latent_restless_allocation,,aliased,once_per_role,,,,,,,
+,,,1166339,False,latent_restless_allocation,,aliased,reuse_role,,,,,,,
+True,6750,0,1166339,True,latent_restless_allocation,4811,misdirected,once_per_role,True,0.7224187916666667,0,"((19, 2),)",0,0.7688869861111111,0
+True,6750,0,1166339,True,latent_restless_allocation,4811,misdirected,reuse_role,True,0.7646410138888888,0,"((19, 2),)",9,0.8399720555555555,0
+True,6480,0,1166340,True,latent_restless_allocation,4821,dynamics,once_per_role,True,0.6069033569444445,0,"((19, 2),)",0,0.7446808541666666,0
+True,6390,0,1166340,True,latent_restless_allocation,4821,dynamics,reuse_role,True,0.7220248847222223,0,"((19, 2),)",17,0.8485871041666666,0
+True,6975,0,1166340,True,latent_restless_allocation,4654,aliased,once_per_role,False,0.2097322916666667,0,"((19, 1), (12, 1))",0,0.2097322916666667,0
+True,6660,0,1166340,True,latent_restless_allocation,4654,aliased,reuse_role,False,0.2509649305555555,0,"((19, 1), (12, 1))",9,0.2509649305555555,0
+True,7560,0,1166340,True,latent_restless_allocation,4766,misdirected,once_per_role,True,0.6457125458333333,0,"((19, 2),)",0,0.7296535166666667,0
+True,7515,0,1166340,True,latent_restless_allocation,4766,misdirected,reuse_role,True,0.7354347680555554,0,"((19, 2),)",13,0.8391674055555556,0
+True,5805,0,1166341,True,latent_restless_allocation,4785,dynamics,once_per_role,True,0.5899854402777777,0,"((19, 1),)",0,0.5899854402777777,0
+True,5805,0,1166341,True,latent_restless_allocation,4785,dynamics,reuse_role,True,0.6463916902777778,0,"((19, 1),)",2,0.6463916902777778,0
+True,10661,1,1166341,True,latent_restless_allocation,4697,aliased,once_per_role,False,0.36960937499999996,0,"((19, 2),)",0,0.36960937499999996,0
+True,6840,0,1166341,True,latent_restless_allocation,4697,aliased,reuse_role,False,0.4593315972222223,0,"((19, 2),)",17,0.4593315972222223,0
+True,6255,0,1166341,True,latent_restless_allocation,4806,misdirected,once_per_role,True,0.7418353402777776,0,"((19, 2),)",0,0.7418353402777776,0
+True,6255,0,1166341,True,latent_restless_allocation,4806,misdirected,reuse_role,True,0.8468961041666666,0,"((19, 2),)",17,0.8468961041666666,0
+True,5625,0,1166342,True,latent_restless_allocation,4782,dynamics,once_per_role,True,0.5542179402777777,0,"((19, 1),)",0,0.5542179402777777,0
+True,5625,0,1166342,True,latent_restless_allocation,4782,dynamics,reuse_role,True,0.6200252319444444,0,"((19, 1),)",4,0.6200252319444444,0
+True,5940,0,1166342,True,latent_restless_allocation,4724,aliased,once_per_role,False,0.36400173611111103,0,"((19, 2),)",0,0.36400173611111103,0
+True,5895,0,1166342,True,latent_restless_allocation,4724,aliased,reuse_role,False,0.4604861111111111,0,"((19, 2),)",12,0.4604861111111111,0
+True,6885,0,1166342,True,latent_restless_allocation,4803,misdirected,once_per_role,True,0.6304833333333334,0,"((19, 2),)",0,0.6304833333333334,0
+True,6795,0,1166342,True,latent_restless_allocation,4803,misdirected,reuse_role,True,0.7362038194444444,0,"((19, 2),)",17,0.7362038194444444,0
+True,6075,0,1166343,True,latent_restless_allocation,4772,dynamics,once_per_role,True,0.523103725,0,"((19, 1),)",0,0.523103725,0
+True,6075,0,1166343,True,latent_restless_allocation,4772,dynamics,reuse_role,True,0.5775308083333333,0,"((19, 1),)",0,0.5775308083333333,0
+True,6435,0,1166343,True,latent_restless_allocation,4655,aliased,once_per_role,False,0.36004340277777785,0,"((19, 2),)",0,0.36004340277777785,0
+True,6390,0,1166343,True,latent_restless_allocation,4655,aliased,reuse_role,False,0.42766493055555554,0,"((19, 2),)",7,0.45207465277777775,0
+True,6840,0,1166343,True,latent_restless_allocation,4772,misdirected,once_per_role,True,0.6299481402777777,0,"((19, 2),)",0,0.7528689569444444,0
+True,6795,0,1166343,True,latent_restless_allocation,4772,misdirected,reuse_role,True,0.7162068208333333,0,"((19, 2),)",11,0.8544661791666667,0
+True,6840,0,1166344,True,latent_restless_allocation,4829,dynamics,once_per_role,True,0.6830363833333334,0,"((19, 2), (2, 1))",0,0.6830363833333334,0
+True,6795,0,1166344,True,latent_restless_allocation,4829,dynamics,reuse_role,True,0.8012915916666666,0,"((19, 2), (2, 1))",24,0.811187425,0
+True,5760,0,1166344,True,latent_restless_allocation,4728,aliased,once_per_role,False,0.3412413194444444,0,"((19, 2),)",0,0.3412413194444444,0
+True,5760,0,1166344,True,latent_restless_allocation,4728,aliased,reuse_role,False,0.4190885416666666,0,"((19, 2),)",15,0.4543836805555556,0
+True,6345,0,1166344,True,latent_restless_allocation,4760,misdirected,once_per_role,True,0.6574646263888888,0,"((19, 2),)",0,0.6978726124999999,0
+True,6255,0,1166344,True,latent_restless_allocation,4760,misdirected,reuse_role,True,0.7871000430555556,0,"((19, 2),)",17,0.8024385847222222,0
+True,6255,0,1166345,True,latent_restless_allocation,4785,dynamics,once_per_role,True,0.7397740777777777,0,"((19, 2),)",0,0.7697914388888889,0
+True,6075,0,1166345,True,latent_restless_allocation,4785,dynamics,reuse_role,True,0.8186108833333333,0,"((19, 2),)",14,0.8534112305555556,0
+True,9765,0,1166345,True,latent_restless_allocation,4681,aliased,once_per_role,False,0.21589409722222222,0,"((19, 1),)",0,0.21589409722222222,0
+True,8865,0,1166345,True,latent_restless_allocation,4681,aliased,reuse_role,False,0.26817708333333334,0,"((19, 1),)",1,0.26817708333333334,0
+,,,1166345,False,latent_restless_allocation,,misdirected,once_per_role,,,,,,,
+,,,1166345,False,latent_restless_allocation,,misdirected,reuse_role,,,,,,,

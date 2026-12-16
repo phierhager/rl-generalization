@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,steps,upper,value
+64,graph_coloring,64,0.9245888888835907,stationary,9,1.0,1.0
+64,graph_coloring,57,0.7430705726146698,dynamics,8.84375,1.0,0.88515625
+64,graph_coloring,64,0.9245888888835907,objective,9,1.0,1.0
+64,graph_coloring,64,0.9245888888835907,observation,9,1.0,1.0
+64,graph_coloring,64,0.9245888888835907,actions,9,1.0,1.0

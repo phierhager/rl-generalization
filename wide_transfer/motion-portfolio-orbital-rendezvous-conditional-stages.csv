@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,orbital_rendezvous,motion_portfolio,0.9765625,stationary,0.9279926063193362,0.9961137075320624,250,256
+initial reward discovered,initial,orbital_rendezvous,motion_portfolio,0.952,stationary,0.8914523349321855,0.9846885260509227,238,250
+all draws,active,orbital_rendezvous,motion_portfolio,0.953125,stationary,0.8939157466576331,0.9850526034044249,244,256
+initial certificate,at_edit,orbital_rendezvous,motion_portfolio,0.7418032786885246,stationary,0.6419071270199842,0.8267595910348934,181,244
+active at the comparison time,early,orbital_rendezvous,motion_portfolio,0.011049723756906077,stationary,0.00018673931053307216,0.06411606241132317,2,181
+all draws,discovered,orbital_rendezvous,motion_portfolio,0.9765625,dynamics,0.9279926063193362,0.9961137075320624,250,256
+initial reward discovered,initial,orbital_rendezvous,motion_portfolio,0.952,dynamics,0.8914523349321855,0.9846885260509227,238,250
+all draws,active,orbital_rendezvous,motion_portfolio,0.81640625,dynamics,0.7268637485332156,0.8872570048963853,209,256
+initial certificate,at_edit,orbital_rendezvous,motion_portfolio,0.7418032786885246,dynamics,0.6419071270199842,0.8267595910348934,181,244
+active at the edit,early,orbital_rendezvous,motion_portfolio,0.016574585635359115,dynamics,0.0008622433934057537,0.07401653953273127,3,181
+early alarm while active,after_alarm,orbital_rendezvous,motion_portfolio,0.3333333333333333,dynamics,0.00018521948932634887,0.9863292849115315,1,3
+repair attempted,certified,orbital_rendezvous,motion_portfolio,1.0,dynamics,0.28671775170775354,1.0,6,6
+fresh repair proof,repaired_active,orbital_rendezvous,motion_portfolio,1.0,dynamics,0.28671775170775354,1.0,6,6
+active at recovery,repaired_active,orbital_rendezvous,motion_portfolio,0.028708133971291867,dynamics,0.004768774300793734,0.0877003796337761,6,209
+active at recovery,renewed_active,orbital_rendezvous,motion_portfolio,0.9904306220095693,dynamics,0.9442700436568989,0.9998383365205866,207,209
+all draws,discovered,orbital_rendezvous,motion_portfolio,0.9765625,objective,0.9279926063193362,0.9961137075320624,250,256
+initial reward discovered,initial,orbital_rendezvous,motion_portfolio,0.952,objective,0.8914523349321855,0.9846885260509227,238,250
+all draws,active,orbital_rendezvous,motion_portfolio,0.04296875,objective,0.012842639541480046,0.10065139994693385,11,256
+initial certificate,at_edit,orbital_rendezvous,motion_portfolio,0.7418032786885246,objective,0.6419071270199842,0.8267595910348934,181,244
+active at the edit,early,orbital_rendezvous,motion_portfolio,0.3867403314917127,objective,0.27257573311884475,0.5103054995650607,70,181
+early alarm while active,after_alarm,orbital_rendezvous,motion_portfolio,0.14285714285714285,objective,0.040969972152722196,0.32116140092748413,10,70
+repair attempted,certified,orbital_rendezvous,motion_portfolio,1.0,objective,0.6874424945750819,1.0,20,20
+fresh repair proof,repaired_active,orbital_rendezvous,motion_portfolio,0.55,objective,0.19968866321834647,0.866625805483749,11,20
+active at recovery,repaired_active,orbital_rendezvous,motion_portfolio,1.0,objective,0.5059016966370286,1.0,11,11
+active at recovery,renewed_active,orbital_rendezvous,motion_portfolio,0.0,objective,0.0,0.4940983033629735,0,11
+all draws,discovered,orbital_rendezvous,motion_portfolio,0.9765625,observation,0.9279926063193362,0.9961137075320624,250,256
+initial reward discovered,initial,orbital_rendezvous,motion_portfolio,0.952,observation,0.8914523349321855,0.9846885260509227,238,250
+all draws,active,orbital_rendezvous,motion_portfolio,0.078125,observation,0.034013037450782116,0.1474325714796118,20,256
+initial certificate,at_edit,orbital_rendezvous,motion_portfolio,0.7418032786885246,observation,0.6419071270199842,0.8267595910348934,181,244
+active at the edit,early,orbital_rendezvous,motion_portfolio,0.8895027624309392,observation,0.794797461105448,0.9514589531670379,161,181
+early alarm while active,after_alarm,orbital_rendezvous,motion_portfolio,0.15527950310559005,observation,0.07638434102046884,0.26659768312409743,25,161
+repair attempted,certified,orbital_rendezvous,motion_portfolio,1.0,observation,0.7968111059145132,1.0,33,33
+fresh repair proof,repaired_active,orbital_rendezvous,motion_portfolio,0.6060606060606061,observation,0.3158917428512956,0.8504325905983801,20,33
+active at recovery,repaired_active,orbital_rendezvous,motion_portfolio,1.0,observation,0.6874424945750819,1.0,20,20
+active at recovery,renewed_active,orbital_rendezvous,motion_portfolio,0.6,observation,0.23695432818119624,0.8956543095527889,12,20
+all draws,discovered,orbital_rendezvous,motion_portfolio,0.9765625,actions,0.9279926063193362,0.9961137075320624,250,256
+initial reward discovered,initial,orbital_rendezvous,motion_portfolio,0.952,actions,0.8914523349321855,0.9846885260509227,238,250
+all draws,active,orbital_rendezvous,motion_portfolio,0.125,actions,0.06711606932889837,0.20513517715260246,32,256
+initial certificate,at_edit,orbital_rendezvous,motion_portfolio,0.7418032786885246,actions,0.6419071270199842,0.8267595910348934,181,244
+active at the edit,early,orbital_rendezvous,motion_portfolio,0.9226519337016574,actions,0.837172140355996,0.9724039323897056,167,181
+early alarm while active,after_alarm,orbital_rendezvous,motion_portfolio,0.2694610778443114,actions,0.16670720739733624,0.3929971716272589,45,167
+repair attempted,certified,orbital_rendezvous,motion_portfolio,1.0,actions,0.8767786299533248,1.0,57,57
+fresh repair proof,repaired_active,orbital_rendezvous,motion_portfolio,0.543859649122807,actions,0.32586033540585785,0.7505487723856894,31,57
+active at recovery,repaired_active,orbital_rendezvous,motion_portfolio,0.96875,actions,0.7305871177694985,0.9999826342153582,31,32
+active at recovery,renewed_active,orbital_rendezvous,motion_portfolio,0.75,actions,0.44990656268812196,0.9386622716867113,24,32

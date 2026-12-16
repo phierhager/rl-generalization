@@ -1,0 +1,141 @@
+name: Recover timed-out stochastic panel draws
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-stochastic-recovery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    outputs:
+      missing: ${{ steps.inventory.outputs.missing }}
+      original: ${{ steps.inventory.outputs.original }}
+    steps:
+      - name: Wait for the sealed original run and locate missing shards
+        id: inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOCHASTIC_PARENT: repos/${{ github.repository }}/actions/runs/47711962704
+        run: |
+          for check in $(seq 1 171); do
+            gh api "$STOCHASTIC_PARENT" > /tmp/stochastic-parent.json
+            jq -e '.head_sha == "d127d5371b394501262a2fcd165adf275c89be3e"' /tmp/stochastic-parent.json > /dev/null
+            if jq -e '.status == "completed"' /tmp/stochastic-parent.json > /dev/null; then
+              break
+            fi
+            sleep 45
+          done
+          jq -e '.status == "completed"' /tmp/stochastic-parent.json > /dev/null
+          gh api --paginate "$STOCHASTIC_PARENT/artifacts?per_page=100" | jq -s '[.[].artifacts[]]' > /tmp/stochastic-input.json
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          artifacts = json.loads(Path('/tmp/stochastic-input.json').read_text())
+          original = {a['name'] for a in artifacts if not a['expired'] and a['name'].startswith('stochastic-panel-shard-')}
+          missing = [dict(family=family, shard=shard + offset)
+                     for family in ('maze', 'swimmer', 'snake') for shard in range(32)
+                     if f'stochastic-panel-shard-{family}-{shard}' not in original
+                     for offset in (range(0, 128, 32) if family == 'swimmer' else (0,))]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('missing=' + json.dumps(missing, separators=(',', ':')) + '\n')
+              output.write(f'original={len(original)}\n')
+          PY
+
+  recover:
+    needs: inventory
+    if: needs.inventory.outputs.missing != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        item: ${{ fromJSON(needs.inventory.outputs.missing) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/stochastic-requirements.txt
+      - run: python -m pip install -r wide_transfer/stochastic-requirements.txt
+      - name: Replay the same trials in smaller Swimmer shards
+        env:
+          STOCHASTIC_FAMILY: ${{ matrix.item.family }}
+          STOCHASTIC_SHARD: ${{ matrix.item.shard }}
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+          from wide_transfer import stochastic_study as study
+
+          assert study.SHARDS == 32 and study.DRAWS == 256
+          family = environ['STOCHASTIC_FAMILY']
+          if family == 'swimmer':
+              study.SHARDS = 128
+          study.generate(family, int(environ['STOCHASTIC_SHARD']), Path('results/stochastic-recovery'), False)
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: stochastic-recovery-${{ matrix.item.family }}-${{ matrix.item.shard }}
+          path: results/stochastic-recovery/
+          if-no-files-found: error
+
+  report:
+    needs: [inventory, recover]
+    if: always() && needs.inventory.result == 'success' && (needs.recover.result == 'success' || (needs.inventory.outputs.missing == '[]' && needs.recover.result == 'skipped'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        if: needs.inventory.outputs.original != '0'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47711962704
+          pattern: stochastic-panel-shard-*
+          path: results/stochastic-shards/original
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        if: needs.recover.result == 'success'
+        with:
+          pattern: stochastic-recovery-*
+          path: results/stochastic-shards/recovered
+      - name: Verify the complete original cohort and paired outcomes
+        run: |
+          python -m wide_transfer.stochastic_study summarize --input results/stochastic-shards --output results/stochastic
+          cat results/stochastic/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: stochastic-registered-report
+          path: |
+            results/stochastic/
+            wide_transfer/stochastic-panel-lock.json
+          if-no-files-found: error

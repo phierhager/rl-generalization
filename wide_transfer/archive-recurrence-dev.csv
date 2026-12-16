@@ -1,0 +1,13 @@
+archive_certified,archive_offered,archive_selected,arm,draws,family,fraction,live,mid_episode,older_compatible,older_used,older_used_before_change,order,value,versions
+4,4,4,newest,6,hungarian_rings,0.484375,4,4,0,0,0,actions_then_observation,0.61328125,1.0
+4,4,4,checked_history,6,hungarian_rings,0.484375,4,4,0,0,0,actions_then_observation,0.61328125,1.0
+0,5,1,newest,6,hungarian_rings,0.09375,1,6,0,0,0,dynamics_then_objective,0.3203125,1.0
+0,5,1,checked_history,6,hungarian_rings,0.09375,1,6,0,0,0,dynamics_then_objective,0.3203125,1.0
+0,6,0,newest,6,maze,1.0,6,6,0,0,0,actions_then_observation,1.0,1.0
+0,6,0,checked_history,6,maze,1.0,6,6,0,0,0,actions_then_observation,1.0,1.0
+0,6,0,newest,6,maze,0.703125,5,6,0,0,0,dynamics_then_objective,0.77734375,1.0
+0,6,0,checked_history,6,maze,0.703125,5,6,0,0,0,dynamics_then_objective,0.77734375,1.0
+6,6,6,newest,6,cube,0.9947916666666666,6,4,0,0,0,actions_then_observation,0.99609375,1.0
+6,6,6,checked_history,6,cube,0.9947916666666666,6,4,0,0,0,actions_then_observation,0.99609375,1.0
+0,6,1,newest,6,cube,0.4895833333333333,3,3,0,0,0,dynamics_then_objective,0.6171875,1.0
+0,6,1,checked_history,6,cube,0.4895833333333333,3,3,0,0,0,dynamics_then_objective,0.6171875,1.0

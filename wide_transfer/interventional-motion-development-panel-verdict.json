@@ -1,0 +1,1 @@
+{"gates": {"adverse_safety": true, "early_recovery": false, "late_gain_and_harm": true, "map_lift": true, "refusal": true, "stationary_alarms": true}, "late_joint_80": 10, "late_joint_90": 0, "passed": false}

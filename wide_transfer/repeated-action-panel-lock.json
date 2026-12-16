@@ -1,0 +1,10 @@
+{
+  "learner_commit": "7607b67b9ed0df74bce892eca4115a1e818adcc6",
+  "sources": {
+    ".github/workflows/wide-transfer-repeated-panel.yml": "21beebbbf761f04d03c39b4a60bffcbe3bd88a90dacf2be041698885682fa077",
+    "WIDE_TRANSFER_REPEATED_PANEL.md": "4ad9b58d4bfb4066f41a81f7b94f0b5afbaef627e3874c2dfde5cd2ee8c5e47f",
+    "wide_transfer/repeated-action-requirements.txt": "0689de69394d15c86189c658a090fde1ccb79a250fae8dcdc14cd7a87c97ea0c",
+    "wide_transfer/repeated_action_panel.py": "89ecc6c13d94008446411c5b88d663908870091db6e5771764827cfd14093acf",
+    "wide_transfer/repeated_action_study.py": "d4ff10d9ab80170ee5ce63553fc5c19b1e3e608fcad281aec18a4b291d995e08"
+  }
+}

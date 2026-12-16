@@ -1,0 +1,13 @@
+{
+  "development_run": 47688959451,
+  "sources": {
+    ".github/workflows/wide-transfer-continual-freeze.yml": "dd8ac50fa44d5aff08abc2e3ec26cb0b10f577f4ed120de6be1f141b4d9f7e5b",
+    "WIDE_TRANSFER_CONTINUAL_FREEZE.md": "143ee80e8b6f4c525e1effd0d7326868cd1a46edccc0be4135eec68faf21cdc0",
+    "wide_transfer/continual_evaluation.py": "f12b68156f366dc9d107a5ef15403a1b1b0428631702d973927e6d466008a519",
+    "wide_transfer/envelope_audit_development.py": "0b1e44f10c2e9ce0407b942cc9b2059a9dbf0b49bf94d9c16d09765625dfb87c",
+    "wide_transfer/guarded_screen.py": "3156e67c79a186af0cbcc2f01577ff3ea8380ea04b407b97c08e18bebcae95fb",
+    "wide_transfer/improvement_learner.py": "9658e6c4f56d45d6068344e056dd267fb7bd2b42c4aeb3f44194dbea4ad92229",
+    "wide_transfer/tests/test_improvement_learner.py": "7288fb1b54c1594e8848922d4fc505e0ddf41e15947ef85d7e995c7a997b301e",
+    "wide_transfer/verify_continual.py": "e884be9438ff68bb22bc9667689fe4abd788ee91a9ceb351a6e146f9d07bd376"
+  }
+}

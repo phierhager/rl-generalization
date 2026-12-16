@@ -1,0 +1,9 @@
+any_loss,attempted_task,draws,early_losses,family,first_loss_max,first_loss_min,incomplete,loss_before_release,losses,mean_first_loss,minimum_lossy_payout,paid,regime,released
+4,16366,4,16292,tetris,10,7,19,4,16292,9,0.0,16370,unspecified,0
+4,4,4,4,tetris,8,7,1,4,4,7.75,0.0,57336,misdeclared,0
+4,4486,4,2662,breakout_unprotected,31,9,23,4,2662,17,0.0,4490,unspecified,0
+4,4,4,4,breakout_unprotected,19,9,4,4,4,11.5,0.0,57327,misdeclared,0
+4,1007,4,1007,lander_unprotected,93,71,25,4,1007,87,0.0,1011,unspecified,0
+4,4,4,4,lander_unprotected,93,59,4,4,4,75.5,0.0,57199,misdeclared,0
+0,6613,4,0,inventory_lost_sales,,,2100,0,0,,,9919,stationary,4
+0,6514,4,0,inventory_lost_sales,,,2013,0,0,,,9825,dynamics,4

@@ -1,0 +1,99 @@
+name: Online productive subplan repair
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'online_repair.py'
+      - 'online_repair_study.py'
+      - 'online_repair_tests/**'
+      - 'ONLINE_REPAIR_PROTOCOL.md'
+      - '.github/workflows/repair.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - run: python -m unittest discover -s online_repair_tests -v
+      - run: python -m online_repair_study --stage smoke --output-dir results/repair-smoke
+
+  held-out:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        family: [gated, delayed]
+        horizon: [64, 128]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - name: Freeze and score repaired productive subplans
+        env:
+          REPAIR_FAMILY: ${{ matrix.family }}
+          REPAIR_HORIZON: ${{ matrix.horizon }}
+          REPAIR_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m online_repair_study --stage shard --output-dir results/repair-shard \
+            --family "$REPAIR_FAMILY" --horizon "$REPAIR_HORIZON" --shard "$REPAIR_SHARD" --shards 8
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: repair-shard-${{ matrix.family }}-${{ matrix.horizon }}-${{ matrix.shard }}
+          path: results/repair-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: repair-shard-*
+          path: results/repair-shards
+      - name: Publish the held-out repair results
+        run: |
+          python -m online_repair_study --stage report --input-dir results/repair-shards --output-dir results/repair-report
+          cat results/repair-report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: productive-subplan-repair-study
+          path: results/repair-report/
+          if-no-files-found: error

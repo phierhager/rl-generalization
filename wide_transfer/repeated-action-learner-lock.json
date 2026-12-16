@@ -1,0 +1,11 @@
+{
+  "development_run": 47699433149,
+  "sources": {
+    ".github/workflows/wide-transfer-repeated-freeze.yml": "c0ec5dc2c45e29d2a2a0748a44952c74e4e40fa49c26340fb2dfafc1dcf95706",
+    "WIDE_TRANSFER_REPEATED_FREEZE.md": "3d52e5d899422570803c5e28721a5956c684d1f64db00bee0b0880acf88686f5",
+    "wide_transfer/repeated_action_evaluation.py": "acbcd7fee199aa01ad6be0f7be25368e43a0a3f40efd68a4879575fa073b626b",
+    "wide_transfer/repeated_action_fit.py": "26172492d8b6980e1a51ad79b5ae24bfc3797355c4fb187d6605fa2e43677db0",
+    "wide_transfer/tests/test_repeated_action_fit.py": "3c2b23fd1abcaa2f9b989a90b08bd3ee26cdffd87dd1687638972db2b6ba8799",
+    "wide_transfer/verify_repeated_action.py": "700c6418b2973a95bc9f955c2b160308877c432376bf7ccbf735a8789e2b0270"
+  }
+}

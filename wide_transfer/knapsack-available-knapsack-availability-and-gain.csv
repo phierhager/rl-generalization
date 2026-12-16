@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,0.802211119072248,0.802211119072248,256,knapsack,knapsack_available,stationary
+254,0.763163477781045,0.7691726390234154,256,knapsack,knapsack_available,dynamics
+256,0.7435424008227826,0.7435424008227826,256,knapsack,knapsack_available,objective
+255,0.7577683747524092,0.7607400154377127,256,knapsack,knapsack_available,observation
+184,0.577434626532855,0.8033873064804941,256,knapsack,knapsack_available,actions

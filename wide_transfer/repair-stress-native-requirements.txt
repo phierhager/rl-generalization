@@ -1,0 +1,2 @@
+-r ../confirmatory/requirements-core.txt
+open_spiel==1.6.15

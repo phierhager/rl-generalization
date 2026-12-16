@@ -1,0 +1,4 @@
+actual_operational_harm,draws,family,high_after_last_change,high_before_edit,high_before_first_change,high_before_last_change,high_by_reset,ideal_first_change_harm,ideal_last_change_harm,ideal_reset_harm,raw_after_last_change,raw_before_edit,raw_before_first_change,raw_before_last_change,raw_by_reset,raw_events
+0.0,256,amazons,0,0,0,0,0,0.0,0.0,0.0,0,0,0,0,0,0
+0.02060546875,256,centrifugal_separation,0,0,0,0,2,0.013378906250000001,0.013378906250000001,0.013378906250000001,0,0,0,0,137,137
+0.3107421875,256,delayed_recall,0,0,14,67,0,0.26015625,0.01806640625,0.3107421875,0,0,14,67,104,185

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,dots_and_boxes,temporal_portfolio,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,dots_and_boxes,temporal_portfolio,0.37254901960784315,stationary,0.27675487012586575,0.4758604634885071,95,255
+all draws,active,dots_and_boxes,temporal_portfolio,0.37109375,stationary,0.27559861248754614,0.4741624875255984,95,256
+initial certificate,at_edit,dots_and_boxes,temporal_portfolio,0.0,stationary,0.0,0.0758680749599161,0,95
+active at the comparison time,early,dots_and_boxes,temporal_portfolio,,stationary,,,0,0
+all draws,discovered,dots_and_boxes,temporal_portfolio,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,dots_and_boxes,temporal_portfolio,0.37254901960784315,dynamics,0.27675487012586575,0.4758604634885071,95,255
+all draws,active,dots_and_boxes,temporal_portfolio,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,dots_and_boxes,temporal_portfolio,0.0,dynamics,0.0,0.0758680749599161,0,95
+active at the edit,early,dots_and_boxes,temporal_portfolio,,dynamics,,,0,0
+early alarm while active,after_alarm,dots_and_boxes,temporal_portfolio,,dynamics,,,0,0
+repair attempted,certified,dots_and_boxes,temporal_portfolio,,dynamics,,,0,0
+fresh repair proof,repaired_active,dots_and_boxes,temporal_portfolio,,dynamics,,,0,0
+active at recovery,repaired_active,dots_and_boxes,temporal_portfolio,,dynamics,,,0,0
+active at recovery,renewed_active,dots_and_boxes,temporal_portfolio,,dynamics,,,0,0
+all draws,discovered,dots_and_boxes,temporal_portfolio,0.99609375,objective,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,dots_and_boxes,temporal_portfolio,0.37254901960784315,objective,0.27675487012586575,0.4758604634885071,95,255
+all draws,active,dots_and_boxes,temporal_portfolio,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,dots_and_boxes,temporal_portfolio,0.0,objective,0.0,0.0758680749599161,0,95
+active at the edit,early,dots_and_boxes,temporal_portfolio,,objective,,,0,0
+early alarm while active,after_alarm,dots_and_boxes,temporal_portfolio,,objective,,,0,0
+repair attempted,certified,dots_and_boxes,temporal_portfolio,,objective,,,0,0
+fresh repair proof,repaired_active,dots_and_boxes,temporal_portfolio,,objective,,,0,0
+active at recovery,repaired_active,dots_and_boxes,temporal_portfolio,,objective,,,0,0
+active at recovery,renewed_active,dots_and_boxes,temporal_portfolio,,objective,,,0,0
+all draws,discovered,dots_and_boxes,temporal_portfolio,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,dots_and_boxes,temporal_portfolio,0.37254901960784315,observation,0.27675487012586575,0.4758604634885071,95,255
+all draws,active,dots_and_boxes,temporal_portfolio,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,dots_and_boxes,temporal_portfolio,0.0,observation,0.0,0.0758680749599161,0,95
+active at the edit,early,dots_and_boxes,temporal_portfolio,,observation,,,0,0
+early alarm while active,after_alarm,dots_and_boxes,temporal_portfolio,,observation,,,0,0
+repair attempted,certified,dots_and_boxes,temporal_portfolio,,observation,,,0,0
+fresh repair proof,repaired_active,dots_and_boxes,temporal_portfolio,,observation,,,0,0
+active at recovery,repaired_active,dots_and_boxes,temporal_portfolio,,observation,,,0,0
+active at recovery,renewed_active,dots_and_boxes,temporal_portfolio,,observation,,,0,0
+all draws,discovered,dots_and_boxes,temporal_portfolio,0.99609375,actions,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,dots_and_boxes,temporal_portfolio,0.37254901960784315,actions,0.27675487012586575,0.4758604634885071,95,255
+all draws,active,dots_and_boxes,temporal_portfolio,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,dots_and_boxes,temporal_portfolio,0.0,actions,0.0,0.0758680749599161,0,95
+active at the edit,early,dots_and_boxes,temporal_portfolio,,actions,,,0,0
+early alarm while active,after_alarm,dots_and_boxes,temporal_portfolio,,actions,,,0,0
+repair attempted,certified,dots_and_boxes,temporal_portfolio,,actions,,,0,0
+fresh repair proof,repaired_active,dots_and_boxes,temporal_portfolio,,actions,,,0,0
+active at recovery,repaired_active,dots_and_boxes,temporal_portfolio,,actions,,,0,0
+active at recovery,renewed_active,dots_and_boxes,temporal_portfolio,,actions,,,0,0

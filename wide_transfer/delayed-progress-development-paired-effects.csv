@@ -1,0 +1,7 @@
+control,draws,family,p,passes,released_lift,wins
+direct_return,32,perishable_reservation_matching,0.9999998768325895,False,0.000439453125,3
+immediate_progress,32,perishable_reservation_matching,0.9999998768325895,False,0.000439453125,3
+direct_return,32,stick_slip_harvester,2.3283064365386963e-10,True,0.13735624514572872,32
+immediate_progress,32,stick_slip_harvester,0.5699749670457095,False,0.0026013902958913165,16
+direct_return,32,delayed_erasure_link,0.18854279373772442,False,0.016552734375,19
+immediate_progress,32,delayed_erasure_link,0.18854279373772442,False,0.016552734375,19

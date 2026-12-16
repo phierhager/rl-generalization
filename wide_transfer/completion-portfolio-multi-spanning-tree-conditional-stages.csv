@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,multi_spanning_tree,completion_portfolio,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,multi_spanning_tree,completion_portfolio,0.0,stationary,0.0,0.0289664721914174,0,255
+all draws,active,multi_spanning_tree,completion_portfolio,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,multi_spanning_tree,completion_portfolio,,stationary,,,0,0
+active at the comparison time,early,multi_spanning_tree,completion_portfolio,,stationary,,,0,0
+all draws,discovered,multi_spanning_tree,completion_portfolio,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,multi_spanning_tree,completion_portfolio,0.0,dynamics,0.0,0.0289664721914174,0,255
+all draws,active,multi_spanning_tree,completion_portfolio,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+active at the edit,early,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+early alarm while active,after_alarm,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+repair attempted,certified,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+fresh repair proof,repaired_active,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+active at recovery,repaired_active,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+active at recovery,renewed_active,multi_spanning_tree,completion_portfolio,,dynamics,,,0,0
+all draws,discovered,multi_spanning_tree,completion_portfolio,0.99609375,objective,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,multi_spanning_tree,completion_portfolio,0.0,objective,0.0,0.0289664721914174,0,255
+all draws,active,multi_spanning_tree,completion_portfolio,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+active at the edit,early,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+early alarm while active,after_alarm,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+repair attempted,certified,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+fresh repair proof,repaired_active,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+active at recovery,repaired_active,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+active at recovery,renewed_active,multi_spanning_tree,completion_portfolio,,objective,,,0,0
+all draws,discovered,multi_spanning_tree,completion_portfolio,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,multi_spanning_tree,completion_portfolio,0.0,observation,0.0,0.0289664721914174,0,255
+all draws,active,multi_spanning_tree,completion_portfolio,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+active at the edit,early,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+early alarm while active,after_alarm,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+repair attempted,certified,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+fresh repair proof,repaired_active,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+active at recovery,repaired_active,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+active at recovery,renewed_active,multi_spanning_tree,completion_portfolio,,observation,,,0,0
+all draws,discovered,multi_spanning_tree,completion_portfolio,0.99609375,actions,0.9620582955963008,0.9999978292604275,255,256
+initial reward discovered,initial,multi_spanning_tree,completion_portfolio,0.0,actions,0.0,0.0289664721914174,0,255
+all draws,active,multi_spanning_tree,completion_portfolio,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,multi_spanning_tree,completion_portfolio,,actions,,,0,0
+active at the edit,early,multi_spanning_tree,completion_portfolio,,actions,,,0,0
+early alarm while active,after_alarm,multi_spanning_tree,completion_portfolio,,actions,,,0,0
+repair attempted,certified,multi_spanning_tree,completion_portfolio,,actions,,,0,0
+fresh repair proof,repaired_active,multi_spanning_tree,completion_portfolio,,actions,,,0,0
+active at recovery,repaired_active,multi_spanning_tree,completion_portfolio,,actions,,,0,0
+active at recovery,renewed_active,multi_spanning_tree,completion_portfolio,,actions,,,0,0

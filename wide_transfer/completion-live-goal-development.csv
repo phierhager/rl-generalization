@@ -1,0 +1,7 @@
+alarm_first,alarm_second,arm,clock_live,cutoff_value,directed_fits,draws,family,final_live,goal_refits,paid_loss,proof_first,proof_second,regime,sampled_value
+0,0,frozen,8,0.9443359375,0.0,8,dots_and_boxes,8,0.0,0,0,0,stationary,0.9443359375
+0,0,diagnostic_goals,8,0.9443359375,0.0,8,dots_and_boxes,8,0.0,0,0,0,stationary,0.9443359375
+0,8,frozen,0,0.3291015625,0.0,8,dots_and_boxes,1,0.0,0,0,2,dynamics_then_goal,0.25
+0,8,diagnostic_goals,4,0.8974609375,1.0,8,dots_and_boxes,8,1.0,0,0,8,dynamics_then_goal,0.572265625
+8,1,frozen,2,0.4169921875,0.0,8,dots_and_boxes,3,0.0,0,3,3,goal_then_mask,0.3408203125
+8,8,diagnostic_goals,2,0.4755859375,1.0,8,dots_and_boxes,3,1.0,0,8,4,goal_then_mask,0.40234375
