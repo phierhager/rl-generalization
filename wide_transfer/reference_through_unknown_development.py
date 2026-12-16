@@ -6,12 +6,17 @@ from pathlib import Path
 from statistics import mean
 
 from confirmatory.study import write_csv
+from wide_transfer.recurrent_interface_invariance import Reference
 from wide_transfer import stream_history_development as history
 
 
 STOP, CONTINUE = ARMS = 'retreat_on_unknown', 'reference_through_unknown'
 NAMESPACE = 'disclosed-reference-through-unknown'
 panel, model = history.panel, history.model
+
+
+def reference(task):
+    return Reference(panel.template.PublicPolicy(task, None), model.unwrap)
 
 
 class CheckedContinuation:
@@ -24,12 +29,12 @@ class CheckedContinuation:
 
     def start(self, observation):
         self.previous_unknown = False
-        return self.candidate.representation.start(observation), self.reference.start(model.unwrap(observation))
+        return self.candidate.representation.start(observation), self.reference.representation.start(observation)
 
     def advance(self, state, action, observation):
         learned, baseline = state
         return (self.candidate.representation.advance(learned, action, observation),
-                self.reference.advance(baseline, action, model.unwrap(observation)))
+                self.reference.representation.advance(baseline, action, observation))
 
     def action(self, state, remaining, abort=False):
         learned, baseline = state
@@ -60,7 +65,7 @@ def evaluate(identity):
 
             def candidate(_, fallback):
                 controller = history.Policy(fitted, weights, commands, fallback)
-                return CheckedContinuation(controller, panel.template.PublicPolicy(task, None), arm, counts)
+                return CheckedContinuation(controller, reference(task), arm, counts)
 
             tested, _, spent, scope = model.feedback.gather(panel, family, law, f'{seed}:assessment', model.ASSESS,
                                                             candidate)

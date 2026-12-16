@@ -105,23 +105,19 @@ class Policy:
         return self.commands[int(np.argmax(self.representation.features(state) @ self.weights))]
 
 
-def fit(data, commands, task, law, horizon, mode, vocabulary=None):
+def fit_terminal(data, commands, horizon, mode, vocabulary=None):
     history = StreamHistory(data, commands, horizon, mode, vocabulary)
-    witness = panel.template.PublicPolicy(task, law)
-    contrasts, features, labels = [], [], []
+    contrasts, features = [], []
     targets = []
     for observations, pressed, payout in data:
-        current, memory = history.start(observations[0]), witness.start(observations[0])
+        current = history.start(observations[0])
         positions, encoded = [], []
         for age, command in enumerate(pressed):
             if command in history.commands:
                 positions.append(history.features(current))
                 encoded.append(history.commands[command])
-                labels.append(history.commands[witness.action(memory, horizon-age)])
             if age + 1 < len(pressed):
-                after = observations[age+1]
-                memory = witness.advance(memory, command, after)
-                current = history.advance(current, command, after)
+                current = history.advance(current, command, observations[age+1])
         block = np.asarray(positions)
         contrasts.append((block.T @ history.actions[encoded] / horizon).ravel())
         features.append(block)
@@ -132,6 +128,20 @@ def fit(data, commands, task, law, horizon, mode, vocabulary=None):
     payouts = np.asarray(targets)
     weights = matrix.T @ np.linalg.solve(matrix @ matrix.T + diagnostic.RIDGE * np.eye(len(data)),
                                         payouts - payouts.mean())
+    return history, weights.reshape(-1, len(commands)), features
+
+
+def fit(data, commands, task, law, horizon, mode, vocabulary=None):
+    history, terminal, features = fit_terminal(data, commands, horizon, mode, vocabulary)
+    witness = panel.template.PublicPolicy(task, law)
+    labels = []
+    for observations, pressed, _ in data:
+        memory = witness.start(observations[0])
+        for age, command in enumerate(pressed):
+            if command in history.commands:
+                labels.append(history.commands[witness.action(memory, horizon-age)])
+            if age + 1 < len(pressed):
+                memory = witness.advance(memory, command, observations[age+1])
     width = len(commands)
     actions = np.asarray(labels)
     counts = np.bincount(actions, minlength=width)
@@ -140,7 +150,7 @@ def fit(data, commands, task, law, horizon, mode, vocabulary=None):
     answers = np.eye(width)[actions] * frequency[:, None]
     gram = training.T @ training + diagnostic.RIDGE * np.eye(training.shape[1])
     teacher = np.linalg.solve(gram, training.T @ answers)
-    return history, (weights.reshape(-1, width), teacher)
+    return history, (terminal, teacher)
 
 
 def collection(identity, namespace):

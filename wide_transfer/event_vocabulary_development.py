@@ -67,7 +67,7 @@ def evaluate(identity):
 
             def candidate(_, fallback):
                 policy = history.Policy(fitted, weights, commands, fallback)
-                return continuation.CheckedContinuation(policy, panel.template.PublicPolicy(task, None),
+                return continuation.CheckedContinuation(policy, continuation.reference(task),
                                                         continuation.CONTINUE, counts)
 
             trials, _, spent, scope = model.feedback.gather(panel, family, law, f'{seed}:assessment', model.ASSESS,
