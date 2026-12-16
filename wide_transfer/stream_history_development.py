@@ -105,21 +105,23 @@ class Policy:
         return self.commands[int(np.argmax(self.representation.features(state) @ self.weights))]
 
 
-def fit_terminal(data, commands, horizon, mode, vocabulary=None, representation=StreamHistory):
+def fit_terminal(data, commands, horizon, mode, vocabulary=None, representation=StreamHistory, supported=None):
     history = representation(data, commands, horizon, mode, vocabulary)
+    dimension = history.features(history.start(data[0][0][0])).size
     contrasts, features = [], []
     targets = []
     for observations, pressed, payout in data:
         current = history.start(observations[0])
         positions, encoded = [], []
         for age, command in enumerate(pressed):
-            if command in history.commands:
+            if command in history.commands and (supported is None or observations[age] in supported):
                 positions.append(history.features(current))
                 encoded.append(history.commands[command])
             if age + 1 < len(pressed):
                 current = history.advance(current, command, observations[age+1])
-        block = np.asarray(positions)
-        contrasts.append((block.T @ history.actions[encoded] / horizon).ravel())
+        block = np.asarray(positions).reshape(-1, dimension)
+        indices = np.asarray(encoded, dtype=int)
+        contrasts.append((block.T @ history.actions[indices] / horizon).ravel())
         features.append(block)
         targets.append(payout)
 
