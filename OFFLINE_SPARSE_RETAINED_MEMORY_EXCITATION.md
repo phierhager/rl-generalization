@@ -21,3 +21,18 @@ Take a uniform prior over the 24 injective assignments from three public inspect
 | Distinct commands by inspection | 10.757% | 0.5942 bits | 6.799% | 0.4047 bits |
 
 Each logger chooses each command equally often for a given grade before seeing a reward. Coordination changes which commands occur together in an episode. At horizon eight, the pooled data leave an average of 23.47 of the 24 assignments compatible with the outcome. The coordinated data leave 19.31 on average and identify the entire assignment in 7.09% of episodes. The information measure accounts for what a zero report also rules out. Two independent executions reproduced all 18 exact-enumeration rows. [Information frontier](wide_transfer/offline-sparse-memory-information.csv)
+
+## Choose evidence for the policy decision
+
+After a protected trial, retain every assignment compatible with the full cue sequence, commands and threshold report. For each candidate policy, evaluate its minimum expected gain over those surviving assignments. Choose the policy with the largest minimum. Compare a fixed pooled logger, uniform coordinated trials, and two adaptive trial selectors. One selector maximizes the expected reduction in assignment entropy. The other maximizes the expected gain bound after the next report. Both use the same coordinated proposal bank and two complete trial opportunities. [Exact decision comparison](wide_transfer/offline-decision-relevant-memory-information.csv)
+
+| Cue frequencies | Two-trial rule | At least 80% certified | Entire assignment identified |
+| --- | --- | ---: | ---: |
+| Equal | Uniform coordinated | 14.29% | 14.29% |
+| Equal | Adaptive information | 17.42% | 17.42% |
+| Equal | Adaptive gain bound | 17.37% | 17.37% |
+| 49%, 50%, 1% | Uniform coordinated | 16.98% | 1.46% |
+| 49%, 50%, 1% | Adaptive information | 21.22% | 2.31% |
+| 49%, 50%, 1% | Adaptive gain bound | 22.36% | 2.30% |
+
+With equal cue frequencies, clearing 80% requires full identification in this model. When one cue occurs on 1% of releases, knowing the two consequential assignments can suffice. Adaptive gain-bound selection cleared 80% with several assignments still compatible in 20.06% of runs. It certified at least 90% in the same set of runs. The exact result relies on the stipulated threshold payoff and assignment class. An application must test those restrictions and still verify policy gains and risks independently. [Exact posterior and gain calculation](wide_transfer/offline_decision_relevant_memory_information.py)
