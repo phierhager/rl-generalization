@@ -1,0 +1,81 @@
+comparison,families,gain_only,joint,law,neither,omit_one_study_max,omit_one_study_min,proportion,safety_only,stationary_pass,studies,target
+all,93,0,42,dynamics,1,0.4666666666666667,0.43333333333333335,0.45161290322580644,50,True,50,80
+all,93,0,36,objective,7,0.4,0.36666666666666664,0.3870967741935484,50,True,50,80
+all,93,0,48,observation,1,0.5333333333333333,0.5,0.5161290322580645,44,True,50,80
+all,93,0,60,actions,2,0.6666666666666666,0.6333333333333333,0.6451612903225806,31,True,50,80
+all,93,0,29,dynamics+objective+observation+actions,8,0.32222222222222224,0.28888888888888886,0.3118279569892473,56,True,50,80
+all,259,1,4,dynamics,136,0.01568627450980392,0.0078125,0.015444015444015444,118,False,91,80
+all,259,3,4,objective,124,0.01568627450980392,0.0078125,0.015444015444015444,128,False,91,80
+all,259,3,2,observation,138,0.00784313725490196,0.003875968992248062,0.007722007722007722,116,False,91,80
+all,259,6,4,actions,127,0.01568627450980392,0.0078125,0.015444015444015444,122,False,91,80
+all,259,0,0,dynamics+objective+observation+actions,155,0.0,0.0,0.0,104,False,91,80
+monitored available policy,0,0,0,dynamics,0,,,,0,True,0,80
+monitored available policy,0,0,0,objective,0,,,,0,True,0,80
+monitored available policy,0,0,0,observation,0,,,,0,True,0,80
+monitored available policy,0,0,0,actions,0,,,,0,True,0,80
+monitored available policy,0,0,0,dynamics+objective+observation+actions,0,,,,0,True,0,80
+monitored available policy,15,1,0,dynamics,3,0.0,0.0,0.0,11,False,5,80
+monitored available policy,15,1,1,objective,3,0.08333333333333333,0.0,0.06666666666666667,10,False,5,80
+monitored available policy,15,1,0,observation,11,0.0,0.0,0.0,3,False,5,80
+monitored available policy,15,1,2,actions,4,0.16666666666666666,0.0,0.13333333333333333,8,False,5,80
+monitored available policy,15,0,0,dynamics+objective+observation+actions,14,0.0,0.0,0.0,1,False,5,80
+operational mixture,93,0,42,dynamics,1,0.4666666666666667,0.43333333333333335,0.45161290322580644,50,True,50,80
+operational mixture,93,0,36,objective,7,0.4,0.36666666666666664,0.3870967741935484,50,True,50,80
+operational mixture,93,0,48,observation,1,0.5333333333333333,0.5,0.5161290322580645,44,True,50,80
+operational mixture,93,0,60,actions,2,0.6666666666666666,0.6333333333333333,0.6451612903225806,31,True,50,80
+operational mixture,93,0,29,dynamics+objective+observation+actions,8,0.32222222222222224,0.28888888888888886,0.3118279569892473,56,True,50,80
+operational mixture,229,0,4,dynamics,120,0.017777777777777778,0.008849557522123894,0.017467248908296942,105,False,81,80
+operational mixture,229,0,3,objective,111,0.013333333333333334,0.004424778761061947,0.013100436681222707,115,False,81,80
+operational mixture,229,0,1,observation,116,0.0044444444444444444,0.0,0.004366812227074236,112,False,81,80
+operational mixture,229,0,2,actions,114,0.008888888888888889,0.0043859649122807015,0.008733624454148471,113,False,81,80
+operational mixture,229,0,0,dynamics+objective+observation+actions,127,0.0,0.0,0.0,102,False,81,80
+post-withdrawal audit,0,0,0,dynamics,0,,,,0,True,0,80
+post-withdrawal audit,0,0,0,objective,0,,,,0,True,0,80
+post-withdrawal audit,0,0,0,observation,0,,,,0,True,0,80
+post-withdrawal audit,0,0,0,actions,0,,,,0,True,0,80
+post-withdrawal audit,0,0,0,dynamics+objective+observation+actions,0,,,,0,True,0,80
+post-withdrawal audit,15,0,0,dynamics,13,0.0,0.0,0.0,2,False,5,80
+post-withdrawal audit,15,2,0,objective,10,0.0,0.0,0.0,3,False,5,80
+post-withdrawal audit,15,2,1,observation,11,0.08333333333333333,0.0,0.06666666666666667,1,False,5,80
+post-withdrawal audit,15,5,0,actions,9,0.0,0.0,0.0,1,False,5,80
+post-withdrawal audit,15,0,0,dynamics+objective+observation+actions,14,0.0,0.0,0.0,1,False,5,80
+all,18,0,13,dynamics,0,0.8125,0.6875,0.7222222222222222,5,True,14,90
+all,18,0,13,objective,1,0.7647058823529411,0.6875,0.7222222222222222,4,True,14,90
+all,18,0,15,observation,1,0.8823529411764706,0.8125,0.8333333333333334,2,True,14,90
+all,18,0,16,actions,0,0.9411764705882353,0.875,0.8888888888888888,2,True,14,90
+all,18,0,10,dynamics+objective+observation+actions,1,0.625,0.5,0.5555555555555556,7,True,14,90
+all,334,0,1,dynamics,138,0.0030303030303030303,0.0,0.0029940119760479044,195,False,106,90
+all,334,0,1,objective,133,0.0030303030303030303,0.0,0.0029940119760479044,200,False,106,90
+all,334,0,2,observation,141,0.006060606060606061,0.0,0.005988023952095809,191,False,106,90
+all,334,2,1,actions,133,0.0030303030303030303,0.0,0.0029940119760479044,198,False,106,90
+all,334,0,0,dynamics+objective+observation+actions,162,0.0,0.0,0.0,172,False,106,90
+monitored available policy,0,0,0,dynamics,0,,,,0,True,0,90
+monitored available policy,0,0,0,objective,0,,,,0,True,0,90
+monitored available policy,0,0,0,observation,0,,,,0,True,0,90
+monitored available policy,0,0,0,actions,0,,,,0,True,0,90
+monitored available policy,0,0,0,dynamics+objective+observation+actions,0,,,,0,True,0,90
+monitored available policy,15,0,0,dynamics,4,0.0,0.0,0.0,11,False,5,90
+monitored available policy,15,0,1,objective,4,0.08333333333333333,0.0,0.06666666666666667,10,False,5,90
+monitored available policy,15,0,0,observation,12,0.0,0.0,0.0,3,False,5,90
+monitored available policy,15,0,0,actions,5,0.0,0.0,0.0,10,False,5,90
+monitored available policy,15,0,0,dynamics+objective+observation+actions,14,0.0,0.0,0.0,1,False,5,90
+operational mixture,18,0,13,dynamics,0,0.8125,0.6875,0.7222222222222222,5,True,14,90
+operational mixture,18,0,13,objective,1,0.7647058823529411,0.6875,0.7222222222222222,4,True,14,90
+operational mixture,18,0,15,observation,1,0.8823529411764706,0.8125,0.8333333333333334,2,True,14,90
+operational mixture,18,0,16,actions,0,0.9411764705882353,0.875,0.8888888888888888,2,True,14,90
+operational mixture,18,0,10,dynamics+objective+observation+actions,1,0.625,0.5,0.5555555555555556,7,True,14,90
+operational mixture,304,0,1,dynamics,121,0.0033333333333333335,0.0,0.003289473684210526,182,False,96,90
+operational mixture,304,0,0,objective,117,0.0,0.0,0.0,187,False,96,90
+operational mixture,304,0,2,observation,116,0.006666666666666667,0.0,0.006578947368421052,186,False,96,90
+operational mixture,304,0,1,actions,116,0.0033333333333333335,0.0,0.003289473684210526,187,False,96,90
+operational mixture,304,0,0,dynamics+objective+observation+actions,134,0.0,0.0,0.0,170,False,96,90
+post-withdrawal audit,0,0,0,dynamics,0,,,,0,True,0,90
+post-withdrawal audit,0,0,0,objective,0,,,,0,True,0,90
+post-withdrawal audit,0,0,0,observation,0,,,,0,True,0,90
+post-withdrawal audit,0,0,0,actions,0,,,,0,True,0,90
+post-withdrawal audit,0,0,0,dynamics+objective+observation+actions,0,,,,0,True,0,90
+post-withdrawal audit,15,0,0,dynamics,13,0.0,0.0,0.0,2,False,5,90
+post-withdrawal audit,15,0,0,objective,12,0.0,0.0,0.0,3,False,5,90
+post-withdrawal audit,15,0,0,observation,13,0.0,0.0,0.0,2,False,5,90
+post-withdrawal audit,15,2,0,actions,12,0.0,0.0,0.0,1,False,5,90
+post-withdrawal audit,15,0,0,dynamics+objective+observation+actions,14,0.0,0.0,0.0,1,False,5,90
