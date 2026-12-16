@@ -1,0 +1,721 @@
+arm,assessment_charge,completed,cues,draw,family,fit_resets,fitting_source_charge,gain,law,scope
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.5449816502872168,stationary,False
+inferred_cues,4384,32,"[2, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.3340456437661362,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.6561946100713824,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.5449816502872168,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.7378886308927691,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.7378886308927691,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.6794201195930621,stationary,False
+inferred_cues,4384,32,"[1, 3]",2279221,stochastic_deadline_packet_triage,24,9864,0.2808099774321489,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.6794201195930621,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6794201195930621,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6794201195930621,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6794201195930621,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6548046129253571,stationary,False
+inferred_cues,4384,32,"[2, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.4191210374398097,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6394425302999509,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6394425302999509,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6394425302999509,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6394425302999509,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.6086862644565043,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.6086862644565043,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.6086862644565043,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.5731503098311981,stationary,False
+inferred_cues,4384,32,"[1, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.3115430502237519,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.6263970139011321,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.8457135388469286,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.6597360536670349,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.6597360536670349,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.6186331351788389,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.6186331351788389,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.6186331351788389,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.5844399099789,stationary,False
+inferred_cues,4384,32,"[2, 3]",2279226,stochastic_deadline_packet_triage,24,9864,0.2672834115244,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.5788234827383375,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.5844399099789,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.5844399099789,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.5844399099789,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6411925393744997,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6411925393744997,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6411925393744997,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.7317313125179132,stationary,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.6487943063750222,stationary,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.6487943063750222,stationary,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.6206512990764462,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.6206512990764462,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.6206512990764462,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.644785731555741,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.6206512990764462,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.6206512990764462,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.715968255098314,dynamics,False
+inferred_cues,4384,32,"[0, 3]",2279221,stochastic_deadline_packet_triage,24,9864,0.2808099774321489,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.6511777440269607,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6511777440269607,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.5952332892870528,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.5952332892870528,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6546713799906735,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6546713799906735,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6546713799906735,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6546713799906735,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6546713799906735,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6546713799906735,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.6806163227858595,dynamics,False
+inferred_cues,4384,32,"[0, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.38376765695822973,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.48498243242842737,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.6283811101007064,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.6283811101007064,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.6283811101007064,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.724343857808753,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.5030192252321675,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.5030192252321675,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.6784658660067558,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.6451268262408529,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.6451268262408529,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.5305573887424855,dynamics,False
+inferred_cues,4384,32,"[2, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.2571541987949797,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.5305573887424855,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.644261648611202,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6245473634165083,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6245473634165083,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.6809419078748756,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.9052969726873124,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.9052969726873124,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.6527345777209178,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.6527345777209178,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.6527345777209178,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6596517409383239,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.5342451856152097,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.5342451856152097,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.6808798031111202,dynamics,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.7584844658054747,dynamics,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.7584844658054747,dynamics,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.7941087311992024,objective,False
+inferred_cues,4384,32,"[2, 3]",2279220,stochastic_deadline_packet_triage,24,9864,0.5356967819825973,objective,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.7941087311992024,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.7941087311992024,objective,False
+inferred_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.7941087311992024,objective,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.7941087311992024,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.8139941232402921,objective,False
+inferred_cues,4384,32,"[0, 3]",2279221,stochastic_deadline_packet_triage,24,9864,0.5506077988865665,objective,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.8139941232402921,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.8139941232402921,objective,False
+inferred_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.8139941232402921,objective,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.8139941232402921,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.7346228811288618,objective,False
+inferred_cues,4384,32,"[0, 3]",2279222,stochastic_deadline_packet_triage,24,9864,0.4320029271767474,objective,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.7346228811288618,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.7346228811288618,objective,False
+inferred_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.7346228811288618,objective,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.7346228811288618,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.4937136404554501,objective,False
+inferred_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.5029775901264991,objective,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.5029775901264991,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.7371232168732043,objective,False
+inferred_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.7371232168732043,objective,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.7371232168732043,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.7591277950110917,objective,False
+inferred_cues,4384,32,"[2, 3]",2279224,stochastic_deadline_packet_triage,24,9864,0.44758474478733984,objective,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.7228453899754446,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.724343857808753,objective,False
+inferred_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.724343857808753,objective,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.724343857808753,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.762529155936703,objective,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.762529155936703,objective,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.762529155936703,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.762529155936703,objective,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.762529155936703,objective,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.762529155936703,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.7166652494560813,objective,False
+inferred_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.7166652494560813,objective,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.7166652494560813,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.7166652494560813,objective,False
+inferred_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.7166652494560813,objective,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.7166652494560813,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.7023886214529778,objective,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.7023886214529778,objective,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.7023886214529778,objective,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.8490232389488882,objective,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.7023886214529778,objective,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.7023886214529778,objective,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279220,stochastic_deadline_packet_triage,24,9864,0.5449816502872168,observation,False
+inferred_cues,4384,32,"[79, 117]",2279220,stochastic_deadline_packet_triage,24,9864,0.3340456437661362,observation,False
+teacher_cues,4384,32,"[98, 117]",2279220,stochastic_deadline_packet_triage,24,9864,0.6561946100713824,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279220,stochastic_deadline_packet_triage,72,9864,0.5449816502872168,observation,False
+inferred_cues,4384,32,"[98, 117]",2279220,stochastic_deadline_packet_triage,72,9864,0.7378886308927691,observation,False
+teacher_cues,4384,32,"[98, 117]",2279220,stochastic_deadline_packet_triage,72,9864,0.7378886308927691,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279221,stochastic_deadline_packet_triage,24,9864,0.6794201195930621,observation,False
+inferred_cues,4384,32,"[60, 98]",2279221,stochastic_deadline_packet_triage,24,9864,0.2808099774321489,observation,False
+teacher_cues,4384,32,"[98, 117]",2279221,stochastic_deadline_packet_triage,24,9864,0.6794201195930621,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279221,stochastic_deadline_packet_triage,72,9864,0.6794201195930621,observation,False
+inferred_cues,4384,32,"[98, 117]",2279221,stochastic_deadline_packet_triage,72,9864,0.6794201195930621,observation,False
+teacher_cues,4384,32,"[98, 117]",2279221,stochastic_deadline_packet_triage,72,9864,0.6794201195930621,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279222,stochastic_deadline_packet_triage,24,9864,0.6548046129253571,observation,False
+inferred_cues,4384,32,"[79, 117]",2279222,stochastic_deadline_packet_triage,24,9864,0.4191210374398097,observation,False
+teacher_cues,4384,32,"[98, 117]",2279222,stochastic_deadline_packet_triage,24,9864,0.6394425302999509,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279222,stochastic_deadline_packet_triage,72,9864,0.6394425302999509,observation,False
+inferred_cues,4384,32,"[98, 117]",2279222,stochastic_deadline_packet_triage,72,9864,0.6394425302999509,observation,False
+teacher_cues,4384,32,"[98, 117]",2279222,stochastic_deadline_packet_triage,72,9864,0.6394425302999509,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,observation,False
+inferred_cues,4384,32,"[98, 117]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,observation,False
+teacher_cues,4384,32,"[98, 117]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279223,stochastic_deadline_packet_triage,72,9864,0.6086862644565043,observation,False
+inferred_cues,4384,32,"[98, 117]",2279223,stochastic_deadline_packet_triage,72,9864,0.6086862644565043,observation,False
+teacher_cues,4384,32,"[98, 117]",2279223,stochastic_deadline_packet_triage,72,9864,0.6086862644565043,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279224,stochastic_deadline_packet_triage,24,9864,0.5731503098311981,observation,False
+inferred_cues,4384,32,"[60, 117]",2279224,stochastic_deadline_packet_triage,24,9864,0.3115430502237519,observation,False
+teacher_cues,4384,32,"[98, 117]",2279224,stochastic_deadline_packet_triage,24,9864,0.6263970139011321,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279224,stochastic_deadline_packet_triage,72,9864,0.8457135388469286,observation,False
+inferred_cues,4384,32,"[98, 117]",2279224,stochastic_deadline_packet_triage,72,9864,0.6597360536670349,observation,False
+teacher_cues,4384,32,"[98, 117]",2279224,stochastic_deadline_packet_triage,72,9864,0.6597360536670349,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279225,stochastic_deadline_packet_triage,24,9864,0.6186331351788389,observation,False
+inferred_cues,4384,32,"[98, 117]",2279225,stochastic_deadline_packet_triage,24,9864,0.6186331351788389,observation,False
+teacher_cues,4384,32,"[98, 117]",2279225,stochastic_deadline_packet_triage,24,9864,0.6186331351788389,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,observation,False
+inferred_cues,4384,32,"[98, 117]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,observation,False
+teacher_cues,4384,32,"[98, 117]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279226,stochastic_deadline_packet_triage,24,9864,0.5844399099789,observation,False
+inferred_cues,4384,32,"[79, 98]",2279226,stochastic_deadline_packet_triage,24,9864,0.2672834115244,observation,False
+teacher_cues,4384,32,"[98, 117]",2279226,stochastic_deadline_packet_triage,24,9864,0.5788234827383375,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279226,stochastic_deadline_packet_triage,72,9864,0.5844399099789,observation,False
+inferred_cues,4384,32,"[98, 117]",2279226,stochastic_deadline_packet_triage,72,9864,0.5844399099789,observation,False
+teacher_cues,4384,32,"[98, 117]",2279226,stochastic_deadline_packet_triage,72,9864,0.5844399099789,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279227,stochastic_deadline_packet_triage,24,9864,0.6411925393744997,observation,False
+inferred_cues,4384,32,"[98, 117]",2279227,stochastic_deadline_packet_triage,24,9864,0.6411925393744997,observation,False
+teacher_cues,4384,32,"[98, 117]",2279227,stochastic_deadline_packet_triage,24,9864,0.6411925393744997,observation,False
+shared_return_regression,4384,32,"[41, 60, 79, 98, 117]",2279227,stochastic_deadline_packet_triage,72,9864,0.7317313125179132,observation,False
+inferred_cues,4384,32,"[98, 117]",2279227,stochastic_deadline_packet_triage,72,9864,0.6487943063750222,observation,False
+teacher_cues,4384,32,"[98, 117]",2279227,stochastic_deadline_packet_triage,72,9864,0.6487943063750222,observation,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.5557517405070246,actions,False
+inferred_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.5449816502872168,actions,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,24,9864,0.5449816502872168,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.8697424257487335,actions,False
+inferred_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.6206153448367479,actions,False
+teacher_cues,4384,32,"[3, 4]",2279220,stochastic_deadline_packet_triage,72,9864,0.6206153448367479,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.6234756648531543,actions,False
+inferred_cues,4384,32,"[0, 3]",2279221,stochastic_deadline_packet_triage,24,9864,0.4354559860402921,actions,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,24,9864,0.6234756648531543,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6234756648531543,actions,False
+inferred_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6234756648531543,actions,False
+teacher_cues,4384,32,"[3, 4]",2279221,stochastic_deadline_packet_triage,72,9864,0.6234756648531543,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6394425302999509,actions,False
+inferred_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6394425302999509,actions,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,24,9864,0.6394425302999509,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6548046129253571,actions,False
+inferred_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6543206525769171,actions,False
+teacher_cues,4384,32,"[3, 4]",2279222,stochastic_deadline_packet_triage,72,9864,0.6543206525769171,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.6635368701540726,actions,False
+inferred_cues,4384,32,"[0, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.3553416032870049,actions,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,24,9864,0.6086862644565043,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.5999550564294815,actions,False
+inferred_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.5999550564294815,actions,False
+teacher_cues,4384,32,"[3, 4]",2279223,stochastic_deadline_packet_triage,72,9864,0.5999550564294815,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.624388906270343,actions,False
+inferred_cues,4384,32,"[2, 3]",2279224,stochastic_deadline_packet_triage,24,9864,0.2262601122107543,actions,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,24,9864,0.6597360536670349,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.6263970139011321,actions,False
+inferred_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.745571816057755,actions,False
+teacher_cues,4384,32,"[3, 4]",2279224,stochastic_deadline_packet_triage,72,9864,0.745571816057755,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.6342950969840657,actions,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.6383474203735326,actions,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,24,9864,0.6383474203735326,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6383474203735326,actions,False
+inferred_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,actions,False
+teacher_cues,4384,32,"[3, 4]",2279225,stochastic_deadline_packet_triage,72,9864,0.6186331351788389,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.6112701270375791,actions,False
+inferred_cues,4384,32,"[1, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.31715649845450006,actions,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,24,9864,0.6168865542781417,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.7204350457300356,actions,False
+inferred_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.6168865542781417,actions,False
+teacher_cues,4384,32,"[3, 4]",2279226,stochastic_deadline_packet_triage,72,9864,0.6168865542781417,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6443290826668836,actions,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6443290826668836,actions,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,24,9864,0.6443290826668836,actions,False
+shared_return_regression,4384,32,"[0, 1, 2, 3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.6655571448396799,actions,False
+inferred_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.6443290826668836,actions,False
+teacher_cues,4384,32,"[3, 4]",2279227,stochastic_deadline_packet_triage,72,9864,0.6443290826668836,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.8339612276869756,stationary,False
+inferred_cues,4704,32,"[4, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.3087866404115994,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.8339612276869756,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.908165091741394,stationary,False
+inferred_cues,4704,32,"[4, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.31054385812362967,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.908165091741394,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.8367280493402647,stationary,False
+inferred_cues,4704,32,"[0, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.3474367883684758,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.8367280493402647,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8948526349569048,stationary,False
+inferred_cues,4704,32,"[1, 4]",2279221,continuous_censored_two_band_dispatch,72,10584,0.22809826035547767,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8948526349569048,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8200936732898867,stationary,False
+inferred_cues,4704,32,"[0, 4]",2279222,continuous_censored_two_band_dispatch,24,10584,0.36349149679770887,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8200936732898867,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.8563736581007704,stationary,False
+inferred_cues,4704,32,"[1, 4]",2279222,continuous_censored_two_band_dispatch,72,10584,0.30805165837689885,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.8563736581007704,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8526573876550653,stationary,False
+inferred_cues,4704,32,"[3, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.2348853358205094,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8526573876550653,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.8654626973750477,stationary,False
+inferred_cues,4704,32,"[1, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.2673145977905786,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.8654626973750477,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8389711289696604,stationary,False
+inferred_cues,4704,32,"[4, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.25727408961933956,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8389711289696604,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.8918559856156514,stationary,False
+inferred_cues,4704,32,"[0, 4]",2279224,continuous_censored_two_band_dispatch,72,10584,0.28192219178004757,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.8918559856156514,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.85037828317681,stationary,False
+inferred_cues,4704,32,"[1, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.2760831003720914,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.85037828317681,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.8999618372320829,stationary,False
+inferred_cues,4704,32,"[3, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.2564652859415951,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.8999618372320829,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.8356543978549559,stationary,False
+inferred_cues,4704,32,"[0, 3]",2279226,continuous_censored_two_band_dispatch,24,10584,0.27228427284730644,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.8356543978549559,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8982048385390222,stationary,False
+inferred_cues,4704,32,"[0, 4]",2279226,continuous_censored_two_band_dispatch,72,10584,0.3276524715736756,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8982048385390222,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.820648536347493,stationary,False
+inferred_cues,4704,32,"[0, 1]",2279227,continuous_censored_two_band_dispatch,24,10584,0.3073138689665403,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.820648536347493,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8875816590475536,stationary,False
+inferred_cues,4704,32,"[4, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.2929246852057039,stationary,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8875816590475536,stationary,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.763130778053955,dynamics,False
+inferred_cues,4704,32,"[0, 3]",2279220,continuous_censored_two_band_dispatch,24,10584,0.295239500491656,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.763130778053955,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8790543137195794,dynamics,False
+inferred_cues,4704,32,"[0, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.32156756689291205,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8790543137195794,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.7553531929758799,dynamics,False
+inferred_cues,4704,32,"[1, 4]",2279221,continuous_censored_two_band_dispatch,24,10584,0.17220505676606482,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.7553531929758799,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8887190237125022,dynamics,False
+inferred_cues,4704,32,"[0, 4]",2279221,continuous_censored_two_band_dispatch,72,10584,0.3129058324136799,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8887190237125022,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8186651186140071,dynamics,False
+inferred_cues,4704,32,"[3, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.2014259476227955,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8186651186140071,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.9068749487217352,dynamics,False
+inferred_cues,4704,32,"[1, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.2221644074521884,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.9068749487217352,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8383534947938448,dynamics,False
+inferred_cues,4704,32,"[1, 3]",2279223,continuous_censored_two_band_dispatch,24,10584,0.25964260793818567,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8383534947938448,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.9152701461170983,dynamics,False
+inferred_cues,4704,32,"[1, 3]",2279223,continuous_censored_two_band_dispatch,72,10584,0.25964260793818567,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.9152701461170983,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8470240013387959,dynamics,False
+inferred_cues,4704,32,"[2, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.17954006274414153,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8470240013387959,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.9236467602347117,dynamics,False
+inferred_cues,4704,32,"[1, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.24683500910669362,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.9236467602347117,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.8294510438326544,dynamics,False
+inferred_cues,4704,32,"[2, 5]",2279225,continuous_censored_two_band_dispatch,24,10584,0.1383595347669112,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.8294510438326544,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.9021861653361126,dynamics,False
+inferred_cues,4704,32,"[4, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.2551341621435939,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.9021861653361126,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.7803391571316269,dynamics,False
+inferred_cues,4704,32,"[3, 5]",2279226,continuous_censored_two_band_dispatch,24,10584,0.20248229743332685,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.7803391571316269,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8816461622172836,dynamics,False
+inferred_cues,4704,32,"[0, 3]",2279226,continuous_censored_two_band_dispatch,72,10584,0.31962653951605224,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8816461622172836,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.8553255562507437,dynamics,False
+inferred_cues,4704,32,"[0, 2]",2279227,continuous_censored_two_band_dispatch,24,10584,0.2649291662118015,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.8553255562507437,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.9115635009628674,dynamics,False
+inferred_cues,4704,32,"[0, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.298010766641219,dynamics,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.9115635009628674,dynamics,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.7712688135933439,objective,False
+inferred_cues,4704,32,"[1, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.22832818665888271,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.7712688135933439,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8683894169003266,objective,False
+inferred_cues,4704,32,"[1, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.25883307017736723,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8683894169003266,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.784310645510676,objective,False
+inferred_cues,4704,32,"[0, 1]",2279221,continuous_censored_two_band_dispatch,24,10584,0.23786351937514982,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.784310645510676,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8991323576475343,objective,False
+inferred_cues,4704,32,"[1, 4]",2279221,continuous_censored_two_band_dispatch,72,10584,0.22777389206991144,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8991323576475343,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.7188468508205887,objective,False
+inferred_cues,4704,32,"[1, 4]",2279222,continuous_censored_two_band_dispatch,24,10584,0.2511076175421215,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.7188468508205887,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.8916133055538781,objective,False
+inferred_cues,4704,32,"[4, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.33163687914670853,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.8916133055538781,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8233705301971415,objective,False
+inferred_cues,4704,32,"[4, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.27301591258680463,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8233705301971415,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.848427060948953,objective,False
+inferred_cues,4704,32,"[3, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.22943172811544252,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.848427060948953,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8352533538571718,objective,False
+inferred_cues,4704,32,"[3, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.3441394285934574,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8352533538571718,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.9013773397824856,objective,False
+inferred_cues,4704,32,"[1, 4]",2279224,continuous_censored_two_band_dispatch,72,10584,0.20377933528024422,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.9013773397824856,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.850493928466838,objective,False
+inferred_cues,4704,32,"[1, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.2866540006009388,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.850493928466838,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.8993001682497856,objective,False
+inferred_cues,4704,32,"[0, 1]",2279225,continuous_censored_two_band_dispatch,72,10584,0.29417237520272876,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.8993001682497856,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.8236495596833813,objective,False
+inferred_cues,4704,32,"[2, 3]",2279226,continuous_censored_two_band_dispatch,24,10584,0.19253193667189086,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.8236495596833813,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8887133589896592,objective,False
+inferred_cues,4704,32,"[0, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.3571246958728822,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8887133589896592,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.6799254227563959,objective,False
+inferred_cues,4704,32,"[0, 1]",2279227,continuous_censored_two_band_dispatch,24,10584,0.26837962707817775,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.6799254227563959,objective,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8853816561875792,objective,False
+inferred_cues,4704,32,"[3, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.3038746449664346,objective,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8853816561875792,objective,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279220,continuous_censored_two_band_dispatch,24,10584,0.8475748746094655,observation,False
+inferred_cues,4704,32,[111],2279220,continuous_censored_two_band_dispatch,24,10584,0.09420736538121427,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279220,continuous_censored_two_band_dispatch,24,10584,0.8475748746094655,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8877601343770443,observation,False
+inferred_cues,4704,32,"[59, 137]",2279220,continuous_censored_two_band_dispatch,72,10584,0.49684167727536765,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8877601343770443,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279221,continuous_censored_two_band_dispatch,24,10584,0.8085746221582842,observation,False
+inferred_cues,4704,32,"[59, 98]",2279221,continuous_censored_two_band_dispatch,24,10584,0.4070769929350405,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279221,continuous_censored_two_band_dispatch,24,10584,0.8085746221582842,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8833658890110548,observation,False
+inferred_cues,4704,32,"[59, 111]",2279221,continuous_censored_two_band_dispatch,72,10584,0.437518103160347,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8833658890110548,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8577769168801553,observation,False
+inferred_cues,4704,32,"[59, 111]",2279222,continuous_censored_two_band_dispatch,24,10584,0.424487240734812,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8577769168801553,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279222,continuous_censored_two_band_dispatch,72,10584,0.8931870744715724,observation,False
+inferred_cues,4704,32,"[59, 137]",2279222,continuous_censored_two_band_dispatch,72,10584,0.4627898809927745,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279222,continuous_censored_two_band_dispatch,72,10584,0.8931870744715724,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8463500179625304,observation,False
+inferred_cues,4704,32,"[59, 98]",2279223,continuous_censored_two_band_dispatch,24,10584,0.4022330503616001,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279223,continuous_censored_two_band_dispatch,24,10584,0.8463500179625304,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279223,continuous_censored_two_band_dispatch,72,10584,0.8944212096583486,observation,False
+inferred_cues,4704,32,"[59, 72]",2279223,continuous_censored_two_band_dispatch,72,10584,0.4444683991967817,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279223,continuous_censored_two_band_dispatch,72,10584,0.8944212096583486,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8395632890359769,observation,False
+inferred_cues,4704,32,"[59, 137]",2279224,continuous_censored_two_band_dispatch,24,10584,0.48689409457877986,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8395632890359769,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279224,continuous_censored_two_band_dispatch,72,10584,0.8581350012016853,observation,False
+inferred_cues,4704,32,"[59, 111]",2279224,continuous_censored_two_band_dispatch,72,10584,0.43188584879819225,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279224,continuous_censored_two_band_dispatch,72,10584,0.8581350012016853,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279225,continuous_censored_two_band_dispatch,24,10584,0.8545053422700761,observation,False
+inferred_cues,4704,32,"[59, 111]",2279225,continuous_censored_two_band_dispatch,24,10584,0.4327458142681396,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279225,continuous_censored_two_band_dispatch,24,10584,0.8545053422700761,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279225,continuous_censored_two_band_dispatch,72,10584,0.8807828233080917,observation,False
+inferred_cues,4704,32,"[59, 98]",2279225,continuous_censored_two_band_dispatch,72,10584,0.41027995776492227,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279225,continuous_censored_two_band_dispatch,72,10584,0.8807828233080917,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279226,continuous_censored_two_band_dispatch,24,10584,0.834223729275008,observation,False
+inferred_cues,4704,32,"[59, 137]",2279226,continuous_censored_two_band_dispatch,24,10584,0.44947615395780977,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279226,continuous_censored_two_band_dispatch,24,10584,0.834223729275008,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8800631116509666,observation,False
+inferred_cues,4704,32,"[59, 137]",2279226,continuous_censored_two_band_dispatch,72,10584,0.47467712496779774,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8800631116509666,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279227,continuous_censored_two_band_dispatch,24,10584,0.8241389697868463,observation,False
+inferred_cues,4704,32,"[59, 98]",2279227,continuous_censored_two_band_dispatch,24,10584,0.44219919213804587,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279227,continuous_censored_two_band_dispatch,24,10584,0.8241389697868463,observation,False
+shared_return_regression,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8780500752855116,observation,False
+inferred_cues,4704,32,"[59, 111]",2279227,continuous_censored_two_band_dispatch,72,10584,0.44007325606862546,observation,False
+teacher_cues,4704,32,"[59, 72, 85, 98, 111, 124, 137]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8780500752855116,observation,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.8369205746812304,actions,False
+inferred_cues,4704,32,"[0, 1]",2279220,continuous_censored_two_band_dispatch,24,10584,0.2819478962831999,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,24,10584,0.8369205746812304,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8722015977183927,actions,False
+inferred_cues,4704,32,"[1, 3]",2279220,continuous_censored_two_band_dispatch,72,10584,0.2400896076116621,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279220,continuous_censored_two_band_dispatch,72,10584,0.8722015977183927,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.8568472234086245,actions,False
+inferred_cues,4704,32,"[0, 1]",2279221,continuous_censored_two_band_dispatch,24,10584,0.24515866489451255,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,24,10584,0.8568472234086245,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8916702407671332,actions,False
+inferred_cues,4704,32,"[1, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.3043245702979232,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279221,continuous_censored_two_band_dispatch,72,10584,0.8916702407671332,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8534889055657898,actions,False
+inferred_cues,4704,32,"[4, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.2594864674612266,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,24,10584,0.8534889055657898,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.9001675838616964,actions,False
+inferred_cues,4704,32,"[4, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.309268798732556,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279222,continuous_censored_two_band_dispatch,72,10584,0.9001675838616964,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.855039289362309,actions,False
+inferred_cues,4704,32,"[0, 4]",2279223,continuous_censored_two_band_dispatch,24,10584,0.3332938427490265,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,24,10584,0.855039289362309,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.8891683821342506,actions,False
+inferred_cues,4704,32,"[4, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.29976244900228777,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279223,continuous_censored_two_band_dispatch,72,10584,0.8891683821342506,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8679496389526514,actions,False
+inferred_cues,4704,32,"[1, 4]",2279224,continuous_censored_two_band_dispatch,24,10584,0.1914342724887612,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,24,10584,0.8679496389526514,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.8930582718624145,actions,False
+inferred_cues,4704,32,"[3, 4]",2279224,continuous_censored_two_band_dispatch,72,10584,0.24174508694847624,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279224,continuous_censored_two_band_dispatch,72,10584,0.8930582718624145,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.8065077591814724,actions,False
+inferred_cues,4704,32,"[1, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.2243226489898217,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,24,10584,0.8065077591814724,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.9010788122315803,actions,False
+inferred_cues,4704,32,"[0, 1]",2279225,continuous_censored_two_band_dispatch,72,10584,0.3154045506357115,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279225,continuous_censored_two_band_dispatch,72,10584,0.9010788122315803,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.8804936054493655,actions,False
+inferred_cues,4704,32,"[1, 4]",2279226,continuous_censored_two_band_dispatch,24,10584,0.24544554916855163,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,24,10584,0.8804936054493655,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8902400894809998,actions,False
+inferred_cues,4704,32,"[1, 4]",2279226,continuous_censored_two_band_dispatch,72,10584,0.2403721772527776,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279226,continuous_censored_two_band_dispatch,72,10584,0.8902400894809998,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.8447523652685425,actions,False
+inferred_cues,4704,32,"[0, 3]",2279227,continuous_censored_two_band_dispatch,24,10584,0.33508185004811436,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,24,10584,0.8447523652685425,actions,False
+shared_return_regression,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8712907773285771,actions,False
+inferred_cues,4704,32,"[0, 1]",2279227,continuous_censored_two_band_dispatch,72,10584,0.29674328351513024,actions,False
+teacher_cues,4704,32,"[0, 1, 2, 3, 4, 5, 6]",2279227,continuous_censored_two_band_dispatch,72,10584,0.8712907773285771,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.8706776302786252,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.5047318222054809,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.8706776302786252,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9236011653440147,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.6208577203232837,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9236011653440147,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8607062507176573,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.5501321504610486,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8607062507176573,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9122724843009791,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.5626425502729102,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9122724843009791,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.9044268458225894,stationary,False
+inferred_cues,4448,32,"[0, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.41801747192007205,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.9044268458225894,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9250121346594022,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.6504712313526895,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9250121346594022,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9079678221923574,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.593394132626681,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9079678221923574,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.9132278163931665,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.5778896755632138,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.9132278163931665,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.8826871209801063,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.5961092421664839,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.8826871209801063,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9411050690584805,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.6281681603224673,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9411050690584805,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.9011667352108297,stationary,False
+inferred_cues,4448,32,"[0, 1]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.6213134548070284,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.9011667352108297,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9224248761349215,stationary,False
+inferred_cues,4448,32,"[0, 1]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.646977735999542,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9224248761349215,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9299076600889362,stationary,False
+inferred_cues,4448,32,"[0, 1]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.5548370113657903,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9299076600889362,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9196873996683059,stationary,False
+inferred_cues,4448,32,"[0, 1]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.6251156849451063,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9196873996683059,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.8421873078629184,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.5711417738180251,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.8421873078629184,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9040375651002441,stationary,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.5836408875604886,stationary,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9040375651002441,stationary,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.9249290625650516,dynamics,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.5403544255557621,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.9249290625650516,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9488592314068969,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.7894332647378719,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9488592314068969,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.9063738353755431,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.6974386148407119,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.9063738353755431,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9414259448446347,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.7666603394670706,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9414259448446347,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.931168780584003,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.7698561674419697,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.931168780584003,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9662177950600169,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.7885471292508205,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9662177950600169,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9182520198545829,dynamics,False
+inferred_cues,4448,32,[2],2279223,stochastic_censored_latent_probability_forecast,24,10008,0.4226068969793349,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9182520198545829,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.9612257107778618,dynamics,False
+inferred_cues,4448,32,"[1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.5980505567624437,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.9612257107778618,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.9274735638866355,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.7347681740076626,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.9274735638866355,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9403890058140534,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.7474287635205356,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9403890058140534,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.9076241695963904,dynamics,False
+inferred_cues,4448,32,"[1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.641796237481846,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.9076241695963904,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9503177151113626,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.7529325390864741,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9503177151113626,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9282316211278135,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.7607323175815238,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9282316211278135,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9411506313809883,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.7751435461282217,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9411506313809883,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.966382247377172,dynamics,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.5825200331173872,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.966382247377172,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9518654949983565,dynamics,False
+inferred_cues,4448,32,"[0, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.7772566473826633,dynamics,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9518654949983565,dynamics,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.918708483618807,objective,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.5468254105006778,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.918708483618807,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9340954247880158,objective,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.6433971970005282,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9340954247880158,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8983779543371931,objective,False
+inferred_cues,4448,32,"[1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.5710745021369144,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8983779543371931,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9267656761318438,objective,False
+inferred_cues,4448,32,"[0, 1]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.6653159825430518,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9267656761318438,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.7124067911586947,objective,False
+inferred_cues,4448,32,[0],2279222,stochastic_censored_latent_probability_forecast,24,10008,0.12879842992726853,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.7124067911586947,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9098883744499886,objective,False
+inferred_cues,4448,32,"[1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.6412308313509313,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9098883744499886,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.8802674131614961,objective,False
+inferred_cues,4448,32,"[1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.5735218982281904,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.8802674131614961,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.9264318382593706,objective,False
+inferred_cues,4448,32,"[1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.6354529616637209,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.9264318382593706,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.8284408988007308,objective,False
+inferred_cues,4448,32,"[0, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.5108532002084061,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.8284408988007308,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9313392818474275,objective,False
+inferred_cues,4448,32,"[1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.6175440521678602,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9313392818474275,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.9071387898423735,objective,False
+inferred_cues,4448,32,"[1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.5894283452828529,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.9071387898423735,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9174067310067625,objective,False
+inferred_cues,4448,32,"[0, 1]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.6404925100068637,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9174067310067625,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9241871072637163,objective,False
+inferred_cues,4448,32,"[0, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.5796626734382543,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9241871072637163,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9277116460014097,objective,False
+inferred_cues,4448,32,"[1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.6426851229151276,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9277116460014097,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.8787460890240095,objective,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.5429602937390493,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.8787460890240095,objective,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9224963110060145,objective,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.6136474314220021,objective,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9224963110060145,objective,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.9113258541683142,observation,False
+inferred_cues,4448,32,"[31, 65]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.6201095175443053,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.9113258541683142,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9291211138427379,observation,False
+inferred_cues,4448,32,"[31, 65]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.672199761365135,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9291211138427379,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8971020161913864,observation,False
+inferred_cues,4448,32,"[31, 65]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.5988952660958844,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8971020161913864,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9319165767459966,observation,False
+inferred_cues,4448,32,"[31, 65]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.6635974368413338,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9319165767459966,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.9142203190502551,observation,False
+inferred_cues,4448,32,[31],2279222,stochastic_censored_latent_probability_forecast,24,10008,0.38795188424004673,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.9142203190502551,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9342642892367607,observation,False
+inferred_cues,4448,32,"[31, 48]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.7069112080832509,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9342642892367607,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9203511489352203,observation,False
+inferred_cues,4448,32,"[31, 48]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.6857172911899921,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9203511489352203,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.931708440228889,observation,False
+inferred_cues,4448,32,"[31, 48]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.6788972290936722,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.931708440228889,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.8892307787566537,observation,False
+inferred_cues,4448,32,"[48, 65]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.4504629708739483,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.8892307787566537,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9379830666380473,observation,False
+inferred_cues,4448,32,"[31, 48]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.7229752153192616,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9379830666380473,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.892712456468944,observation,False
+inferred_cues,4448,32,"[31, 48]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.6639854023712652,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.892712456468944,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9272089502553094,observation,False
+inferred_cues,4448,32,"[31, 48]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.7341472181334898,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.9272089502553094,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9067096416575257,observation,False
+inferred_cues,4448,32,"[48, 65]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.46412304316062436,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.9067096416575257,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.931926484670559,observation,False
+inferred_cues,4448,32,"[31, 48]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.6845132387825339,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.931926484670559,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.9223501304460626,observation,False
+inferred_cues,4448,32,"[31, 48]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.689801896948289,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.9223501304460626,observation,False
+shared_return_regression,4448,32,"[31, 48, 65]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9236538487789638,observation,False
+inferred_cues,4448,32,"[31, 48]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.7132206981222667,observation,False
+teacher_cues,4448,32,"[31, 48, 65]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9236538487789638,observation,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.9456820156044805,actions,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.5825905801024247,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,24,10008,0.9456820156044805,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9237836666935328,actions,False
+inferred_cues,4448,32,"[1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.5960819229781857,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279220,stochastic_censored_latent_probability_forecast,72,10008,0.9237836666935328,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8700020699273326,actions,False
+inferred_cues,4448,32,"[0, 1]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.6089279655246095,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,24,10008,0.8700020699273326,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9188281688214726,actions,False
+inferred_cues,4448,32,"[0, 1]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.6271029294143974,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279221,stochastic_censored_latent_probability_forecast,72,10008,0.9188281688214726,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.9267794075855241,actions,False
+inferred_cues,4448,32,"[0, 1]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.6108011831899133,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,24,10008,0.9267794075855241,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9278785682886134,actions,False
+inferred_cues,4448,32,"[0, 1]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.5974025298479307,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279222,stochastic_censored_latent_probability_forecast,72,10008,0.9278785682886134,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9218418243630057,actions,False
+inferred_cues,4448,32,[1],2279223,stochastic_censored_latent_probability_forecast,24,10008,0.3292253558290026,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,24,10008,0.9218418243630057,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.901157204885741,actions,False
+inferred_cues,4448,32,"[1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.6182459292844539,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279223,stochastic_censored_latent_probability_forecast,72,10008,0.901157204885741,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.9127154007752412,actions,False
+inferred_cues,4448,32,"[1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.576921744413404,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,24,10008,0.9127154007752412,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9206308074486694,actions,False
+inferred_cues,4448,32,"[1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.6317631308724692,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279224,stochastic_censored_latent_probability_forecast,72,10008,0.9206308074486694,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.8095893741164032,actions,False
+inferred_cues,4448,32,"[1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.5374654639524341,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,24,10008,0.8095893741164032,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.8849710501518292,actions,False
+inferred_cues,4448,32,"[0, 1]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.6284571331596109,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279225,stochastic_censored_latent_probability_forecast,72,10008,0.8849710501518292,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.920198751461897,actions,False
+inferred_cues,4448,32,"[0, 1]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.5791254464187116,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,24,10008,0.920198751461897,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9303941352956412,actions,False
+inferred_cues,4448,32,"[1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.6336468485580172,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279226,stochastic_censored_latent_probability_forecast,72,10008,0.9303941352956412,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.8596976234256104,actions,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.5474069485355362,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,24,10008,0.8596976234256104,actions,False
+shared_return_regression,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9142270662037805,actions,False
+inferred_cues,4448,32,"[1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.6109509670992298,actions,False
+teacher_cues,4448,32,"[0, 1, 2]",2279227,stochastic_censored_latent_probability_forecast,72,10008,0.9142270662037805,actions,False
