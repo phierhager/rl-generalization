@@ -75,3 +75,20 @@ Apply the same rule to fresh dictionary and Oh Hell draws, 2309860–2309875. Fi
 | Oh Hell | 243 | 13.58% | 32.09% | 0.643 |
 
 Directional uncertainty gave the highest AUC of the tested scores in the three families with both outcomes. It had worse Brier error than the constant calibration baseline in Bloom and Oh Hell. Every tested mapping, including the directional one, offered zero expansions at the nominal 5% candidate-error threshold. The ranking reproduced across these tests. Absolute risk calibration and a nonzero reliable frontier remain unresolved. [Calibration records](wide_transfer/irreversible-directional-calibration.csv) · [Additional matched policies](wide_transfer/irreversible-directional-bank-additional.csv) · [Additional candidate outcomes](wide_transfer/irreversible-directional-candidates-additional.csv)
+
+## Allocate reviews to the uncertain program differences
+
+Keep the same three nominated programs. For each protected reset, forecast which assignment of those programs to the public profiles would most reduce estimated variance in the return contrasts from the provisional choices. Update the design with the profiles actually observed. Every fourth reset uses the same random assignment as the control. Both arms use the same number of interactions and the same final return model and assessment procedure. Test 12 fresh draws per law, 2309890–2309901, in the same four disclosed families. [Sequential review design](wide_transfer/irreversible_review_design_development.py)
+
+| Disclosed law | Gain with 16 random reviews | Gain with 16 directed reviews | Gain with 32 random reviews | Gain with 32 directed reviews |
+| --- | ---: | ---: | ---: | ---: |
+| Bloom stationary | 69.77% | 70.89% | 75.86% | 74.88% |
+| Bloom objective | 70.32% | 73.23% | 74.91% | 75.41% |
+| Solitaire stationary | 70.51% | 72.12% | 75.04% | 75.18% |
+| Solitaire action meanings | 72.31% | 73.82% | 76.76% | 76.68% |
+| Dictionary stationary | 26.20% | 27.69% | 30.78% | 32.32% |
+| Dictionary objective | 30.22% | 30.58% | 31.84% | 31.63% |
+| Oh Hell stationary | 65.13% | 70.55% | 80.15% | 82.48% |
+| Oh Hell action meanings | 65.58% | 67.78% | 74.85% | 74.61% |
+
+Eight directed reviews reduced estimated contrast variance below that of 16 random reviews in every condition. At 16 reviews the directed arm gained 0.36 to 5.42 points across the eight conditions. At 32 reviews, four conditions favored each arm. The acquisition rule improved early use of terminal evidence, while its gain uplift became less consistent as more evidence arrived. All 576 records independently reproduced. [Matched outcomes and contrast variance](wide_transfer/irreversible-review-design-development.csv)
