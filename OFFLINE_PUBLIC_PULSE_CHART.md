@@ -46,3 +46,14 @@ Compare four matched reset contexts randomized by the behavior policy with the s
 | Optical-trap observations | 52.24% | 50.88% | 51.93% | 51.26% |
 
 Candidate review reduced the number of requests altered by the constructed law more than random review in all four conditions. That reduction recovered 5.03 points of clean gain in freeze–thaw and 1.82 in conveyor. Optical trap gained more from random review despite the smaller reduction in altered requests. The count of requests changed leaves out how much their decisions matter. All 192 records independently reproduced. These deliberately constructed observation laws measure sensitivity to unseen readings within protected assessments. [Request counts and gains](wide_transfer/finite-readout-falsification-development.csv)
+
+## Repair the observation map under the original live budget
+
+The live comparison offered a decoded controller only when the existing structured proposals and ordinary numeric layout gave no usable candidate. It fit the chart on the first three quarters of the existing protected fitting episodes and verified it on the remaining quarter. After verification, the ordinary terminal-credit fit used that same episode allotment. Both arms kept the same six screening resets, independent admission and pressure checks, monitoring, and total interaction clocks. [Live implementation](wide_transfer/live_unpaired_public_chart_development.py)
+
+| Disclosed observation edit | Original early and final | Decoded early | Decoded final | Fresh pressure-checked chart approvals |
+| --- | ---: | ---: | ---: | ---: |
+| Conveyor | 0% | 33.38% | 39.77% | 6 / 8 |
+| Optical trap | 0% | 28.79% | 28.79% | 6 / 8 |
+
+The median fresh approval took 11,954.5 interactions after the edit in conveyor and 10,156 in optical trap. The other 16 tested family-law combinations preserved the earlier mean gains. Both arms refused both inadequate-scope controls at zero spend. Across all 292 exact arm replays there were zero operating raw, paid or scope losses. The exposed cohorts were too small to establish the 5% population harm bound. The improvement was in finding a controller that could pass readmission. The measured decisions remain well below the 80% oracle target. [Live development records](wide_transfer/live-unpaired-public-chart-development.csv)
