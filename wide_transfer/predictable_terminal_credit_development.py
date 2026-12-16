@@ -23,7 +23,7 @@ BUDGETS = 24, 48, 72
 ARMS = 'trajectory_covariance', 'conditional_action_covariance'
 
 
-def fit(histories, geometry, commands, horizon):
+def fit(histories, geometry, commands, horizon, *, anchor=None):
     action_count = len(commands)
     indices = {action: index for index, action in enumerate(commands)}
     contrast = np.eye(action_count) - 1. / action_count
@@ -45,8 +45,13 @@ def fit(histories, geometry, commands, horizon):
     score *= len(matrix) / (len(matrix) - 1.)
     features = np.concatenate(observed, axis=0)
     covariance = (features.T @ features) / (horizon**2 * action_count)
-    conditional = np.linalg.solve(covariance + penalty * np.eye(covariance.shape[0]), score)
-    return (standard.reshape(-1, action_count), conditional), covariance.shape[0]
+    system = covariance + penalty * np.eye(covariance.shape[0])
+    if anchor is None:
+        fitted = (np.linalg.solve(system, score),)
+    else:
+        right = np.concatenate((score, score + penalty * anchor), axis=1)
+        fitted = tuple(np.split(np.linalg.solve(system, right), 2, axis=1))
+    return (standard.reshape(-1, action_count), *fitted), covariance.shape[0]
 
 
 def policies(histories, commands, horizon, fallback):
