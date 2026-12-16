@@ -15,7 +15,7 @@ The matched simulations use 96 paired outcomes, 4,096 histories per condition, a
 | Stationary continuous alarms | 0% | 0% | 0.56% |
 | Stationary binary alarms | 0% | 0.02% | 0.54% |
 
-Sequential ranks avoid fixing a calibration boundary that an early change can contaminate. Binary outcomes often supply too little ordered evidence within the budget. After a variance-only edit at pair six, sequential ranks triggered within 16 pairs in 38 of 4,096 histories even though the mean stayed fixed. The simulations measure alarms and delays. They do not certify a deployable policy or bound operating harm. All 66 records reproduced byte for byte with SHA-256 `54b33eff7ec7140757d7e5dda743daf7f5e0d7b4511f858d23f6bc6c15a928f8`.
+Sequential ranks avoid fixing a calibration boundary that an early change can contaminate. Binary outcomes often supply too little ordered evidence within the budget. After a variance-only edit at pair six, sequential ranks triggered within 16 pairs in 38 of 4,096 histories even though the mean stayed fixed. The simulations measure alarms and delays under the specified protected outcome laws. All 66 records reproduced byte for byte with SHA-256 `54b33eff7ec7140757d7e5dda743daf7f5e0d7b4511f858d23f6bc6c15a928f8`.
 
 ## Replay authenticated numeric leases
 
