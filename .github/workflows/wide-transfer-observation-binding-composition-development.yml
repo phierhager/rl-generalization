@@ -3,7 +3,9 @@ name: Diagnose coverage and composition after observation changes
 on:
   push:
     branches: [codex/online-generalization-study]
-    paths: ['WIDE_TRANSFER_OBSERVATION_BINDING_COMPOSITION_DEVELOPMENT.md']
+    paths:
+      - WIDE_TRANSFER_OBSERVATION_BINDING_COMPOSITION_DEVELOPMENT.md
+      - .github/workflows/wide-transfer-observation-binding-composition-development.yml
 
 permissions:
   contents: read
@@ -37,6 +39,7 @@ jobs:
           python -m pip install -r wide_transfer/guarded-native-requirements.txt
       - name: Reproduce the engineering cohort
         run: |
+          mkdir -p results
           python -m wide_transfer.observation_binding_composition_development --first-draw 2290599 --draws 1 --output results/engineering.csv
           cmp results/engineering.csv wide_transfer/observation-binding-composition-development-engineering.csv
       - name: Assess the frozen candidate comparison
