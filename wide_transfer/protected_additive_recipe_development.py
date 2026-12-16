@@ -44,9 +44,8 @@ class RecipeSearch:
         return pending if pending is not None else max(self.observed, key=lambda program: mean(self.observed[program]))
 
     def nominate(self, floor):
-        selected = self.query()
-        outcomes = self.observed[selected]
-        return selected if outcomes and max(outcomes) > floor else None
+        positive = [program for program, outcomes in self.observed.items() if outcomes and max(outcomes) > floor]
+        return max(positive, key=lambda program: mean(self.observed[program]), default=None)
 
 
 def bank(frame, commands, reference, composed, seed):

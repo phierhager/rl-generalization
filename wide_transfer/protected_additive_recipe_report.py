@@ -21,7 +21,8 @@ FIXTURE = ROOT / f'wide_transfer/{BASE}-engineering.csv'
 PRIOR = ROOT / 'wide_transfer/live-action-memory-external-verification.json'
 SOURCES = ('WIDE_TRANSFER_PROTECTED_ADDITIVE_RECIPE_DEVELOPMENT.md', f'.github/workflows/wide-transfer-{BASE}.yml',
            'wide_transfer/checked_additive_recipe.py', 'wide_transfer/protected_additive_recipe_development.py',
-           'wide_transfer/protected_additive_recipe_report.py', FIXTURE.relative_to(ROOT).as_posix(),
+           'wide_transfer/protected_additive_recipe_report.py', 'wide_transfer/verify_protected_additive_recipe_report.py',
+           FIXTURE.relative_to(ROOT).as_posix(),
            PRIOR.relative_to(ROOT).as_posix())
 
 

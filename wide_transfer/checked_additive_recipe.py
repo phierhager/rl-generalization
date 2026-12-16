@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
-from itertools import combinations, permutations
+from itertools import combinations
 
 from wide_transfer.history_return_contrast_development import unwrap
 
@@ -138,6 +138,8 @@ class RecipePolicy:
         if state is None:
             return None
         observed = unwrap(observation)
+        if type(observed) is not int:
+            return None
         last_command = command if state.at_event else state.last_command
         if observed == self.chart.idle:
             return InProgress(state.position, state.plan, state.last_reading, last_command, False)
@@ -147,7 +149,7 @@ class RecipePolicy:
             if counts is None:
                 return None
             plan = tuple(action for action, count in zip(self.commands, counts, strict=True) for _ in range(count))
-        elif (type(observed) is not int or self.effects.get(last_command) != self.chart.delta(state.last_reading, observed)):
+        elif self.effects.get(last_command) != self.chart.delta(state.last_reading, observed):
             return None
         return InProgress((state.position + 1) % self.chart.period, plan, observed, last_command, True)
 
@@ -161,8 +163,3 @@ class RecipePolicy:
 
     def record(self):
         return dict(chart=asdict(self.chart), commands=self.commands, fallback=self.fallback)
-
-
-def programs(chart, commands, reference):
-    """Leave the correspondence between recipe counts and command names to outcome checks."""
-    return tuple(RecipePolicy(chart, choice, reference) for choice in permutations(sorted(set(commands) - {chart.neutral})))
