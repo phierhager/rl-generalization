@@ -18,3 +18,16 @@ The mean including retreat uses the original numeric fit when no chart is approv
 Run the intervention on fresh draws 2308400–2308411. After the differing command, apply the same two additional commands on every matched path. The extended review reproduces every immediate reading and spends 96 more interactions per draw. It accepts a modulus from a later reply only if the matched shifts agree in the independent pulse checks. It still fits the chart from the immediate command field and uses the same independent full-trajectory verification and protected policy assessment. [Delayed review](wide_transfer/delayed_pulse_chart_development.py)
 
 With immediate replies alone, no conveyor observation draw produced a verified chart. The delayed review produced 10 verified charts in 12 draws, all using the second reply for the modulus. Their controllers earned 78.16% of oracle gain on fresh assessment, or 65.13% across all 12 draws with retreat on the two misses. Optical-trap recoding yielded the same 11 verified charts in both arms and 58.43% mean gain on those charts. The extra replies produced zero verified charts on the other observation edits and on all dynamics controls. All 96 records reproduced exactly. [Matched delayed responses](wide_transfer/delayed-pulse-chart-development.csv)
+
+## Recover the chart without replaying a reset
+
+Group ordinary randomized decisions by the same observed pre-command word and, when there is a delay, the same intervening commands. Repeated signed differences from different assigned commands nominate modulus hypotheses. Unobserved state can vary inside any group, so these differences nominate charts for testing. Fit the frozen chart on 48 resets and require it to preserve every immediate command-field reading in 16 independent random resets. Score the reconstructed controller on 24 separate protected resets. No matched simulator resets or additional calibration pulses are used. [Unpaired implementation](wide_transfer/unpaired_public_chart_development.py)
+
+| Disclosed observation edit, fresh draws 2308430–2308441 | Immediate charts | Charts using replies through step three | Mean policy gain with the longer check |
+| --- | ---: | ---: | ---: |
+| Conveyor | 0/12 | 12/12 | 78.31% |
+| Optical trap | 12/12 | 12/12 | 58.67% |
+| Fermenter | 0/12 | 0/12 | 74.71% from the original fit |
+| First passage | 0/12 | 0/12 | 0% with retreat |
+
+The original fit found no usable layout for conveyor or optical-trap recoding. Seven conveyor controllers reached the 80% target. All optical-trap controllers fell short. Both chart rules rejected every dynamics control. All 192 records reproduced byte for byte. These tests show why representation recovery and decision quality need separate gates. The live learner must still discover the chart inside its original fitting allotment and then pass independent admission. [Unpaired results](wide_transfer/unpaired-public-chart-development.csv)
