@@ -27,3 +27,16 @@ Supply the public event markers and profile identities. Fit terminal payout from
 The best mean across all tested fits was 76.18% after 96 resets, or 14,496 fitting interactions, in Bloom's objective law. For the Solitaire action edit, the best result was 71.35% from the shared assignment and profile main effects at 48 resets. Shared assignment helped the earliest Solitaire fits and gave mixed gains elsewhere. All 1,152 records reproduced byte for byte. [Matched outcomes](wide_transfer/irreversible-credit-acquisition-development.csv)
 
 With 16 profiles, four decisions and three commands, unrestricted profile-specific main effects contain 128 action contrasts. A centered regression on 96 episode payouts has rank at most 95, even with exact public markers. Credit can be shared across profiles only to the extent that the policy directions of interest follow the shared structure. This supplies a reason to compare a small set of complete programs directly before asking limited terminal evidence to learn an unrestricted policy. [Decision-direction test](OFFLINE_TERMINAL_RETURN_IDENTIFICATION.md)
+
+## Spend the second half of the fitting budget on three programs
+
+Fit a policy model from 32 shared-program episodes. Choose three complete programs greedily by their predicted combined payoff across public profiles. Compare an unrestricted fit using 32 more shared-program episodes, ranking the three nominated programs by the frozen predictions, and ranking them with 32 terminal returns from uniform random assignments of the bank within each episode. The measured rank fits candidate and profile-specific return corrections to the frozen prediction. Each protected evidence budget is 9,664 interactions, followed by 24 independent assessment resets. [Program bank comparison](wide_transfer/irreversible_program_bank_development.py)
+
+| Disclosed law, fresh draws 2309780–2309795 | Unrestricted fit | Frozen bank rank | Measured bank rank | Oracle for the nominated bank |
+| --- | ---: | ---: | ---: | ---: |
+| Bloom stationary | 70.94% | 66.08% | 73.00% | 80.47% |
+| Bloom objective | 71.55% | 65.04% | 73.59% | 78.99% |
+| Solitaire stationary | 68.73% | 67.42% | 76.94% | 79.79% |
+| Solitaire action meanings | 65.31% | 67.42% | 79.26% | 83.62% |
+
+Measured selection lifted gain over the frozen rank in all four conditions. The largest gain over the unrestricted fit was 13.95 points in the Solitaire action edit, with six of 16 draws reaching at least 80% on the protected assessment. The oracle for the actual nominated bank averaged below 80% in Bloom's objective edit and stationary Solitaire. A better selector cannot exceed those banks' improvement limits. All 192 records reproduced exactly. [Matched protected evaluations](wide_transfer/irreversible-program-bank-development.csv)
