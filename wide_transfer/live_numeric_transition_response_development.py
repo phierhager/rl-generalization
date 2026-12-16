@@ -20,7 +20,7 @@ spacing = learner.live.boundary.spacing
 BASE_MONITOR = spacing.monitor
 
 
-def monitor(batch, recorded, resolve=None):
+def monitor(batch, recorded, resolve=None, schedule=None):
     parent = BASE_MONITOR(batch)
 
     def factory(frame, roles):
@@ -31,18 +31,21 @@ def monitor(batch, recorded, resolve=None):
                 def observe(native, checked, reference, policy, mode, order, score, floor):
                     result = inherited(native, checked, reference, policy, mode, order, score, floor)
                     self.transition_alarm = False
+                    actor = getattr(policy, 'base', None)
+                    numeric = isinstance(actor, learner.Policy)
                     if self.numerical_policy is not policy:
-                        actor = getattr(policy, 'base', None)
                         self.numerical_policy = policy
-                        self.transition_forecast = diagnostic.Forecast(actor) if isinstance(actor, learner.Policy) else None
+                        self.transition_forecast = diagnostic.Forecast(actor) if numeric and schedule is None else None
                     trial, value, baseline, _, receipts = result
-                    if (self.transition_forecast is not None and self.transition_watch.process.alarm is None
-                            and trial is not None and baseline is not None and value >= floor
+                    if (numeric and trial is not None and baseline is not None and value >= floor
                             and len(receipts) == 2 and all(valid for _, valid in receipts)
                             and mode == self.capability.catalogue.ordinary):
-                        path = self.transition_forecast.episode(trial)
-                        if path is not None and (scores := self.transition_forecast.update(path)) is not None:
-                            self.transition_alarm = self.transition_watch.observe(scores[0])
+                        if schedule is not None:
+                            self.transition_alarm = checked.spent >= self.transition_review_clock
+                        elif self.transition_watch.process.alarm is None:
+                            path = self.transition_forecast.episode(trial)
+                            if path is not None and (scores := self.transition_forecast.update(path)) is not None:
+                                self.transition_alarm = self.transition_watch.observe(scores[0])
                     return result
 
                 return observe
@@ -55,8 +58,11 @@ def monitor(batch, recorded, resolve=None):
                         super().__init__(*args, **kwargs)
                         renewal.numerical_policy = None
                         self.transition_handled = False
-                        renewal.transition_watch = diagnostic.ordinal.OrdinalWatch(
-                            f'{renewal.seed}:numeric-public-transition:{renewal.leases}', diagnostic.ALPHA)
+                        if schedule is None:
+                            renewal.transition_watch = diagnostic.ordinal.OrdinalWatch(
+                                f'{renewal.seed}:numeric-public-transition:{renewal.leases}', diagnostic.ALPHA)
+                        else:
+                            renewal.transition_review_clock = schedule(renewal)
 
                     def alarm(self, candidate, baseline):
                         cause = super().alarm(candidate, baseline)
