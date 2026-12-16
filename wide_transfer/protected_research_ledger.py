@@ -129,6 +129,7 @@ COMPACT_PANELS = (
         'irreversible_two_view_graph_cut': 'direct_protected_refinement',
     }, 'conditional_upper', 4, True),
     ('pair-credit-transfer-external', 'joint_pair_fit', 'conditional_upper', 4, True),
+    ('observation-binding-transfer-external', 'binding_with_relative_gain_screen', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
