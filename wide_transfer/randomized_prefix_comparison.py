@@ -40,10 +40,9 @@ def estimate(outcomes, forecasts, assignments):
                 constant_variance=float(direct.var(ddof=1)), contextual_variance=float(residual.var(ddof=1)))
 
 
-def evaluate(identity):
+def evaluate_on(design, identity, namespace=NAMESPACE, *, details=False):
     family, law, draw = identity
-    design = selection.earlier if family == selection.GRAPH else selection.recent
-    seed = f'{NAMESPACE}:{family}:{draw}'
+    seed = f'{namespace}:{family}:{draw}'
     centers = []
     original = model.fit
 
@@ -62,6 +61,8 @@ def evaluate(identity):
     additive, joint = renewal.PAIRS
     score = independent[0][2]
     direction = score[joint] - score[additive]
+    if details:
+        base.update(joint_gain=score[joint], additive_gain=score[additive])
 
     world = design.Episodes(family, law, 0, f'{seed}:comparison')
     try:
@@ -94,6 +95,11 @@ def evaluate(identity):
 
     return [dict(base, comparisons=budget, direction=direction, assessed=assessment, measured=charged,
                  **estimate(outcomes[:budget], predictions[:budget], assignments[:budget])) for budget in BUDGETS]
+
+
+def evaluate(identity):
+    design = selection.earlier if identity[0] == selection.GRAPH else selection.recent
+    return evaluate_on(design, identity)
 
 
 if __name__ == '__main__':
