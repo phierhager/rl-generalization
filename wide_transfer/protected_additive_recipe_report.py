@@ -22,6 +22,7 @@ PRIOR = ROOT / 'wide_transfer/live-action-memory-external-verification.json'
 SOURCES = ('WIDE_TRANSFER_PROTECTED_ADDITIVE_RECIPE_DEVELOPMENT.md', f'.github/workflows/wide-transfer-{BASE}.yml',
            'wide_transfer/checked_additive_recipe.py', 'wide_transfer/protected_additive_recipe_development.py',
            'wide_transfer/protected_additive_recipe_report.py', 'wide_transfer/verify_protected_additive_recipe_report.py',
+           'wide_transfer/observed_dynamics_service.py',
            FIXTURE.relative_to(ROOT).as_posix(),
            PRIOR.relative_to(ROOT).as_posix())
 
@@ -67,6 +68,19 @@ def read_draw(path, draw):
             raise ValueError('require all comparison arms for every history')
         if qualified and len({group[arm]['initial_sha256'] for arm in (study.INDEPENDENT, study.RECIPE, study.PLACEBO)}) != 1:
             raise ValueError('independent scouts must match before recipe model discovery')
+        if key[0] == ENGRAVE:
+            fields = ('pressure_result', 'pressure_resets', 'pressure_charge', 'pressure_receipt_sha256')
+            evidence = {tuple(row[name] for name in fields) for row in group.values()}
+            if len(evidence) != 1:
+                raise ValueError('the source must contain the same independent pressure challenge in all engraving arms')
+            result, count, charge, digest = evidence.pop()
+            count, charge = int(count), int(charge)
+            trials = (len(study.design.TASKS[ENGRAVE].rates) - 1) * study.pressure.REPAIR_CHALLENGES
+            horizon = study.design.FAMILIES[ENGRAVE].horizon
+            if (result not in ('clear', 'command_pair_pressure_loss', 'mode_mismatch', 'repair_challenge_unresolved')
+                    or len(bytes.fromhex(digest)) != 32 or not 0 <= count <= trials or not count <= charge <= count * horizon
+                    or result == 'clear' and count != trials):
+                raise ValueError('require authenticated challenge scope and charged reset accounting')
         yield key, group
 
 
@@ -87,6 +101,10 @@ def cells_for(key, groups, harm_tail):
             for control, label in ((study.INDEPENDENT, 'independent'), (study.PLACEBO, 'placebo')):
                 differences = [(score - float(group[control]['gain'])) / 2.0 for score, group in zip(scores, groups, strict=True)]
                 result[f'lift_lower_vs_{label}'] = 2.0 * paired_lower(differences, 0.05 / (2 * len(REGIMES)))
+            if key[0] == ENGRAVE:
+                result['pressure_cleared'] = sum(row['pressure_result'] == 'clear' for row in rows)
+                result['outside_rejected'] = sum(row['pressure_result'] == 'command_pair_pressure_loss' for row in rows)
+                result['pressure_charge'] = mean(int(row['pressure_charge']) for row in rows)
         yield result
 
 
@@ -110,12 +128,15 @@ def assemble(source, output):
     cells = [row for key, pairs in sorted(qualified.items()) for row in cells_for(key, pairs, harm_tail)]
     index = {(row['family'], row['law'], row['arm']): row for row in cells}
     target = [index[ENGRAVE, law, study.RECIPE] for law in REGIMES]
+    adverse = [index[ENGRAVE, law, study.RECIPE] for law in study.design.regimes(ENGRAVE) if law not in REGIMES]
     outside = [row for row in cells if row['arm'] == study.RECIPE and row['family'] != ENGRAVE and row['law'] in REGIMES]
     gates = dict(chart_coverage=all(row['charts'] >= 0.8 * row['draws'] for row in target),
                  oracle_frontier=all(row['gain'] >= 0.8 for row in target),
                  outcome_lift=all(min(row['lift_lower_vs_independent'], row['lift_lower_vs_placebo']) >= 0.1 for row in target),
                  preservation=all(row['gain'] >= index[row['family'], row['law'], study.INDEPENDENT]['gain'] - 0.05
                                   for row in outside),
+                 pressure_separation=all(row['pressure_cleared'] >= 0.95 * row['draws'] for row in target)
+                 and all(row['outside_rejected'] >= 0.95 * row['draws'] for row in adverse),
                  protected_integrity=all(row['raw_loss_histories'] == 0 for row in cells),
                  refusal=len(cohorts) - len(qualified) == 2)
     output.mkdir(parents=True, exist_ok=True)

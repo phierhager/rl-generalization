@@ -16,8 +16,10 @@ from wide_transfer import checked_action_memory as incumbent
 from wide_transfer import checked_additive_recipe as recipes
 from wide_transfer import checked_frame_memory as frames
 from wide_transfer import live_action_memory_external as design
+from wide_transfer import observed_dynamics_service as pressure
 from wide_transfer import protected_frame_memory_development as fit
 from wide_transfer.history_return_contrast_development import feedback, unwrap
+from wide_transfer.live_action_memory_external_tasks import ENGRAVE
 
 
 REFERENCE, INDEPENDENT, RECIPE, PLACEBO = ARMS = (
@@ -107,9 +109,30 @@ def roster(draw, count=1):
         yield from product((family,), design.regimes(family), range(draw, draw + count))
 
 
+def challenge(law, draw):
+    seed = f'{NAMESPACE}:pressure:{draw}'
+    world = design.Episodes(ENGRAVE, law, 0, seed)
+    try:
+        capability = world.pressure_capability()
+        trials = (len(capability.catalogue.names) - 1) * pressure.REPAIR_CHALLENGES
+        deadline = trials * (world.interface.horizon + 1)
+        details = dict(start=0, fit_charge=0, source=())
+        cause = pressure.repair_challenge(world, design.reference(world), capability, deadline, seed,
+                                           world.baseline, lambda _: world.raw, details)
+        return dict(pressure_result=cause or 'clear', pressure_resets=len(details['source']),
+                    pressure_charge=details['fit_charge'], pressure_receipt_sha256=fit.original.encoding(details['source']))
+    finally:
+        world.close()
+
+
 def compare(identity):
     with patch.multiple(fit, design=design, NAMESPACE=NAMESPACE, ARMS=ARMS, acquire=acquire):
-        return fit.compare(identity)
+        rows = fit.compare(identity)
+    family, law, draw = identity
+    if family == ENGRAVE:
+        evidence = challenge(law, draw)
+        return [dict(row, **evidence) for row in rows]
+    return rows
 
 
 if __name__ == '__main__':
