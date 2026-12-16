@@ -1,0 +1,5 @@
+distinct_queries,example,hypotheses,miss_bound,planned_queries,positive_probability,repeats,separate_hypothesis_queries
+6,three disjoint roles,18,0.0,6,1.0,1,18
+6,three disjoint roles,18,0.03999999999999998,12,0.8,2,36
+3,five overlapping two-slot bindings,5,0.0,3,1.0,1,5
+3,five overlapping two-slot bindings,5,0.03999999999999998,6,0.8,2,10
