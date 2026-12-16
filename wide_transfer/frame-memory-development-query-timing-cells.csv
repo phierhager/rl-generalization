@@ -1,0 +1,11 @@
+best_16,best_8,draws,family,law,near_ceiling_by_16,near_ceiling_by_8,positive_by_16,positive_by_8
+0.991828849896537,0.6806943429468666,32,irreversible_nested_delimiter_commitments,actions,32,22,32,22
+0.99186104697002,0.6499912417907502,32,irreversible_nested_delimiter_commitments,dynamics,32,21,32,21
+0.9920150255048014,0.6190943339428349,32,irreversible_nested_delimiter_commitments,objective,32,20,32,20
+0.9917257969324977,0.4645261217163168,32,irreversible_nested_delimiter_commitments,observation,32,15,32,15
+0.9917257969324977,0.4645261217163168,32,irreversible_nested_delimiter_commitments,stationary,32,15,32,15
+0.991449639854804,0.991449639854804,32,native_tiny_hanabi_changing_conventions,actions,32,32,32,32
+0.991448837748957,0.991448837748957,32,native_tiny_hanabi_changing_conventions,dynamics,32,32,32,32
+0.991449639854804,0.991449639854804,32,native_tiny_hanabi_changing_conventions,objective,32,32,32,32
+0.9915864598086338,0.9915864598086338,32,native_tiny_hanabi_changing_conventions,observation,32,32,32,32
+0.9915864598086338,0.9915864598086338,32,native_tiny_hanabi_changing_conventions,stationary,32,32,32,32
