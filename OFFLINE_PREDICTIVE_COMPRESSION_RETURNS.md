@@ -28,3 +28,14 @@ Suppose the order representation and commitment markers are already known, while
 For each incorrect binding, the calculation counts tag sequences under which it and the truth give the same terminal outcome. Averaging its survival over the distinct query bank gives its marginal probability of remaining compatible. The sum gives the expected number of surviving alternatives and a union bound on a remaining ambiguity. The largest marginal survival gives the other bound.
 
 Within this bank, any incorrect complete assignment earns at most 17.56% of the oracle improvement. If two bindings remain plausible, even a mixture over the bank can guarantee at most 58.78% across those two worlds. Finding positive payoff and establishing a near-oracle decision are distinct milestones. These calculations assume exact order and marker recovery, a stable injective binding, and independent protected resets. [Exact bank forecast](wide_transfer/offline-order-motif-bank-forecast.csv)
+
+For a second comparison, give the 24 bindings equal prior probability and use the same fixed ordering of possible trials. One rule follows that ordering. The adaptive rule skips any binding that earlier reports already contradicted. Both require a unique remaining binding and at least one positive payoff. Exact propagation over the observable tag counts and the three terminal payoff categories gives the following results.
+
+| Protected trials | Fixed order | Skip contradicted bindings |
+| --- | ---: | ---: |
+| 8 | 38.77% | 46.98% |
+| 12 | 54.71% | 68.85% |
+| 16 | 72.15% | 88.76% |
+| 20 | 86.70% | 99.56% |
+
+Skipping ruled-out trials raised the probability of reaching a unique, payoff-supported binding by 16.60 points at 16 resets. Requiring a positive outcome prevents an all-zero outside-class process from producing a confident release through elimination alone. The calculation concerns discovery within the ordered motif class. Live admission still requires independent gain and pressure checks. [Adaptive and fixed calculations](wide_transfer/offline-order-motif-adaptive-forecast.csv)

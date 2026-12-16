@@ -50,21 +50,25 @@ def return_calculation():
                    normalized_mean_gain=float(expected))
 
 
+def context_counts():
+    return [((a, b, WINDOWS - a - b), comb(WINDOWS, a) * comb(WINDOWS - a, b))
+            for a in range(WINDOWS + 1) for b in range(WINDOWS - a + 1)]
+
+
+def binding_outcome(counts, query, binding):
+    correct = sum(n for n, action, target in zip(counts, query, binding, strict=True) if action == target)
+    return correct if correct >= MIN_CORRECT else 0
+
+
 def binding_bank_calculation():
     # The reported payoff intervals for seven and eight correct commitments are disjoint.
     true = tuple(range(LABELS))
     bank = tuple(permutations(range(LABELS + 1), LABELS))
-    cue_counts = [((a, b, WINDOWS - a - b), comb(WINDOWS, a) * comb(WINDOWS - a, b))
-                  for a in range(WINDOWS + 1) for b in range(WINDOWS - a + 1)]
+    cue_counts = context_counts()
     denominator = LABELS ** WINDOWS
-
-    def outcome(counts, query, binding):
-        correct = sum(n for n, action, target in zip(counts, query, binding, strict=True) if action == target)
-        return correct if correct >= MIN_CORRECT else 0
-
     misses = Counter()
     for query in bank:
-        misses[Fraction(sum(m for counts, m in cue_counts if outcome(counts, query, true) == 0), denominator)] += 1
+        misses[Fraction(sum(m for counts, m in cue_counts if binding_outcome(counts, query, true) == 0), denominator)] += 1
     alternatives = []
     for binding in bank:
         if binding == true:
@@ -72,7 +76,7 @@ def binding_bank_calculation():
         distribution = Counter()
         for query in bank:
             equal = sum(mass for counts, mass in cue_counts
-                        if outcome(counts, query, true) == outcome(counts, query, binding))
+                        if binding_outcome(counts, query, true) == binding_outcome(counts, query, binding))
             distribution[Fraction(equal, denominator)] += 1
         alternatives.append(distribution)
     for queries in (1, 2, 4, 8, 12, 16, 20, 24):
@@ -83,11 +87,53 @@ def binding_bank_calculation():
                    mean_plausible=float(1 + sum(surviving)), **float_bounds)
 
 
+def coherent_query_comparison():
+    bank = tuple(permutations(range(LABELS + 1), LABELS))
+    partitions = []
+    for query in bank:
+        observed = defaultdict(float)
+        for counts, multiplicity in context_counts():
+            outcomes = defaultdict(int)
+            for index, binding in enumerate(bank):
+                outcomes[binding_outcome(counts, query, binding)] |= 1 << index
+            for result, worlds in outcomes.items():
+                observed[worlds, result > 0] += multiplicity / LABELS ** WINDOWS
+        partitions.append(observed)
+
+    for choice in ('fixed_order', 'first_compatible'):
+        states = {((1 << len(bank)) - 1, False): 1.}
+        for query_number in range(len(bank)):
+            updated = defaultdict(float)
+            for (remaining, positive), probability in states.items():
+                size = remaining.bit_count()
+                if size == 1 and positive:
+                    updated[remaining, positive] += probability
+                    continue
+                query = query_number if choice == 'fixed_order' else (remaining & -remaining).bit_length() - 1
+                for (compatible, paid), likelihood in partitions[query].items():
+                    posterior = remaining & compatible
+                    if posterior:
+                        updated[posterior, positive or paid] += probability * likelihood * posterior.bit_count() / size
+            if abs(sum(updated.values()) - 1.) > 1e-10:
+                raise ValueError('each query must retain the full probability mass')
+            states = updated
+            if query_number + 1 in (4, 8, 12, 16, 20, 24):
+                yield dict(
+                    choice=choice, queries=query_number + 1,
+                    unique_with_positive=sum(prob for (remaining, positive), prob in states.items()
+                                             if remaining.bit_count() == 1 and positive),
+                    mean_plausible=sum(prob * remaining.bit_count() for (remaining, _), prob in states.items()),
+                )
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--bank-output', type=Path)
+    cli.add_argument('--adaptive-output', type=Path)
     args = cli.parse_args()
     write_csv(args.output, list(return_calculation()))
     if args.bank_output:
         write_csv(args.bank_output, list(binding_bank_calculation()))
+    if args.adaptive_output:
+        write_csv(args.adaptive_output, list(coherent_query_comparison()))
