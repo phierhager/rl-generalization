@@ -7,7 +7,7 @@ from pathlib import Path
 from confirmatory.study import read_csv, write_csv
 from wide_transfer import approval_freshness_attribution as freshness
 from wide_transfer import live_report_group_external as design
-from wide_transfer.live_report_group_development import live
+from wide_transfer.live_report_group_development import binding, live, previous
 
 
 PHASES = freshness.PHASES
@@ -38,7 +38,15 @@ def measure(rows):
             cells = totals[key]
             cells['draws'] += 1
             events = {event['start']: event for event in trace['binding_events']}
+            initial = [event for start, event in events.items() if start < change]
             later = [event for start, event in events.items() if start >= change]
+            cells['preedit_scouter_fits'] += len(initial)
+            cells['preedit_fit_resets'] += sum(previous.base.SOURCE if event['source'] else binding.CURRENT
+                                               for event in initial)
+            cells['preedit_positive_scout_histories'] += any('credit' in dict(event['measured']) for event in initial)
+            cells['preedit_screen_accepts'] += any(event['accepted'] for event in initial)
+            cells['preedit_release'] += any(trial['approval'] and trial['finish'] < change for trial in trace['trials'])
+            cells['postedit_attempts'] += any(trial['start'] >= change for trial in trace['trials'])
             group_fits = [event for event in later if 'followup_positive' in event]
             nominations = {event['start'] for event in group_fits if event['accepted'] and event['mode'].startswith('group_')}
             approvals = [trial for trial in trace['trials'] if trial['approval'] and trial['start'] in nominations
