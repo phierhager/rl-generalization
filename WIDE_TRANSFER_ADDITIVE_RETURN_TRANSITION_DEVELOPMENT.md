@@ -72,3 +72,7 @@ Run the fixed-law comparison with the same representation discovery, candidate f
 | First passage observations | 0/12 | — | — | — | — |
 
 At 48 resets the additive controller improved on the original by at least five points only in fermenter dynamics. At 24 resets it lost 9.22 points in optical trap dynamics. Half the conditions lacked a usable public representation at either budget, so a better credit estimate cannot help those cases through the current candidate path. All 768 arm records reproduced byte for byte. The 384 assessed arm records had no raw assessment losses. [Matched records](wide_transfer/additive-credit-across-disclosed-development.csv)
+
+## Review the candidate's return direction
+
+Two reward models can match every logged prediction yet put the same frozen policy on opposite sides of the 80% target. On four disclosed families, four protected resets running the candidate shrank that ambiguity substantially more than four matched random resets. [Identification analysis](OFFLINE_TERMINAL_RETURN_IDENTIFICATION.md)
