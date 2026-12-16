@@ -14,17 +14,23 @@ from wide_transfer import approval_freshness_attribution as freshness
 from wide_transfer import observation_live_credit_transfer_external as design
 from wide_transfer import observation_refit_external_path_support as support
 from wide_transfer.observation_live_credit_development import live
+from wide_transfer.panel import FALLBACK
 
 
 CATEGORIES = 'zero_propensity', 'early_retreat', 'compatible'
+
+
+def active_admission(row, arm):
+    trace = row['arms'][arm]
+    return max((trial for trial in trace['trials'] if trial['approval'] and trial['finish'] <= row['clocks']['final']),
+               key=lambda trial: trial['finish'])
 
 
 def credit_at_final(row):
     trace = row['arms'][design.study.PRIMARY]
     if not trace['scores']['final']['active']:
         return False
-    approvals = [trial for trial in trace['trials'] if trial['approval'] and trial['finish'] <= row['clocks']['final']]
-    current = max(approvals, key=lambda trial: trial['finish'])
+    current = active_admission(row, design.study.PRIMARY)
     return current['route'] == live.TAG and any(event['start'] == current['start'] and event['accepted']
                                                and event['mode'] == 'credit' for event in trace['binding_events'])
 
@@ -53,12 +59,22 @@ def replay(item):
     identity = row['family'], row['law'], row['draw']
     family, law, draw = identity
     captured = defaultdict(list)
+    scouts = {}
     arms = iter(design.ARMS)
     collect = live.collect
+    gather = live.evidence.Trials.gather
 
     def capture_arm(*args, **kwargs):
         arm = next(arms)
-        with support.capture_final(captured[arm]):
+
+        def capture_scout(trials, policy, count, stage):
+            start = trials.world.spent
+            outcomes = gather(trials, policy, count, stage)
+            if stage == 'observation_binding_scout':
+                scouts[arm, start] = live.histories(outcomes)
+            return outcomes
+
+        with support.capture_final(captured[arm]), patch.object(live.evidence.Trials, 'gather', capture_scout):
             return collect(*args, **kwargs)
 
     with patch.object(live, 'collect', capture_arm):
@@ -75,6 +91,13 @@ def replay(item):
         evidence = captured[arm]
         if len(evidence) != support.terminal.ASSESSMENTS:
             raise ValueError('require every assessment rollout of the active final policy')
+        approval = active_admission(row, arm)
+        scout = scouts.get((arm, approval['start']))
+        local_visits = Counter((word, words[age-1] if age else None, action)
+                               for words, actions, _ in scout or ()
+                               for age, (word, action) in enumerate(zip(words[:len(actions)], actions, strict=True))
+                               if action != FALLBACK)
+        local_counts = Counter()
         counts, gains = Counter(), Counter()
         for trajectory, payout, _, verified, requests in evidence:
             if not verified:
@@ -82,11 +105,21 @@ def replay(item):
             status = support.support(trajectory, requests)
             counts[status] += 1
             gains[status] += (payout-floor) * score['share'] / (width * len(evidence))
+            if local_visits:
+                word, previous = support.model.unwrap(trajectory.observation), None
+                for (_, _, outcome), action in zip(trajectory.trace, requests, strict=True):
+                    if action != FALLBACK:
+                        local_counts[local_visits[word, previous, action]] += 1
+                    previous, word = word, support.model.unwrap(outcome.observation)
         if not isclose(sum(gains.values()), score['gain'], abs_tol=1e-12):
             raise ValueError('logging support components must reproduce the assessment gain')
         yield dict(family=family, law=law, draw=draw, shard=shard, arm=arm, cohort=' '.join(cohort),
                    assessments=len(evidence), gain=score['gain'], source_sha256=sha256(source).hexdigest(),
                    active_credit=arm == design.study.PRIMARY and credit_at_final(row),
+                   matching_scout_resets=len(scout) if scout is not None else None,
+                   local_actions=sum(local_counts.values()) if local_visits else None,
+                   absent_local_actions=local_counts[0] if local_visits else None,
+                   singleton_local_actions=local_counts[1] if local_visits else None,
                    **{name: counts[name] for name in CATEGORIES},
                    **{name+'_gain': gains[name] for name in CATEGORIES})
 
