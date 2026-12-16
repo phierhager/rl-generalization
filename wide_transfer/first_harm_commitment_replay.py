@@ -16,7 +16,8 @@ from wide_transfer import history_return_live_development as live
 from wide_transfer.verify import ROOT
 
 
-DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external'
+OBSERVATION = 'observation_binding_transfer_external'
+DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external', OBSERVATION
 
 
 def cases(source, design):
@@ -99,8 +100,11 @@ def evaluate(source, design=preceding):
         alarms = defaultdict(dict)
         for row in DictReader(file):
             alarm = row.get('raw_loss_alarm', row.get('loss_alarm'))
+            identity = row['family'], row['law'], int(row['draw'])
+            if row.get('first_detected_raw'):
+                alarm = previous[identity][0]['switch'] + int(row['first_detected_raw'])
             if alarm:
-                alarms[row['family'], row['law'], int(row['draw'])][row['arm']] = int(alarm)
+                alarms[identity][row['arm']] = int(alarm)
     if set(previous) != set(alarms):
         raise ValueError('require the original operating-loss clocks and arms')
     for identity, (row, signed) in sorted(previous.items()):
@@ -120,10 +124,19 @@ def evaluate(source, design=preceding):
             if original_loss[:3] != counterfactual[:3] or original_loss[3:] == counterfactual[3:]:
                 raise ValueError('the recorded command must first reveal the hidden effect at the loss clock')
             family, law, draw = identity
+            pressure = {}
+            if design.__name__.endswith(OBSERVATION):
+                trace = row['arms'][arm]
+                start, trigger, alarm = (evidence[name] for name in ('episode_start', 'first_commitment', 'alarm'))
+                completed = [(finish, mode) for begun, finish, mode, _, _, _, verified in trace['sequence_renewals']
+                             if row['switch'] <= begun and verified]
+                pressure = dict(episode_crossed_edit=start < row['switch'],
+                                post_edit_checks_before_trigger=sum(finish <= trigger for finish, _ in completed),
+                                post_edit_checks_before_loss=sum(finish <= alarm for finish, _ in completed))
             yield dict(family=family, law=law, draw=draw, arm=arm, switch=row['switch'],
                        commit_after_switch=evidence['first_commitment'] - row['switch'],
                        detection_lag=evidence['alarm'] - evidence['first_commitment'], public_prefix_exact=True,
-                       signed_sha256=sha256(signed).hexdigest(), **evidence)
+                       signed_sha256=sha256(signed).hexdigest(), **evidence, **pressure)
 
 
 if __name__ == '__main__':
