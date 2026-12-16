@@ -16,3 +16,16 @@ Preservation failed outside the nominated pure recodings. The largest simultaneo
 The highest conditional harm upper bound for the primary rule was 2.12% in misdirected auctions. It recorded 19 operating raw losses, all under an adverse law. Fresh fitting and binding alone also recorded 19 each, and the inherited service recorded four. All arms had zero paid, scope and assessment losses. The primary rule passed adverse withdrawal, exposure precision, harm, stationary alarms, scope and refusal. Both inadequate-protection controls refused every draw. [Operating incidents](wide_transfer/observation-binding-transfer-external-incidents.csv) · [Alarm attribution](wide_transfer/observation-binding-transfer-external-alarms.csv)
 
 The hosted study finished at commit `4fe31cab19ed12b029b4c42fe42ddd26f3656f1d`. All 240 scientific archives covering 30,720 matched histories were authenticated, and the hosted report rebuilt byte for byte. All 112 independently replayed histories matched, including 30 engineering histories, 60 scientific shard boundaries and all 22 distinct loss histories. The report archive SHA-256 was `a187b9b4c684db95c9d55c2c835875f44e93b4771217af651ea5cd5de9009a9f`. [Verification](wide_transfer/observation-binding-transfer-external-verification.json) · [Signed sources](wide_transfer/observation-binding-transfer-external-signed-sources.csv) · [Independent replays](wide_transfer/observation-binding-transfer-external-independent-replays.csv)
+
+## Early approval and candidate quality
+
+In all four nominated edits, the primary arm's early active count equaled its count of fresh approvals by that clock. Inactive histories contributed zero gain. With full oracle gain whenever a policy was active, the early average would still have been limited to 41.41% in auctions, 25.68% in hydraulics, 0% in parcel sorting and 38.09% in microgrid dispatch. Among early active histories, measured mean gain was 73.69%, 83.85% and 85.65% in auctions, hydraulics and microgrid dispatch. Auction policy quality and approval timing both limited early gain. Parcel sorting produced a single fresh approval in the entire observed window. [Early timing records](wide_transfer/observation-binding-transfer-external-early-timing.csv)
+
+| Observation edit | Fresh approvals by the early clock | Removing fitting time in the accounting | Removing wait and fitting time | Median fitting interactions | Median audit interactions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Auctions | 424 / 1,024 | 889 / 1,024 | 1,024 / 1,024 | 3,668 | 6,943 |
+| Hydraulics | 263 / 1,024 | 765 / 1,024 | 1,024 / 1,024 | 4,060 | 7,685 |
+| Parcel sorting | 0 / 1,024 | 1 / 1,024 | 1 / 1,024 | 4,060 | 8,410 |
+| Microgrid dispatch | 390 / 1,024 | 847 / 1,024 | 1,024 / 1,024 | 3,836 | 7,261 |
+
+Each accounting change holds the eventual candidate, other charges and audit outcome fixed. Reusing fitting evidence alone could move more eventual approvals before the early clock. In hydraulics the resulting count would still limit full-oracle average gain to 74.71%, and the parcel shortfall was dominated by a lack of successful candidates. Both timing reconstructions authenticated all source shards and produced identical output with SHA-256 `d2ad3c5d93919033ce5517312cd572d8bd653a2049a968e27178098fe468368c`. [Reproduction](wide_transfer/observation_binding_external_timing.py)
