@@ -3,6 +3,7 @@ from itertools import product
 from random import Random
 
 from wide_transfer.checked_additive_recipe import RecipePolicy, infer
+from wide_transfer.live_recipe_handoff_development import checked_chart
 
 
 def fixture():
@@ -46,3 +47,14 @@ class RecipeModelTests(unittest.TestCase):
         encoding = dict(zip(unique, recoded, strict=True))
         edited = [tuple((encoding[reading], command) for reading, command in path) for path in histories]
         self.assertIsNone(infer(edited, (0, 1, 2, 3)))
+
+    def test_handoff_requires_current_command_effect_evidence(self):
+        histories = fixture()
+        chart = infer(histories, (0, 1, 2, 3))
+        recorded = [(*tuple(zip(*path, strict=True)), 0.0) for path in histories]
+        self.assertTrue(checked_chart(chart, recorded, 127))
+        changed = [(tuple(word + 1 if word else word for word in words), commands, payout)
+                   for words, commands, payout in recorded]
+        self.assertFalse(checked_chart(chart, changed, 127))
+        words, commands, payout = recorded[0]
+        self.assertFalse(checked_chart(chart, [(words[:-1], commands, payout)], 127))
