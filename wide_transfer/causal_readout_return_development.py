@@ -36,12 +36,13 @@ def radix_of(scale):
 
 
 class Geometry:
-    def __init__(self, fields, observations):
+    def __init__(self, fields, observations=(), *, tags=None):
         self.fields = tuple(sorted(fields, key=lambda field: field[1]))
         self.inner = self.fields[0][1]
         self.block = self.fields[-1][0] * self.fields[-1][1]
         self.radix, self.count = radix_of(self.inner)
-        tags = sorted({self.separate(word)[0] for word in observations})
+        if tags is None:
+            tags = sorted({self.separate(word)[0] for word in observations})
         self.tags = {label: index for index, label in enumerate(tags)}
         self.groups = np.eye(len(self.tags))
         self.echoes = tuple(np.eye(width) for width, _, _ in self.fields)
@@ -51,16 +52,20 @@ class Geometry:
         residual = word - sum(step * digit for (_, step, _), digit in zip(self.fields, digits, strict=True))
         return residual // self.block, residual % self.inner, digits
 
+    def residual_axes(self, remainder):
+        axes = []
+        for _ in range(self.count):
+            remainder, digit = divmod(remainder, self.radix)
+            axes.append(2. * digit / (self.radix - 1) - 1.)
+        return axes
+
     def features(self, word):
         if type(word) is not int or word < 0:
             return None
         tag, remainder, digits = self.separate(word)
         if tag not in self.tags:
             return None
-        axes = []
-        for _ in range(self.count):
-            remainder, digit = divmod(remainder, self.radix)
-            axes.append(2. * digit / (self.radix - 1) - 1.)
+        axes = self.residual_axes(remainder)
         group = self.groups[self.tags[tag]]
         echo = np.concatenate(tuple(matrix[digit] for matrix, digit in zip(self.echoes, digits, strict=True)))
         interactions = [left * right for left, right in combinations(axes, 2)]
@@ -86,7 +91,7 @@ class FactoredPolicy:
         return self.fallback if context is None else self.commands[int(np.argmax(context @ self.weights))]
 
 
-def protected_scout(panel, identity, seed):
+def protected_scout(panel, identity, seed, *, count=FIT, with_witness=True):
     family, law, _ = identity
 
     def capture(trials, capability):
@@ -94,10 +99,11 @@ def protected_scout(panel, identity, seed):
         commands = tuple(sorted(set(capability.allowed_commands) - {fallback}))
         scout = DeadlineController(returns.feedback.Uniform(commands, fallback, f'{seed}:uniform'))
         observed = [(*returns.feedback.evidence.words_and_commands(trial, include_terminal=True), payoff)
-                    for trial, payoff in trials.gather(scout, FIT, 'factored_credit_uniform')]
-        return observed, commands, fallback, trials.span - 1, panel.witness(trials.world, law), tuple(row[2] for row in trials.receipts)
+                    for trial, payoff in trials.gather(scout, count, 'factored_credit_uniform')]
+        witness = panel.witness(trials.world, law) if with_witness else None
+        return observed, commands, fallback, trials.span - 1, witness, tuple(row[2] for row in trials.receipts)
 
-    return protected(panel, family, law, f'{seed}:source', FIT, capture)
+    return protected(panel, family, law, f'{seed}:source', count, capture)
 
 
 def geometry_from(fields, observations):
@@ -115,18 +121,20 @@ def fit_factored(histories, geometry, witness, commands, horizon):
     contrasts = one_hot - 1. / len(commands)
     contexts, labels, rows, payouts = [], [], [], []
     for observed, played, payout in histories:
-        state = witness.representation.start(observed[0])
+        state = witness.representation.start(observed[0]) if witness is not None else None
         features, weights = [], []
         for age, command in enumerate(played):
             actual = geometry.features(observed[age])
             if actual is not None and command in indices:
                 features.append(actual)
                 weights.append(contrasts[indices[command]])
-                preferred = witness.action(state, horizon - age)
-                if preferred in indices:
-                    contexts.append(actual)
-                    labels.append(one_hot[indices[preferred]])
-            state = witness.representation.advance(state, command, observed[age + 1])
+                if witness is not None:
+                    preferred = witness.action(state, horizon - age)
+                    if preferred in indices:
+                        contexts.append(actual)
+                        labels.append(one_hot[indices[preferred]])
+            if witness is not None:
+                state = witness.representation.advance(state, command, observed[age + 1])
         rows.append((np.asarray(features).T @ np.asarray(weights) / horizon).ravel())
         payouts.append(payout)
 
@@ -134,6 +142,8 @@ def fit_factored(histories, geometry, witness, commands, horizon):
     designs -= designs.mean(axis=0)
     response -= response.mean()
     fit = designs.T @ np.linalg.solve(designs @ designs.T + returns.PENALTY * np.eye(len(designs)), response)
+    if witness is None:
+        return fit.reshape(-1, len(commands)), None
     public, target = np.asarray(contexts), np.asarray(labels)
     supervised = np.linalg.solve(public.T @ public + returns.PENALTY * np.eye(public.shape[1]), public.T @ target)
     return fit.reshape(-1, len(commands)), supervised

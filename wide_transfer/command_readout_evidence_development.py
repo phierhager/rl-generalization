@@ -78,14 +78,14 @@ def tape(paths, commands):
     return np.asarray(observations, dtype=np.int64), np.asarray(earlier, dtype=np.int64)
 
 
-def fields(fit, assigned, command_count):
+def fields(fit, assigned, command_count, *, search_residue=SEARCH_RESIDUE):
     """Find digits whose observed values are determined by an earlier command."""
     per_command = [np.flatnonzero(assigned == command) for command in range(command_count)]
     if min(map(len, per_command)) < ANCHORS:
         return
     index = np.asarray([positions[:ANCHORS] for positions in per_command])
     anchored = fit[index]
-    range_end = min(SEARCH_RESIDUE, int(np.max(fit))) + 1
+    range_end = min(search_residue, int(np.max(fit))) + 1
     for width in range(2, command_count + 1):
         for start in range(1, range_end, 512):
             residue = np.arange(start, min(start + 512, range_end))
@@ -139,7 +139,7 @@ def invariant(policy, left, right, phase):
     return left - step * ((left // step - phase) % width) == right - step * ((right // step - phase) % width)
 
 
-def compare(identity):
+def independent_checks(identity):
     family, law, draw = identity
     panel = FAMILIES[family]
     seed = f'engineering-command-readout:{family}:{draw}'
@@ -157,18 +157,29 @@ def compare(identity):
 
     (commands, uniform, persistent), charge = protected(panel, family, law, seed, FITTING + 8, collect)
     training, validation, persistence = (tape(paths, commands) for paths in (uniform[::2], uniform[1::2], persistent))
+    evidence = []
     for index, lag in enumerate(LAGS):
         fitted = tuple(fields(training[0], training[1][:, index], len(commands))) if training is not None else ()
         surviving = [candidate for candidate in fitted if validation is not None
                      and check(candidate, validation[0], validation[1][:, index]) == 1.0]
         stable = [candidate for candidate in surviving if persistence is not None
                   and check(candidate, persistence[0], persistence[1][:, index]) == 1.0]
+        evidence.append((lag, len(fitted), len(surviving), stable))
+    return commands, charge, evidence
+
+
+def compare(identity):
+    family, law, draw = identity
+    panel = FAMILIES[family]
+    seed = f'engineering-command-readout:{family}:{draw}'
+    commands, charge, evidence = independent_checks(identity)
+    for lag, fitted, surviving, stable in evidence:
         contrasts, pulse_charge = matched_observations(panel, family, law, seed, commands, lag) if stable else ([], 0)
         supported = [(width, step, phase) for width, step, mapping in stable for phase in range(width)
                      if all(invariant((width, step, mapping), a, b, phase) for a, b in contrasts)]
         truth = (3, 85) if family == FERMENTER and law == 'observation' and lag == 1 else PHYSICAL_FIELDS.get(family, {}).get(lag)
         yield dict(family=family, law=law, draw=draw, lag=lag, charge=charge,
-                   fitting_fields=len(fitted), independent_fields=len(surviving), persistent_fields=len(stable),
+                   fitting_fields=fitted, independent_fields=surviving, persistent_fields=len(stable),
                    pulse_pairs=len(contrasts), pulse_charge=pulse_charge, unshifted_pulse_fields=sum(phase == 0 for _, _, phase in supported),
                    pulse_fields=len(supported), pulse_widths=' '.join(map(str, sorted({width for width, _, _ in supported}))),
                    pulse_divisors=' '.join(map(str, sorted({divider for _, divider, _ in supported}))),
