@@ -59,6 +59,14 @@ def optimize(layers, values):
     return values[0]
 
 
+def posterior_value(layers, cases, values, graded):
+    if graded:
+        branches = [values[exact]+values[one_miss]+values[fail] for exact,one_miss,fail in cases]
+    else:
+        branches = [values[exact|one_miss]+values[fail] for exact,one_miss,fail in cases]
+    return optimize(layers, np.array(branches,dtype=object))
+
+
 def assess(horizon=HORIZON, max_probes=8):
     layers, outcomes = graph(horizon)
     full = (1<<len(WORLDS))-1
@@ -91,14 +99,10 @@ def assess(horizon=HORIZON, max_probes=8):
             break
         positive = optimize(layers,np.array([(counts[exact]+counts[one_miss])*paths**k+positive[fail]
                                              for exact,one_miss,fail in cases],dtype=object))
-        binary_gain = optimize(layers,np.array([binary_gain[exact|one_miss]+binary_gain[fail]
-                                                for exact,one_miss,fail in cases],dtype=object))
-        graded_gain = optimize(layers,np.array([graded_gain[exact]+graded_gain[one_miss]+graded_gain[fail]
-                                                for exact,one_miss,fail in cases],dtype=object))
-        binary_singleton = optimize(layers,np.array([binary_singleton[exact|one_miss]+binary_singleton[fail]
-                                                     for exact,one_miss,fail in cases],dtype=object))
-        graded_singleton = optimize(layers,np.array([graded_singleton[exact]+graded_singleton[one_miss]+graded_singleton[fail]
-                                                     for exact,one_miss,fail in cases],dtype=object))
+        binary_gain = posterior_value(layers, cases, binary_gain, graded=False)
+        graded_gain = posterior_value(layers, cases, graded_gain, graded=True)
+        binary_singleton = posterior_value(layers, cases, binary_singleton, graded=False)
+        graded_singleton = posterior_value(layers, cases, graded_singleton, graded=True)
 
 
 if __name__ == '__main__':
