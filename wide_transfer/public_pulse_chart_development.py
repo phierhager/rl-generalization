@@ -25,27 +25,38 @@ FIT_PULSES, CHECK_PULSES = 8, 4
 MAX_DIVISOR = readouts.SEARCH_RESIDUE
 
 
-def pulse_groups(panel, identity, seed, commands, fallback):
+def pulse_histories(panel, identity, seed, commands, fallback, lags):
     family, law, _ = identity
     random = Random(seed)
     replies, charge = [], 0
     for index in range(FIT_PULSES + CHECK_PULSES):
         prefix = tuple(random.choice(commands) for _ in range(random.randrange(4, 24)))
+        suffix_random = Random(f'{seed}:suffix:{index}')
+        suffix = tuple(suffix_random.choice(commands) for _ in range(lags - 1))
         group = []
         for command in commands:
             (history,), spent = review.probe(panel, family, law, f'{seed}:{index}',
-                                             readouts.Prefix((*prefix, command), fallback), 1)
+                                             readouts.Prefix((*prefix, command, *suffix), fallback), 1)
             words, _, _ = history
-            if len(words) < len(prefix) + 2:
+            if len(words) < len(prefix) + lags + 1:
                 return (), charge + spent
-            group.append(tuple(readouts.unwrap(word) for word in words[:len(prefix) + 2]))
+            group.append(tuple(readouts.unwrap(word) for word in words[:len(prefix) + lags + 1]))
             charge += spent
-        if any(words[:-1] != group[0][:-1] for words in group[1:]):
+        if any(words[:-lags] != group[0][:-lags] for words in group[1:]):
             raise ValueError('a matched pulse must share the public prefix before the intervention')
-        if any(type(words[-1]) is not int or words[-1] < 0 for words in group):
+        if any(type(word) is not int or word < 0 for words in group for word in words[-lags:]):
             return (), charge
-        replies.append(tuple(words[-1] for words in group))
+        replies.append(tuple(words[-lags:] for words in group))
     return tuple(replies), charge
+
+
+def lag_replies(histories, lag):
+    return tuple(tuple(words[lag - 1] for words in group) for group in histories)
+
+
+def pulse_groups(panel, identity, seed, commands, fallback):
+    histories, charge = pulse_histories(panel, identity, seed, commands, fallback, 1)
+    return lag_replies(histories, 1), charge
 
 
 def circular_gaps(values, period):
@@ -54,19 +65,35 @@ def circular_gaps(values, period):
     return ordered, gaps
 
 
-def echo_hypotheses(pulses, max_reading):
-    fit, check = np.asarray(pulses[:FIT_PULSES]), np.asarray(pulses[FIT_PULSES:])
+def matching_effects(pulses, modulus):
+    observations = np.asarray(pulses)
+    effects = (observations[0] - observations[0, 0]) % modulus
+    return effects if np.all((observations - observations[:, :1]) % modulus == effects) else None
+
+
+def recovered_modulus(pulses, max_reading):
+    fit = np.asarray(pulses[:FIT_PULSES])
     differences = [sorted(set(fit[:, right] - fit[:, left])) for left, right in combinations(range(fit.shape[1]), 2)]
     if max(map(len, differences)) != 2:
-        return
+        return None
     wraps = [int(pair[1] - pair[0]) for pair in differences if len(pair) == 2]
     modulus = gcd(*wraps)
-    if not max_reading < modulus <= np.iinfo(np.int32).max:
+    if not max(max_reading, max(map(max, pulses))) < modulus <= np.iinfo(np.int32).max:
+        return None
+    return modulus if matching_effects(pulses, modulus) is not None else None
+
+
+def echo_hypotheses(pulses, max_reading, modulus=None):
+    modulus = recovered_modulus(pulses, max_reading) if modulus is None else modulus
+    if modulus is None:
         return
-    effects = (fit[0] - fit[0, 0]) % modulus
-    for observations in (fit, check):
-        if np.any((observations - observations[:, :1]) % modulus != effects):
-            return
+    effects = matching_effects(pulses, modulus)
+    if effects is None:
+        return
+    yield from ordered_effects(modulus, effects)
+
+
+def ordered_effects(modulus, effects):
     for step in sorted({int((right - left) % modulus) for left, right in product(effects, repeat=2)}):
         if gcd(step, modulus) != 1:
             continue
@@ -176,15 +203,17 @@ def fit_actor(chart, histories, commands, fallback, horizon):
     return RecodedPolicy(chart, layout, weights, commands, fallback)
 
 
-def choose_chart(train, pulses, held):
-    hypotheses = tuple(echo_hypotheses(pulses, int(train[0].max()))) if pulses and train is not None else ()
-    if not hypotheses:
-        return None, False, 0, 0
+def choose_hypothesis(train, held, hypotheses):
     charts = sorted((result for result in proposed_charts(train, hypotheses) if result is not None),
                     key=lambda item: (item[0], item[1].divider, item[1].width, item[1].inverse))
     chart = charts[0][1] if charts else None
     verified = chart is not None and held is not None and chart.matches(held)
     return chart, verified, len(hypotheses), len(charts)
+
+
+def choose_chart(train, pulses, held):
+    hypotheses = tuple(echo_hypotheses(pulses, int(train[0].max()))) if pulses and train is not None else ()
+    return choose_hypothesis(train, held, hypotheses) if hypotheses else (None, False, 0, 0)
 
 
 def evaluate(identity):
