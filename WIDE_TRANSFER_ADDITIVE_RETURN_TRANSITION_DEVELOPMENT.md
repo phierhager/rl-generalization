@@ -38,3 +38,20 @@ On fresh draws 2308190–2308205, fit an action-only episode ridge, the full add
 | Delta-sigma objective | 92.53% | 92.54% | 94.04% |
 
 Under freeze–thaw dynamics, recording actual state visits reduced mean validation error from 0.0005670 to 0.0004093, while the chosen policy earned 3.62 fewer oracle points. Under its objective edit, mean error fell from 0.0005021 to 0.0003299 and the policy gained 5.81 oracle points. The return fit helps estimate useful decisions in some edits. Controlled candidate outcomes are still needed to make the same inference across laws.
+
+## Keep the live screen and admission budget fixed
+
+Offer either the original numeric controller, the local additive controller, or the two-step plan in the same numeric candidate slot. Each arm uses the original protected fitting and screen budgets, and approved routes still pass the same independent pressure and gain checks. This comparison used fresh draws 2308160–2308175 in the disclosed freeze–thaw, delta-sigma and buoyancy cases. All 678 arm records reproduced exactly, including all six zero-spend refusal records. No raw operating, paid or scope losses occurred in this development cohort. [Live implementation](wide_transfer/live_additive_terminal_dynamics_development.py) · [Matched live replays](wide_transfer/live-additive-terminal-dynamics-development.csv)
+
+| Disclosed edit | Original early | Additive early | Original final | Additive final | Two-step final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Freeze–thaw dynamics | 69.60% | 67.48% | 69.60% | 67.48% | 67.71% |
+| Freeze–thaw objective | 13.97% | 23.33% | 46.27% | 45.12% | 49.74% |
+| Freeze–thaw observations | 24.48% | 25.29% | 44.26% | 45.25% | 44.84% |
+| Delta-sigma dynamics | 67.33% | 66.27% | 67.33% | 66.27% | 68.34% |
+| Delta-sigma objective | 25.13% | 59.01% | 72.65% | 80.28% | 66.17% |
+| Delta-sigma observations | 20.24% | 15.06% | 52.70% | 61.17% | 58.67% |
+| Buoyancy objective | 42.24% | 37.65% | 42.24% | 37.65% | 41.66% |
+| Buoyancy observations | 0% | 0% | 0% | 0% | 0% |
+
+In delta-sigma's objective law, the additive arm finished with 12 earlier checked controllers carried across the edit and four fresh numeric repairs. The original finished with four carried controllers and ten fresh repairs. Cumulative gain rose from 50.83% to 69.42%. In the observation edit, every final numeric controller was freshly checked in 16 of 16 additive histories and 15 of 16 original histories. The direct fit improved final gain in both edits through different mechanisms. Freeze–thaw stationary final gain fell 3.76 points under the additive fit. The result supports a conditional offer within the current evidence budget and leaves first-assessment transfer and harm precision open. [Stage evidence](wide_transfer/live-additive-terminal-dynamics-development.csv)
