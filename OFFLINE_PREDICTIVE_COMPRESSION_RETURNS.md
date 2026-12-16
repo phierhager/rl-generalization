@@ -13,3 +13,18 @@ Each episode pays for at least seven correct commitments in eight windows. If th
 | Uniform commands at commitment | 0.038% | 0.033% |
 
 An abstraction can predict the public stream correctly through every report while merging histories that require different decisions at commitment. A checked action-response or transition model needs payoff evidence in the directions the compression discards. For this example, a single ordered binding governs all eight commitments and a coherent trial can supply evidence about the whole binding. This relies on an available intervention that reaches the payoff and an independent check of any policy proposed from it. [Exact finite calculation](wide_transfer/offline-order-motif-information.csv)
+
+## How much an ordered representation can reveal within the query budget
+
+Suppose the order representation and commitment markers are already known, while the binding from three tags to four commands is any of the 24 injective assignments. Sample distinct complete assignments uniformly for protected trials. Each observed tag sequence and terminal return constrains the binding. Seven correct commitments and eight correct commitments have disjoint payout intervals in this mechanism, so the record distinguishes zero, seven and eight correct commitments.
+
+| Distinct protected trials | Chance of any positive payoff | Mean bindings still compatible | Probability of a unique binding, bounded |
+| --- | ---: | ---: | ---: |
+| 8 | 46.52% | 7.48 | 0%–66.41% |
+| 16 | 78.86% | 1.98 | 2.47%–93.50% |
+| 20 | 90.66% | 1.18 | 82.37%–98.43% |
+| 24 | 100% | 1.002 | 99.81%–99.94% |
+
+For each incorrect binding, the calculation counts tag sequences under which it and the truth give the same terminal outcome. Averaging its survival over the distinct query bank gives its marginal probability of remaining compatible. The sum gives the expected number of surviving alternatives and a union bound on a remaining ambiguity. The largest marginal survival gives the other bound.
+
+Within this bank, any incorrect complete assignment earns at most 17.56% of the oracle improvement. If two bindings remain plausible, even a mixture over the bank can guarantee at most 58.78% across those two worlds. Finding positive payoff and establishing a near-oracle decision are distinct milestones. These calculations assume exact order and marker recovery, a stable injective binding, and independent protected resets. [Exact bank forecast](wide_transfer/offline-order-motif-bank-forecast.csv)
