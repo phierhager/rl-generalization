@@ -15,6 +15,12 @@ Witness-aligned acquisition raised mean fitting gain to 33.04% in parcel sorting
 
 Fitting charges matched across arms. All 624 unavailable-protection arm records refused at zero spend, and protected assessments recorded zero raw losses. These were fixed-law return and policy-quality comparisons inside the protected assessment scope. [Evidence and charge records](wide_transfer/observation-memory-lag-development-arms.csv)
 
+## Forecast error on independently assessed policies
+
+Replay the fitted return formula along each realized assessment history. This supplies the actual public observations and commands to the fit. In witness-aligned record linkage, the longer return model forecast 194.29% of available improvement on the policy it selected, which achieved 23.00%. Its mean forecast exceeded the oracle improvement on all 12 draws. The same fitted model forecast 45.67% for the witness-labeled policy on its realized histories, which achieved 99.35%. The fitted ranking reversed the assessed ranking. [Signed-outcome calibration replay](wide_transfer/observation-memory-lag-development-calibration.csv)
+
+The corresponding parcel forecasts were 153.06% for the selected longer return policy and 48.87% for the witness-labeled policy, with assessments of 44.71% and 99.09%. With task-independent balanced logging in record linkage, the corresponding return-only forecast was 43.17% against 13.57% assessed. These errors remain when the model receives the realized assessment histories. The replay reproduced the original signed treatment records and produced 336 policy comparisons. [Replay implementation](wide_transfer/observation_memory_lag_calibration.py)
+
 ## Reproduction
 
 The hosted workflow ran at `c0c03f696916ae00f4b0f7e3af140d4d181a106b`. Independent assembly authenticated all 13 source archives and reproduced the three report files exactly. All 3,864 scientific records and all 322 engineering records reproduced byte for byte. The hosted report ZIP SHA-256 was `1667bf0c65035ba12f3aa7c05589085196e3d6833181bf30ae3761e188c02cc3`. [Hosted workflow](https://github.com/phierhager/rl-generalization/actions/runs/49769660606) · [Signed sources](wide_transfer/observation-memory-lag-development-signed-sources.csv) · [Independent verification](wide_transfer/observation-memory-lag-development-verification.json)
