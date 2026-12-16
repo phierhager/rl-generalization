@@ -55,3 +55,20 @@ Offer either the original numeric controller, the local additive controller, or 
 | Buoyancy observations | 0% | 0% | 0% | 0% | 0% |
 
 In delta-sigma's objective law, the additive arm finished with 12 earlier checked controllers carried across the edit and four fresh numeric repairs. The original finished with four carried controllers and ten fresh repairs. Cumulative gain rose from 50.83% to 69.42%. In the observation edit, every final numeric controller was freshly checked in 16 of 16 additive histories and 15 of 16 original histories. The direct fit improved final gain in both edits through different mechanisms. Freeze–thaw stationary final gain fell 3.76 points under the additive fit. The result supports a conditional offer within the current evidence budget and leaves first-assessment transfer and harm precision open. [Stage evidence](wide_transfer/live-additive-terminal-dynamics-development.csv)
+
+## Apply the same comparison to four disclosed mechanisms
+
+Run the fixed-law comparison with the same representation discovery, candidate fits and reset budgets on four previously disclosed physical mechanisms. Each dynamics and observation law uses 12 fresh draws, 2308300–2308311. The table includes every condition at 48 fitting resets. The coverage column counts draws where all four arms had the representation and fit required for a protected assessment. [Implementation](wide_transfer/additive_credit_across_disclosed_development.py)
+
+| Disclosed law | Fitted | Conditional score | Additive local reward | One step | Two steps |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Conveyor dynamics | 12/12 | 69.83% | 72.85% | 73.13% | 73.83% |
+| Conveyor observations | 0/12 | — | — | — | — |
+| Optical trap dynamics | 12/12 | 59.38% | 56.94% | 58.20% | 60.35% |
+| Optical trap observations | 0/12 | — | — | — | — |
+| Fermenter dynamics | 12/12 | 70.75% | 76.23% | 72.62% | 74.41% |
+| Fermenter observations | 12/12 | 66.63% | 68.99% | 66.47% | 69.23% |
+| First passage dynamics | 0/12 | — | — | — | — |
+| First passage observations | 0/12 | — | — | — | — |
+
+At 48 resets the additive controller improved on the original by at least five points only in fermenter dynamics. At 24 resets it lost 9.22 points in optical trap dynamics. Half the conditions lacked a usable public representation at either budget, so a better credit estimate cannot help those cases through the current candidate path. All 768 arm records reproduced byte for byte. The 384 assessed arm records had no raw assessment losses. [Matched records](wide_transfer/additive-credit-across-disclosed-development.csv)
