@@ -11,9 +11,11 @@ from statistics import mean
 
 from confirmatory.study import write_csv
 from wide_transfer import observation_live_credit_development as live
+from wide_transfer import observation_live_credit_transfer_external as external
 from wide_transfer import observation_memory_lag_development as preceding
 from wide_transfer import observed_report_structure as reports
 from wide_transfer.discovery_reset_scope_study import available_scope
+from wide_transfer.observation_live_credit_transfer_tasks import RESONANCE
 
 
 CONTROL, WEIGHTED, GROUPED = ARMS = 'fresh_return_fit', 'screened_reward_credit', 'screened_report_groups'
@@ -21,6 +23,7 @@ NAMESPACE = 'disclosed-checked-report-group-completion'
 ENGINEERING, DRAWS = 2293799, tuple(range(2293800, 2293824))
 FIT, SCREEN, ASSESS = live.binding.CURRENT, live.binding.SCREEN, live.binding.ASSESS
 MAX_CANDIDATES = 1_536
+RESONANCE_DIAGNOSTIC = RESONANCE, 'observation'
 protected = live.binding.comparison.protected
 
 
@@ -122,7 +125,8 @@ def compare(case):
     common.update(refused=False, fit_charge=fit_charge, fit_sha256=encoding(history), fit_resets=len(history),
                   above_reference_fit=sum(raw > floor for _, _, raw in history),
                   fit_raw_losses=sum(raw < floor for _, _, raw in history),
-                  groups=len(structure.report_groups) if structure else 0, period=structure.period if structure else None)
+                  groups=len(structure.report_groups) if structure else 0, period=structure.period if structure else None,
+                  report_partition=json.dumps(structure.report_groups) if structure else None)
     rows = []
     for arm in ARMS:
         selected, accepted, measured, screen_charge, screen_losses = screen(panel, family, law, seed, arm, candidates, floor)
@@ -152,7 +156,9 @@ def compare(case):
 
 
 def roster(draw, draws=1):
-    return preceding.original.cases(draw, draws)
+    yield from preceding.original.cases(draw, draws)
+    for identity in range(draw, draw+draws):
+        yield external.__name__, (*RESONANCE_DIAGNOSTIC, identity)
 
 
 if __name__ == '__main__':

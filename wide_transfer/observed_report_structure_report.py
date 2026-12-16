@@ -29,7 +29,8 @@ SOURCES = ('WIDE_TRANSFER_OBSERVED_REPORT_STRUCTURE_DEVELOPMENT.md',
 
 def manifest():
     return dict(namespace=study.NAMESPACE, engineering=study.ENGINEERING, draws=list(study.DRAWS),
-                preceding_learner=frozen.lock(), sources={name: file_hash(ROOT/name) for name in SOURCES})
+                preceding_learner=frozen.lock(), preceding_live_panel=study.external.lock(),
+                sources={name: file_hash(ROOT/name) for name in SOURCES})
 
 
 def lock():
@@ -70,7 +71,7 @@ def load(draw, path):
         if group.keys() != set(study.ARMS) or any(row['refused'] != str(not spec.qualified) for row in group.values()):
             raise ValueError('all arms must record the same protected capability determination')
         if spec.qualified:
-            shared = ('fit_sha256', 'fit_charge', 'fit_resets', 'above_reference_fit', 'groups', 'period')
+            shared = ('fit_sha256', 'fit_charge', 'fit_resets', 'above_reference_fit', 'groups', 'period', 'report_partition')
             if any(len({row[field] for row in group.values()}) != 1 for field in shared):
                 raise ValueError('all arms must use identical protected fitting histories')
             for row in group.values():
@@ -95,7 +96,14 @@ def cell(key, group):
 
     primary = [draw[study.GROUPED] for draw in group]
     nominated = [float(row['group_diagnostic_gain']) for row in primary if row['group_diagnostic_gain']]
+    partition_matches = None
+    if key == study.RESONANCE_DIAGNOSTIC:
+        process = study.external.TASKS[key[0]]
+        truth = {frozenset(process.permutation[1+3*role+tone] for tone in range(3)) for role in range(3)}
+        partition_matches = sum({frozenset(words) for words in json.loads(row['report_partition'] or '[]')} == truth
+                                and int(row['period'] or 0) == process.period for row in primary)
     return dict(family=key[0], law=key[1], draws=len(group), structured=sum(int(row['groups']) > 0 for row in primary),
+                exact_resonance_partition=partition_matches,
                 grouped_deployments=sum(row['accepted'] == 'True' and row['selected'].startswith('group_') for row in primary),
                 group_assessments=len(nominated), diagnostic_group_gain=mean(nominated) if nominated else None,
                 mean_positive_fit=mean(int(row['above_reference_fit']) for row in primary),
@@ -139,7 +147,8 @@ def assemble(source, output):
     rows = [row for draw in study.DRAWS for row in read_csv(files[f'draw-{draw}.csv'])]
     verdict = dict(registration=registration, passed=all(gates.values()), gates=gates, records=len(rows),
                    refused=sum(row['refused'] == 'True' for row in rows),
-                   targets={key[0]: cells[key] for key in TARGETS}, sources={path.name: file_hash(path) for path in paths})
+                   targets={key[0]: cells[key] for key in TARGETS}, resonance=cells[study.RESONANCE_DIAGNOSTIC],
+                   sources={path.name: file_hash(path) for path in paths})
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output/'arms.csv', rows)
     write_csv(output/'cells.csv', [summary for _, summary in sorted(cells.items())])
