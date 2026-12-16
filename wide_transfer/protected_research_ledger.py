@@ -138,6 +138,7 @@ COMPACT_PANELS = (
     ('live-action-memory-external', 'live_transported_action_memory', 'conditional_upper', 4, True),
     ('live-additive-recipe-external', 'live_checked_additive_recipe', 'conditional_upper', 4, True),
     ('live-recipe-excitation-external', 'live_checked_recipe_targeted_bursts', 'conditional_upper', 4, True),
+    ('live-ordinary-readout-credit-external', 'live_ordinary_factored_terminal_credit', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
