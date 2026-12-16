@@ -25,3 +25,17 @@ Assume independent public cancellation reports and the stated link between cance
 | 90% | 21,992 reports across 2,749 resets | 504 reports across 63 resets |
 
 A 90% certificate is costly here because the nominal cancellation rate is close to the maximum it permits. A model that responds to the cancellation can test its own complete return directly instead of depending on a precise estimate of a small omission margin. These numbers bound expected gain under the specified omission and independence assumptions. Operational release requires a separately checked raw-harm bound. [Exact binomial calculation](wide_transfer/offline-event-order-evidence-budget.csv)
+
+## Marginal omission rates leave a dependence budget unresolved
+
+Let $F$ be the number of missed commitments and let $H$ be the horizon. With at most one miss allowed, normalized payoff is $(1-F/H)\mathbf 1\{F\le1\}$. If each commitment has marginal omission probability $p$, the expected payoff over all compatible dependence patterns lies in the sharp interval
+
+$$
+[\max(0,1-Hp/2),\;1-p].
+$$
+
+One miss costs $1/H$ and two or more cost the full payoff. This gives the lower bound from $\mathbb E F=Hp$. For $Hp\le2$, an all-correct episode mixed with episodes having exactly two uniformly located misses attains it. For $Hp\ge2$, mixing counts of two or more attains zero. The upper bound follows from payoff being at most $1-F/H$. Putting every miss in the same episode attains it while preserving each marginal rate.
+
+At the registered nominal 4.5% cancellation rate and eight commitments, the independent model predicts 92.01% of oracle gain while the sharp marginal interval spans 82.00% to 95.50%. At 16 commitments it spans 64.00% to 95.50%. The two models can agree on every single-commitment omission rate and disagree on whether 90% gain is supportable.
+
+Under independence, a small increase in one slot's omission probability reduces expected gain by the expected payoff jump from one additional error. When the other commitments have exactly one error, the slot can remove an otherwise positive episode. When the others are all correct, it changes only that slot's share of payoff. At eight commitments and 4.5% omission the per-slot sensitivity is about 0.300 in normalized gain units per unit probability. The marginal interval shows why estimating that local derivative is only part of a long-horizon certificate. A joint protected check can test the concentration of misses that drives the larger error. [Sharp interval and sensitivity calculations](wide_transfer/offline-event-order-omission-dependence.csv)
