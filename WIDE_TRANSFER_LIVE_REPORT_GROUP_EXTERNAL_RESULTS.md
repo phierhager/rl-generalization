@@ -20,3 +20,15 @@ At the chip-firing objective edit, 965 of 1,024 histories had an active policy a
 The initial evidence failure differed across the sparse tasks. Native retrieval produced zero above-reference fitting resets across 491,520 recorded pre-edit scout resets per arm in the five ordinary family-law histories. The laws share pre-edit seeds and this reset count is descriptive. No retrieval history reached a post-edit fitting attempt. In the nominated motif observation edit, 616 of 1,024 histories had some positive pre-edit fitting evidence. The early screen accepted a proposal in 179 histories, 41 gained approval before the edit, and just one gained a new approval after it. The absence of usable evidence in retrieval and the loss of candidate quality and availability in motifs call for different acquisition tests. [Initial and repair stages](wide_transfer/live-report-group-external-stages.csv)
 
 Across all 242 GitHub Actions jobs, the 240 signed scientific archives supplied all 30,720 matched histories. Their independent rebuild matched the hosted report byte for byte. All 97 independent replays reproduced exactly, including 30 engineering histories, 60 scientific boundary histories, and the seven adverse losses. The hosted report archive SHA-256 is `8f79a55792b4e899683083b8f00f5bbadf0a8ecbe1dca93cb53352a6eea7c460`. [Verification](wide_transfer/live-report-group-external-verification.json) · [Artifact identities](wide_transfer/live-report-group-external-signed-sources.csv) · [Independent replays](wide_transfer/live-report-group-external-independent-replays.csv)
+
+## Full-trajectory support under the repeated scout
+
+For each nominated edit, independently replay the first two draws with an active final policy in each available shard. A full action path has zero propensity under the repeated scout when the policy issues different commands on two visits to the same pair of current and previous public readings. This describes support under the scout's logging rule, even when admission used a candidate from another route.
+
+| Nominated edit | Active histories replayed | Assessment paths | Zero-propensity paths | Share of gain on zero-propensity paths |
+| --- | ---: | ---: | ---: | ---: |
+| Continuous restart dynamics | 16 | 256 | 90 | 40.32% |
+| Chip-firing objective | 16 | 256 | 0 | 0% |
+| Order motif observations | 1 | 16 | 16 | 100% |
+
+The one active motif history had only 17 of 1,728 local command requests absent from its matched scout. Every assessed episode contained a whole-path conflict under the scout rule. All reconstructed trajectories used authenticated assessments and none recorded a raw loss in this sample. Native retrieval had no active final history to replay. The comparison identifies where assessed gain came from in this active sample. [Path replays](wide_transfer/live-report-group-external-path-support.csv) · [Support calculation](wide_transfer/live_report_group_path_support.py)
