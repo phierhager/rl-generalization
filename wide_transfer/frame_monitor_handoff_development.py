@@ -84,17 +84,21 @@ class Attempt(service.Attempt):
         if clock!=trials.world.spent or anchor!=self.anchor:
             return None
         trajectories = [(episode,trials.floor) for pair in pairs for episode in pair]
-        current = frames.infer(live.histories(trajectories))
-        return current if current is not None and transport.align(anchor[0],current) is not None else None
+        readings = live.histories(trajectories)
+        current = frames.infer(readings)
+        if current is not None and transport.align(anchor[0],current) is not None:
+            return current, readings[0][0][0]
+        return None
 
     def propose(self, trials, reference, commands, seed):
-        current = self.viable_frame(trials)
-        if (current is None or self.archive.commands!=commands or not self.archive.fit
+        evidence = self.viable_frame(trials)
+        if (evidence is None or self.archive.commands!=commands or not self.archive.fit
                 or trials.available()<MAX_PROBES+binding.SCREEN):
             return super().propose(trials,reference,commands,seed)
 
+        current, initial_reading = evidence
         start, horizon = trials.world.spent, trials.span-1
-        decision = reference.representation.start(current.opener)
+        decision = reference.representation.start(initial_reading)
         reference_command = reference.action(decision,horizon)
         programs = memory.bank(current,commands,reference_command,True,seed,register=True)
         distances = transport.priority(current,self.anchor,programs,memory.TOGGLES)
