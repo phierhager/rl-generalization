@@ -15,15 +15,18 @@ EVIDENCE = (3, 12, 48)
 
 
 def evidence_per_surface():
-    modulus, scale, offset = DepthEngraving.modulus, DepthEngraving.scale, DepthEngraving.offset
-    shifts = (0, *(scale * (13**2 * first + 13 * second + third) for first, second, third in DEPTHS))
+    return evidence_in_lot(4, 13, DEPTHS, DepthEngraving.modulus, DepthEngraving.scale, DepthEngraving.offset)
+
+
+def evidence_in_lot(strokes, radix, effects, modulus, scale, offset):
+    shifts = (0, *(scale * (radix**2 * first + radix * second + third) for first, second, third in effects))
     counts = Counter()
-    for recipe in product(range(5), repeat=3):
-        if sum(recipe) != 4:
+    for recipe in product(range(strokes + 1), repeat=3):
+        if sum(recipe) != strokes:
             continue
-        origin = (scale * (13**5 + recipe[0] * 13**4 + recipe[1] * 13**3) + offset) % modulus
+        origin = (scale * (radix**5 + recipe[0] * radix**4 + recipe[1] * radix**3) + offset) % modulus
         mass = multinomial(recipe)
-        for commands in product(range(len(shifts)), repeat=3):
+        for commands in product(range(len(shifts)), repeat=strokes - 1):
             reading, observed = origin, 0
             for command in commands:
                 shifted = reading + shifts[command]
@@ -34,11 +37,10 @@ def evidence_per_surface():
     return counts
 
 
-def calculate():
-    outcomes = evidence_per_surface()
+def coverage(outcomes, surfaces_per_episode, episodes):
     total = sum(outcomes.values())
     unresolved = Counter({0: 1})
-    for surfaces in range(1, 49):
+    for surfaces in range(1, surfaces_per_episode * episodes + 1):
         following = Counter()
         for before, count in unresolved.items():
             for observed, mass in outcomes.items():
@@ -47,9 +49,13 @@ def calculate():
                     following[combined] += count * mass
         unresolved = following
         identified = 1 - Fraction(sum(unresolved.values()), total**surfaces)
-        if surfaces % DepthEngraving.surfaces == 0:
-            yield dict(episodes=surfaces // DepthEngraving.surfaces, surfaces=surfaces,
+        if surfaces % surfaces_per_episode == 0:
+            yield dict(episodes=surfaces // surfaces_per_episode, surfaces=surfaces,
                        wrap_identification=float(identified), exact_wrap_identification=str(identified))
+
+
+def calculate():
+    return coverage(evidence_per_surface(), DepthEngraving.surfaces, 8)
 
 
 if __name__ == '__main__':
