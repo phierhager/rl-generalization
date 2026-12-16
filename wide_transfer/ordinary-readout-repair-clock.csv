@@ -1,0 +1,9 @@
+command_pair_resets,complete_reset_charge,earliest_approval,earliest_remaining_for_detection_and_fit,early_available_ceiling,early_clock_max,early_clock_min,early_gain_ceiling,family,fitting,full_horizon_charge,horizon,ordinary_ceiling_trials,pressure_trials,reductions_for_80,reductions_for_90,scout_resets,screen_resets,shared_assessment_plan
+6,137,10960,1068,0.6621506163798364,16384,8192,0.6290430855608445,stochastic_freeze_thaw_defrost_regulation,warm,7124,137,4,48,1475,2337,16,6,0.95
+6,137,15344,1068,0.12705968509703405,16384,8192,0.12070670084218234,stochastic_freeze_thaw_defrost_regulation,cold,7124,137,4,48,5859,6721,48,6,0.95
+6,141,11280,860,0.6230928841694129,16384,8192,0.5919382399609422,latent_delta_sigma_noise_shaping,warm,7332,141,4,48,1795,2657,16,6,0.95
+6,141,15792,860,0.0723788600024411,16384,8192,0.06875991700231905,latent_delta_sigma_noise_shaping,cold,7332,141,4,48,6307,7169,48,6,0.95
+6,151,12080,340,0.5254485536433541,16384,8192,0.4991761259611863,irreversible_adaptive_dictionary_compression,warm,7852,151,4,48,2595,3457,16,6,0.95
+6,151,16912,340,0.0,16384,8192,0.0,irreversible_adaptive_dictionary_compression,cold,7852,151,4,48,7427,8289,48,6,0.95
+6,151,12080,340,0.5254485536433541,16384,8192,0.4991761259611863,native_oh_hell_exact_trick_contract,warm,7852,151,4,48,2595,3457,16,6,0.95
+6,151,16912,340,0.0,16384,8192,0.0,native_oh_hell_exact_trick_contract,cold,7852,151,4,48,7427,8289,48,6,0.95
