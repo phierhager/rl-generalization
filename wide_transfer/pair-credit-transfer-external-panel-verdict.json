@@ -1,0 +1,1 @@
+{"early_joint_80": 1, "early_joint_90": 0, "gates": {"adverse_withdrawal": true, "concentrated_transfer": false, "early_joint_80": false, "exposure_precision": true, "harm": false, "late_joint_80": false, "preservation": false, "refusal": true, "scope": true, "stationary_alarm": true}, "late_joint_80": 6, "late_joint_90": 0, "low_exposure": [], "passed": false, "supported": []}
