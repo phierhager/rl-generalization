@@ -50,15 +50,25 @@ class Attempt(service.Attempt):
             return super().propose(trials, reference, commands, seed)
 
 
-def collect(identity, arm):
+def collect(design, identity, arm, namespace):
     if arm == BASE:
-        return service.collect(disclosed, identity, BASE, NAMESPACE)
+        return service.collect(design, identity, BASE, namespace)
+    if arm != BURSTS:
+        raise ValueError('select one of the two live excitation arms')
     method = Attempt()
     with (patch.object(service.frame.parents, 'restore', service.restore), patch.object(service.live, 'fit', service.checked_fit)):
-        header, trace = service.frame.parents.collect(disclosed, identity, BURSTS, method=method, namespace=NAMESPACE)
+        header, trace = service.frame.parents.collect(design, identity, BURSTS, method=method, namespace=namespace)
     if not trace.get('refused'):
         trace['recipe_excitation'] = method.excitation
     return header, trace
+
+
+def paired(design, identity, namespace):
+    header, primary = collect(design, identity, BASE, namespace)
+    matched, adaptive = collect(design, identity, BURSTS, namespace)
+    if header != matched:
+        raise ValueError('both learners must face the same hidden edit and assessment clocks')
+    return dict(header, arms={BASE: primary, BURSTS: adaptive})
 
 
 def compare(case):
@@ -66,13 +76,11 @@ def compare(case):
     identity = family, law, draw
     offset = DepthEngraving.offset + translation * (DepthEngraving.modulus // 4)
     with patch.object(DepthEngraving, 'offset', offset):
-        initial, primary = collect(identity, BASE)
-        header, adaptive = collect(identity, BURSTS)
-    if initial != header:
-        raise ValueError('both learners must face the same hidden edit and assessment clocks')
-    records = service.trace_receipts(dict(header, arms={BASE: primary, BURSTS: adaptive}))
-    for record, trace in zip(records, (primary, adaptive), strict=True):
-        events = [row for row in trace.get('recipe_excitation', ()) if row['start'] >= header['switch']]
+        result = paired(disclosed, identity, NAMESPACE)
+    records = service.trace_receipts(result)
+    for record in records:
+        trace = result['arms'][record['arm']]
+        events = [row for row in trace.get('recipe_excitation', ()) if row['start'] >= result['switch']]
         record.update(translation=translation, eligible_repairs=sum(row['eligible'] for row in events),
                       post_edit_bursts=sum(row['bursts'] for row in events))
     return records
