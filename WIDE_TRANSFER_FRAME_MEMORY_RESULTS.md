@@ -1,0 +1,12 @@
+# Composed memory recovered the payoff on two disclosed mechanisms
+
+All seven registered development gates passed. With the same eight scout resets, 16 query resets, six screen resets and 96 independent assessment resets, composed memory recovered 99.05% of the payoff envelope in nested closures and 99.15% in Tiny Hanabi across all five fixed laws. Water hammer and revocable-report outcomes reproduced the incumbent exactly in every matched comparison. [Registered comparison](WIDE_TRANSFER_FRAME_MEMORY_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49823599037/artifacts/17011079219)
+
+| Nominated law | Incumbent gain | Same-frame single-report gain | Composed gain | Paired lower lift over single report |
+| --- | ---: | ---: | ---: | ---: |
+| Nested objective edit | 0% | 0% | 99.05% | 44.11 points |
+| Tiny Hanabi action edit | 48.79% | 49.48% | 99.15% | 6.55 points |
+
+Both framed arms identified the same public schemas in all 32 draws per law. The composed arm gained positive query evidence and selected a memory policy in every ordinary draw in both target families. Nested closures needed a controller that removes a pending observation on commitment. Tiny Hanabi needed a policy that conditions its action on the two public factors jointly. The same-frame control recovered the landmarks but gave one report to its decision rule. Its mean gains stayed between zero and 0.19% across nested laws and between 49.48% and 49.69% across Hanabi laws. This comparison changes both the executable memory and the probes derived from it, with the acquisition budget and screen held fixed. [Cell outcomes](wide_transfer/frame-memory-development-cells.csv) · [Matched histories](wide_transfer/frame-memory-development-arms.csv)
+
+All 34 jobs succeeded. The report rebuilt from 33 authenticated archives, and independent replay reproduced all 2,880 science records and 90 engineering records byte for byte. All ordinary and adverse protected assessments had zero recorded raw losses. Both unavailable-protection controls refused at zero spend. The fixed-law results establish the acquisition mechanism's performance on these disclosed tasks. Sustained service, recertification after an arbitrary-time edit and transfer to new families are separate tests. [Registered gates](wide_transfer/frame-memory-development-verdict.json) · [Verification](wide_transfer/frame-memory-development-verification.json) · [Authenticated replays](wide_transfer/frame-memory-development-verified-sources.csv)
