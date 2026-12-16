@@ -119,6 +119,7 @@ COMPACT_PANELS = (
     ('structural-reply-recovery-external', 'checked_reply_repair_and_delayed_feedback', 'conditional_upper', 4, True),
     ('protected-excitation-external', 'protected_delay_excitation', 'conditional_upper', 4, True),
     ('contextual-delay-transfer-external', 'locally_checked_directional_returns', 'conditional_upper', 4, True),
+    ('clock-pressure-transfer-external', 'clock_plan_spread_pressure', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
