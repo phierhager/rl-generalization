@@ -20,3 +20,11 @@ Each public bit has the registered nominal 0.15% error rate under this calculati
 | 36 | 5% | 40.60% | 17.52% |
 
 The same per-command error rate yields different long-horizon gains depending on whether the learner can reidentify the state after a mistake. A falsification check on actuator semantics can be more informative than another current-frame sensor check when the controller's memory carries errors forward. The calculation concerns expected gain under the declared error process. Operational harm and withdrawal need independent checks. [Exact gain curves](wide_transfer/offline-syndrome-latch-bound.csv)
+
+## The transition of the latch can itself be unidentified
+
+Compare the declared latch with an otherwise matched world in which it resets to zero at every commitment. A behavior policy issuing only the no-toggle command observes identical reports and gains in both worlds. Both also have identical public readings under other policies. Returns from those policies can differ because later actions depend on what earlier commands did to the latch.
+
+Grant perfect current reports and allow the learner to remember all commands. With zero information about the update law, the nine-commitment decision problem has a worst-world optimum of 57.70% of known-law oracle gain. The dynamic program tracks the correct count in each world and the possible carried latch. Maximizing the equal-prior mean gives 67.80% in one world and 47.61% in the other, with a symmetric optimizing policy under the opposite tie break. Mixing them equally attains the upper bound in both worlds. This gain constraint applies before any operating harm test. [Two-world optimum](wide_transfer/offline-syndrome-latch-ambiguity.csv)
+
+A protected complete program that always acts on the current parity gives the known-law optimum in the reset world. Under the carried latch it can be fully correct only when the first eight parities are all zero, which has probability 0.39%. With exact readings and the declared bounded payout weights, a positive result in the all-correct payoff range distinguishes the matched hypotheses except on these aliased paths. This is a candidate assay for the latch update. Its inference depends on the two specified alternatives and the protected observation law.

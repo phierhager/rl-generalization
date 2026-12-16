@@ -50,6 +50,32 @@ def with_execution_error(horizon, reading_error, command_error, observed):
     return sum(weight * Fraction(horizon - misses, horizon) for (_, misses), weight in distribution.items())
 
 
+def ambiguous_update():
+    """Solve the disclosed nine-commitment contrast with two possible latch updates."""
+    horizon = 9
+
+    @cache
+    def mean_optimal(remaining, reset_correct, carried_correct, latch, prefer):
+        if not remaining:
+            return tuple(Fraction(count if count >= horizon-1 else 0, horizon)
+                         for count in (reset_correct, carried_correct))
+        by_parity = []
+        for parity in (0, 1):
+            continuations = [mean_optimal(remaining-1, reset_correct+(action == parity),
+                                          carried_correct+(action == (parity ^ latch)),
+                                          latch ^ action, prefer) for action in (0, 1)]
+            by_parity.append(max(continuations, key=lambda value: (sum(value), value[prefer])))
+        return tuple(sum(values)/2 for values in zip(*by_parity, strict=True))
+
+    reset_favored, carried_favored = (mean_optimal(horizon, 0, 0, 0, prefer) for prefer in (0, 1))
+    robust = sum(reset_favored) / 2
+    if reset_favored != carried_favored[::-1]:
+        raise ValueError('the equal-prior bound must be attained in both worlds by equal randomization')
+    return dict(commitments=horizon, reset_favored_reset_gain=float(reset_favored[0]),
+                reset_favored_carried_gain=float(reset_favored[1]), robust_gain=float(robust),
+                robust_gain_exact=str(robust), protected_complete_program_alias=float(Fraction(1, 2**(horizon-1))))
+
+
 def rows():
     bit_error = Fraction(3, 2000)
     parity_error = (1 - (1 - 2 * bit_error)**3)/2
@@ -71,5 +97,8 @@ def rows():
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--output', type=Path, required=True)
+    cli.add_argument('--ambiguity-output', type=Path)
     args = cli.parse_args()
     write_csv(args.output, list(rows()))
+    if args.ambiguity_output:
+        write_csv(args.ambiguity_output, [ambiguous_update()])
