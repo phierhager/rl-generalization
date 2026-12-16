@@ -59,7 +59,7 @@ class ScopedEventPolicy(event.UseReferenceOnUnknown):
         return super().action(state, remaining)
 
 
-def evaluate(identity):
+def evaluate(identity, *, evidence=None):
     family, law, draw = identity
     tasks, families = panel.catalogue()
     task, horizon = tasks.TASKS[family], families[family].horizon
@@ -109,7 +109,11 @@ def evaluate(identity):
             if choices:
                 retained = frozenset(choices)
 
-        followup, followup_charge = collect('fit', FIT - len(scout) - len(experimented), words=retained)
+        remaining = FIT - len(scout) - len(experimented)
+        if arm == LOCALIZED and evidence is not None:
+            evidence.update(scout=scout, commands=commands, retained=retained, remaining=remaining,
+                            charged=scout_charge+screening)
+        followup, followup_charge = collect('fit', remaining, words=retained)
         data = followup if retained is not None else scout + experimented + followup
         features, coefficients, _ = history.fit_terminal(data, commands, horizon, history.STREAM,
                                                         representation=event.EventAges, supported=retained)
