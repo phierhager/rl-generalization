@@ -130,6 +130,7 @@ COMPACT_PANELS = (
     }, 'conditional_upper', 4, True),
     ('pair-credit-transfer-external', 'joint_pair_fit', 'conditional_upper', 4, True),
     ('observation-binding-transfer-external', 'binding_with_relative_gain_screen', 'conditional_upper', 4, True),
+    ('observation-refit-transfer-external', 'profile_against_refit', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',

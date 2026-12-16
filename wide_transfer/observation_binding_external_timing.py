@@ -13,9 +13,9 @@ from wide_transfer import observation_binding_transfer_external as design
 STAGES = 'wait', 'fitting', 'audit'
 
 
-def measure(verified):
+def measure(verified, panel=design):
     cells = defaultdict(list)
-    for row in freshness.verified_rows(design, verified):
+    for row in freshness.verified_rows(panel, verified):
         if row['law'] != 'observation':
             continue
         switch, early = row['switch'], row['clocks']['early']

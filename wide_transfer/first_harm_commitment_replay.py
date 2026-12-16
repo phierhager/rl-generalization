@@ -17,7 +17,8 @@ from wide_transfer.verify import ROOT
 
 
 OBSERVATION = 'observation_binding_transfer_external'
-DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external', OBSERVATION
+REFIT = 'observation_refit_transfer_external'
+DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external', OBSERVATION, REFIT
 
 
 def cases(source, design):
@@ -125,7 +126,7 @@ def evaluate(source, design=preceding):
                 raise ValueError('the recorded command must first reveal the hidden effect at the loss clock')
             family, law, draw = identity
             pressure = {}
-            if design.__name__.endswith(OBSERVATION):
+            if design.__name__.endswith((OBSERVATION, REFIT)):
                 trace = row['arms'][arm]
                 start, trigger, alarm = (evidence[name] for name in ('episode_start', 'first_commitment', 'alarm'))
                 completed = [(finish, mode) for begun, finish, mode, _, _, _, verified in trace['sequence_renewals']
