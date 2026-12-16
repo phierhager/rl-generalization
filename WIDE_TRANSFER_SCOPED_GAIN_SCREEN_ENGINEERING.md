@@ -16,3 +16,15 @@ The two procedures share the same stopping rule for a raw pressure loss and the 
 In the ordinary full-charge case, the shared procedure saves four resets for a candidate that passes and spends 54 extra for one that fails the screen. With those charges it reduces expected entry cost only when the chance of passing the screen exceeds 93.10%. Prior independent evidence of a strong payout, as in the checked objective handoff, is a plausible gate for testing this tradeoff. [Chart handoff engineering](WIDE_TRANSFER_LIVE_RECIPE_HANDOFF_ENGINEERING.md)
 
 At the 139-interaction engraving clock, the fastest six-reset shared check with one fitting reset permits a 91.67% ideal early-gain ceiling under immediate detection and 95% assignment. The corresponding ceiling with separate checks is 85.23%. With four fitting resets, the figures are 86.84% and 80.39%. These are timing bounds for strong candidates with full-length resets. A live comparison would measure whether the gate selects those candidates early enough and whether the same result holds under arbitrary-time changes and fresh harm evaluation. [Early-clock calculation](WIDE_TRANSFER_RECIPE_RECOVERY_CLOCK.md)
+
+## Test whether the gain proof survives an edit during the audit
+
+Freeze the stationary witness and change the objective at a hidden interaction sampled uniformly within one of three prespecified windows. The transition and readout laws stay identical so that gain evidence has to reveal the edit. Under the new objective, each recipe matches the stationary witness with probability $19/81$. Receiving credit on at least five of six independent surfaces then caps the witness's oracle-normalized gain at 0.29%. [Disclosed recipe law](OFFLINE_RECIPE_GOAL_EVIDENCE.md)
+
+| Edit window | Histories | Approvals after the edit, separate | Approvals after the edit, shared |
+| --- | ---: | ---: | ---: |
+| 40–700 interactions | 64 | 0 | 0 |
+| 900–7,300 interactions | 64 | 0 | 0 |
+| 7,350–9,000 interactions | 64 | 6 | 20 |
+
+In 15 of the 20 late stale approvals under shared evidence, the last return was exactly the reference payout. Requiring the final return alone to pass the original point threshold would have vetoed those 15 in replay. The five remaining cases and all six stale separate approvals had no gain episode that began after the edit. Their final episode crossed the edit and still earned a high payout. The shared proof's pooled mean can conceal a measured loss of advantage even inside the release audit. A gain test that assumes a constant current mean requires evidence about the period where that assumption applies. Tests of later changes need to track the last decision-relevant outcome and keep monitoring after release. All 384 arbitrary-time records reproduced byte for byte with SHA-256 `f7b03b1185ce7b71e702f2ee3d15ba503374b6386fbeaa52251028dc69ee069e`. [Arbitrary-time matched records](wide_transfer/scoped-gain-screen-drift-engineering.csv)
