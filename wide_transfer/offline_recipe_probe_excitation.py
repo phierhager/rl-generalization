@@ -34,6 +34,7 @@ def evidence(opening, commands, shifts, modulus):
 
 def independent_outcomes(by_opening, starts, positions):
     counts = Counter()
+    positions = tuple(positions)
     for opening, outcomes in by_opening.items():
         multiplicities = Counter(outcomes[position] for position in positions)
         counts.update({mask: starts[opening] * count for mask, count in multiplicities.items()})
