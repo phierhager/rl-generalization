@@ -105,8 +105,8 @@ class Policy:
         return self.commands[int(np.argmax(self.representation.features(state) @ self.weights))]
 
 
-def fit_terminal(data, commands, horizon, mode, vocabulary=None):
-    history = StreamHistory(data, commands, horizon, mode, vocabulary)
+def fit_terminal(data, commands, horizon, mode, vocabulary=None, representation=StreamHistory):
+    history = representation(data, commands, horizon, mode, vocabulary)
     contrasts, features = [], []
     targets = []
     for observations, pressed, payout in data:
@@ -131,8 +131,8 @@ def fit_terminal(data, commands, horizon, mode, vocabulary=None):
     return history, weights.reshape(-1, len(commands)), features
 
 
-def fit(data, commands, task, law, horizon, mode, vocabulary=None):
-    history, terminal, features = fit_terminal(data, commands, horizon, mode, vocabulary)
+def fit(data, commands, task, law, horizon, mode, vocabulary=None, representation=StreamHistory):
+    history, terminal, features = fit_terminal(data, commands, horizon, mode, vocabulary, representation)
     witness = panel.template.PublicPolicy(task, law)
     labels = []
     for observations, pressed, _ in data:
@@ -153,12 +153,12 @@ def fit(data, commands, task, law, horizon, mode, vocabulary=None):
     return history, (terminal, teacher)
 
 
-def collection(identity, namespace):
+def collection(identity, namespace, *, design=panel):
     family, law, draw = identity
     seed = f'{namespace}:{family}:{draw}'
-    scout, commands, first_charge, invalid = model.feedback.gather(panel, family, law, f'{seed}:scout', live.SCOUT,
+    scout, commands, first_charge, invalid = model.feedback.gather(design, family, law, f'{seed}:scout', live.SCOUT,
         lambda moves, fallback: model.feedback.Uniform(moves, fallback, f'{seed}:random-scout'))
-    episodes, more_commands, charge, failed = model.feedback.gather(panel, family, law, f'{seed}:collection',
+    episodes, more_commands, charge, failed = model.feedback.gather(design, family, law, f'{seed}:collection',
         max(diagnostic.BUDGETS) - live.SCOUT,
         lambda moves, fallback: assignment.Repeated(moves, fallback, f'{seed}:repeated'))
     if invalid or failed or commands != more_commands or len(scout + episodes) != max(diagnostic.BUDGETS):

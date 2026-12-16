@@ -122,6 +122,12 @@ COMPACT_PANELS = (
     ('clock-pressure-transfer-external', 'clock_plan_spread_pressure', 'conditional_upper', 4, True),
     ('matched-pressure-transfer-external', 'spread_common_probe_sequence', 'conditional_upper', 4, True),
     ('repeated-history-transfer-external', 'repeated_history_commands', 'conditional_upper', 4, True),
+    ('adaptive-evidence-transfer-external', {
+        'continuous_masked_inventory_hedge': 'extend_terminal_fit',
+        'stochastic_cyclic_work_migration': 'extend_terminal_fit',
+        'stochastic_asynchronous_interval_commitment': 'direct_protected_refinement',
+        'irreversible_two_view_graph_cut': 'direct_protected_refinement',
+    }, 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
@@ -224,10 +230,12 @@ def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shar
     source = root / f'{name}-cells.csv'
     digest = file_hash(source)
     with source.open(encoding='utf-8', newline='') as stream:
-        cells = [cell for cell in DictReader(stream) if cell['arm'] == arm and cell['law'] in REGIMES]
+        cells = [cell for cell in DictReader(stream) if cell['law'] in REGIMES
+                 and cell['arm'] == (arm.get(cell['family']) if isinstance(arm, dict) else arm)]
     index = {(cell['family'], cell['law']): cell for cell in cells}
     families = {family for family, _ in index}
-    if len(families) != family_count or len(index) != len(cells) or set(index) != set(product(families, REGIMES)):
+    if (len(families) != family_count or len(index) != len(cells) or set(index) != set(product(families, REGIMES))
+            or isinstance(arm, dict) and families != set(arm)):
         raise ValueError(f'{name} must include all ordinary conditions')
     excluded = set(replications) | set(invalid_gain)
     if not excluded < families or set(replications) & set(invalid_gain):
@@ -237,7 +245,7 @@ def compact_panel_rows(root, name, arm, conditional_metric, family_count=3, shar
         draws = int(cell['draws'])
         if draws <= 0:
             raise ValueError(f'{name} needs a positive roster for each condition')
-        row = dict(panel=name, family=family, regime=law, primary_arm=arm, comparison='operational mixture',
+        row = dict(panel=name, family=family, regime=law, primary_arm=cell['arm'], comparison='operational mixture',
                    source=source.name, source_sha256=digest, draws=draws)
         for phase in PHASES:
             prefix = '' if shared_risk else f'{phase}_'
