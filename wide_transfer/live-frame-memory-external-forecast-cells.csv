@@ -1,0 +1,17 @@
+brier,budget,draws,epoch,family,forecast,found,observed,predictor
+0.006944444444444444,1,80,initial,irreversible_perishable_component_dispatch,0.08333333333333333,0,0,bank_size
+0.006944444444444444,1,80,initial,irreversible_perishable_component_dispatch,0.08333333333333333,0,0,scout_tied_best
+0.2152777777777778,8,80,initial,irreversible_perishable_component_dispatch,0.6666666666666666,55,0.6875,bank_size
+0.2152777777777778,8,80,initial,irreversible_perishable_component_dispatch,0.6666666666666666,55,0.6875,scout_tied_best
+0.09809027777777776,1,64,repair,irreversible_perishable_component_dispatch,0.08333333333333333,7,0.109375,bank_size
+0.09809027777777776,1,64,repair,irreversible_perishable_component_dispatch,0.08333333333333333,7,0.109375,scout_tied_best
+0.2204861111111111,8,64,repair,irreversible_perishable_component_dispatch,0.6666666666666666,43,0.671875,bank_size
+0.2204861111111111,8,64,repair,irreversible_perishable_component_dispatch,0.6666666666666666,43,0.671875,scout_tied_best
+2.267573696145125e-05,1,80,initial,stochastic_streamed_syndrome_reconciliation,0.004761904761904762,0,0,bank_size
+2.267573696145125e-05,1,80,initial,stochastic_streamed_syndrome_reconciliation,0.004761904761904762,0,0,scout_tied_best
+0.00145124716553288,8,80,initial,stochastic_streamed_syndrome_reconciliation,0.0380952380952381,0,0,bank_size
+0.00145124716553288,8,80,initial,stochastic_streamed_syndrome_reconciliation,0.0380952380952381,0,0,scout_tied_best
+2.267573696145125e-05,1,5,repair,stochastic_streamed_syndrome_reconciliation,0.004761904761904762,0,0,bank_size
+2.267573696145125e-05,1,5,repair,stochastic_streamed_syndrome_reconciliation,0.004761904761904762,0,0,scout_tied_best
+0.00145124716553288,8,5,repair,stochastic_streamed_syndrome_reconciliation,0.0380952380952381,0,0,bank_size
+0.00145124716553288,8,5,repair,stochastic_streamed_syndrome_reconciliation,0.0380952380952381,0,0,scout_tied_best

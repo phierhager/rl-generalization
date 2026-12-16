@@ -134,6 +134,7 @@ COMPACT_PANELS = (
     ('observation-live-credit-transfer-external', 'screened_reward_credit', 'conditional_upper', 4, True),
     ('live-report-group-external', 'report_groups_with_coherent_queries', 'conditional_upper', 4, True),
     ('live-event-order-external', 'live_event_order_adaptive_queries', 'conditional_upper', 4, True),
+    ('live-frame-memory-external', 'live_framed_memory_checked_readmission', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
