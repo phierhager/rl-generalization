@@ -39,4 +39,17 @@ Fit a policy model from 32 shared-program episodes. Choose three complete progra
 | Solitaire stationary | 68.73% | 67.42% | 76.94% | 79.79% |
 | Solitaire action meanings | 65.31% | 67.42% | 79.26% | 83.62% |
 
-Measured selection lifted gain over the frozen rank in all four conditions. The largest gain over the unrestricted fit was 13.95 points in the Solitaire action edit, with six of 16 draws reaching at least 80% on the protected assessment. The oracle for the actual nominated bank averaged below 80% in Bloom's objective edit and stationary Solitaire. A better selector cannot exceed those banks' improvement limits. All 192 records reproduced exactly. [Matched protected evaluations](wide_transfer/irreversible-program-bank-development.csv)
+Measured selection lifted gain over the frozen rank in all four conditions. The largest gain over the unrestricted fit was 13.95 points in the Solitaire action edit, with six of 16 draws reaching at least 80% on the protected assessment. The oracle for the actual nominated bank averaged below 80% in Bloom's objective edit and stationary Solitaire. This is an upper limit on their expected gain under uniform profiles. All 192 records reproduced exactly. [Matched protected evaluations](wide_transfer/irreversible-program-bank-development.csv)
+
+## Expand the bank and test whether early review can prune it
+
+On fresh draws 2309800–2309815, use the same 32 fitting resets and nominate either three or six programs. Spend both 16-reset review blocks on the original three, spend both on six, or review six in the first block and retain three using those observed returns. Each arm spends 9,664 fitting and review interactions. Final program selection uses all relevant review returns and the measured policies use fresh assessment contexts. [Staged comparison](wide_transfer/irreversible_staged_bank_development.py)
+
+| Disclosed law | Keep three | Keep six | Review six then retain three | Oracle for three | Oracle for six |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bloom stationary | 71.66% | 69.12% | 68.89% | 76.93% | 83.64% |
+| Bloom objective | 74.01% | 70.84% | 71.84% | 80.34% | 84.82% |
+| Solitaire stationary | 74.22% | 71.15% | 72.07% | 76.33% | 78.24% |
+| Solitaire action meanings | 80.35% | 74.21% | 78.16% | 82.18% | 90.02% |
+
+The wider bank improved the available oracle in every condition. The fixed three-program review earned the largest measured gain in each. After the Solitaire action edit it reached 80% on eight of 16 protected assessments, compared with three for six programs and five for staged pruning. The current budget resolves useful contrasts within a small bank and leaves a substantial selection gap as the bank grows. All 192 records independently reproduced. [Matched staged outcomes](wide_transfer/irreversible-staged-bank-development.csv)
