@@ -28,10 +28,10 @@ The repeated-assignment arm reached both late 80% point targets in four forecast
 
 | Forecasting law | Independent final gain | Repeated early gain | Repeated sampled gain | Repeated final gain | Final lift |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Stationary | 71.46% | 85.56% | 85.56% | 85.56% | +14.09 points |
+| Stationary | 71.46% | 85.56% | 85.56% | 85.56% | +14.10 points |
 | Dynamics | 70.94% | 82.87% | 78.29% | 83.90% | +12.96 points |
-| Objective | 70.78% | 85.23% | 85.23% | 85.23% | +14.46 points |
+| Objective | 70.78% | 85.23% | 85.23% | 85.23% | +14.45 points |
 | Observation | 42.06% | 32.22% | 86.23% | 86.23% | +44.17 points |
-| Action meanings | 51.23% | 26.92% | 84.79% | 84.79% | +33.56 points |
+| Action meanings | 51.23% | 26.92% | 84.79% | 84.79% | +33.55 points |
 
 The early action-meaning gain fell from 36.41% to 26.92%. The median time to a new approval after the observation edit was 13,677 interactions in 16 repeated-assignment histories and 13,580 in the eight repaired independent-assignment histories. The repeated arm recorded no ordinary gain drop above five points in the other disclosed families at any measured phase. Both arms had zero final adverse assignments and zero observed raw losses, paid losses and scope failures. All 64 refusal rows spent zero interactions. Independent execution reproduced all 960 records byte for byte. These are development estimates from 16 draws per law. The first external study fixes the learner and gates before selecting new families. [Replay receipt](wide_transfer/repeated-history-assignment-live-verification.json) · [External freeze](WIDE_TRANSFER_REPEATED_HISTORY_TRANSFER_FREEZE.md)
