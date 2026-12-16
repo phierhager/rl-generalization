@@ -59,12 +59,18 @@ if __name__ == '__main__':
     cli.add_argument('--report', type=Path, required=True)
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--workers', type=int, default=4)
-    cli.add_argument('--memory-lag', action='store_true')
+    studies = cli.add_mutually_exclusive_group()
+    studies.add_argument('--memory-lag', action='store_true')
+    studies.add_argument('--reward-weighted', action='store_true')
     args = cli.parse_args()
     inputs = read_json(args.sources), read_json(args.report), args.output, args.workers
     if args.memory_lag:
         from wide_transfer import observation_memory_lag_report as memory_lag
 
         verify(*inputs, design=memory_lag, roster=memory_lag.study.original.cases, evaluate=memory_lag.study.compare)
+    elif args.reward_weighted:
+        from wide_transfer import observation_reward_weighted_report as credit
+
+        verify(*inputs, design=credit, roster=credit.study.original.cases, evaluate=credit.study.compare)
     else:
         verify(*inputs)
