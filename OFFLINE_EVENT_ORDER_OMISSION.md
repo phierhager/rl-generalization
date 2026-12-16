@@ -39,3 +39,16 @@ One miss costs $1/H$ and two or more cost the full payoff. This gives the lower 
 At the registered nominal 4.5% cancellation rate and eight commitments, the independent model predicts 92.01% of oracle gain while the sharp marginal interval spans 82.00% to 95.50%. At 16 commitments it spans 64.00% to 95.50%. The two models can agree on every single-commitment omission rate and disagree on whether 90% gain is supportable.
 
 Under independence, a small increase in one slot's omission probability reduces expected gain by the expected payoff jump from one additional error. When the other commitments have exactly one error, the slot can remove an otherwise positive episode. When the others are all correct, it changes only that slot's share of payoff. At eight commitments and 4.5% omission the per-slot sensitivity is about 0.300 in normalized gain units per unit probability. The marginal interval shows why estimating that local derivative is only part of a long-horizon certificate. A joint protected check can test the concentration of misses that drives the larger error. [Sharp interval and sensitivity calculations](wide_transfer/offline-event-order-omission-dependence.csv)
+
+## A falsified return model can still propose a high-gain policy
+
+The frozen binding learner removes a map when a protected episode matches every decision prescribed by that map and still earns the reference payoff. Its deterministic threshold puts such an episode on the favorable side for every threshold that permits a positive outcome. The cancellation-blind map matches its own requested commands at all eight commitments. Two cancellations make the real payout fall to the reference level, so that episode removes the map even when its expected gain is high. [Binding update](wide_transfer/protected_event_order_queries.py)
+
+For independent neutral resets that all run this map, its probability of removal by the deterministic consistency test is $1-[(1-p)^8+8p(1-p)^7]^n$ after $n$ episodes. Other queries can also remove a map. This calculation isolates only the repeated complete-assignment check.
+
+| Cancellation rate | Mean fraction of oracle gain | Removal by 8 repeats | Removal by 16 repeats |
+| --- | ---: | ---: | ---: |
+| 4.5% | 92.01% | 32.14% | 53.95% |
+| 12% | 70.29% | 89.78% | 98.95% |
+
+A floor outcome falsifies the deterministic threshold assumption. Its frequency determines whether the approximate map still clears a return target. A stochastic decision test can use the negative episodes both to measure that frequency and to compare a second map that retains the optional report. The separate pressure and gain audits continue to govern operational release. [Exact elimination probabilities](wide_transfer/offline-event-order-binding-elimination.csv)

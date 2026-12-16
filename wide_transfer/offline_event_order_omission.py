@@ -45,11 +45,24 @@ def dependence():
                        single_slot_sensitivity=float(sensitivity))
 
 
+def threshold_survival():
+    """Evaluate a deterministic binding test on repeated neutral episodes."""
+    for error in (Fraction(9, 200), Fraction(3, 25)):
+        positive, gain = gated_payoff(0, 8, 1-error, 7)
+        for episodes in (1, 4, 8, 16):
+            yield dict(omission_rate=float(error), episodes=episodes, independent_gain=float(gain),
+                       threshold_consistency=float(positive**episodes),
+                       binding_elimination=float(1-positive**episodes))
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--dependence-output', type=Path)
+    cli.add_argument('--threshold-output', type=Path)
     args = cli.parse_args()
     write_csv(args.output, list(calculations()))
     if args.dependence_output:
         write_csv(args.dependence_output, list(dependence()))
+    if args.threshold_output:
+        write_csv(args.threshold_output, list(threshold_survival()))
