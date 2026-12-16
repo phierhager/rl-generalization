@@ -14,3 +14,17 @@ Each edited commitment symbol identifies a channel and hides its target. The las
 Native LavaGap is sparse for a different reason. The uniform command distribution has a 0.697% chance of clearing at least one of four courses under stationarity and a 0.0876% chance under the alternate goal. The respective probabilities of finding one positive episode in 16 resets are 10.58% and 1.39%. The finite-state calculation propagates positions, headings and waypoint visits through the four actions, draws all 15 native layouts uniformly and includes the 4.5% forward dropout in the dynamics law. Verification checked 3,600 stock MiniGrid decisions across all 15 layouts. [Exact calculation](wide_transfer/observation_live_credit_evidence_opportunity.py) · [Predicted rates for all five laws](wide_transfer/observation-live-credit-evidence-opportunity.csv)
 
 The calculations use independent randomization in neutral fixed-law resets. They quantify the opportunity to observe positive fitting evidence. Retained policies, alternative proposal routes, protected audits, arbitrary-time edits and pressure-conditioned harm require the separate live evaluation.
+
+## What an assumed binding saves in terminal queries
+
+A finite companion model supplies noiseless retained tones and separates knowing the groups of report symbols from knowing which commitment queries use which groups. It fixes the same three roles, three tones, four groups and ten-correct payout gate. A probe assigns a complete set of executable bindings. Each likelihood enumerates all 27 tone combinations per group and combines four independent groups. The role and tone permutations describe an explicit hypothesis class. The learner in the live experiment receives neither those group labels nor the binding classes. [Exact enumeration](wide_transfer/offline_resonance_assignment_opportunity.py)
+
+| Compatible binding model | Whole binding programs | Positive payoff in 16 trials with a single random program | Positive payoff in 16 trials drawing a new program each time |
+| --- | ---: | ---: | ---: |
+| Known role alignment, shared tone binding | 6 | 17.10% | 94.62% |
+| Known role alignment, separate tone bindings | 216 | 8.14% | 32.35% |
+| Unknown role alignment, separate tone bindings | 1,296 | 4.65% | 10.65% |
+
+Testing all six shared programs guarantees a positive payoff in the shared model. With all 1,296 bindings possible, even the best of those six programs has mean gain of 3.39% across worlds. It reaches 80% in six worlds. There are 72 worlds where all six shared programs always pay retreat. The best shared program is evaluated with knowledge of the world for this bound. A positive query under a restricted model can coexist with poor gain, and a negative query across all its programs can reflect an omitted binding. [Trial probabilities](wide_transfer/offline-resonance-assignment-opportunity.csv) · [Restricted bank ceilings](wide_transfer/offline-resonance-shared-binding-exclusions.csv)
+
+This comparison isolates a choice the next acquisition test can falsify. Under a shared binding, distinct coherent queries should discover payoff faster than repeated evaluation of one proposal. Evidence of different roles or payoffs must widen the bank before a negative screen is treated as an absence of opportunities. Any resulting policy still faces the independent admission and pressure tests.

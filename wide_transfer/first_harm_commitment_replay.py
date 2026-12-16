@@ -18,7 +18,8 @@ from wide_transfer.verify import ROOT
 
 OBSERVATION = 'observation_binding_transfer_external'
 REFIT = 'observation_refit_transfer_external'
-DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external', OBSERVATION, REFIT
+CREDIT = 'observation_live_credit_transfer_external'
+DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external', OBSERVATION, REFIT, CREDIT
 
 
 def cases(source, design):
@@ -89,7 +90,7 @@ def instrument(identity, switch, targets=None, *, design=preceding):
 
     arms = iter(design.study.ARMS)
     with patch.object(design, 'Episodes', Observed), patch.object(live, 'collect', collect_arm):
-        outcome = design.study.compare(design, identity)
+        outcome = design.study.evaluate_case(design.__name__, identity)
     payload = (json.dumps(outcome, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
     return payload, replayed, journal
 
@@ -126,7 +127,7 @@ def evaluate(source, design=preceding):
                 raise ValueError('the recorded command must first reveal the hidden effect at the loss clock')
             family, law, draw = identity
             pressure = {}
-            if design.__name__.endswith((OBSERVATION, REFIT)):
+            if design.__name__.endswith((OBSERVATION, REFIT, CREDIT)):
                 trace = row['arms'][arm]
                 start, trigger, alarm = (evidence[name] for name in ('episode_start', 'first_commitment', 'alarm'))
                 completed = [(finish, mode) for begun, finish, mode, _, _, _, verified in trace['sequence_renewals']
