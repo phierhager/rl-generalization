@@ -47,6 +47,9 @@ def restore(underlying, reference, horizon, policy, *, evidence=False):
 
 
 class Attempt(prior.Attempt):
+    def screening_pair(self, incumbent, planned):
+        return incumbent, 'complete' if 'complete' in planned else None
+
     def propose(self, trials, reference, commands, seed):
         if not self.archive.fit or self.archive.commands != commands or self.arm == prior.COLD:
             return super().propose(trials, reference, commands, seed)
@@ -83,9 +86,10 @@ class Attempt(prior.Attempt):
                 (_, _, selected), _ = development.rank(bank, old, fresh[0], collected, commands, horizon)
             planned['complete'] = prior.rules(old, commands, selected)
 
-        order = [incumbent] * binding.SCREEN
-        if 'complete' in planned:
-            order = [incumbent, 'complete'] * (binding.SCREEN // 2)
+        reference_name, challenger = self.screening_pair(incumbent, planned)
+        order = [reference_name] * binding.SCREEN
+        if challenger:
+            order = [reference_name, challenger] * (binding.SCREEN // 2)
             Random(f'{seed}:relative-binding-screen').shuffle(order)
         actors = {name: restore(None, reference, horizon, policy) for name, policy in planned.items() if name in order}
         results = {name: [] for name in actors}
@@ -96,8 +100,8 @@ class Attempt(prior.Attempt):
             results[name].append(checked[1])
         values = {name: mean(outcomes) for name, outcomes in results.items()}
         width = 1. - trials.floor
-        improves = 'complete' in values and values['complete'] >= values[incumbent] + development.ADVANTAGE * width
-        selected = 'complete' if improves else incumbent
+        improves = challenger is not None and values[challenger] >= values[reference_name] + development.ADVANTAGE * width
+        selected = challenger if improves else reference_name
         accepted = values[selected] >= trials.floor + binding.SCREEN_GAIN * width
         self.events.append(dict(start=start, mode=selected, accepted=accepted, binding=incumbent == 'partial',
                                 matches=len(mapping), bank=len(bank), charge=trials.world.spent - start,
@@ -107,13 +111,13 @@ class Attempt(prior.Attempt):
         return (planned[selected], 'payoff_binding_' + selected) if accepted else ((), 'payoff_binding_declined')
 
 
-def collect(design, identity, arm):
-    method = Attempt(prior.COLD if arm == FRESH else arm)
+def collect(design, identity, arm, *, method=None, namespace=NAMESPACE):
+    method = method or Attempt(prior.COLD if arm == FRESH else arm)
     def admit(learner, candidate, proof, ordinary, floor):
         method.admitted(learner, candidate, proof, ordinary, floor)
 
     with (patch.multiple(live, nominate=method.nominate, restore=restore), patch.object(prior.prior, 'admitted', admit)):
-        header, trace = live.collect(design, identity, live.HISTORY, NAMESPACE)
+        header, trace = live.collect(design, identity, live.HISTORY, namespace)
     if not trace.get('refused'):
         trace['binding_events'] = method.events
     return header, trace
@@ -127,12 +131,12 @@ def cases(first_draw, draws):
                 yield design.__name__, (family, law, draw)
 
 
-def evaluate(case):
+def evaluate(case, arms=ARMS, collector=collect):
     name, identity = case
     design, (family, law, draw) = import_module(name), identity
     rows, shared = [], None
-    for arm in ARMS:
-        header, trace = collect(design, identity, arm)
+    for arm in arms:
+        header, trace = collector(design, identity, arm)
         if shared is not None and shared != header:
             raise ValueError('all arms must share the original environment and assessment clocks')
         shared = header

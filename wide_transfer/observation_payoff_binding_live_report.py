@@ -21,23 +21,26 @@ def stage_mean(rows, key):
     return mean(values) if values else None
 
 
-def assemble(source, output, engineering):
+def load_draws(source, engineering, *, engineering_draw=ENGINEERING, draws=DRAWS, arms=study.ARMS):
     files = tuple(source.rglob('draw-*.csv'))
     shards = {path.stem: path for path in files}
-    if len(files) != len(shards) or set(shards) != {f'draw-{draw}' for draw in (ENGINEERING, *DRAWS)}:
+    if len(files) != len(shards) or set(shards) != {f'draw-{draw}' for draw in (engineering_draw, *draws)}:
         raise ValueError('require every registered scientific and engineering draw')
-    if shards[f'draw-{ENGINEERING}'].read_bytes() != engineering.read_bytes():
+    if shards[f'draw-{engineering_draw}'].read_bytes() != engineering.read_bytes():
         raise ValueError('engineering must reproduce the frozen service traces')
     rows = []
-    for draw in DRAWS:
+    for draw in draws:
         with shards[f'draw-{draw}'].open(newline='', encoding='utf-8') as stream:
             recorded = list(DictReader(stream))
-        expected = [(str(family), str(law), str(draw), arm) for _, (family, law, _) in study.cases(draw, 1) for arm in study.ARMS]
+        expected = [(str(family), str(law), str(draw), arm) for _, (family, law, _) in study.cases(draw, 1) for arm in arms]
         actual = [(row['family'], row['law'], row['draw'], row['arm']) for row in recorded]
         if actual != expected or any(len(row['trace_sha256']) != 64 for row in recorded):
             raise ValueError('require the exact matched roster with complete trace digests')
         rows.extend(recorded)
+    return rows, shards
 
+
+def aggregate(rows):
     buckets, matched = defaultdict(list), defaultdict(dict)
     for row in rows:
         buckets[row['family'], row['law'], row['arm']].append(row)
@@ -65,6 +68,12 @@ def assemble(source, output, engineering):
             full_by_final=sum(int(row['full_by_final']) > 0 for row in measured),
             **{phase: mean(float(row[phase]) for row in measured) if measured else None for phase in CLOCKS})
 
+    return cells, matched
+
+
+def assemble(source, output, engineering):
+    rows, shards = load_draws(source, engineering)
+    cells, matched = aggregate(rows)
     ordinary = sorted({(family, law) for family, law, arm in cells if law in REGIMES and arm == study.FRESH})
     controls = study.FRESH, study.PARTIAL
     learned = study.PROFILE, study.PAYOFF

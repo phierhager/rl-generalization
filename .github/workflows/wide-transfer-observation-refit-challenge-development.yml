@@ -1,0 +1,82 @@
+name: Compare reused observation policies against fresh fitting
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths: ['WIDE_TRANSFER_OBSERVATION_REFIT_CHALLENGE_DEVELOPMENT.md']
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  paired-draw:
+    name: Observation challenge draw ${{ matrix.draw }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        draw: [2290899, 2290900, 2290901, 2290902, 2290903, 2290904, 2290905, 2290906, 2290907, 2290908, 2290909, 2290910, 2290911]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/guarded-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
+          python -m pip install -r wide_transfer/guarded-native-requirements.txt
+      - env:
+          DRAW: ${{ matrix.draw }}
+        run: |
+          mkdir -p results
+          python -m wide_transfer.observation_refit_challenge_development --first-draw "$DRAW" --draws 1 --workers 2 --output "results/draw-$DRAW.csv"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: live-observation-refit-challenge-draw-${{ matrix.draw }}
+          path: results/
+          if-no-files-found: error
+
+  report:
+    needs: paired-draw
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/guarded-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
+          python -m pip install -r wide_transfer/guarded-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: live-observation-refit-challenge-draw-*
+          path: results/sources/
+      - run: python -m wide_transfer.observation_refit_challenge_report --source results/sources --engineering wide_transfer/observation-refit-challenge-engineering.csv --output results/report
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: live-observation-refit-challenge-report
+          path: results/report/
+          if-no-files-found: error
