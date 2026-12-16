@@ -19,6 +19,17 @@ The ordered parser activated only in revocable reports. In the nominated nested 
 
 Preservation, harm, stationary alarms, scope and refusal passed. Early and late gain, transfer, adaptive lift, exposure precision and adverse withdrawal failed. The exposure gate failed because nested closures had no exposure in any ordinary condition. Every arm recorded two operating raw-loss histories in Hanabi under misdirected pressure and one early assessment raw loss under aliased pressure. Paid and scope losses were zero. The largest primary conditional harm upper bound among exposed cells was 1.50%. Water-hammer final activity remained at 68 of 1,024 draws under aliased pressure and 77 under misdirected pressure, with upper bounds of 10.17% and 11.22%, above the 5% withdrawal threshold. Both unavailable-protection controls refused in all 6,144 arm histories at zero spend. [Registered verdict](wide_transfer/live-event-order-external-panel-verdict.json) · [Incidents](wide_transfer/live-event-order-external-incidents.csv)
 
+## Why water-hammer withdrawal was late
+
+Each of the 145 active adverse water-hammer histories had already raised an alarm and then received a fresh post-edit approval. A motion proposal supplied 144 of those approvals. None of the 145 latest attempts recorded a pre-admission command-pair challenge. The inherited pre-admission challenge is conditioned on reply routes and a retained graph archive. [Admission code](wide_transfer/observed_dynamics_service.py) · [Authenticated timing counts](wide_transfer/live-event-order-external-pressure-timing.csv)
+
+| Adverse law | Active at cutoff | Completed a pressure check since the latest release | First alarm after cutoff was a pressure loss |
+| --- | ---: | ---: | ---: |
+| Aliased | 68 | 36 | 30 |
+| Misdirected | 77 | 46 | 33 |
+
+The late failures remained on the same release and appeared in all three non-neutral modes. They arrived a mean of 1,316 interactions after cutoff in each law. The timing isolates a candidate for a future registered comparison between a protected command-pair check before release and the existing scheduled renewal. It leaves the changed schedule's effect on ordinary operating time and withdrawal to that test. One authenticated history for each adverse law and pressure mode reproduced byte for byte. [Independent timing replays](wide_transfer/live-event-order-external-pressure-timing-replays.csv) · [Timing calculation](wide_transfer/live_event_order_pressure_timing.py)
+
 ## Support acquired through protected queries
 
 Replay the first two active primary histories per shard in each nominated edit, plus up to two event-backed histories if distinct. All 256 final revocable assessment paths had zero propensity under the repeated scout's command rule. Of these, 206 matched a realized query program from the fit that admitted the active policy, accounting for 82.26% of assessed gain in the sample. The other 50 paths contributed 17.74%. In Tiny Hanabi, all 256 sampled paths had zero propensity under repeated scouting and the ordered query branch never ran. In water hammer, 35 of 256 paths had zero propensity, accounting for 5.92% of sampled gain. The bank comparison conditions on the observed history and the realized set of query policies. Transition support across changes requires separate evidence. [Exact path replays](wide_transfer/live-event-order-external-path-support.csv) · [Support calculation](wide_transfer/live_event_order_path_support.py)
