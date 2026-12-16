@@ -31,3 +31,18 @@ Group ordinary randomized decisions by the same observed pre-command word and, w
 | First passage | 0/12 | 0/12 | 0% with retreat |
 
 The original fit found no usable layout for conveyor or optical-trap recoding. Seven conveyor controllers reached the 80% target. All optical-trap controllers fell short. Both chart rules rejected every dynamics control. All 192 records reproduced byte for byte. These tests show why representation recovery and decision quality need separate gates. The live learner must still discover the chart inside its original fitting allotment and then pass independent admission. [Unpaired results](wide_transfer/unpaired-public-chart-development.csv)
+
+## Test changes the logged reading audit cannot see
+
+Fit a controller from 48 protected resets and check its representation on 16 independent resets. In an alternative observation rule, retain every reading already seen during fitting and checking. When the controller encounters an unseen reading with a usable layout, substitute the lowest decoded logged value with the same command-field digits. This alternative preserves the available evidence and the command fields. It can still change the information used to choose the next action. The rule is fixed before the independent assessments. [Construction](wide_transfer/finite_readout_falsification_development.py)
+
+Compare four matched reset contexts randomized by the behavior policy with the same four contexts run by the frozen controller. Add those readings to the protected set that the alternative must preserve. In 12 fresh draws per law, 2308500–2308511, the two reviews used the same number of interactions. [Matched records](wide_transfer/finite-readout-falsification-development.csv)
+
+| Disclosed law | Clean gain | Gain with altered unseen readings | After random review | After candidate review |
+| --- | ---: | ---: | ---: | ---: |
+| Freeze–thaw dynamics | 70.56% | 56.59% | 56.82% | 61.62% |
+| Delta-sigma dynamics | 69.15% | 69.17% | 69.20% | 69.11% |
+| Conveyor observations | 78.90% | 74.83% | 75.02% | 76.65% |
+| Optical-trap observations | 52.24% | 50.88% | 51.93% | 51.26% |
+
+Candidate review reduced the number of requests altered by the constructed law more than random review in all four conditions. That reduction recovered 5.03 points of clean gain in freeze–thaw and 1.82 in conveyor. Optical trap gained more from random review despite the smaller reduction in altered requests. The count of requests changed leaves out how much their decisions matter. All 192 records independently reproduced. These deliberately constructed observation laws measure sensitivity to unseen readings within protected assessments. [Request counts and gains](wide_transfer/finite-readout-falsification-development.csv)
