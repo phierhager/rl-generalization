@@ -5,7 +5,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import permutations, product
-from math import comb
+from math import ceil, comb
 from pathlib import Path
 
 from confirmatory.study import write_csv
@@ -102,6 +102,8 @@ def outcomes(kind):
                 sixteen_resets_draw_new=float(1-(1-single)**16),
                 sixteen_resets_distinct=float(without_replacement(misses, 16, group_outcomes)),
                 forty_eight_resets_draw_new=float(1-(1-single)**48),
+                any_sixteen_probe_detection_upper=float(min(1, 16*single)),
+                min_probes_for_95pct_detection=ceil(Fraction(19, 20)/single),
                 permanently_zero_plans=misses[Fraction(1)])
 
 
