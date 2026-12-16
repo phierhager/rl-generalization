@@ -42,6 +42,13 @@ class RestartingEvidence:
         return log_total
 
 
+def bounded_decline_log_factor(value, floor, fraction=0.5):
+    """Test a lower bound on the conditional mean of a protected score scaled to [0, 1]."""
+    if not (0.0 <= value <= 1.0 and 0.0 <= floor < 1.0 and 0.0 < fraction < 1.0):
+        raise ValueError('provide a bounded score, a mean floor below one and a betting fraction')
+    return log1p(fraction * (floor - value) / (1.0 - floor))
+
+
 def protected_log_factor(path, category, incumbent, noise, *, horizon=HORIZON):
     """Score an authenticated protected outcome against the incumbent's noise envelope."""
     low, high = noise

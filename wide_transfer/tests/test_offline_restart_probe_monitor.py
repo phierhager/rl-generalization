@@ -3,7 +3,7 @@ from math import exp, log, prod
 from random import Random
 
 from wide_transfer.offline_protected_query_design import WORLDS
-from wide_transfer.offline_restart_probe_monitor import RestartingEvidence, protected_log_factor
+from wide_transfer.offline_restart_probe_monitor import RestartingEvidence, bounded_decline_log_factor, protected_log_factor
 from wide_transfer.tests.test_offline_noisy_probe_evidence import protected_trace
 
 
@@ -29,6 +29,13 @@ def engineering_regimes():
 
 
 class RestartMonitorTests(unittest.TestCase):
+    def test_bounded_return_factor_across_outcome_distributions(self):
+        for outcomes in ((0.8, 0.8), (0.6, 1.0), (0.2, 1.0, 1.0, 1.0), (0.7, 1.0)):
+            expected = sum(exp(bounded_decline_log_factor(outcome, 0.8)) for outcome in outcomes) / len(outcomes)
+            self.assertLessEqual(expected, 1.0 + 1e-12)
+        with self.assertRaises(ValueError):
+            bounded_decline_log_factor(0.4, 1.0)
+
     def test_streaming_mixture_equals_explicit_bank(self):
         factors = (0.5, 1.5, 1.1, 0.03, 2.0, 0.7)
         monitor = RestartingEvidence()
