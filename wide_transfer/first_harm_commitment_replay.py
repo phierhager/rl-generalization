@@ -5,23 +5,23 @@ from collections import defaultdict
 from csv import DictReader
 import gzip
 from hashlib import sha256
+from importlib import import_module
 import json
 from pathlib import Path
 from unittest.mock import patch
 
 from confirmatory.study import write_csv
-from wide_transfer import adaptive_evidence_transfer_external as design
+from wide_transfer import adaptive_evidence_transfer_external as preceding
+from wide_transfer import history_return_live_development as live
 from wide_transfer.verify import ROOT
 
 
-BASE = 'adaptive-evidence-transfer-external'
-PRECEDING = ROOT / 'wide_transfer' / f'{BASE}-independent-replays.csv'
-INCIDENTS = ROOT / 'wide_transfer' / f'{BASE}-incidents.csv'
-learner = design.study.disclosed.development
+DESIGNS = 'adaptive_evidence_transfer_external', 'pair_credit_transfer_external'
 
 
-def cases(source):
-    with PRECEDING.open(encoding='utf-8', newline='') as file:
+def cases(source, design):
+    receipt = ROOT / 'wide_transfer' / f'{design.BASE}-independent-replays.csv'
+    with receipt.open(encoding='utf-8', newline='') as file:
         expected = {(row['family'], row['law'], int(row['draw'])): row['signed_sha256']
                     for row in DictReader(file) if row['cohort'] == 'operating_loss' and row['byte_exact'] == 'True'}
     found = {}
@@ -39,10 +39,10 @@ def cases(source):
     return found
 
 
-def instrument(identity, switch, targets=None):
+def instrument(identity, switch, targets=None, *, design=preceding):
     replayed, journal = {}, {}
     current_arm = None
-    collect = learner.live.collect
+    collect = live.collect
 
     class Observed(design.Episodes):
         def reset(self):
@@ -86,27 +86,29 @@ def instrument(identity, switch, targets=None):
         return collect(*args, **kwargs)
 
     arms = iter(design.study.ARMS)
-    with patch.object(design, 'Episodes', Observed), patch.object(learner.live, 'collect', collect_arm):
+    with patch.object(design, 'Episodes', Observed), patch.object(live, 'collect', collect_arm):
         outcome = design.study.compare(design, identity)
     payload = (json.dumps(outcome, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
     return payload, replayed, journal
 
 
-def evaluate(source):
-    previous = cases(source)
-    with INCIDENTS.open(encoding='utf-8', newline='') as file:
+def evaluate(source, design=preceding):
+    previous = cases(source, design)
+    incidents = ROOT / 'wide_transfer' / f'{design.BASE}-incidents.csv'
+    with incidents.open(encoding='utf-8', newline='') as file:
         alarms = defaultdict(dict)
         for row in DictReader(file):
-            if row['operating_raw_loss'] == 'True':
-                alarms[row['family'], row['law'], int(row['draw'])][row['arm']] = int(row['loss_alarm'])
+            alarm = row.get('raw_loss_alarm', row.get('loss_alarm'))
+            if alarm:
+                alarms[row['family'], row['law'], int(row['draw'])][row['arm']] = int(alarm)
     if set(previous) != set(alarms):
         raise ValueError('require the original operating-loss clocks and arms')
     for identity, (row, signed) in sorted(previous.items()):
-        reproduced, losses, journal = instrument(identity, row['switch'])
+        reproduced, losses, journal = instrument(identity, row['switch'], design=design)
         if reproduced != signed:
             raise ValueError('instrumentation must reproduce the complete registered outcome')
         selected = {arm: dict(losses[arm, alarm], alarm=alarm) for arm, alarm in alarms[identity].items()}
-        _, _, protected = instrument(identity, row['switch'], selected)
+        _, _, protected = instrument(identity, row['switch'], selected, design=design)
         for arm, evidence in selected.items():
             key = arm, evidence['episode_start']
             before_alarm = tuple(step for step in journal[key] if step[0] < evidence['alarm'])
@@ -128,5 +130,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--source', type=Path, required=True)
     cli.add_argument('--output', type=Path, required=True)
+    cli.add_argument('--design', choices=DESIGNS, default=DESIGNS[0])
     settings = cli.parse_args()
-    write_csv(settings.output, list(evaluate(settings.source)))
+    design = import_module(f'wide_transfer.{settings.design}')
+    write_csv(settings.output, list(evaluate(settings.source, design)))
