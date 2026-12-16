@@ -49,17 +49,26 @@ class RandomBank(credit.Policy):
         return super().start(reading)
 
 
-def refit(records, choices, predicted):
-    lookup = {program: index for index, program in enumerate(choices)}
+def review_features(choices):
     phi = np.eye(credit.PROFILES)
     psi = np.eye(len(choices)) - 1. / len(choices)
-    features = {(profile, program): np.concatenate((state, action, .5*np.outer(state, action).ravel()))
-                for profile, state in enumerate(phi) for program, action in zip(choices, psi, strict=True)}
+    return {(profile, program): np.concatenate((state, action, .5*np.outer(state, action).ravel()))
+            for profile, state in enumerate(phi) for program, action in zip(choices, psi, strict=True)}
+
+
+def review_design(records, choices, predicted, features):
+    lookup = {program: index for index, program in enumerate(choices)}
     design, residual = [], []
     for visits, paid in records:
         design.append(np.mean([features[item] for item in visits], axis=0))
         residual.append(paid - mean(predicted[profile, lookup[program]] for profile, program in visits))
-    weights, bias = credit.ridge.fit_dual(np.asarray(design), np.asarray(residual))
+    return np.asarray(design), np.asarray(residual)
+
+
+def refit(records, choices, predicted):
+    features = review_features(choices)
+    design, residual = review_design(records, choices, predicted, features)
+    weights, bias = credit.ridge.fit_dual(design, residual)
     correction = np.asarray([[features[profile, program] @ weights for program in choices]
                              for profile in range(credit.PROFILES)])
     return predicted + bias + correction

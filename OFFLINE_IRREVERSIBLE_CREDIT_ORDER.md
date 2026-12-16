@@ -53,3 +53,25 @@ On fresh draws 2309800–2309815, use the same 32 fitting resets and nominate ei
 | Solitaire action meanings | 80.35% | 74.21% | 78.16% | 82.18% | 90.02% |
 
 The wider bank improved the available oracle in every condition. The fixed three-program review earned the largest measured gain in each. After the Solitaire action edit it reached 80% on eight of 16 protected assessments, compared with three for six programs and five for staged pruning. The current budget resolves useful contrasts within a small bank and leaves a substantial selection gap as the bank grows. All 192 records independently reproduced. [Matched staged outcomes](wide_transfer/irreversible-staged-bank-development.csv)
+
+## Test uncertainty in the candidate's decision direction
+
+For each profile, compare a proposed program outside the original three with the best reviewed program inside that bank. The directional score divides cross-fitted terminal prediction error times the ridge radius of that contrast by its estimated positive gain. The radius reflects both programs' feature summaries and the directions spanned by the played programs. Compare its ranking with exact program coverage and disagreement between two independent fitting folds. Estimate all scores from 32 protected fitting and 32 protected review resets. Evaluate actual program contrasts against the hidden simulator table. [Procedure](wide_transfer/irreversible_directional_bank_development.py)
+
+| Disclosed family, predicted positive contrasts | Contrasts with lower true gain | Coverage AUC | Fold disagreement AUC | Directional uncertainty AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Bloom filter | 70 / 181 | 0.508 | 0.540 | 0.616 |
+| Solitaire | 31 / 160 | 0.613 | 0.438 | 0.629 |
+
+The directional rule required predicted gain above its error radius. It accepted zero expansions in the 64 matched histories on fresh draws 2309840–2309855. The unrestricted six-program rule expanded on 276 profiles and lowered true gain on 86 of those profiles. Requiring both fitting folds to favor the extension reduced expansion to 93 profiles, with 24 lower-gain decisions. Neither extension rule recovered the measured gain of fitting directly within three programs in any of the four conditions. A risk score can order candidate failures somewhat better while remaining too conservative for a useful certified frontier. All 256 arm records and 3,072 candidate contrasts reproduced exactly. [Matched bank outcomes](wide_transfer/irreversible-directional-bank-development.csv) · [Candidate-level uncertainty and payoff](wide_transfer/irreversible-directional-candidates.csv)
+
+Apply the same rule to fresh dictionary and Oh Hell draws, 2309860–2309875. Fit a monotone mapping from each score to the probability that a predicted-positive expansion gives lower true payoff. For each family, train that mapping on the other three families. This is a diagnostic of profile-level decision error in disclosed tasks. [Calibration procedure](wide_transfer/irreversible_directional_calibration.py)
+
+| Left-out family | Positive predictions | Observed lower payoff | Mean directional probability | Directional AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Bloom filter | 181 | 38.67% | 12.25% | 0.616 |
+| Solitaire | 160 | 19.38% | 23.49% | 0.629 |
+| Dictionary | 13 | 0% | 21.48% | — |
+| Oh Hell | 243 | 13.58% | 32.09% | 0.643 |
+
+Directional uncertainty gave the highest AUC of the tested scores in the three families with both outcomes. It had worse Brier error than the constant calibration baseline in Bloom and Oh Hell. Every tested mapping, including the directional one, offered zero expansions at the nominal 5% candidate-error threshold. The ranking reproduced across these tests. Absolute risk calibration and a nonzero reliable frontier remain unresolved. [Calibration records](wide_transfer/irreversible-directional-calibration.csv) · [Additional matched policies](wide_transfer/irreversible-directional-bank-additional.csv) · [Additional candidate outcomes](wide_transfer/irreversible-directional-candidates-additional.csv)
