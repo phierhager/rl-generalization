@@ -55,11 +55,17 @@ def compact(records):
     return 2 <= len(readings) <= ALPHABET
 
 
-def nominate(trials, reference, commands, seed, arm):
-    actor = DeadlineController(model.feedback.Uniform(commands, reference.fallback, f'{seed}:return-exploration'))
+def nominate(trials, reference, commands, seed, arm, *, exploration=None):
+    stream = f'{seed}:return-exploration'
+    independent = model.feedback.Uniform(commands, reference.fallback, stream)
+    actor = DeadlineController(independent)
     scout = trials.gather(actor, SCOUT, 'history_return_scout')
     if len(scout) != SCOUT or not compact(scout):
         return (), 'scout_declined'
+    if exploration is not None:
+        assigned = exploration(commands, reference.fallback, stream)
+        assigned.random.setstate(independent.random.getstate())
+        actor = DeadlineController(assigned)
     rest = trials.gather(actor, FIT - SCOUT, 'history_return_fit')
     if len(rest) != FIT - SCOUT:
         return (), 'incomplete_fit'
@@ -73,7 +79,7 @@ def nominate(trials, reference, commands, seed, arm):
     return (), 'screen_declined'
 
 
-def fit(self, world, reference, capability, deadline, seed, floor, score, *, arm, findings):
+def fit(self, world, reference, capability, deadline, seed, floor, score, *, arm, findings, exploration=None):
     original = boundary.ORIGINAL_FIT
     span = world.interface.horizon + 1
     challenges = (len(capability.catalogue.names) - 1) * pressure.REPAIR_CHALLENGES
@@ -84,7 +90,7 @@ def fit(self, world, reference, capability, deadline, seed, floor, score, *, arm
 
     start = world.spent
     with patch.object(world, 'discovery_scope', True):
-        rules, stage = nominate(trials, reference, commands, seed, arm)
+        rules, stage = nominate(trials, reference, commands, seed, arm, exploration=exploration)
     charge = world.spent - start
     source = tuple(trials.receipts)
     if charge != sum(item[2] for item in source):
@@ -110,13 +116,14 @@ def fit(self, world, reference, capability, deadline, seed, floor, score, *, arm
                                  history_return=stage)
 
 
-def collect(panel, identity, arm, namespace):
+def collect(panel, identity, arm, namespace, *, exploration=None):
     findings = []
     with ExitStack() as hooks:
         hooks.enter_context(patch.object(service, 'BASE_RENEWAL', boundary.spacing.monitor(1)))
         if arm != INHERITED:
             prior, portfolio = boundary.prior, boundary.portfolio
-            hooks.enter_context(patch.multiple(prior, FIT=partial(fit, arm=arm, findings=findings),
+            hooks.enter_context(patch.multiple(prior, FIT=partial(fit, arm=arm, findings=findings,
+                                                                 exploration=exploration),
                                               DECLARED_ROUTES=(*prior.DECLARED_ROUTES, TAG)))
             hooks.enter_context(patch.object(prior, 'restore_local', partial(restore, boundary.LOCAL_RESTORE)))
             hooks.enter_context(patch.object(portfolio, 'base_restore', partial(restore, boundary.PORTFOLIO_RESTORE)))
