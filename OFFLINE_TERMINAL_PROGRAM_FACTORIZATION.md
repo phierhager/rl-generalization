@@ -1,0 +1,18 @@
+# Estimate policy gain when the terminal return separates into decision blocks
+
+Consider a complete trajectory with randomized program choices in several decision blocks. Let $w_i^\pi$ be the likelihood ratio for replacing the logger's choice in block $i$ with the candidate's choice. Condition on the public contexts and assume that the logger assigns block programs independently given those contexts. The full trajectory ratio multiplies all block ratios. Its centered expansion is
+
+\[
+\prod_i w_i^\pi - 1 = \sum_{S\ne\emptyset}\prod_{i\in S}(w_i^\pi-1).
+\]
+
+When expected terminal payout is a sum of block-level terms, multiplying the payout by a centered product involving two or more blocks has expectation zero. The sum of single-block ratios therefore recovers the complete-policy gain against the logger. Subtract the corresponding estimate for the reference policy to estimate baseline-relative gain. If the payoff also contains terms involving adjacent pairs, add the centered product for each adjacent pair. This identity depends on which block choices can influence the payoff and on the contexts being unaffected by the logged choices. Sequential dependence outside that structure requires separate evidence. [Implementation](wide_transfer/terminal_program_factorization_development.py)
+
+On eight disclosed laws in four irreversible mechanisms, grant the known public decision blocks. Fit and freeze a candidate and a reference from the same three-program bank. Then independently randomize each block among the three programs. Use 12 fresh draws per law, 2310000–2310011. Compare whole-trajectory importance weighting, individual block corrections, and individual corrections with adjacent-pair terms. The synthetic dependent payoff averages the native normalized payoff and the share of adjacent blocks that selected the same program. Its true baseline-relative gain follows from exact program returns and the induced program frequencies. [Protected logging and exact reference values](wide_transfer/terminal-program-factorization-development.csv)
+
+| Payoff structure, 256 logging resets | Mean true gain | Whole-trajectory RMSE | Individual-block RMSE | Adjacent-pair RMSE | Individual-block mean bias |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent block payoffs | +0.94 points | 33.60 points | 3.30 points | 5.62 points | +0.44 points |
+| Payoff includes adjacent agreement | −12.72 points | 43.69 points | 17.25 points | 5.45 points | +13.23 points |
+
+In 67 of 96 draw-law combinations, no logged episode matched every candidate choice in all six blocks, even with 256 resets. The individual correction estimated gain accurately when the payoff separated. With the adjacent interaction it estimated a positive mean gain of 0.51 points while the true mean gain was negative. The adjacent correction had +0.76 points of mean bias and recovered the sign in all 96 interacting cases at the largest budget. The same correction added variance when the simpler structure held. Estimating departures from the logger at the level of justified interactions can preserve evidence that complete-trajectory weighting discards. All 2,304 estimator records reproduced exactly. [Complete estimator records](wide_transfer/terminal-program-factorization-development.csv)
