@@ -65,3 +65,22 @@ Here \(c_f\) is the cost of an independent complete pair. A shared short report 
 Use fresh disclosed draws 2310570–2310577 across eight laws in Bloom, Solitaire, dictionary compression and Oh Hell. Fix the candidate and reference from the usual 32 protected fitting episodes. The surrogate estimates one block's return from the first public context and the policy's planned program, and fills the other blocks with the policy's pooled forecast. Collect 48 full and short samples to choose the scale and 80 separate samples to measure the variance tradeoff. Each history also verifies the short observation and action prefix against eight matching complete resets per policy. The matched check ends before the first commitment. The variance calculation compares independent complete resets in all arms.
 
 The shared report cost 8.00 interactions on average, compared with 16.00 for two independent reports and 302 for a complete pair. The selected scale reduced the held-back variance per interaction in 36 of 64 histories with a shared report and four of 64 with separate reports. The average variance ratio was 0.996 for sharing and 1.006 for separate reports. The nominally strongest family was Solitaire, with an average shared-report ratio of 0.965. Bloom's corresponding ratio was 1.024. The first opening context predicted too little terminal variation to reproduce the large efficiency gain of the controlled fixture. All 1,024 matched prefix checks passed and all 128 records independently reproduced. [Complete variance results](wide_transfer/common-prefix-report-development.csv)
+
+## Estimate the common part of the return forecast
+
+The policies see the same distribution of public openings before they can act differently. A single forecast \(m\) therefore gives a control variate \(C=m(X_\pi)-m(X_b)\) with mean zero. Its scale and the forecast can be fitted on a separate pilot, and collecting \(C\) uses the openings of episodes already counted in the full-pair budget. Policy-specific forecasts instead give the contrast \(\delta=m_\pi-m_b\). The expected contrast on a shared short episode equals the expected value of \(Z=[\delta(X_\pi)+\delta(X_b)]/2\) on complete pairs. Under the checked prefix law, the adjusted gain is
+
+$$
+\mathbb{E}[D-\lambda C-\beta Z]+\beta\mathbb{E}[\delta(X)].
+$$
+
+On fresh disclosed draws 2310580–2310587, keep the four families, eight laws and source and comparison budgets fixed. Use the 48-episode pilot to shrink each opening's forecast toward the forecast from source episodes, then average the two fits to obtain \(m\). Fit adjustment weights on the same pilot and measure variance per interaction on 80 independent full and short samples per history. For scale selection with two predictors, first estimate the univariate projection of \(Z\) on \(C\), then estimate the cost-adjusted contrast scale on residuals. [Forecast fitting and fixed comparison](wide_transfer/separated_prefix_forecast_development.py)
+
+| Adjustment | Mean variance ratio | Histories with a reduction |
+| --- | ---: | ---: |
+| Original scalar shared report | 1.000 | 32/64 |
+| Frozen common forecast | 0.999 | 34/64 |
+| Calibrated common forecast | 0.946 | 46/64 |
+| Calibrated common forecast and policy contrast | 1.065 | 22/64 |
+
+The calibrated common forecast reduced estimated variance per interaction by 5.4% on average, with family-average reductions between 2.7% and 7.1%. Adding a separately estimated policy contrast increased variance in every family. This comparison measures variance after the same fitting and pilot costs in each arm. It provides no certification-power or harm estimate. All 1,024 matched prefix checks passed and all 256 records reproduced exactly. [Complete variance results](wide_transfer/separated-prefix-forecast-development.csv)
