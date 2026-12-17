@@ -1,0 +1,15 @@
+# Fresh gain checks found weak screened candidates in Dark Hex
+
+The frozen service sent a candidate to admission in 32 of 256 fresh Dark Hex histories. All 32 original gain checks remained unresolved. On 256 new protected resets per candidate, their average gain reached 5.31% of oracle improvement in the stationary law and 0.22% after command remapping. The simultaneous upper limits were 25.18% and 21.12%. The original return screen averaged 14.28%, and the independent ordinary portion of the original audit averaged 2.82%. These are separate results for screened candidates, with 224 other histories producing no offered candidate. [Registered design](WIDE_TRANSFER_CHECKED_REPRESENTATION_ADMISSION_DIAGNOSTIC.md) · [Verified cells](wide_transfer/checked-representation-admission-diagnostic-cells.csv)
+
+| Family | Candidates offered / draws | Original approvals | Candidate gain, stationary | Candidate gain, edited | Witness gain, edited | Edited witness lower bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native Dark Hex | 32/256 | 0 | 5.31% | 0.22% | 99.20% | 72.20% |
+| Photon-counter dynamics | 256/256 | 256 | 50.02% | 50.88% | 98.52% | 94.81% |
+| Sorbent-packing objective | 256/256 | 256 | 95.55% | 91.08% | 99.25% | 95.54% |
+
+Extending the gain check from 24 to 256 protected resets increased positive-gain crossings for the Dark Hex candidates from one to 32 in the stationary law and from zero to three after the edit. The longer audit therefore resolves small stationary gains, while the independently assessed mean remains far below the 80% target. The witness crossed the 24-reset gain check in all 32 matched histories in both laws. The preregistered classification remains unresolved because the issued witness lower bound, calculated across the 32 policy-fit draws, did not clear 80%. The candidate upper bounds nevertheless exclude near-oracle mean gain on this screened sample. [Registered verdict](wide_transfer/checked-representation-admission-diagnostic-verdict.json)
+
+Photon counting had full original approval and mean gain of roughly 50% under both laws, despite the near-oracle witness. Sorbent packing retained high gain under the edit. These controls show why evidence of ordinary improvement and evidence of near-oracle quality answer different questions. The shadows never changed the original approvals, and all authenticated shadow comparisons recorded zero raw losses.
+
+All 26 jobs succeeded. The 24 authenticated scientific sources supplied 768 fresh policy-fit histories and rebuilt all hosted report members exactly. The three engineering cases reproduced the earlier signed traces and shadow receipts, and all 48 selected scientific histories independently reproduced byte for byte. [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49974244996/artifacts/17079567741) · [Verification](wide_transfer/checked-representation-admission-diagnostic-verification.json) · [Source archive identities](wide_transfer/checked-representation-admission-diagnostic-signed-sources.csv) · [Independent replays](wide_transfer/checked-representation-admission-diagnostic-independent-replays.csv)
