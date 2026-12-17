@@ -24,3 +24,19 @@ Compare complete returns, subtracting the frozen report without correction, esti
 | Prefix changes policy-specific reports, true gain −3.60 points | 8,192 | 0.00% | 100.00% | 23.54% | 0.00% |
 
 With 24-interaction prefixes and the largest budget, the checked estimator used the correction in about a quarter of the favorable stable and policy-dependent cases. It reduced RMSE from 0.382 to 0.344 points and from 0.380 to 0.343 points, respectively. The checked correction did not consistently improve positive-certificate power at the tested budgets. None of its simulated negative-gain cases yielded a positive certificate. The lowest observed coverage across its cells and the full-return comparator was 99.83%. This measures inference about expected gain in controlled laws. Operational harm and the validity of the protected prefix scope must be established by the deployment study. All 288 records reproduced byte for byte. [Complete study grid](wide_transfer/prefix-prognostic-gain-development.csv)
+
+## Use one positive-gain test for the two pieces of evidence
+
+Build an independent group of evidence from one complete pair and $k$ shorter pairs. Subtract the report contrast from the complete return difference, then add the average of the $k$ independent early-report contrasts. Under matched prefix laws for each policy, each such score has conditional expectation equal to the full policy gain. With a known lower bound $-M$, the factor $1+\lambda Z/M$ is nonnegative for $\lambda\in[0,1)$ and has conditional expectation at most one under the null of nonpositive gain. A mixture of products over independent groups supplies a 5% test. Unlike summing two separate lower bounds, the test uses the variance of the combined score directly. The complete-return comparator uses the same form of test at its own outcome range. [Implementation](wide_transfer/paired_prefix_gain_development.py)
+
+Use a separate, charged pilot to choose from zero, one, three, seven and fifteen shortened pairs per complete pair. Keep the cheaper evidence only when a verified prefix law applies. On fresh simulated audits, use the original six report laws, two smaller positive gains and two zero-gain controls. Keep the four rollout budgets, three shorter-pair costs and 4,096 replications per condition. A full pair costs 304 interactions.
+
+| Law with short pairs costing 24 interactions | Full-pair-equivalent budget | Complete-return test | Checked combined test |
+| --- | ---: | ---: | ---: |
+| Stable report, +5.00 points | 256 | 30.54% | 17.55% |
+| Stable report, +5.00 points | 512 | 62.70% | 98.41% |
+| Policy-dependent report, +5.30 points | 512 | 72.56% | 99.32% |
+| Policy-dependent report, +2.50 points | 512 | 10.11% | 19.38% |
+| Policy-dependent report, +2.50 points | 2,048 | 54.05% | 99.61% |
+
+The stable-report procedure at the 512-pair budget used a mean of 335.79 complete pairs and 1,981.28 early-report pairs after the pilot. The smallest budgets still favored complete returns. All measured zero-gain false certificate rates for the two valid methods were at most 0.42%. If the truncated protocol interchanged the report distributions conditional on policy, the unchecked combined test issued a positive certificate on 99.54% of the negative-gain runs at the 512-pair budget. The checked procedure used complete returns and issued none. Faster estimation amplified the effect of an invalid prefix law. All 360 records independently reproduced. The gain test assumes the prefix law has been verified and leaves operational harm to a separate audit. [Complete packet comparison](wide_transfer/paired-prefix-gain-development.csv)
