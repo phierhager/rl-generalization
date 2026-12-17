@@ -128,3 +128,22 @@ Move the known command digit to the lowest position of the public integer in fou
 | Optical trap guidance | 12.24% | 35.82% | 44.12% |
 
 The low command digit passed verification in all 96 draw-law combinations. The original geometry provided a numeric fit in the conveyor cases and used its history fit in the other 72 combinations. The rearranged geometry supported a numeric fit in all 96. Detecting a command field can succeed while the surrounding representation needed to learn returns remains unresolved. Reordering the verified information recovered part of the inverse-control gain in optics and conveyor spacing. All 288 records reproduced byte for byte on fresh disclosed draws 2310430–2310437, with zero observed protected raw losses. [Complete records](wide_transfer/promoted-command-field-development.csv)
+
+## Screen repaired decisions when the original numeric layout also needed repair
+
+In four disclosed stationary mechanisms, the archived controller learned after detecting and promoting a command digit in the lowest position. Later observations passed through a second reversible encoding. Compare the existing chart-and-fit path, a fresh fit with the promoted field, an earlier fit aligned and screened against the fresh fit, and the earlier fit with the exact inverse supplied. The two screen arms use three protected resets per candidate in two slots wherever an alignment is available. Score every arm on 16 separate protected resets. [Implementation](wide_transfer/promoted_numeric_archive_development.py)
+
+| Disclosed mechanism | Fresh resets | Existing chart and fit | Fresh promoted fit | Screened promoted archive | Exact archive alignment |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Conveyor spacing | 16 | 44.14% | 47.78% | 50.16% | 52.74% |
+| Conveyor spacing | 32 | 46.34% | 50.28% | 53.91% | 52.74% |
+| Carrier tracking | 16 | 54.06% | 47.59% | 51.63% | 52.20% |
+| Carrier tracking | 32 | 54.07% | 52.31% | 52.14% | 52.20% |
+| Shunt damping | 16 | 99.33% | 88.43% | 95.20% | 94.17% |
+| Shunt damping | 32 | 99.31% | 95.16% | 97.23% | 94.17% |
+| Optical trap guidance | 16 | 9.11% | 21.79% | 29.39% | 39.06% |
+| Optical trap guidance | 32 | 11.51% | 30.95% | 42.44% | 39.06% |
+
+The current replies supported 54 alignments in 64 draw-budget pairs. The screen chose 26. The two screened arms had equal action charges in 55 of 64 pairs. Different retreat times accounted for the other nine. At 32 resets, holding to the five equal-charge optical draws gives 34.98% fresh gain and 39.48% screened archive gain. The wider 11.49-point difference includes the three unequal-charge draws. The original chart fit still led in carrier tracking and shunt damping.
+
+In the eight 32-reset optical archive offers, the aligned integer exactly matched the true inverse on 69.70% of readings in the screened arm's assessment histories. The archive policy chose the same action as with the exact inverse on 96.33% of those readings. One selected alignment matched only 7.00% of the original integers, agreed on 87.67% of actions and improved independent assessed gain by 19.55 points over the fresh fit on that draw. Both agreements are measured on observed assessment histories. The fit and screen do not receive the inverse. All 256 development records reproduced byte for byte on draws 2310460–2310467, with zero observed protected assessment raw losses. [Complete records](wide_transfer/promoted-numeric-archive-development.csv)
