@@ -85,3 +85,18 @@ Run a fresh development cohort, 2309960–2309971, with six disclosed numerical 
 | Freeze–thaw | 48.85% | 48.85% | 48.85% | 12 / 12 |
 
 On the 11 exactly matched shunt draws, gain increased from 75.86% to 87.98%. Optical trap improved with the wider span and the archive was selected on ten exactly matched draws. Conveyor also improved against both budget brackets, with three exactly matched draws. Carrier selected no archive on any draw. Its result reflects the sensitivity of fresh chart selection to the amount of fitting data. At 32 initial resets, the archive earned 81.02% in shunt against 80.44% at exact equal cost. All 144 protected records independently reproduced. [Cost and gain records](wide_transfer/cost-matched-numeric-transport-development.csv)
+
+## Live reuse of previously admitted numeric credit
+
+On eight fresh draws per law, 2310030–2310037, compare fresh chart repair with the same live service allowed to offer earlier numeric credit. Preserve numeric fitting evidence only after admitting its policy. Once a new chart passes the same held-back reply checks, align it to the earlier readings using public command replies. Put the transported policy and a fresh fit through the six existing screen resets. Keep the original service budget, independent gain test and repair-pressure checks. [Implementation](wide_transfer/live_archived_numeric_chart_development.py)
+
+| Disclosed observation edit | Early gain, fresh → reuse | Final gain, fresh → reuse | Freshly checked archive approvals |
+| --- | ---: | ---: | ---: |
+| Conveyor spacing | 35.30% → 44.55% | 47.57% → 59.41% | 5 of 8 |
+| Shunt damping | 31.08% → 33.70% | 86.06% → 90.15% | 3 of 8 |
+| Optical trap guidance | 10.49% → 35.18% | 31.52% → 70.94% | 8 of 8 |
+| Carrier tracking | 26.98% in both | 53.29% in both | 0 of 8 |
+| Delta-sigma noise shaping | 25.23% in both | 58.10% in both | 0 of 8 |
+| Freeze-thaw regulation | 17.81% in both | 46.28% in both | 0 of 8 |
+
+The screen evaluated eight archive offers in carrier tracking and chose fresh offers each time. No archive reached the screen in delta-sigma or freeze-thaw. In the other 288 matched draw-law combinations the gain clocks, cumulative gain, interaction spend and recorded incidents agreed. Each arm had 329 exposed histories with zero observed operating raw losses, paid losses, assessment raw losses or scope failures. Both inadequate-scope controls refused at zero spend in each arm. The reuse arm can also replace which fresh candidate competes in the existing screen. A matched-slot comparison is needed to attribute the full difference to transported credit. All 676 development records reproduced byte for byte. [Matched records](wide_transfer/live-archived-numeric-chart-development.csv)
