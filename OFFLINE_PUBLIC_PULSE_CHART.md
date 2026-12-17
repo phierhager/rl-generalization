@@ -100,3 +100,18 @@ On eight fresh draws per law, 2310030–2310037, compare fresh chart repair with
 | Freeze-thaw regulation | 17.81% in both | 46.28% in both | 0 of 8 |
 
 The screen evaluated eight archive offers in carrier tracking and chose fresh offers each time. No archive reached the screen in delta-sigma or freeze-thaw. In the other 288 matched draw-law combinations the gain clocks, cumulative gain, interaction spend and recorded incidents agreed. Each arm had 329 exposed histories with zero observed operating raw losses, paid losses, assessment raw losses or scope failures. Both inadequate-scope controls refused at zero spend in each arm. The reuse arm can also replace which fresh candidate competes in the existing screen. A matched-slot comparison is needed to attribute the full difference to transported credit. All 676 development records reproduced byte for byte. [Matched records](wide_transfer/live-archived-numeric-chart-development.csv)
+
+## Change one candidate in the same return screen
+
+On fresh draws 2310180–2310187, compare the same screens with or without the archive in one of the two numeric slots. When both fitted alternatives exist, the control evaluates the fresh policy in both slots on independent protected resets. The archive arm keeps one fresh slot and tests the transported policy in the other. The two arms faced the same assessed edit schedules and kept the live service budget and independent admission tests. [Matched-slot implementation](wide_transfer/live_numeric_archive_screen_development.py)
+
+| Observation edit | Final gain with two fresh slots | Final gain with archive slot | Freshly checked archive approvals |
+| --- | ---: | ---: | ---: |
+| Conveyor spacing | 45.21% | 56.08% | 5 of 8 |
+| Shunt damping | 84.79% | 90.64% | 4 of 8 |
+| Optical trap guidance | 34.22% | 52.61% | 6 of 8 |
+| Carrier tracking | 50.53% | 50.53% | 0 of 8 |
+| Delta-sigma noise shaping | 57.70% | 57.70% | 0 of 8 |
+| Freeze-thaw regulation | 39.32% | 39.32% | 0 of 8 |
+
+Conveyor, shunt and optical used 6, 8 and 8 matched screens per arm. The early lifts were 10.20, 2.40 and 16.79 points. Carrier used five matched screens per arm without a selected archive. Each arm exposed 48 histories with zero observed operating raw, paid, scope or assessment losses. Both inadequate-scope controls refused at zero spend. All 100 records reproduced exactly. These six disclosed laws isolate one screen slot under existing protection. Evaluating generalization requires a new held-out panel. [Matched-slot records](wide_transfer/live-numeric-archive-screen-development.csv)
