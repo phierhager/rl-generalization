@@ -59,13 +59,13 @@ class Reviews:
             if lower > 0. and risk_upper <= HARM_LIMIT:
                 self.frontier = max(self.frontier, count)
 
+    def unresolved(self, count):
+        bound = self.bounds.get(count)
+        exhausted = len(self.returns[count]) >= CHECKS[-1]
+        return not exhausted and (bound is None or bound[1] > 0. and bound[2] <= HARM_LIMIT)
+
     def next_count(self):
-        for count in range(BLOCKS, self.frontier, -1):
-            bound = self.bounds.get(count)
-            exhausted = len(self.returns[count]) >= CHECKS[-1]
-            if not exhausted and (bound is None or bound[1] > 0. and bound[2] <= HARM_LIMIT):
-                return count
-        return None
+        return next((count for count in range(BLOCKS, self.frontier, -1) if self.unresolved(count)), None)
 
 
 def oracle_contrast(task, law):
@@ -88,8 +88,9 @@ def observe_all_counts(contrast, seed):
     return returns, rng.random(count), rng.binomial(BLOCKS, .5, size=count)
 
 
-def one_replication(family, law, draw, arm, world, probabilities, task, contrast, returns, shocks, counts):
-    recorded = Reviews()
+def one_replication(family, law, draw, arm, world, probabilities, task, contrast, returns, shocks, counts,
+                    reviews=Reviews):
+    recorded = reviews()
     queries, first = 0, None
     values = np.arange(BLOCKS+1)*.992*contrast.mean()/BLOCKS - PENALTY*np.asarray(probabilities)
     truthful = max((count for count in range(1, BLOCKS+1)

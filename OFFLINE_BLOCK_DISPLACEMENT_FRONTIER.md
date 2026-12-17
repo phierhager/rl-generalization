@@ -14,3 +14,19 @@ Compare independent half-probability block switches, equal review counts for siz
 | Fault probabilities within the limit | 6 | 0 | 512.0 |
 
 Neither comparison released a policy by 512 pairs. At 2,048 pairs, independent half-probability switches still averaged only 31.9 full-displacement observations. In the additive law, the largest-first rule selected all six changes on every draw and the two comparisons selected averages of 3.91 and 5.00. In the near-bound law, largest-first abstained on 186 draws at 2,048 pairs, while the independent and balanced allocations selected averages of 2.57 and 1.46 changes. Directed reviews save evidence when the desired decision is readily certifiable or falsifiable. Recruiting evidence for smaller improvements helps when the largest candidate remains close to the limit. No released size exceeded the true 5% harm probability in these simulated comparisons. The oracle covers the fixed program bank, and the evidence cost assumes matched protected rollouts. All 11,520 records reproduced byte for byte on draws 2310270–2310293. [Complete records](wide_transfer/block-displacement-frontier-development.csv)
+
+## Keep a smaller policy change under review
+
+On fresh draws 2310310–2310333, use every fourth review on the unresolved size nearest the midpoint between the certified size and the highest unresolved size. The other reviews target the largest unresolved size. Leave the confidence bounds unchanged. Evaluate one additional stress law in which three and four changes incur a 22% fault probability while five and six changes remain within 5%. This disables any assumption that risk increases with the number of changes. [Acquisition rule](wide_transfer/hedged_block_displacement_development.py)
+
+In the near-bound law at 1,024 pairs, the reserved reviews released a positive policy in 95 of 192 cases, versus three for largest-first, 89 for independent switches, and zero for balanced counts. Mean gain was 10.19 points with reserved reviews and 0.47 with largest-first. Five reserved-review releases reached the true highest size. On the additive law both targeted rules reached the exact frontier in every case by 512 pairs, with mean costs of 310.7 and 239.3 pairs respectively. In the nonmonotone law at 2,048 pairs, reserved reviews released 90 policies with 7.40 points of mean gain. Largest-first released 64 with 7.68 points of mean gain. No released size violated the true harm bound or had nonpositive expected gain in these simulations. All 19,200 records reproduced exactly. [Fresh allocation comparison](wide_transfer/hedged-block-displacement-development.csv)
+
+## The cost of certifying a policy near the harm limit
+
+Even with independent direct fault measurements from a single policy, distinguishing 4% risk from a 5% threshold requires substantial data. Data processing applied to the binary release decision gives
+
+\[
+n\,D_{\mathrm{Bern}}(0.04\|0.05) \ge D_{\mathrm{Bern}}(0.80\|0.05)
+\]
+
+for 80% true release with at most 5% false release at the harm boundary. The lower bound is 1,693 samples. The exact nonrandomized binomial test needs 2,698. At the per-look risk tail used above, that test needs 8,557 samples, and its power at 1,024 is 1.22%. These calculations concern direct measurements of one unchanged policy and only its harm gate. Smaller changes can be certified earlier when they have wider harm margins. Additional structure can improve the sample budget if it gives independently checkable information about the relevant fault. [Risk-gate implementation](wide_transfer/block_displacement_frontier_development.py)
