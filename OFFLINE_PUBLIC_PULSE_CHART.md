@@ -115,3 +115,16 @@ On fresh draws 2310180–2310187, compare the same screens with or without the a
 | Freeze-thaw regulation | 39.32% | 39.32% | 0 of 8 |
 
 Conveyor, shunt and optical used 6, 8 and 8 matched screens per arm. The early lifts were 10.20, 2.40 and 16.79 points. Carrier used five matched screens per arm without a selected archive. Each arm exposed 48 histories with zero observed operating raw, paid, scope or assessment losses. Both inadequate-scope controls refused at zero spend. All 100 records reproduced exactly. These six disclosed laws isolate one screen slot under existing protection. Evaluating generalization requires a new held-out panel. [Matched-slot records](wide_transfer/live-numeric-archive-screen-development.csv)
+
+## Preserve a verified command field when its numeric position changes
+
+Move the known command digit to the lowest position of the public integer in four disclosed mechanisms. This permutation preserves every observation and its associated payoff. The learner still has to recover the digit from its training and validation tapes. Once it does, move the digit above a bounded residual field and fit the existing terminal-credit learner on the rearranged readings. The original layout and the original learner with the true inverse supply controls. All arms use 24 protected fitting resets and 16 matched assessment resets. [Implementation](wide_transfer/promoted_command_field_development.py)
+
+| Mechanism | Original layout search | Promote verified digit | Supplied inverse |
+| --- | ---: | ---: | ---: |
+| Conveyor spacing | 41.65% | 47.03% | 62.89% |
+| Carrier tracking | 51.30% | 50.29% | 50.52% |
+| Shunt damping | 82.30% | 81.74% | 79.97% |
+| Optical trap guidance | 12.24% | 35.82% | 44.12% |
+
+The low command digit passed verification in all 96 draw-law combinations. The original geometry provided a numeric fit in the conveyor cases and used its history fit in the other 72 combinations. The rearranged geometry supported a numeric fit in all 96. Detecting a command field can succeed while the surrounding representation needed to learn returns remains unresolved. Reordering the verified information recovered part of the inverse-control gain in optics and conveyor spacing. All 288 records reproduced byte for byte on fresh disclosed draws 2310430–2310437, with zero observed protected raw losses. [Complete records](wide_transfer/promoted-command-field-development.csv)
