@@ -12,3 +12,27 @@ Use fresh draws 2310780–2310787 in all five ordinary laws of the four previous
 | Native UnlockPickup | 0/40 | 6/40 | 0 | 8 | 14.97 → 80.08 |
 
 Across 3,840 native resets per arm, the reachable-untried rule increased door-opening episodes from 11 to 268 and key-drop episodes from 6 to 193. In the latent motif task the public context counts were identical and changing command assignments eliminated all above-retreat evidence. In that task the public reports evolve independently of the chosen commands until the terminal payoff. These results motivate checking whether commands influence public transitions before spending the protected budget on reachability. All 960 rows independently reproduced. The comparison measures payable discovery inside an authenticated protected scope. [Complete discovery records](wide_transfer/protected-frontier-scout-development.csv)
+
+## Check public command effects with a shared random pilot
+
+On fresh disclosed draws 2310800–2310811, give both policies eight pilot resets with independent uniform commands and leave 88 resets for the selected scout. Measure public reading changes immediately after each protected non-retreat command. Exclude the final action and ensuing terminal report. Compare the largest difference between command-specific change rates to 255 within-episode shuffles of the command labels. The shuffles keep the observed public sequence fixed under the sharp null that commands have no effect on it. Select reachability only with a randomization tail probability of at most 0.01 and a rate difference of at least ten points. Otherwise choose the repeated assignments. The same rule applies to all families and laws. [Randomization test and matched comparison](wide_transfer/protected_command_effect_scout_development.py)
+
+| Family | Reachability selected | Histories with a positive return after the pilot, repeated | Reachable untried | Checked choice |
+| --- | ---: | ---: | ---: | ---: |
+| Continuous first-passage restart | 60/60 | 60/60 | 60/60 | 60/60 |
+| Irreversible chip firing | 60/60 | 60/60 | 60/60 | 60/60 |
+| Latent ordered motifs | 0/60 | 29/60 | 0/60 | 29/60 |
+| Native UnlockPickup | 60/60 | 0/60 | 10/60 | 10/60 |
+
+In native retrieval, two histories earned a positive return during the common pilot, and ten more did so after switching to reachability. Across the full 96 resets, the checked choice produced 401 native episodes with a door opening and 306 with a key drop, compared with 44 and 30 for the repeated scout. The checked choice preserved all 39 positive post-pilot motif episodes from the repeated scout. The randomized effect is evidence that public readings respond to commands. Its usefulness for terminal reward remains a separate empirical question. All 2,160 rows reproduced exactly. [Matched pilot and discovery records](wide_transfer/protected-command-effect-scout-development.csv)
+
+## A controllable display can be irrelevant to the decision
+
+Keep the command-effect rule and both scouts fixed. In the disclosed stationary motif, add a display that reacts to a command only after the last irrevocable commitment. Its readings arrive before the terminal outcome, inside the original pilot window. All commitment observations, targets and payout rules are shared. Replay matched command sequences to verify that all decision observations and terminal payouts agree. Compare the unchanged and altered simulator on 24 fresh draws per version, with draw identities 2310840–2310863. [Shadow display and verification](wide_transfer/protected_reply_relevance_development.py)
+
+| Display | Reachability selected by the checked rule | Histories with positive discovery, checked rule | Histories with positive discovery, repeated scout |
+| --- | ---: | ---: | ---: |
+| Unchanged | 1/24 | 14/24 | 14/24 |
+| Controllable after final commitment | 24/24 | 0/24 | 10/24 |
+
+Every altered pilot gave an immediate public change-rate difference of at least 22 points. The test picked up genuine control of the display and routed the discovery budget away from the scout that still obtained 18 positive episodes in the altered world. The example isolates relevance as a separate requirement from establishing a causal action effect on an observation. All 432 records independently reproduced. [Complete stress-test results](wide_transfer/protected-reply-relevance-development.csv)
