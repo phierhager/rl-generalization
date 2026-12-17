@@ -147,3 +147,20 @@ In four disclosed stationary mechanisms, the archived controller learned after d
 The current replies supported 54 alignments in 64 draw-budget pairs. The screen chose 26. The two screened arms had equal action charges in 55 of 64 pairs. Different retreat times accounted for the other nine. At 32 resets, holding to the five equal-charge optical draws gives 34.98% fresh gain and 39.48% screened archive gain. The wider 11.49-point difference includes the three unequal-charge draws. The original chart fit still led in carrier tracking and shunt damping.
 
 In the eight 32-reset optical archive offers, the aligned integer exactly matched the true inverse on 69.70% of readings in the screened arm's assessment histories. The archive policy chose the same action as with the exact inverse on 96.33% of those readings. One selected alignment matched only 7.00% of the original integers, agreed on 87.67% of actions and improved independent assessed gain by 19.55 points over the fresh fit on that draw. Both agreements are measured on observed assessment histories. The fit and screen do not receive the inverse. All 256 development records reproduced byte for byte on draws 2310460–2310467, with zero observed protected assessment raw losses. [Complete records](wide_transfer/promoted-numeric-archive-development.csv)
+
+## Fit from a checked command field inside the live budget
+
+Keep the original live learner, evidence budget, candidate screen, release audit, pressure checks, retirement and repair. When its ordinary numeric layout and return fit are unavailable, test for a command field on disjoint parts of the existing protected scout tape. A validated field in the original reading or in a validated decoded chart can support a return fit after the representation moves that field above the remaining digits. The deployed controller records both transformations so independent scoring reconstructs the same actions. [Live implementation](wide_transfer/live_promoted_command_field_development.py)
+
+On four previously disclosed mechanisms, change the public representation at the existing concealed time. Move the command field to the lowest position, with a second comparison applying a reversible affine encoding afterward. Both edits preserve the latent evolution, command meanings and payoff. Use fresh draws 2310530–2310537 and keep the original stationary and both adverse controls.
+
+| Mechanism | Move only, final gain before → after adding promotion | Move and encode again, final gain before → after | Fresh checked approvals after the two-part edit |
+| --- | ---: | ---: | ---: |
+| Conveyor spacing | 30.42% → 30.42% | 15.04% → 43.20% | 7 of 8 |
+| Carrier tracking | 48.36% → 48.36% | 20.96% → 46.30% | 8 of 8 |
+| Shunt damping | 87.01% → 87.01% | 15.60% → 84.73% | 8 of 8 |
+| Optical trap guidance | 42.55% → 47.77% | 0.00% → 15.85% | 5 of 8 |
+
+The two-part edit produced 30 promoted fits and 28 fresh pressure-checked approvals. Fifteen fits promoted a field after decoding a chart and fifteen used a field checked in the current readout directly. In shunt damping the early mean rose from 11.04% to 64.31%, and the two late clocks both reached 84.73%. The controller recovered three fresh approvals after the one-part optical edit. Actual interaction charges matched on 31 of 32 one-part pairs and seven of 32 two-part pairs. Different admissions and repair schedules shifted the charges within the common limit.
+
+All stationary and adverse gains, exposure indicators and charged interactions agreed. Each arm had 154 exposed histories with zero observed operating raw, paid, assessment or scope losses. All 320 records reproduced byte for byte. These edits isolate a change in how a reusable command effect is encoded. This cohort measures that mechanism for the declared protected interface, with limited evidence about other kinds of observations or dynamics. [Matched records](wide_transfer/live-promoted-command-field-development.csv)

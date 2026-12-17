@@ -96,7 +96,7 @@ def echo(histories, commands, fallback):
     return None
 
 
-def promote(geometry, histories, commands, horizon, fallback):
+def promoted_fit(geometry, histories, commands, horizon, fallback):
     width, stride = geometry
     observed = {word for words, actions, _ in histories
                 for word, command in zip(words[:len(actions)], actions, strict=True) if command in commands}
@@ -106,7 +106,12 @@ def promote(geometry, histories, commands, horizon, fallback):
     normalized = [(tuple(chart.apply(word) for word in words), actions, payout) for words, actions, payout in histories]
     representation = base.Geometry(((width,inner,0),), tuple(chart.apply(word) for word in observed))
     weights, _ = credit.fit_factored(normalized, representation, None, commands, horizon)
-    return Decoded(base.Policy(representation, weights, commands, fallback), chart.apply)
+    return chart, base.Policy(representation, weights, commands, fallback)
+
+
+def promote(geometry, histories, commands, horizon, fallback):
+    chart, policy = promoted_fit(geometry, histories, commands, horizon, fallback)
+    return Decoded(policy, chart.apply)
 
 
 def evaluate(identity):
