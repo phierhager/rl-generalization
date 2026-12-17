@@ -141,6 +141,7 @@ COMPACT_PANELS = (
     ('live-ordinary-readout-credit-external', 'live_ordinary_factored_terminal_credit', 'conditional_upper', 4, True),
     ('live-numeric-transition-pressure-external', 'live_numeric_transition_pressure_check', 'conditional_upper', 4, True),
     ('live-unpaired-public-chart-external', 'live_unpaired_public_chart', 'conditional_upper', 4, True),
+    ('live-numeric-archive-screen-external', 'live_matched_archive_numeric_chart', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',

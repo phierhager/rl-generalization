@@ -22,10 +22,10 @@ Inactivity accounted for most of the average gap at every clock. At the final cl
 
 Reconstruct all three assessment clocks from the authenticated sources of four completed live studies. The panels cover additive recipes, ordinary numeric credit, transition-triggered pressure and unpaired observation repair. Use each study's registered primary arm and all five ordinary laws, for 80 first-assessment conditions in 16 families. Each condition has 1,024 independent draws. Recomputed point gains and active counts match every registered cell. [Analysis](wide_transfer/verified_service_gain_limits.py)
 
-For each family and law, a unit raw return gives normalized gain (M=(1-b)/(c-b)), with retreat (b) and the registered ceiling (c). This uses the public payoff limit of one, which can exceed the registered ceiling. At a fixed clock:
+For each family and law, a unit raw return gives normalized gain $M=(1-b)/(c-b)$, with retreat $b$ and the registered ceiling $c$. This uses the public payoff limit of one, which can exceed the registered ceiling. Use two optimistic substitutions at each clock.
 
-- Improving policy quality at the observed rate of admission can yield at most (M) times the active fraction, even with full assignment of every admitted controller.
-- Improving service while holding the measured quality of assigned policies fixed can yield at most their full-assignment gains plus (M) for every unserved draw. The calculation uses the independently assessed gain divided by its assignment share and raises negative normalized gains to zero for the upper bound.
+- Improving policy quality at the observed rate of admission can yield at most $M$ times the active fraction, even with full assignment of every admitted controller.
+- Improving service while holding the measured quality of assigned policies fixed can yield at most their full-assignment gains plus $M$ for every unserved draw. The calculation uses the independently assessed gain divided by its assignment share and raises negative normalized gains to zero for the upper bound.
 
 Use an exact binomial upper bound for the active fraction and an inverted bounded-mean betting test for the optimistic service calculation. The 480 one-sided bounds share a 5% error budget across conditions, clocks and the two calculations. The same bounds test both gain targets. The substitutions hold the observed assessment histories fixed. The registered harm estimates remain tied to the policies and assignment used in the actual studies. [Per-condition bounds](wide_transfer/verified-service-gain-limits.csv)
 
