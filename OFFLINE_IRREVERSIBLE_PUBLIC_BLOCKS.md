@@ -27,3 +27,18 @@ On eight new draws per law, 2310150–2310157, fit the same block representation
 | Dictionary compression | 0% | 0% | 0% | 0 of 8 |
 
 The largest mean gain among laws with a program offer was 63.96%, on the Bloom filter objective law. Neither continuous-control comparison produced a block offer. On the 272 ordinary and adverse histories per arm, exposure occurred in 244 program histories and 210 original histories. No operating raw losses, assessment raw losses, paid losses or scope failures were recorded, and both inadequate-scope controls refused at zero spend. The disclosed cohort measures candidate acquisition and independent admission with existing clocks. A broader safety or near-oracle claim requires a held-out sample. All 548 records reproduced byte for byte. [Matched live records](wide_transfer/live-irreversible-public-block-development.csv)
+
+## Explore with complete programs under the existing fitting budget
+
+On fresh draws 2310240–2310247, keep the first eight scout episodes and the original live certification procedure. When those scouts identify a block, use the remaining fitting resets to explore complete programs. The shared arm draws a complete program per episode and plays it in each block. The shortlist arm spends the last fitting resets on block-level random assignments among three programs nominated from earlier scout returns when at least 16 episodes are available. The control retains the original exploration. Both new arms use the same protected fitting and release budgets as the control. [Exploration comparison](wide_transfer/live_block_exploration_development.py)
+
+| Disclosed law | Final gain, original exploration | Final gain, shared programs | Final gain, shortlisted programs |
+| --- | ---: | ---: | ---: |
+| Dictionary compression, stationary | 7.68% | 20.83% | 22.26% |
+| Dictionary compression, observation | 1.55% | 10.56% | 8.01% |
+| Bloom filter, objective | 53.94% | 67.55% | 69.29% |
+| Bloom filter, observation | 58.79% | 59.30% | 60.36% |
+| Native solitaire, observation | 37.71% | 61.74% | 58.92% |
+| Native Oh Hell, observation | 51.28% | 50.25% | 52.59% |
+
+Shared exploration produced a fresh checked program in all eight solitaire recodings, compared with six for the original exploration. It produced four fresh programs in dictionary recoding, compared with one. Shortlisting helped some fixed-law means and gave smaller gains than sharing after both dictionary and solitaire recoding. Neither continuous comparator used the program exploration. Across the 208 operating and adverse histories per arm, observed exposure increased from 176 to 200 with sharing and 192 with shortlisting. No operating raw losses, assessment losses, paid losses or scope failures occurred, and both refusal controls spent zero. All 630 development records reproduced byte for byte. [Matched-budget development records](wide_transfer/live-block-exploration-development.csv)

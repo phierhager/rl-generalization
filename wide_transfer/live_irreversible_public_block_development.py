@@ -35,12 +35,15 @@ class Policy:
         if stage == -2 or word == self.block.idle:
             return stage, binding, None, context
         if stage == -1 and word not in self.block.suffix:
-            binding = self.plan.get(word)
+            binding = self.begin_block(word)
             return 0, binding, binding[0] if binding else None, context
         if stage >= 0 and word == self.block.suffix[stage]:
             following = -1 if stage + 1 == len(self.block.suffix) else stage + 1
             return following, binding, binding[stage+1] if binding else None, context
         return -2, None, None, context
+
+    def begin_block(self, word):
+        return self.plan.get(word)
 
     def start(self, observation):
         return self.step((-1, None, None, None), observation, self.reference.representation.start(observation))
@@ -79,12 +82,12 @@ def restore(underlying, reference, horizon, rules, *, evidence=False):
                                           tuple((word, tuple(commands)) for word, commands in plan), reference))
 
 
-def fit_offer(block, histories, commands):
+def fit_programs(block, histories, commands):
     if not 2 <= len(commands) <= 4:
-        return ()
+        return None
     records = blocks.complete_programs(block, histories, commands)
     if not records:
-        return ()
+        return None
     width = len(block.suffix) + 1
     labels = tuple(sorted({label for visits, _ in records for label, _ in visits}))
     options = tuple(product(range(len(commands)), repeat=width))
@@ -93,8 +96,16 @@ def fit_offer(block, histories, commands):
     scores = np.asarray([[float(fields[label, program] @ weights) for program in options] for label in labels])
     bank = blocks.ranking.choose_bank(scores)
     ranks = scores[:, bank].argmax(axis=1)
-    return tuple((label, tuple(commands[index] for index in options[bank[choice]]))
-                 for label, choice in zip(labels, ranks, strict=True))
+    programs = tuple(tuple(commands[index] for index in options[choice]) for choice in bank)
+    return labels, programs, ranks
+
+
+def fit_offer(block, histories, commands):
+    fitted = fit_programs(block, histories, commands)
+    if fitted is None:
+        return ()
+    labels, programs, ranks = fitted
+    return tuple((label, programs[choice]) for label, choice in zip(labels, ranks, strict=True))
 
 
 class Attempt(ORIGINAL_ATTEMPT):
