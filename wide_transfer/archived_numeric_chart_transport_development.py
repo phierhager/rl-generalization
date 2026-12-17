@@ -44,18 +44,18 @@ def histogram(rows, commands, command_count):
     return np.sqrt(counts / np.maximum(total, 1.)), origin
 
 
-def align(chart, source, target, old_echo, command_count):
+def align(chart, source, target, old_echo, command_count, limit=LIMIT):
     width, stride, phase, expected = old_echo
     old_words, old_commands = source
     new_words, new_commands = target
     decoded = (new_words * chart.inverse - chart.origin) % chart.modulus - chart.lower
-    if np.ptp(old_words) >= LIMIT:
+    if np.ptp(old_words) >= limit:
         return ()
     archived, start = histogram(old_words, old_commands, command_count)
     options = []
     scales = {ratio for sign in (1, -1) for ratio in (Fraction(sign), Fraction(sign * stride, chart.divider))}
     for ratio in sorted(scales):
-        if np.ptp(decoded) * abs(ratio) >= LIMIT:
+        if np.ptp(decoded) * abs(ratio) >= limit:
             continue
         numerator, denominator = ratio.numerator, ratio.denominator
         scaled = decoded * numerator

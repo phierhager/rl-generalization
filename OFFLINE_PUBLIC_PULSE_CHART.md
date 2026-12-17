@@ -70,3 +70,18 @@ Archive a numeric controller from 48 prior stationary resets. After a disclosed 
 | Optical trap | 39.11% | 39.11% | 63.83% | 63.83% |
 
 Archive alignment supplied a candidate at 16 resets in ten of 12 conveyor draws and ten of 12 shunt draws. It won the screen ten and six times, respectively. Carrier alignments lost every screen and optical trap produced none within the original span limit. These are fixed-law protected comparisons. The archive arm used the prior fitting episodes and up to nine additional screening resets. An equal-cost comparison is needed to attribute the observed gains to reusing earlier credit. All 288 records reproduced exactly. [Matched protected records](wide_transfer/archived-numeric-chart-transport-development.csv)
+
+## Match the live readaptation cost
+
+Run a fresh development cohort, 2309960–2309971, with six disclosed numerical mechanisms and a common wider alignment span of 262,144 integers. Give both arms the same 48-reset archive. The fresh-fit arm spends the interaction allowance for archive screens on additional randomized fitting episodes. Some protected screens end early by retreat, so full additional fitting resets can straddle the actual screen charge. Record fresh performance at both nearest budgets and keep the actual cost for every draw. The screen and independent assessment use the earlier rules. [Cost matching](wide_transfer/cost_matched_numeric_chart_transport_development.py)
+
+| Disclosed observation edit, 16 initial new resets | Fresh at lower cost | Fresh at upper cost | Screened archive | Exactly matched draws |
+| --- | ---: | ---: | ---: | ---: |
+| Conveyor | 53.79% | 54.23% | 62.27% | 3 / 12 |
+| Carrier | 29.84% | 25.08% | 38.78% | 4 / 12 |
+| Delta-sigma | 63.88% | 63.88% | 63.88% | 12 / 12 |
+| Shunt | 77.35% | 77.36% | 88.73% | 11 / 12 |
+| Optical trap | 49.24% | 49.24% | 63.08% | 12 / 12 |
+| Freeze–thaw | 48.85% | 48.85% | 48.85% | 12 / 12 |
+
+On the 11 exactly matched shunt draws, gain increased from 75.86% to 87.98%. Optical trap improved with the wider span and the archive was selected on ten exactly matched draws. Conveyor also improved against both budget brackets, with three exactly matched draws. Carrier selected no archive on any draw. Its result reflects the sensitivity of fresh chart selection to the amount of fitting data. At 32 initial resets, the archive earned 81.02% in shunt against 80.44% at exact equal cost. All 144 protected records independently reproduced. [Cost and gain records](wide_transfer/cost-matched-numeric-transport-development.csv)
