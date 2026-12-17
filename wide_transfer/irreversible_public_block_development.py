@@ -99,20 +99,22 @@ class Actor:
         return self.fallback if abort else state[-1]
 
 
-def complete_programs(block, evidence):
-    command_indices = {command: index for index, command in enumerate(credit.COMMANDS)}
+def complete_programs(block, evidence, actions=credit.COMMANDS):
+    command_indices = {command: index for index, command in enumerate(actions)}
     results = []
     for words, commands, payout in evidence:
         visits = block.visits(tuple(map(credit.unwrap, words[:len(commands)])))
         if not visits:
+            return []
+        if any(commands[age] not in command_indices for _, ages in visits for age in ages):
             return []
         results.append((tuple((label, tuple(command_indices[commands[age]] for age in ages))
                               for label, ages in visits), payout))
     return results
 
 
-def features(labels, options):
-    command_axis = np.eye(len(credit.COMMANDS)) - 1. / len(credit.COMMANDS)
+def features(labels, options, command_count=len(credit.COMMANDS)):
+    command_axis = np.eye(command_count) - 1. / command_count
     tag_axis = np.eye(len(labels))
     blocks = np.asarray([command_axis[list(option)] for option in options])
     local = blocks.reshape((len(options), -1))
