@@ -4,6 +4,8 @@ Take the first final local-reference release in each ordinary family, law,
 and shard. Reproduce its enrolled trace, then assess the two guards with the
 same fitted policy and a new shared assessment seed. This conditional sample
 describes the fitted releases and leaves the registered service scores intact.
+Path conflicts refer to the repeated scout that reuses a command whenever it
+revisits the same public reading and previous command.
 """
 
 import argparse
@@ -130,9 +132,9 @@ def replay(item):
     baseline = design.FAMILIES[family].baseline
     scale = terminal.ASSESSMENTS * (design.ceiling(family, law) - baseline)
     share = signed['scores']['final']['share']
-    unfamiliar = resumed = 0
-    gain, resumed_gain = 0., 0.
-    for trial, raw, _, valid, _ in original_paths:
+    unfamiliar = resumed = scout_conflicts = resumed_conflicts = 0
+    gain, resumed_gain, scout_conflict_gain = 0., 0., 0.
+    for trial, raw, _, valid, requests in original_paths:
         if not valid:
             raise ValueError('the signed path must have an authenticated assessment reset')
         attempted, reentered = path_scope(trial, direct['readings'])
@@ -142,12 +144,18 @@ def replay(item):
         gain += contribution
         if reentered:
             resumed_gain += contribution
+        if support.support(trial, requests) == 'zero_propensity':
+            scout_conflicts += 1
+            resumed_conflicts += reentered
+            scout_conflict_gain += contribution
     if not isclose(gain, signed['scores']['final']['gain'], rel_tol=0., abs_tol=1.e-12):
         raise ValueError('scope-attributed gains must reconstruct the signed assessment')
 
     return dict(family=family, law=law, draw=draw, shard=shard, source_sha256=sha256(canonical(row)).hexdigest(),
                 assessments=terminal.ASSESSMENTS, unfamiliar=unfamiliar, resumed=resumed,
                 assessed_gain=gain, resumed_path_gain=resumed_gain, share=share,
+                scout_conflicts=scout_conflicts, resumed_conflicts=resumed_conflicts,
+                scout_conflict_gain=scout_conflict_gain,
                 fresh_common_prefixes=direct['fresh_common_prefixes'],
                 fresh_local_gain=direct['local']['gain'], fresh_global_gain=direct['global']['gain'],
                 fresh_local_loss=direct['local']['raw_loss'], fresh_global_loss=direct['global']['raw_loss'])
