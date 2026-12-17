@@ -62,7 +62,7 @@ def signed_upper(candidate_only, reference_only, pairs, tail):
     return np.where(factor >= 0., frequency_high, frequency_low)*factor
 
 
-def world_results(world, random):
+def audits(world, random):
     pairs, candidate_extra = 0, np.zeros(REPEATS, dtype=int)
     counts = np.zeros((REPEATS, 4), dtype=int)
     true_harm = world.shared_harm + world.candidate_only
@@ -71,6 +71,12 @@ def world_results(world, random):
         counts += random.multinomial(added, world.categories, size=REPEATS)
         candidate_extra += random.binomial(added, true_harm, size=REPEATS)
         pairs += added
+        yield allocation, pairs, counts, candidate_extra
+
+
+def world_results(world, random):
+    true_harm = world.shared_harm + world.candidate_only
+    for allocation, pairs, counts, candidate_extra in audits(world, random):
         common, excess, avoided, _ = counts.T
         direct = cp_upper(common+excess+candidate_extra, allocation, TAIL)
         signed = signed_upper(excess, avoided, pairs, TAIL)
