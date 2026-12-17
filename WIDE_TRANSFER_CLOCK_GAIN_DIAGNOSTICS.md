@@ -17,3 +17,22 @@ The retrospective cohort uses 160 ordinary conditions across 32 first-assessment
 | Final | 22.95% | 56.93 points | 18.91 points | 1.21 points | 55 / 160 |
 
 Inactivity accounted for most of the average gap at every clock. At the final clock, 55 conditions still fell short of 80% when every observed policy received full assignment and unserved draws received oracle gain. These paired diagnostics distinguish a need for more timely admission from a need for better executable policies. The zero-assignment term within active draws was zero in this cohort. The first-assessment ledger retains the simultaneous uncertainty and harm decisions. [Per-condition diagnostics](wide_transfer/protected-transfer-clock-diagnostics.csv) · [Summaries by law](wide_transfer/protected-transfer-clock-diagnostics.json) · [Protected ledger](wide_transfer/protected-research-ledger.json)
+
+## Which improvement is necessary after the recent held-out edits?
+
+Reconstruct all three assessment clocks from the authenticated sources of four completed live studies. The panels cover additive recipes, ordinary numeric credit, transition-triggered pressure and unpaired observation repair. Use each study's registered primary arm and all five ordinary laws, for 80 first-assessment conditions in 16 families. Each condition has 1,024 independent draws. Recomputed point gains and active counts match every registered cell. [Analysis](wide_transfer/verified_service_gain_limits.py)
+
+For each family and law, a unit raw return gives normalized gain (M=(1-b)/(c-b)), with retreat (b) and the registered ceiling (c). This uses the public payoff limit of one, which can exceed the registered ceiling. At a fixed clock:
+
+- Improving policy quality at the observed rate of admission can yield at most (M) times the active fraction, even with full assignment of every admitted controller.
+- Improving service while holding the measured quality of assigned policies fixed can yield at most their full-assignment gains plus (M) for every unserved draw. The calculation uses the independently assessed gain divided by its assignment share and raises negative normalized gains to zero for the upper bound.
+
+Use an exact binomial upper bound for the active fraction and an inverted bounded-mean betting test for the optimistic service calculation. The 480 one-sided bounds share a 5% error budget across conditions, clocks and the two calculations. The same bounds test both gain targets. The substitutions hold the observed assessment histories fixed. The registered harm estimates remain tied to the policies and assignment used in the actual studies. [Per-condition bounds](wide_transfer/verified-service-gain-limits.csv)
+
+| Clock | Mean observed gain | Better service needed for 80% | Better policy needed for 80% | Both needed for 80% | Better service needed for 90% | Better policy needed for 90% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Early | 29.60% | 40 of 80 | 32 of 80 | 2 of 80 | 45 of 80 | 43 of 80 |
+| Independently sampled | 40.01% | 20 of 80 | 47 of 80 | 4 of 80 | 21 of 80 | 53 of 80 |
+| Final | 40.04% | 19 of 80 | 47 of 80 | 3 of 80 | 21 of 80 | 53 of 80 |
+
+At the final clock, 17 of 20 conditions in the unpaired-chart panel needed better policies. None had an upper bound below 80% when only admission was held fixed. Eleven of 20 additive-recipe conditions still needed better service. Observation edits accounted for all three conditions where both changes were necessary for 80%. In seven of the 16 observation cases, preserving the admission fraction constrained gain below 80%. In eleven, preserving policy quality constrained it below 80%. The balance changed with the study and the clock. [Summaries by clock, law and study](wide_transfer/verified-service-gain-limits.json)
