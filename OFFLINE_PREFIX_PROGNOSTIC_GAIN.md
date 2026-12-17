@@ -84,3 +84,31 @@ On fresh disclosed draws 2310580–2310587, keep the four families, eight laws a
 | Calibrated common forecast and policy contrast | 1.065 | 22/64 |
 
 The calibrated common forecast reduced estimated variance per interaction by 5.4% on average, with family-average reductions between 2.7% and 7.1%. Adding a separately estimated policy contrast increased variance in every family. This comparison measures variance after the same fitting and pilot costs in each arm. It provides no certification-power or harm estimate. All 1,024 matched prefix checks passed and all 256 records reproduced exactly. [Complete variance results](wide_transfer/separated-prefix-forecast-development.csv)
+
+## Pair different resets by a common opening group
+
+After a complete candidate episode with opening group \(G\), keep resetting the reference in the same ordinary law until its public opening belongs to \(G\). Retreat before either policy's first commitment on rejected reference resets. Because both policies share the opening law, the accepted reference has the correct marginal return distribution. Within a group the two complete returns are independent. With \(\mu_\pi(g)\) and \(\mu_b(g)\) their group-specific means, the variance of the paired difference is
+
+$$
+V_{\mathrm{matched}}=V_{\mathrm{independent}}-2\operatorname{Cov}\bigl(\mu_\pi(G),\mu_b(G)\bigr).
+$$
+
+For each target group \(g\) with probability \(p_g>0\), the expected number of rejected prefixes is \((1-p_g)/p_g\). Averaging their costs over the target group gives \((K-1)c_p\) for \(K\) groups and marginal average short-reset cost \(c_p\). The formula allows the missed resets to have different costs by group. With mean complete-pair cost \(c_f\), matching improves variance per interaction when
+
+$$
+\left(1+\frac{(K-1)c_p}{c_f}\right)
+\left(1-\frac{2\operatorname{Cov}(\mu_\pi(G),\mu_b(G))}{V_{\mathrm{independent}}}\right)<1.
+$$
+
+This pairing uses independent resets and keeps the original bounded score \(Y_\pi-Y_b\in[-1,1]\). In a fixed law, complete pairs are independent conditional on the frozen group rule. The gain test multiplies \(1+\eta(Y_\pi-Y_b)\) for several fixed stakes \(\eta\in[0,1)\) and averages the products. Their expected next factors are at most one under a nonpositive mean gain. A clock that cuts off an unfinished pair only observes a prefix of this test and keeps the anytime bound. All rejected prefixes use the protected interaction budget. [Matching and gain test](wide_transfer/protected_restart_matching_development.py)
+
+Use fresh disclosed draws 2310600–2310611 in the same eight laws. Fit the shared forecast on the same 32 source episodes and 48 pilot pairs. Split its ordered opening scores into either two or four equal-size groups of contexts. Compare with independent complete pairs that either set aside the calibration pilot or count its returns toward the same gain test. Both policies are fixed before the pilot. A second, exact-zero gain comparison uses the reference as both policies and independent pilot and test resets. All arms use the same total interaction clocks.
+
+| Pairing rule | Mean cost per comparison pair | Variance per interaction versus independent, same pilot | Gain crossings by 8,192 more interactions | By 16,384 | By 32,768 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent, set aside pilot | 302.0 | 1.000 | 2/96 | 10/96 | 14/96 |
+| Match two groups | 309.9 | 1.017 | 1/96 | 7/96 | 14/96 |
+| Match four groups | 325.6 | 1.029 | 1/96 | 8/96 | 14/96 |
+| Independent, count pilot | 302.0 | — | 13/96 | 16/96 | 19/96 |
+
+The clocks start after 4,832 source interactions and 14,496 pilot interactions. The variance ratios use the first 64 fresh pairs in each history. Both group sizes reduced raw variance on average, but their restart costs erased the savings across the four families. Counting the pilot in the independent gain test yielded the most crossings at all three clocks. In the exact-zero check the final counts were 1, 0, 0 and 3, respectively, out of 96 histories. All 768 records reproduced exactly. [Complete matched reset comparison](wide_transfer/protected-restart-matching-development.csv)
