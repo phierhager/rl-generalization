@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from dataclasses import astuple, dataclass
 from itertools import product
 from pathlib import Path
@@ -119,10 +120,9 @@ def collect(panel, identity, arm):
         return build.collect(panel, identity, arm, NAMESPACE)
 
 
-def evaluate(case):
-    family, kind, draw = case
-    panel = coordinates.prior.FAMILIES[family]
-    law = 'observation' if kind.startswith('move_digit') else kind
+def disclosed_readout_edit(panel, family, kind):
+    if kind not in ('move_digit', 'move_digit_then_affine'):
+        return nullcontext()
     task = panel.TASKS[family]
     original = task.observe
     moved = coordinates.MovedField(coordinates.STRIDES[family])
@@ -133,8 +133,15 @@ def evaluate(case):
         reading = moved.apply(original(world, 'stationary', active))
         return (29*reading + 713) % 1_000_003 if kind == 'move_digit_then_affine' else reading
 
+    return patch.object(task, 'observe', observe)
+
+
+def evaluate(case):
+    family, kind, draw = case
+    panel = coordinates.prior.FAMILIES[family]
+    law = 'observation' if kind.startswith('move_digit') else kind
     identity = family, law, draw
-    with patch.object(task, 'observe', observe):
+    with disclosed_readout_edit(panel, family, kind):
         header, control = collect(panel, identity, CONTROL)
         matched, promoted = collect(panel, identity, PROMOTED)
     if header != matched:

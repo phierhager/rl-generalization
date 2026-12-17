@@ -108,7 +108,7 @@ def fit_offer(block, histories, commands):
     return tuple((label, programs[choice]) for label, choice in zip(labels, ranks, strict=True))
 
 
-class Attempt(ORIGINAL_ATTEMPT):
+class ProgramOffers:
     def propose(self, trials, reference, commands, seed):
         original = base.proposals.propose
         start = len(self.events)
@@ -137,6 +137,10 @@ class Attempt(ORIGINAL_ATTEMPT):
             self.events[-1].update(block_checked=checked, block_offered=planned,
                                    block_nomination=bool(program and program[0][0][1] == MODE))
         return program, reason
+
+
+class Attempt(ProgramOffers, ORIGINAL_ATTEMPT):
+    pass
 
 
 def collect(panel, identity, arm):

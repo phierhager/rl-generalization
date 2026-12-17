@@ -35,7 +35,7 @@ class ProgramScout(service.Policy):
         return self.current if self.shared else self.random.choice(self.programs)
 
 
-class Attempt(service.Attempt):
+class ProgramExploration:
     shortlist = False
 
     def propose(self, trials, reference, commands, seed):
@@ -84,6 +84,10 @@ class Attempt(service.Attempt):
         if len(self.events) > prior:
             self.events[-1].update(shared_program_resets=wide, shortlist_program_resets=narrow)
         return proposal, result
+
+
+class Attempt(ProgramExploration, service.Attempt):
+    pass
 
 
 class ShortlistAttempt(Attempt):
