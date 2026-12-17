@@ -30,9 +30,13 @@ def stages(row, arm, totals, phase_totals):
     trace = row['arms'][arm]
     switch = row['switch']
     events = trace['binding_events']
+    earlier = [event for event in events if event['start'] < switch]
     current = [event for event in events if event['start'] >= switch]
     totals['draws'] += 1
-    totals['preedit_fit_histories'] += any(event['start'] < switch for event in events)
+    totals['preedit_fit_histories'] += bool(earlier)
+    totals['preedit_positive_fit_histories'] += any(event.get('fit_positive') for event in earlier)
+    totals['preedit_positive_resets'] += sum(event.get('fit_positive', 0) for event in earlier)
+    totals['preedit_screen_accepts'] += any(event.get('accepted') for event in earlier)
     totals['preedit_approvals'] += any(trial['approval'] and trial['finish'] < switch for trial in trace['trials'])
     totals['postedit_fit_histories'] += bool(current)
     totals['postedit_fits'] += len(current)
