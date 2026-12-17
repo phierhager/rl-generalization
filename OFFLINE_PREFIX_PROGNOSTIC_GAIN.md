@@ -40,3 +40,28 @@ Use a separate, charged pilot to choose from zero, one, three, seven and fifteen
 | Policy-dependent report, +2.50 points | 2,048 | 54.05% | 99.61% |
 
 The stable-report procedure at the 512-pair budget used a mean of 335.79 complete pairs and 1,981.28 early-report pairs after the pilot. The smallest budgets still favored complete returns. All measured zero-gain false certificate rates for the two valid methods were at most 0.42%. If the truncated protocol interchanged the report distributions conditional on policy, the unchecked combined test issued a positive certificate on 99.54% of the negative-gain runs at the 512-pair budget. The checked procedure used complete returns and issued none. Faster estimation amplified the effect of an invalid prefix law. All 360 records independently reproduced. The gain test assumes the prefix law has been verified and leaves operational harm to a separate audit. [Complete packet comparison](wide_transfer/paired-prefix-gain-development.csv)
+
+## Share a report taken before the policies diverge
+
+If the two policies take the same actions until an early public report \(X\), one authenticated short reset can evaluate both policy forecasts on that report. The short score \(Z^\star=m_\pi(X)-m_b(X)\) has the same mean as the forecast difference \(Z\) on two independently reset complete trajectories. Their variances can differ because the two forecasts on the shared report can be correlated. The combined estimator may subtract \(\lambda Z\) on complete pairs and restore \(\lambda Z^\star\) using the short resets.
+
+At fixed total cost, optimizing the number of complete and short samples gives an objective proportional to
+
+$$
+\sqrt{V_D-2\lambda\operatorname{Cov}(D,Z)+\lambda^2 V_Z}
++|\lambda|\sqrt{\frac{c_p}{c_f}V_{Z^\star}}.
+$$
+
+For positive direct variance, convexity and the derivative at zero show that some adjustment can reduce the variance per interaction exactly when
+
+$$
+\frac{|\operatorname{Cov}(D,Z)|}{\sqrt{V_D}}
+>
+\sqrt{\frac{c_p}{c_f}V_{Z^\star}}.
+$$
+
+Here \(c_f\) is the cost of an independent complete pair. A shared short report costs one protected reset. Independently gathering short reports for each policy costs two and replaces \(V_{Z^\star}\) with the sum of the marginal forecast variances. This comparison concerns estimation variance with truthful short-report transport. Valid gain tests also account for the range and cost of any pilot fitted before the comparison. [Estimator and scale selection](wide_transfer/common_prefix_report_development.py)
+
+Use fresh disclosed draws 2310570–2310577 across eight laws in Bloom, Solitaire, dictionary compression and Oh Hell. Fix the candidate and reference from the usual 32 protected fitting episodes. The surrogate estimates one block's return from the first public context and the policy's planned program, and fills the other blocks with the policy's pooled forecast. Collect 48 full and short samples to choose the scale and 80 separate samples to measure the variance tradeoff. Each history also verifies the short observation and action prefix against eight matching complete resets per policy. The matched check ends before the first commitment. The variance calculation compares independent complete resets in all arms.
+
+The shared report cost 8.00 interactions on average, compared with 16.00 for two independent reports and 302 for a complete pair. The selected scale reduced the held-back variance per interaction in 36 of 64 histories with a shared report and four of 64 with separate reports. The average variance ratio was 0.996 for sharing and 1.006 for separate reports. The nominally strongest family was Solitaire, with an average shared-report ratio of 0.965. Bloom's corresponding ratio was 1.024. The first opening context predicted too little terminal variation to reproduce the large efficiency gain of the controlled fixture. All 1,024 matched prefix checks passed and all 128 records independently reproduced. [Complete variance results](wide_transfer/common-prefix-report-development.csv)
