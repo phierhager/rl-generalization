@@ -36,3 +36,19 @@ Keep the command-effect rule and both scouts fixed. In the disclosed stationary 
 | Controllable after final commitment | 24/24 | 0/24 | 10/24 |
 
 Every altered pilot gave an immediate public change-rate difference of at least 22 points. The test picked up genuine control of the display and routed the discovery budget away from the scout that still obtained 18 positive episodes in the altered world. The example isolates relevance as a separate requirement from establishing a causal action effect on an observation. All 432 records independently reproduced. [Complete stress-test results](wide_transfer/protected-reply-relevance-development.csv)
+
+## Measure the cost of keeping both discovery options available
+
+Use fresh disclosed draws 2310880–2310891 and the same eight-reset pilot and 88-reset continuation. Compare the public-effect choice with equal allocation between the two scouts. A third rule uses equal allocation until one scout has two more positive resets than the other, then gives it three-quarters of the resets while the lead persists. Each assignment covers one complete authenticated reset, and both scouts remember only observations from the current episode. [Allocation implementation](wide_transfer/protected_scout_budget_development.py)
+
+Before the first positive outcome, the payoff-directed rule and equal allocation give the same first-discovery distribution. In a two-world example where the pre-discovery evidence has the same law in both worlds, suppose one scout has independent success probability \(p\) and the other zero, with their roles exchanged between worlds. With an even budget \(n\), equal allocation maximizes the worst-world first-discovery probability at \(1-(1-p)^{n/2}\). To see this, follow the allocations along the all-failure history. For a given number \(k\) of first-scout resets, the two failure probabilities are \((1-p)^k\) and \((1-p)^{n-k}\). Their average is smallest at \(k=n/2\) by convexity, and randomizing \(k\) cannot improve that lower bound on worst-world failure. Correct evidence identifying the useful scout can raise the probability to \(1-(1-p)^n\).
+
+| Family and condition | Positive histories after the pilot, public-effect choice | Equal allocation | Payoff-directed allocation |
+| --- | ---: | ---: | ---: |
+| Continuous restart, all ordinary laws | 60/60 | 60/60 | 60/60 |
+| Chip firing, all ordinary laws | 60/60 | 60/60 | 60/60 |
+| Ordered motifs, all ordinary laws | 32/60 | 23/60 | 23/60 |
+| Native retrieval, all ordinary laws | 8/60 | 4/60 | 4/60 |
+| Stationary ordered motifs with late display | 0/12 | 4/12 | 4/12 |
+
+Support for both scouts restored some first payoffs under the misleading display. In the ordinary motifs and native retrieval it reduced first discovery when the public-effect rule selected the better method. The payoff-directed rule obtained just one more positive ordinary motif reset than equal allocation and gave no additional discovery in native retrieval or the display case. Evidence was too sparse for the feedback rule to concentrate those budgets. All 2,268 rows independently reproduced. [Matched allocation records](wide_transfer/protected-scout-budget-development.csv)
