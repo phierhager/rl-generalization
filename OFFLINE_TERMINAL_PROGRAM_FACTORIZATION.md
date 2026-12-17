@@ -16,3 +16,16 @@ On eight disclosed laws in four irreversible mechanisms, grant the known public 
 | Payoff includes adjacent agreement | −12.72 points | 43.69 points | 17.25 points | 5.45 points | +13.23 points |
 
 In 67 of 96 draw-law combinations, no logged episode matched every candidate choice in all six blocks, even with 256 resets. The individual correction estimated gain accurately when the payoff separated. With the adjacent interaction it estimated a positive mean gain of 0.51 points while the true mean gain was negative. The adjacent correction had +0.76 points of mean bias and recovered the sign in all 96 interacting cases at the largest budget. The same correction added variance when the simpler structure held. Estimating departures from the logger at the level of justified interactions can preserve evidence that complete-trajectory weighting discards. All 2,304 estimator records reproduced exactly. [Complete estimator records](wide_transfer/terminal-program-factorization-development.csv)
+
+## Testing the interaction with protected resets
+
+On 96 fresh draw-law combinations, 2310060–2310071, apply the candidate independently to the even and odd blocks. Compare all four resulting policies in protected complete rollouts. Adding both joint-policy returns and subtracting the two mixed-policy returns cancels additive block terms at matched public context sequences. Compare this contrast with the same four policies on independent reset sequences at equal interaction cost. Flag estimates with absolute magnitude above five oracle-gain points as a development diagnostic. [Implementation](wide_transfer/terminal_interaction_review_development.py)
+
+| Contexts across the four policies | Resets per policy | Additive false flags, of 96 | Material adjacent interactions found, of 46 | Adjacent interaction RMSE |
+| --- | ---: | ---: | ---: | ---: |
+| Independent | 8 | 54 | 35 | 9.09 points |
+| Matched | 8 | 0 | 40 | 4.07 points |
+| Independent | 32 | 27 | 38 | 3.57 points |
+| Matched | 32 | 0 | 43 | 2.13 points |
+
+At eight resets per policy the matched design flagged one of the 50 adjacent-interaction cases below the materiality threshold. The review spent 4,832 interactions across the four policies, in addition to the protected candidate fit. The payoff perturbation was synthetic and the benchmark provided an exogenous context sequence that could be repeated across policies. A live system with only independent resets would need its own precision estimate. Dependence that cancels in this policy contrast can still affect other policy changes. These results measure falsification against a particular consequential interaction. All 1,152 records reproduced exactly. [Complete review records](wide_transfer/terminal-interaction-review-development.csv)
