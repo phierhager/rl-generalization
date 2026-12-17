@@ -64,6 +64,32 @@ def path_scope(trial, readings):
     return unfamiliar, resumed
 
 
+def before_unfamiliar(trial, readings):
+    prefix = []
+    reading = trial.observation
+    for step in trial.trace:
+        if learner.model.unwrap(reading) not in readings:
+            break
+        prefix.append(step)
+        reading = step[2].observation
+    return trial.observation, prefix
+
+
+def fixed_assessment(task, law, seed, rules):
+    reset, paths = terminal.authenticated_reset, []
+
+    def record(*args):
+        result = reset(*args)
+        paths.append(result[0])
+        return result
+
+    with patch.object(terminal, 'authenticated_reset', record):
+        score = terminal.score(task, law, seed, rules)
+    if len(paths) != terminal.ASSESSMENTS or not score['valid']:
+        raise ValueError('the fixed guard must run all independently authenticated assessments')
+    return score, paths
+
+
 @contextmanager
 def capture(original_paths, direct):
     with support.capture_final(original_paths):
@@ -78,8 +104,12 @@ def capture(original_paths, direct):
             direct['readings'] = frozenset(labels)
             global_guard = (((tag, variant, (labels, weights, commands, False)), guard),)
             stream = f'{seed}:independent-fixed-guard'
-            direct['local'] = terminal.score(task, law, stream, final)
-            direct['global'] = terminal.score(task, law, stream, global_guard)
+            direct['local'], local_paths = fixed_assessment(task, law, stream, final)
+            direct['global'], global_paths = fixed_assessment(task, law, stream, global_guard)
+            direct['fresh_common_prefixes'] = sum(
+                before_unfamiliar(local_path, direct['readings']) == before_unfamiliar(global_path, direct['readings'])
+                for local_path, global_path in zip(local_paths, global_paths, strict=True)
+            )
             return scored
 
         with patch.object(terminal, 'summarize', evaluate):
@@ -97,9 +127,6 @@ def replay(item):
     if (canonical(header) != canonical(expected) or canonical(trace) != canonical(signed)
             or len(original_paths) != terminal.ASSESSMENTS):
         raise ValueError('the guard diagnostic must reproduce the original signed history')
-    if not all(direct[guard]['valid'] for guard in ('local', 'global')):
-        raise ValueError('both assessment guards require a valid protected reset scope')
-
     baseline = design.FAMILIES[family].baseline
     scale = terminal.ASSESSMENTS * (design.ceiling(family, law) - baseline)
     share = signed['scores']['final']['share']
@@ -121,6 +148,7 @@ def replay(item):
     return dict(family=family, law=law, draw=draw, shard=shard, source_sha256=sha256(canonical(row)).hexdigest(),
                 assessments=terminal.ASSESSMENTS, unfamiliar=unfamiliar, resumed=resumed,
                 assessed_gain=gain, resumed_path_gain=resumed_gain, share=share,
+                fresh_common_prefixes=direct['fresh_common_prefixes'],
                 fresh_local_gain=direct['local']['gain'], fresh_global_gain=direct['global']['gain'],
                 fresh_local_loss=direct['local']['raw_loss'], fresh_global_loss=direct['global']['raw_loss'])
 

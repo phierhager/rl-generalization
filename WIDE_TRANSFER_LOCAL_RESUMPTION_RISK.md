@@ -16,6 +16,8 @@ Suppose each exposed block has a raw-loss probability bounded by \(q_i\), condit
 
 These bounds concern the distribution of the decision-relevant response. For example, if the response law given the reached history differs in total variation by at most \(\epsilon\) from the checked response law, the loss bound increases by at most \(\epsilon\). A gain lower bound decreases by at most \(\epsilon\) times the known range of the block contribution. Reentry into the same public vocabulary supplies no bound on \(\epsilon\) by itself.
 
+For a quota of 64 decisions, a 5% episode allowance permits a constant per-decision hazard of 0.0801%. With independent checks sharing that hazard, zero observed losses require 3,738 checks for a one-sided 95% exact upper bound below the permitted hazard. The live protocol's simultaneous tail of 0.00005 raises this to 12,357 checks. Whole-episode assessments can bound episode risk directly. An independently validated scope can also support a hazard bound that would be expensive to estimate at each decision.
+
 ## An exact partially observed example
 
 Start in scope. Each interaction has a familiar public reading with probability 90%. When the reading is unfamiliar, the agent takes its reference action and the hidden state is redrawn. It then stays fixed while readings are familiar. Either the hidden state always stays in scope or it is now out of scope with probability 25%. Each accepted decision earns one unit on success and otherwise ends the episode with raw loss. Its raw-loss probability is 0.05% in scope and 25% out of scope. A tighter-budget setting raises in-scope loss to 0.3%. All policies use the same decision quota implied by the 5% risk budget and the in-scope loss probability.
