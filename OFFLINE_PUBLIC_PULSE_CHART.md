@@ -57,3 +57,16 @@ The live comparison offered a decoded controller only when the existing structur
 | Optical trap | 0% | 28.79% | 28.79% | 6 / 8 |
 
 The median fresh approval took 11,954.5 interactions after the edit in conveyor and 10,156 in optical trap. The other 16 tested family-law combinations preserved the earlier mean gains. Both arms refused both inadequate-scope controls at zero spend. Across all 292 exact arm replays there were zero operating raw, paid or scope losses. The exposed cohorts were too small to establish the 5% population harm bound. The improvement was in finding a controller that could pass readmission. The measured decisions remain well below the 80% oracle target. [Live development records](wide_transfer/live-unpaired-public-chart-development.csv)
+
+## Reuse an earlier decision fit after recovering the chart
+
+Archive a numeric controller from 48 prior stationary resets. After a disclosed recoding, discover a candidate chart from new protected histories. Use distributions of readings conditioned on the previous randomized command to align the decoded readings with the archived coordinates. Keep at most two alignments preserving the archived command field. Compare each to fresh terminal credit on three protected resets, require a two-point screen advantage for switching, and measure the chosen policy on independent protected returns. The alignment search limits the span it considers to 65,536 integers. [Transport procedure](wide_transfer/archived_numeric_chart_transport_development.py)
+
+| Disclosed observation edit, fresh draws 2309920–2309931 | Fresh gain at 16 resets | Screened archive at 16 | Fresh gain at 48 | Screened archive at 48 |
+| --- | ---: | ---: | ---: | ---: |
+| Conveyor | 42.64% | 57.54% | 77.78% | 82.77% |
+| Carrier | 40.49% | 40.49% | 27.13% | 27.13% |
+| Piezoelectric shunt | 73.18% | 80.13% | 96.39% | 97.43% |
+| Optical trap | 39.11% | 39.11% | 63.83% | 63.83% |
+
+Archive alignment supplied a candidate at 16 resets in ten of 12 conveyor draws and ten of 12 shunt draws. It won the screen ten and six times, respectively. Carrier alignments lost every screen and optical trap produced none within the original span limit. These are fixed-law protected comparisons. The archive arm used the prior fitting episodes and up to nine additional screening resets. An equal-cost comparison is needed to attribute the observed gains to reusing earlier credit. All 288 records reproduced exactly. [Matched protected records](wide_transfer/archived-numeric-chart-transport-development.csv)
