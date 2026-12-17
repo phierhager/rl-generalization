@@ -40,36 +40,40 @@ class ProgramMix(factor.policy.credit.Policy):
         return super().action(state[:3], remaining, abort)
 
 
-def collect(panel, family, law, seed, reference, candidate, matched):
+def protected_rollouts(panel, family, law, seed, reference, candidate, matched):
     credit = factor.policy.credit
-    floor, span = panel.FAMILIES[family].baseline, panel.ceiling(family, law) - panel.FAMILIES[family].baseline
-    views, programs, charges = [], [], []
+    traces, charges = [], []
     for index, mask in enumerate(CONFIGURATIONS):
         actor = ProgramMix(reference, candidate, mask)
         streams = seed if matched else f'{seed}:{index}'
         outcomes, spent = credit.protected.probe(panel, family, law, streams, actor, REVIEW[-1])
-        values = credit.programs(outcomes)
-        plans = [tuple(item for _, item in visits) for visits, _ in values]
-        profiles = [tuple(profile for profile, _ in visits) for visits, _ in values]
-        native = np.asarray([(payout - floor) / span for _, payout in values])
-        agreement = np.asarray([sum(left == right for left, right in zip(sequence, sequence[1:])) / (len(sequence) - 1)
-                               for sequence in plans])
-        views.append(profiles)
-        programs.append((native, .5*(native + agreement)))
+        traces.append(credit.programs(outcomes))
         charge = np.asarray([len(actions) + 1 for _, actions, _ in outcomes]).cumsum()
         if charge[-1] != spent:
             raise ValueError('charge every protected reset and command')
         charges.append(charge)
-    if matched and any(profile != views[0] for profile in views[1:]):
+    return traces, np.sum(charges, axis=0)
+
+
+def payoff_views(traces, floor, span):
+    outputs = []
+    for values in traces:
+        plans = [tuple(item for _, item in visits) for visits, _ in values]
+        native = np.asarray([(payout - floor) / span for _, payout in values])
+        agreement = np.asarray([sum(left == right for left, right in zip(sequence, sequence[1:])) / (len(sequence) - 1)
+                               for sequence in plans])
+        outputs.append((native, .5*(native + agreement)))
+    return np.asarray(outputs)
+
+
+def verify_matched_contexts(traces):
+    profiles = [[tuple(profile for profile, _ in visits) for visits, _ in arm] for arm in traces]
+    if any(profile != profiles[0] for profile in profiles[1:]):
         raise ValueError('protected factorial arms must match their complete public context sequence')
-    return np.asarray(programs), np.sum(charges, axis=0)
 
 
-def assess(case, panel_ids):
-    (family, law, draw) = case
+def fit_plan(panel, family, law, seed):
     model, credit = factor.policy, factor.policy.credit
-    panel = import_module(panel_ids[family])
-    seed = f'engineering-terminal-interaction-review:{family}:{law}:{draw}'
     scout = credit.Policy(seed=f'{seed}:source-choice', shared=True)
     raw, evidence_charge = credit.protected.probe(panel, family, law, f'{seed}:source', scout, model.SOURCE)
     fitted = model.forecast(credit.programs(raw))
@@ -80,9 +84,21 @@ def assess(case, panel_ids):
     frequency = np.bincount(selected, minlength=len(choices)) / len(selected)
     baseline = np.r_[1., np.zeros(len(choices)-1)]
     actual_interaction = .5*np.sum((frequency - baseline)**2)
+    return reference, candidate, fitted, actual_interaction, evidence_charge
+
+
+def assess(case, panel_ids):
+    family, law, draw = case
+    panel = import_module(panel_ids[family])
+    seed = f'engineering-terminal-interaction-review:{family}:{law}:{draw}'
+    reference, candidate, _, actual_interaction, evidence_charge = fit_plan(panel, family, law, seed)
+    floor, span = panel.FAMILIES[family].baseline, panel.ceiling(family, law) - panel.FAMILIES[family].baseline
     rows = []
     for matched in (False, True):
-        values, charges = collect(panel, family, law, f'{seed}:factorial', reference, candidate, matched)
+        traces, charges = protected_rollouts(panel, family, law, f'{seed}:factorial', reference, candidate, matched)
+        if matched:
+            verify_matched_contexts(traces)
+        values = payoff_views(traces, floor, span)
         for label, output, truth in zip(('independent_payoffs', 'adjacent_agreement'), values.transpose(1, 0, 2),
                                         (0., actual_interaction), strict=True):
             difference = output[0] + output[3] - output[1] - output[2]
