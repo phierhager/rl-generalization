@@ -5244,6 +5244,8 @@ The fresh local-reference comparison passed seven of thirteen gates. After a pho
 
 The prospective transfer freeze keeps the three learners and the original interaction budget. Its two-family lift gate counts an active local policy after a fresh pressure-checked approval or a verified renewal after the edit. Hosted reproduction of the exact learner and scorer on disclosed engineering identities precedes selection of new families. [Transfer freeze](WIDE_TRANSFER_LIVE_LOCAL_SCOPE_TRANSFER_FREEZE.md)
 
+The hosted freeze reproduced all 90 learner arm records and the scoring files. The new panel spans remanent domain control, censored packet scheduling, irreversible spatial growth and native stochastic Garnet. Public-information witnesses reached 98.24%–99.32% of oracle gain across the twenty ordinary conditions. Eight prospective qualification replays reproduced the masked remanent fault after a familiar reading returned, with a seven-interaction delay to raw loss. The registered cohort uses 30,720 fresh matched histories. [Held-out registration](WIDE_TRANSFER_LIVE_LOCAL_SCOPE_TRANSFER_EXTERNAL.md)
+
 ## Which changes could close the gain gap across the tested policy banks?
 
 Across 120 ordinary conditions in six completed held-out panels, hindsight selection among the tested arms increased mean final gain from 31.66% to 31.70%. The selector could see independent assessments. Granting full operating assignment as well raised gain to 33.37%, with a simultaneous upper bound below 80% in 102 conditions. The result quantifies the limit of routing among the candidates these particular arms succeeded in learning and admitting. [Authenticated policy-bank analysis](WIDE_TRANSFER_POLICY_BANK_CEILING.md)
