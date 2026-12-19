@@ -11,8 +11,8 @@ from wide_transfer import first_harm_commitment_replay as audit
 from wide_transfer import live_local_history_scope_study as design
 
 
-def replay(identity, signed, serialized):
-    learner, panel = design.learner, design.panel
+def replay(identity, signed, serialized, *, learner=design.learner, panel=design.panel,
+           evaluate=design.evaluate_case, commitment_details=None):
     choose, collect = learner.Candidate.action, learner.collect
     world, arm = None, None
     losses = []
@@ -40,6 +40,8 @@ def replay(identity, signed, serialized):
                 self.commitment = dict(commit_clock=self.spent, episode_age=age, previous_command=previous,
                                        command=executed, scope_action=scope_action,
                                        last_unfamiliar_clock=self.unfamiliar_clock, pressure_stratum=self.delivered[1])
+                if commitment_details is not None:
+                    self.commitment.update(commitment_details(self.task, age))
             if (scope_action and scope_action['command'] == command
                     and not scope_action['abort'] and not scope_action['supported']):
                 self.unfamiliar_clock = self.spent
@@ -64,7 +66,7 @@ def replay(identity, signed, serialized):
 
     with (patch.object(panel, 'Episodes', Observed), patch.object(learner.Candidate, 'action', observe_action),
           patch.object(learner, 'collect', collect_arm)):
-        actual = design.evaluate_case(design.__name__, identity)
+        actual = evaluate(panel.__name__, identity)
     replayed = (json.dumps(actual, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
     expected_arms = {key for key, trace in signed['arms'].items() if trace['any_raw_loss']}
     if replayed != serialized or {loss['arm'] for loss in losses} != expected_arms:
