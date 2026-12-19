@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+import gzip
 from hashlib import sha256
 from importlib import import_module
 from itertools import product
@@ -133,8 +134,17 @@ def engineering(output, workers):
 
 
 def verify_engineering(directory):
-    with patch.multiple(existing, matrix=matrix, FIXTURE=FIXTURE, study=study):
-        existing.verify_engineering(directory)
+    digests = {}
+    for job in matrix(1):
+        family, law = job['task'], job['law']
+        source = directory / f'{family}-{law}-0.jsonl.gz'
+        line, = gzip.decompress(source.read_bytes()).splitlines()
+        row = json.loads(line)
+        if (row['family'], row['law'], row['draw']) != (family, law, study.ENGINEERING):
+            raise ValueError('the archived history must preserve the reserved identity')
+        digests[f'{family}:{law}'] = sha256(line).hexdigest()
+    if digests != read_json(FIXTURE):
+        raise ValueError('the hosted engineering stream differs from the sealed fixture')
 
 
 def main():
