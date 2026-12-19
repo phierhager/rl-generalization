@@ -53,13 +53,10 @@ jobs:
           python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
           python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
           python -m pip install -r wide_transfer/guarded-native-requirements.txt
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
-        with:
-          github-token: ${{ github.token }}
-          repository: phierhager/rl-generalization
-          run-id: 49984698028
-          pattern: live-local-scope-transfer-external-source-*
-          path: results/sources/
+      - name: Download and authenticate the original shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m wide_transfer.live_local_scope_recovery_sources --output results/sources
       - name: Reassemble the 240 original shards with the registered refusal label
         run: >-
           python -m wide_transfer.verify_live_local_scope_transfer_external_report
