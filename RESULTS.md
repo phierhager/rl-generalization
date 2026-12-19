@@ -5254,6 +5254,8 @@ With the same 96 retained readings, the exact protected gain limit for remapped 
 
 Requiring a new reading to recur in both halves of the same 96-episode training log raised protected terminal gain from 30.67% to 60.11% in Garnet command remapping, 13.47% to 67.85% in remanent dynamics and 7.18% to 37.15% in packet observation recoding. The exact Garnet limit reached 98.00%. Every guarded witness surpassed the 80% lower-bound target. The terminal-return learner missed that target in all three cases. All 24 scientific sources and 51 independent histories verified. [Equal-budget expansion results](WIDE_TRANSFER_LOCAL_SCOPE_REPLICATED_READING_SUPPORT_RESULTS.md)
 
+The repeat-supported live learner and its controls reproduced their 90 frozen engineering records before selection of the next held-out families. The registered comparison covers thermoelastic snap-through, stroboscopic phase unwrapping, irreversible sensor selection and native stochastic 2048. The directed pressure checks passed and public-information witnesses recovered 99.08%–99.31% of declared improvement. [Held-out registration](WIDE_TRANSFER_LIVE_REPLICATED_SCOPE_TRANSFER_EXTERNAL.md)
+
 ## Which changes could close the gain gap across the tested policy banks?
 
 Across 120 ordinary conditions in six completed held-out panels, hindsight selection among the tested arms increased mean final gain from 31.66% to 31.70%. The selector could see independent assessments. Granting full operating assignment as well raised gain to 33.37%, with a simultaneous upper bound below 80% in 102 conditions. The result quantifies the limit of routing among the candidates these particular arms succeeded in learning and admitting. [Authenticated policy-bank analysis](WIDE_TRANSFER_POLICY_BANK_CEILING.md)
