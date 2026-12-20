@@ -32,6 +32,19 @@ For each active reading–command pair absent from the finite training log, cons
 
 The 11.62% unseen-pair rate for the state guard is a fraction of decisions. The one-pair alternative has a 13.25% probability of harm among deployed episodes. A mixture with the reference can restrict unconditional harm to 5% by deploying the fitted policy on at most 37.75% of episodes. The alternative lies outside the protected simulator law used to measure the 99.10% gain. Rejecting such effects requires independent evidence that reaches their decision directions or an independently justified scope restriction. [First-visit calculation](wide_transfer/cyclic_untested_effect_risk.py) · [Engineering values](wide_transfer/checked-cyclic-untested-effect-risk.json)
 
+### Which unseen pairs require a check?
+
+Keep the policy fixed and suppose a perfect check can rule out an arbitrary harmful effect at one chosen reading–command pair. If at most one remaining pair can fail, checking every pair with an episode visit probability above 5% is necessary and sufficient. For an allowance of \(k\) simultaneous exceptions, the sum of the \(k\) largest unchecked visit probabilities gives a sufficient harm bound. Checking the largest probabilities first minimizes the number of checks for this bound. An unrestricted set of failures requires the probability of visiting any remaining pair. That probability accounts for dependencies between visits and can be computed directly on this disclosed simulator. [Exact forward recursion](wide_transfer/cyclic_untested_effect_risk.py)
+
+| Allowed exceptions | Raw-reading guard checks | Decision-state guard checks | Decision-state harm upper bound |
+| --- | ---: | ---: | ---: |
+| One | 17 | 76 | 1.92% |
+| Two | 36 | 76 | 3.83% |
+| Four | 56 | 207 | 4.48% |
+| Any, using fixed visit-probability order | 70 | 332 | 4.66% |
+
+With 76 checked pairs, the state guard still reaches at least one unchecked pair in 97.21% of episodes. With 331 checks in this order it reaches 5.57%, and with 332 checks it reaches 4.66%. An independent backward recursion verified the individual probabilities and the residual risks. These counts are for perfect pair validation on the disclosed law. No feasible validation procedure, sample cost, or model for the number of possible exceptions is inferred from the training data. [Validation frontier](wide_transfer/checked-cyclic-validation-frontier.json)
+
 ## Monitoring arbitrary-time edits
 
 An engineering replay used a model fitted from uncoded stationary readings. A new observation is checked against the predicted state after each executed command. An unreadable symbol or a contradictory reveal withdraws the candidate for the rest of that episode. In 96 paired traces per law with changes inside the episode, the monitor detected every dynamics, observation and command-semantics edit. Median delays were three, one and three interactions respectively. There were zero pre-edit alarms and zero alarms across the stationary traces. [Monitor reproduction](wide_transfer/cyclic_scope_change_development.py)
