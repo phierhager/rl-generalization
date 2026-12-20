@@ -27,16 +27,26 @@ def charge_lower(alternatives, success, price, target, risk=RISK):
     independent reset. The bound allows adaptive queries and stopping. None
     means the relaxed constraints already rule out the entire charge range.
     """
-    worlds, policies = alternatives.gain.shape
+    worlds = len(alternatives.gain)
     price, success = np.asarray(price, dtype=float), np.asarray(success, dtype=float)
     if (price.ndim != 1 or not price.size or success.shape != (worlds, price.size)
             or not np.isfinite(price).all() or not np.isfinite(success).all()
             or np.any(price <= 0.) or np.any((success <= 0.) | (success >= 1.))
             or not 0. <= target <= 1.):
         raise ValueError('require common full-support probe laws, positive charges, and an oracle fraction')
-    probes = len(price)
     probability = np.stack((success, 1. - success), axis=-1)
     information = rel_entr(probability[:, None], probability[None, :]).sum(axis=-1) / price
+    return bound_from_information(alternatives, information, target, risk, common_support=True)
+
+
+def bound_from_information(alternatives, information, target, risk=RISK, *, common_support=False):
+    """Use a simultaneous upper bound on the divergence in each ordered direction per interaction."""
+    worlds, policies = alternatives.gain.shape
+    information = np.asarray(information, dtype=float)
+    if (information.ndim != 3 or information.shape[:2] != (worlds, worlds) or not information.shape[-1]
+            or np.isnan(information).any() or np.any(information < 0.) or not 0. <= target <= 1.):
+        raise ValueError('require a nonnegative divergence matrix per probe and an oracle fraction')
+    probes = information.shape[-1]
     decisions = np.arange(worlds * policies).reshape(worlds, policies)
     charges = worlds * policies + np.arange(worlds * probes).reshape(worlds, probes)
     width = worlds * (policies + probes) + 1
@@ -63,19 +73,21 @@ def charge_lower(alternatives, success, price, target, risk=RISK):
 
     pairings = []
     for first, second in permutations(range(worlds), 2):
-        if not np.array_equal(success[first], success[second]):
+        evidence = information[first, second]
+        if np.any(evidence > 0.) and np.isfinite(evidence).all():
             pairings.append((first, second))
-        elif first < second:
+        elif first < second and np.all(evidence == 0.):
             alias = np.zeros((policies, width))
             alias[:, decisions[first]] = np.eye(policies)
             alias[:, decisions[second]] = -np.eye(policies)
             equal.extend(alias)
     equality = np.asarray(equal)
     equal_total = np.r_[np.ones(worlds), np.zeros(len(equal) - worlds)]
-    blocked = alternatives.excluded_releases(risk, conditional=True).any(axis=0)
+    blocked = alternatives.excluded_releases(risk, conditional=common_support).any(axis=0)
     maximum = np.r_[np.tile(~blocked, worlds), np.full(worlds * probes + 1, CHARGE_LIMIT)]
     variable_limits = list(zip(np.zeros(width), maximum, strict=True))
 
+    certified = 0.
     for _ in range(100):
         inequality, limit = np.asarray(limits), np.asarray(totals)
         fitted = linprog(objective, A_ub=inequality, b_ub=limit, A_eq=equality,
@@ -84,6 +96,11 @@ def charge_lower(alternatives, success, price, target, risk=RISK):
             return None
         if not fitted.success:
             raise ValueError(f'protected charge relaxation failed: {fitted.message}')
+        dual = np.minimum(fitted.ineqlin.marginals, 0.)
+        free = fitted.eqlin.marginals
+        residual = objective - dual @ inequality - free @ equality
+        # Correct numerical dual infeasibility with the bounds on the variables.
+        certified = max(certified, float(dual @ limit + free @ equal_total + np.minimum(residual, 0.) @ maximum))
         chosen = fitted.x[decisions]
         for first, second in pairings:
             p, q = chosen[first], chosen[second]
@@ -97,13 +114,8 @@ def charge_lower(alternatives, success, price, target, risk=RISK):
                 limits.append(support)
                 totals.append(0.)
         if len(limits) == len(inequality):
-            dual = np.minimum(fitted.ineqlin.marginals, 0.)
-            free = fitted.eqlin.marginals
-            residual = objective - dual @ inequality - free @ equality
-            # The residual correction keeps the reported lower bound valid even
-            # with slightly infeasible numerical dual coefficients.
-            return max(0., float(dual @ limit + free @ equal_total + np.minimum(residual, 0.) @ maximum))
-    raise ValueError('the charge relaxation did not settle within the cut limit')
+            break
+    return certified
 
 
 def examples():
