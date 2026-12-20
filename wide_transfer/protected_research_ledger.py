@@ -147,6 +147,7 @@ COMPACT_PANELS = (
     ('live-replicated-scope-transfer-external', 'replicated_local_reference', 'conditional_upper', 4, True),
     ('live-action-history-scope-transfer-external', 'executed_action_history', 'conditional_upper', 4, True,
      ('native_blackjack_clipped_risk_control',)),
+    ('live-checked-state-scope-transfer-external', 'checked_state_recurrence', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
