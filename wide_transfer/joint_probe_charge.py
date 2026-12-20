@@ -10,8 +10,10 @@ from scipy.special import rel_entr
 
 from confirmatory.study import write_csv
 from frontier import SHIFT_RADIUS, SOURCE_RETENTION, TASKS
+from wide_transfer.adaptive_probe_columns import solve
 from wide_transfer.decision_separation import Alternatives, common_frontier
 from wide_transfer.offline_decision_separation import CHANGED_ACTIONS, nondominated, single_shift_alternatives
+from wide_transfer.protected_decision_frontier import Probe
 
 
 CHARGE_LIMIT = 65_536
@@ -118,16 +120,20 @@ def examples():
     bank = Alternatives(gain, gain < 0, np.ones_like(gain), np.ones(3))
     yield 'shared_adequate_policy', bank, separated, [16., 16., 16.]
 
+
+def branching_cases():
     (task,) = (task for task in TASKS if task.reward == 'dense' and task.recovery == .35)
     retention = [[SOURCE_RETENTION[probe] - SHIFT_RADIUS * (probe == edit) for probe in CHANGED_ACTIONS]
                  for edit in CHANGED_ACTIONS]
     for horizon in (12, 24):
         bank = nondominated(single_shift_alternatives(task, horizon), RISK)
-        yield f'branching_{horizon}_decisions', bank, retention, [1.] * len(CHANGED_ACTIONS)
+        yield horizon, bank, retention
 
 
 def calculate():
-    for name, decisions, observations, price in examples():
+    branching = ((f'branching_{horizon}_decisions', bank, retention, [1.] * len(CHANGED_ACTIONS))
+                 for horizon, bank, retention in branching_cases())
+    for name, decisions, observations, price in (*examples(), *branching):
         success = np.asarray(observations)
         common, _ = common_frontier(decisions)
         for target in (.8, .9):
@@ -143,8 +149,20 @@ def calculate():
                        strongest_pair_lower=pair_lower, charge_limit=CHARGE_LIMIT)
 
 
+def adaptive_frontiers():
+    for horizon, bank, retention in branching_cases():
+        probes = tuple(Probe(1, np.column_stack((p, 1. - p))) for p in np.asarray(retention).T)
+        for budget in range(17):
+            bound = solve(bank, probes, budget, RISK)
+            yield dict(horizon=horizon, probes=budget, lower=bound.lower, upper=bound.upper,
+                       decision_rules=bound.decision_rules)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--adaptive-output', type=Path)
     args = parser.parse_args()
     write_csv(args.output, list(calculate()))
+    if args.adaptive_output:
+        write_csv(args.adaptive_output, list(adaptive_frontiers()))
