@@ -1,0 +1,11 @@
+# Recovering a public state from controlled trajectories
+
+A learner recovered the decision coordinates used by the supplied-state phase controller from the disclosed protected log. It received integer readings and executed commands. The procedure identified 15 latent states and 15 cue groups and predicted **1,810 of 1,810** revealed phases in an independent half of the log. An action-blind comparison predicted **638 of 1,810**. The recovered and supplied coordinates agreed up to relabeling for all **49,920** logged decision and available-command pairs. [Supplied-state result](WIDE_TRANSFER_LOCAL_SCOPE_SUPPLIED_STATE_RESULTS.md) · [Engineering record](wide_transfer/checked-cyclic-readout-disclosed-engineering.json)
+
+## Evidence for the state update
+
+The procedure proposes a discrete observation layout from recurrent public symbols, short arithmetic tracks and repeated cue groups. It estimates a deterministic cyclic update for each cue and command from successive revealed states. Both independent halves must support each update in distinct episodes and agree on its effect. The candidate then has to predict the next reveal through complete gaps using only the intervening readings and executed commands. Readout candidates that pass these checks must agree on the decision directions for each available command up to relabeling. [Learner](wide_transfer/checked_cyclic_readout.py)
+
+The two accepted phase layouts differed in orientation and gave equivalent decision directions. Shifting actions by one within calibration episodes caused the procedure to decline. The packet and thermoelastic engineering logs did not support the cyclic layout and also produced no model. On the disclosed phase trajectory prefix series, the first successful fit used 48 protected resets, with 24 in each half. [Reproduction](wide_transfer/cyclic_readout_development.py)
+
+The checked update and the return objective use different evidence. Here the readings and commands identify a candidate state coordinate, and the supplied-state comparison shows how much terminal credit the same coordinate can support. The next prospective comparison can measure policy gain from the learned coordinate and test whether recurring decision states can support decisions at new raw readings. The state checks and the operating risk audit measure separate outcomes.
