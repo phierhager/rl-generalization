@@ -17,11 +17,11 @@ from wide_transfer.scope_monitor_tasks import KEEP
 TRACES = 96
 
 
-def simulate(actor, law, identity):
+def simulate(actor, law, identity, *, switch=None):
     task = PhaseUnwrapping(f'checked-phase-monitor:{prior.RESERVED}:{identity}', law)
     try:
-        switch = 23 + 17 * identity % 79
-        first = task.reset(law, False, (0., 0.), (False, False))
+        switch = 23 + 17 * identity % 79 if switch is None else switch
+        first = task.reset(law, switch == 0, (0., 0.), (False, False))
         state = actor.features.start(actor.features.word(first))
         alarm, cause = (None, None) if state.valid else (0, 'reading')
         for age in range(task.horizon - 1):
