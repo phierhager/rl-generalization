@@ -19,7 +19,7 @@ from wide_transfer.scope_monitor_tasks import KEEP
 REPAIR_RESETS = 8
 
 
-def fit_reward(episodes, mechanism, commands):
+def fit_reward(episodes, mechanism, commands, *, horizon=PhaseUnwrapping.horizon):
     readout = mechanism.readout
     indices = {command: index for index, command in enumerate(commands)}
     active = [command for command in commands if command != KEEP]
@@ -36,7 +36,7 @@ def fit_reward(episodes, mechanism, commands):
                 destination = (state + mechanism.changes[cue, option] - goal) % readout.size
                 possible[indices[option]] = basis[destination]
             design[row] += possible[indices[command]] - possible.mean(axis=0)
-    design /= PhaseUnwrapping.horizon
+    design /= horizon
     design -= design.mean(axis=0)
     payout = np.asarray([value for _, _, value in episodes])
     gram = design @ design.T + terminal.PENALTY * np.eye(len(episodes))
