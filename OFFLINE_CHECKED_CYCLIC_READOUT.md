@@ -43,7 +43,7 @@ Keep the policy fixed and suppose a perfect check can rule out an arbitrary harm
 | Four | 56 | 207 | 4.48% |
 | Any, using fixed visit-probability order | 70 | 332 | 4.66% |
 
-With 76 checked pairs, the state guard still reaches at least one unchecked pair in 97.21% of episodes. With 331 checks in this order it reaches 5.57%, and with 332 checks it reaches 4.66%. An independent backward recursion verified the individual probabilities and the residual risks. These counts are for perfect pair validation on the disclosed law. No feasible validation procedure, sample cost, or model for the number of possible exceptions is inferred from the training data. [Validation frontier](wide_transfer/checked-cyclic-validation-frontier.json)
+With 76 checked pairs, the state guard still reaches at least one unchecked pair in 97.21% of episodes. With 331 checks in this order it reaches 5.57%, and with 332 checks it reaches 4.66%. An independent backward recursion verified the individual probabilities and the residual risks. The counts price perfect pair validation on the disclosed law. Practical release requires evidence for the assumed exception scope or a whole-policy audit under the operating law. For one frozen policy, 59 independent, representative, exposed episodes with zero observed harms suffice for a one-sided 95% binomial upper bound below 5%. A protected audit needs an outcome that reliably represents operational harm at the same assignment. [Validation frontier](wide_transfer/checked-cyclic-validation-frontier.json)
 
 ## Monitoring arbitrary-time edits
 
