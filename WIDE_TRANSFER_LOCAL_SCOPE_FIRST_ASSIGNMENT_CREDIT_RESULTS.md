@@ -1,0 +1,16 @@
+# Correcting the repeated-scout score failed to improve the fitted policies
+
+The two fits used the same 96 protected training episodes and the same expanded reading guard in all 1,024 comparisons. The first-assignment fit missed the five-point lift criterion and the 80% gain threshold in all four disclosed conditions. The paired loss was confirmed in packet and thermoelastic control. [Registered protocol](WIDE_TRANSFER_LOCAL_SCOPE_FIRST_ASSIGNMENT_CREDIT.md) · [Authenticated report](https://github.com/phierhager/rl-generalization/actions/runs/50558812884/artifacts/17337863485)
+
+| Disclosed edit | Repeated-command fit | First-assignment fit | Paired lift and simultaneous interval | Reused command share | Guarded public witness |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Garnet commands | 60.47% | 58.61% | −1.86 points [−5.15, 1.52] | 63.36% | 97.89% |
+| Packet observation recoding | 36.44% | 32.16% | −4.28 points [−7.53, −0.80] | 7.00% | 88.66% |
+| Thermoelastic dynamics | 76.82% | 66.74% | −10.08 points [−13.36, −6.26] | 41.90% | 60.85% |
+| Phase observation recoding | 43.39% | 43.35% | −0.04 points [−3.15, 3.08] | 7.99% | 80.11% |
+
+The prespecified Garnet-minus-packet lift was 2.42 points with a lower bound of −4.09, below the five-point requirement. Every full-witness lower bound cleared 95%. The guarded-witness lower bound cleared 80% in Garnet and packet control. In thermoelastic control, the repeated-command terminal fit exceeded the guarded witness by 15.97 points. The witness measures the payoff of its particular decisions under the guard. The best payoff permitted by that guard remains open. In phase control the teacher fit captured 46.23% while the same guard admitted 80.11% for the hand-coded public-history witness. That gap motivates a direct test of whether the learned features retain the relevant action history. [Simultaneous intervals](wide_transfer/local-scope-first-assignment-credit-cells.csv) · [Frozen verdict](wide_transfer/local-scope-first-assignment-credit-verdict.json)
+
+The first-assignment score measures a direction within the repeated logging law. This comparison used it to learn greedy controllers from terminal outcomes and tested those controllers on fresh protected resets. The exact score identity and the measured greedy policy effects concern different interventions. A live application would also need to track which episodes were generated under the repeated logging law when other protected scouts assign coherent programs. [Score identity](OFFLINE_REPEATED_ASSIGNMENT_CREDIT.md) · [Mixed scout](wide_transfer/live_block_exploration_development.py)
+
+All 34 GitHub Actions jobs passed. The 32 scored archives, engineering archive and hosted report authenticated. Independent assembly reproduced all three hosted report files. All four reserved histories and both endpoints of all 32 scientific shards reproduced exactly. [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/50558812884) · [Archive receipts](wide_transfer/local-scope-first-assignment-credit-signed-source-receipts.csv) · [Independent replays](wide_transfer/local-scope-first-assignment-credit-independent-replays.csv) · [Verification](wide_transfer/local-scope-first-assignment-credit-verification.json)
