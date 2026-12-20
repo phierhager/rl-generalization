@@ -5262,6 +5262,8 @@ First-assignment terminal credit missed all four registered five-point lift and 
 
 Exact phase-control planning under the expanded reading guard yielded 80.14% of oracle improvement across the 256 verified vocabularies. Every guarded witness was optimal under its fitted vocabulary. The unguarded optimum was 99.10%. This assigns 18.96 points of lost gain to the guard and leaves 33.91 points of feasible gain above the teacher fit. [Exact guarded optimization](OFFLINE_PHASE_READING_GUARD_LIMIT.md)
 
+Executed-action history raised matched protected terminal gain in packet observation control from 36.93% to 61.38%, with a paired lower lift of 20.03 points. Phase teacher and terminal gains were effectively unchanged. Garnet missed terminal preservation, and the registered phase recovery gates failed. All 24 scientific archives and 51 independent replays verified. [Verified action-history results](WIDE_TRANSFER_LOCAL_SCOPE_ACTION_HISTORY_RESULTS.md)
+
 ## Which changes could close the gain gap across the tested policy banks?
 
 Across 120 ordinary conditions in six completed held-out panels, hindsight selection among the tested arms increased mean final gain from 31.66% to 31.70%. The selector could see independent assessments. Granting full operating assignment as well raised gain to 33.37%, with a simultaneous upper bound below 80% in 102 conditions. The result quantifies the limit of routing among the candidates these particular arms succeeded in learning and admitting. [Authenticated policy-bank analysis](WIDE_TRANSFER_POLICY_BANK_CEILING.md)
