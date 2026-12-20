@@ -1,0 +1,1 @@
+{"gates": {"adverse_withdrawal": true, "early_joint_80": false, "early_native_archive": true, "harm": false, "late_joint_80": false, "paired_transfer": true, "preservation": false, "refusal": true, "scope": true, "stationary_monitor": true}, "late_joint_80": 0, "late_joint_90": 0, "ordinary": 8, "paired_tail": 0.003125, "passed": false}
