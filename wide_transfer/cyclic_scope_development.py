@@ -1,6 +1,7 @@
 """Evaluate structural and raw reading guards on the disclosed phase engineering case."""
 
 import argparse
+from collections import Counter
 from math import isclose
 from pathlib import Path
 from unittest.mock import patch
@@ -86,8 +87,15 @@ def fitted_engineering_case():
               for word, command in zip(observations[:-1], pressed, strict=True)]
     observed = sorted({word for word, _ in visits})
     observed_pairs = sorted({word * len(MOVES) + MOVES.index(command) for word, command in visits})
+    cells = {(direction, command) for direction in actor.supported for command in commands}
+    split = len(episodes) // 2
+    independent = []
+    for fold in (episodes[:split], episodes[split:]):
+        counts = Counter(cell for words, actions, _ in fold
+                         for cell in set(model.episode_cells(actor.features, words, actions)))
+        independent.append(min(counts[cell] for cell in cells))
     return dict(actor=actor, policy=policy, known=known, observed=observed, observed_pairs=observed_pairs,
-                charged=charged, episodes=len(episodes))
+                charged=charged, episodes=len(episodes), min_projected_pair_support=independent)
 
 
 def engineering():
@@ -101,6 +109,7 @@ def engineering():
         raise ValueError('the fitted policy must respect the independent backward value bounds')
     return dict(reserve=prior.RESERVED, fitting_interactions=case['charged'], fitting_episodes=case['episodes'],
                 supported_decision_states=len(case['actor'].supported), seen_readings=len(observed), guarded_readings=len(known),
+                min_projected_pair_support=case['min_projected_pair_support'],
                 raw_guard=raw, state_guard=semantic, raw_guard_upper=raw_upper, oracle=oracle)
 
 

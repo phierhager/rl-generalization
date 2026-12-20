@@ -59,12 +59,12 @@ class Features:
         return np.concatenate(([1.], self.codes[direction] if direction is not None else self.empty))
 
 
-def episode_directions(features, words, pressed):
+def episode_cells(features, words, pressed):
     state = features.start(features.word(words[0]))
     for index, command in enumerate(pressed):
         direction = features.direction(state)
         if direction is not None:
-            yield direction
+            yield direction, command
         state = features.advance(state, command, features.word(words[index + 1]))
 
 
@@ -72,9 +72,8 @@ def independently_repeated(features, episodes):
     split = len(episodes) // 2
 
     def covered(fold):
-        evidence = Counter(direction for words, pressed, _ in fold
-                           for direction in set(episode_directions(features, words, pressed)))
-        return {direction for direction, resets in evidence.items() if resets >= 2}
+        evidence = Counter(pair for words, pressed, _ in fold for pair in set(episode_cells(features, words, pressed)))
+        return {pair for pair, resets in evidence.items() if resets >= 2}
 
     return frozenset(covered(episodes[:split]) & covered(episodes[split:]))
 
@@ -83,14 +82,20 @@ def independently_repeated(features, episodes):
 class Candidate:
     features: Features
     weights: np.ndarray
-    supported: frozenset
+    choices: dict[int, tuple[int, ...]]
     commands: tuple
 
+    @property
+    def supported(self):
+        return frozenset(self.choices)
+
     def command(self, direction):
-        if direction not in self.supported:
+        offered = self.choices.get(direction)
+        if not offered:
             return self.features.reference
         # Every decision feature is a common intercept plus one state indicator.
-        return self.commands[int(np.argmax(self.weights[0] + self.weights[1 + direction]))]
+        values = self.weights[0, offered] + self.weights[1 + direction, offered]
+        return self.commands[offered[int(np.argmax(values))]]
 
 
 def propose(episodes, commands, horizon, reference=KEEP):
@@ -100,7 +105,14 @@ def propose(episodes, commands, horizon, reference=KEEP):
     if fitted is None:
         return None
     features = Features(fitted, commands, reference)
-    supported = independently_repeated(features, episodes)
-    if not supported:
+    evidence = independently_repeated(features, episodes)
+    choices = {}
+    for direction in range(fitted.readout.size):
+        if (direction, reference) not in evidence:
+            continue
+        indices = tuple(index for index, command in enumerate(commands) if (direction, command) in evidence)
+        if len(indices) > 1:
+            choices[direction] = indices
+    if not choices:
         return None
-    return Candidate(features, credit.terminal_weights(episodes, features, horizon), supported, commands)
+    return Candidate(features, credit.terminal_weights(episodes, features, horizon), choices, commands)

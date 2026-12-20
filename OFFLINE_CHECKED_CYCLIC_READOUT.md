@@ -10,7 +10,7 @@ The two accepted phase layouts differed in orientation and gave equivalent decis
 
 ## Using the identified state as the guard
 
-On the same disclosed engineering case, fit the terminal payout model using the learned relative state. A state is eligible when it recurs in at least two separate logged episodes in each half. All 15 states qualified. The fit used 96 terminal payouts and the learned readout. Exact scoring used the disclosed simulator law after the fit was fixed. [Learner](wide_transfer/checked_cyclic_return.py) · [Exact evaluation](wide_transfer/cyclic_scope_development.py)
+On the same disclosed engineering case, fit the terminal payout model using the learned relative state. A candidate command and the reference both need evidence in that state in at least two separate logged episodes in each half. All 15 states qualified. The fit used 96 terminal payouts and the learned readout. Exact scoring used the disclosed simulator law after the fit was fixed. [Learner](wide_transfer/checked_cyclic_return.py) · [Exact evaluation](wide_transfer/cyclic_scope_development.py)
 
 | Measure | Expanded raw-reading guard | Repeated decision-state guard |
 | --- | ---: | ---: |
@@ -19,7 +19,7 @@ On the same disclosed engineering case, fit the terminal payout model using the 
 | Active decisions at entirely unseen readings | 0.00% | 0.94% |
 | Active decisions at unseen reading–action pairs | 2.66% | 11.62% |
 
-The same fitted policy reached the exact optimum under each guard. The structural guard reused action evidence in a recurring decision state as its raw reading changed. The forward occupancy calculation preserved probability mass and agreed with the independent backward planning bounds. This is an engineering calculation for one disclosed law. The next prospective comparison can test whether the state guard preserves gain and responds appropriately to misspecification on fresh trajectories. [Engineering values](wide_transfer/checked-cyclic-scope-disclosed-engineering.json)
+The same fitted policy reached the exact optimum under each guard. Every discovered state–command pair appeared in at least 38 independent resets in the first half of the log and 37 in the second. The structural guard reused evidence at that level when raw readings changed. The forward occupancy calculation preserved probability mass and agreed with the independent backward planning bounds. This is an engineering calculation for one disclosed law. The next prospective comparison can test whether the state guard preserves gain and responds appropriately to misspecification on fresh trajectories. [Engineering values](wide_transfer/checked-cyclic-scope-disclosed-engineering.json)
 
 ## The risk left by unseen effects
 
@@ -62,3 +62,9 @@ An exact evidence-design calculation uses four equiprobable public cues, four co
 | Uniform full table | 79 | 1,033 |
 
 These are fixed budgets in the stated acquisition model. The graph records which update directions can be identified and which structural constraints have evidence. Later prediction checks and a return audit remain separate evidence. [Exact calculation](wide_transfer/cyclic_query_evidence_budget.py) · [Budget table](wide_transfer/cyclic-query-evidence-budgets.json)
+
+## Repair the update and reuse the payoff score
+
+The payoff fit scored an action by the relative state it was predicted to reach. It learned that score from 96 stationary terminal returns. After a dynamics edit, it retained the score and replaced the checked transition effects using eight protected resets, split between fitting and validation. The exact protected gain rose from 83.83% with stale effects to **99.10% with repaired effects** in all 12 disclosed engineering blocks. The stationary score earned 98.56%. The exact comparison supplied the current phase to both policies to isolate the effect of repairing the action map.
+
+Under the objective-only edit, the unchanged transition model and stale payoff score earned 43.46%. The two edits show why payoff evidence and transition evidence must be checked separately. Live recertification still needs current candidate returns under the scope in which the repaired policy will operate. [Reward-fit and transport calculation](wide_transfer/cyclic_relative_credit_development.py) · [Engineering values](wide_transfer/cyclic-relative-credit-disclosed-engineering.json)
