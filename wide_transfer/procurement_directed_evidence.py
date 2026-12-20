@@ -114,7 +114,7 @@ def run(replicates):
             first, shared_profiles = common, profiles
             for budget in CLOCKS:
                 train = history[:budget]
-                wide = proc.FeasiblePayoff(law, train, monotone=True, binary=False).plan(law, radius=True)
+                wide = proc.FeasiblePayoff(law, train, monotone=True, binary=False).plan(radius=True)
                 rows.append(dict(law=law, repeat=repeat, arm=arm, resets=budget,
                                  charged=charged*budget//END, remaining_goal_models=len(fit_choices(train)),
                                  average_protected_return=sum(value for _, value in train)/(proc.task.LOTS*budget),

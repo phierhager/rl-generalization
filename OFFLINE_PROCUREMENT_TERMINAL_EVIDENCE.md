@@ -26,3 +26,50 @@ Compare four ways to assign commands after a common eight-reset scout stream. Ke
 Each of four disclosed laws contributes eight matched protected fits. The 16-reset clock charges 2,416 interactions. At 12 resets the adaptive whole plan put 29 of 32 fits above an 80% lower bound. At 16 it put all 32 above 80%, and the fitted portfolios had 98.73% mean exact gain under the disclosed law. These are engineering comparisons with supplied transitions and protected resets. An independently checked release would also require operational pressure and current evidence for the payoff scope. [All matched fits](wide_transfer/procurement-directed-disclosed-engineering.json)
 
 For a fixed portfolio, widen both sides of every stock-payoff constraint by the same allowance per lot. Minimize that allowance over compatible payoffs with gain at or below 80%. At 16 resets, the mean required allowance was 15.68 percentage points for adaptive whole plans, 4.36 for fixed whole plans, 0.60 for one-lot trials and 0.06 for repeated commands. This radius is a sensitivity to the specified error in aggregate return constraints. An independent bracket check resolved 12 radii, and a fractional-payoff fixture ruled out all narrow quota proposals while retaining the continuous stock constraints. Changing untested trajectory dynamics or violating stock sufficiency can require different evidence.
+
+## Learn the readout and which inventory effects are needed
+
+The later engineering comparison removes the supplied decoder and transition table. First infer active stages from recurring idle readings. Candidate integer layouts must preserve the observed resets, ordering of stages, nonincreasing budget and nondecreasing stock on separate histories. Then check possible clipped inventory effects across two independent episode folds. Only directions with supporting effects in both folds enter the projected scope. The planner composes a target stock only when every allowed successor can still reach it. The terminal payoff source keeps episodes whose terminal stocks are uniquely implied by the checked effects and uses the same wide payoff bounds. The narrow three-quota hypotheses still nominate protected payoff trials. [Readout](wide_transfer/checked_inventory_readout.py) · [Effects](wide_transfer/checked_inventory_effects.py) · [Inventory planner](wide_transfer/checked_inventory_policy.py)
+
+Use 16 initial resets, eight additional protected assignments and 48 independent assessment resets for each fit. These charge 3,624 interactions for discovery and 7,248 for assessment. All six comparison arms share the initial discovery records. In 32 fresh engineering fits from the four disclosed procurement laws, the set-valued forecast rule achieved the highest mean gain. It requires compatible held-fold forecasts. At least 60% of held transitions must have a scoped forecast, and at least 90% of those forecasts must rule out half of the primitive successor outcomes or leave a singleton. The earlier comparison checks exact outcomes for the same 90% requirement. Both the censored packet and thermoelastic controls declined the inventory readout. [Matched assessments](wide_transfer/procurement-learned-disclosed-engineering.json)
+
+| Checked transition scope | Mean protected gain | Mean lower gain in the fitted payoff scope | Fits with at least 90% assessed gain |
+| --- | ---: | ---: | ---: |
+| Separate effects for each observed role | 0.47% | 0.17% | 0/32 |
+| Require a complete projected transition table | 65.14% | 64.18% | 21/32 |
+| Check only supported directions with exact forecasts | 82.82% | 81.50% | 26/32 |
+| Check supported directions with set-valued forecasts | 98.32% | 96.78% | 31/32 |
+
+A separate eight-fit pilot tested one intervention per lot, choosing either a least-sampled raw role or a direction with a poorly resolved projected response. At 24 resets, repeated commands identified a complete checked table in 8 of 8 fits, compared with 3 of 8 for the raw role and 5 of 8 for the projected direction. Each lot contributed at most one active direction under the probe rules. Repeated commands could test several directions in the same lot. The subsequent controller retains repeated commands for the initial discovery stream. [Probe pilot](wide_transfer/procurement-motion-query-disclosed-engineering.json)
+
+## Displace the executed policy after the full protected fit
+
+The default set-valued controller used unseen pairs in 8.17% of assessment decisions relative to its initial scout. Every chosen pair had appeared by the end of the additional payoff trials. To measure displacement after all fitting, freeze the stock targets and find alternative routes that maximize the minimum number of new productive moves while reaching exactly the same stocks. A move earns credit for displacement only if the raw reading and command are absent from all fitting trajectories and every checked successor increases inventory. Keep the same motion evidence and payoff fit. [Matched displacement and exposure](wide_transfer/procurement-displacement-disclosed-engineering.json)
+
+| Route selection on a further 32 fits | Mean protected gain | Decisions at pairs absent from all 24 fitting resets | Episodes that encounter any such pair |
+| --- | ---: | ---: | ---: |
+| Checked inventory route | 98.24% | 0% | 0% |
+| Same effects with the scout reading guard | 98.24% | 2.63% | 95.28% |
+| Maximize checked productive moves absent from the fit | 98.24% | 8.95% | 99.99% |
+
+Because each raw reading identifies the lot profile, the simulator gives exact first-visit probabilities for these frozen policies. In all 32 displaced fits, one harmful exception at an unseen pair could affect 59.81%–60.06% of exposed episodes while leaving every fitting trajectory unchanged. All assessments here used protected benign scopes and observed zero raw losses. Operational release at the 5% harm target requires a separate, current restriction or pressure check for those counterfactual effects.
+
+## Detect changes during execution
+
+On one disclosed fitted controller, change the simulator law at arbitrary actions from 21 through 111. Track the first transition inconsistency and a terminal return alarm independently calibrated on 64 stationary returns. Set the terminal threshold to the minimum of those protected returns and alarm on a strict shortfall. Under exchangeability this rank threshold controls the false alarm probability at most \(1/65\) for one future episode. Repeated monitoring requires a separate error allocation. [Exact replay](wide_transfer/procurement-change-disclosed-engineering.json)
+
+| Changed law | Structural alarms in 96 episodes | Terminal-only alarms | Median delay of detected structural alarms | Gain with withdrawal | Gain with the same controller and no structural withdrawal |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 0 | 0 | — | 99.25% | 99.25% |
+| Dynamics | 71 | 0 | 12 actions | 63.07% | 99.25% |
+| Objective | 0 | 96 | — | 0% | 0% |
+| Observation | 96 | 0 | 1 action | 61.41% | 61.41% |
+| Action meaning | 0 | 53 | — | 82.91% | 82.91% |
+
+In the dynamics replay, observing a different inventory update was enough to invalidate the checked motion scope even though the controller supplied with the next actual reading could still reach its target. The objective edit changed only terminal payoff. These cases separate evidence of a changed physical model, evidence of a changed payoff and the performance lost while a controller is withdrawn. A complete-policy pressure test and an independently checked repair remain separate from the diagnostic replay.
+
+## Measure what pressure would have to establish
+
+Suppose a protected pressure assay activates every harmful effect on contact and preserves the candidate's normal action path until that contact. Each reset draws five independent lot profiles from six equiprobable profiles. When all six profiles contain an unseen pair, six complete candidate resets cover them all with probability 97.48%. Coverage is observed from the actual trajectories. A clean outcome after complete coverage can rule out a deterministic single-pair fault in this pressure scope. Inclusion–exclusion and independent subset propagation give the same coverage probabilities. [Exact pressure calculations](wide_transfer/procurement-pressure-scope-disclosed-engineering.json)
+
+If the harmful exception instead fires with probability 9% on the first exposure in an episode, a pair associated with a single profile causes 5.38% episode harm. Sixteen independent candidate resets detect this alternative only 58.74% of the time. With zero observed losses, a fixed 95% binomial upper bound needs 59 independent representative deployments to certify at most 5% harm. The deterministic scope test has higher power because its intervention exposes every active fault on contact. The validity of that intervention is a separate, falsifiable requirement.

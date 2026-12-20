@@ -86,8 +86,11 @@ def terminal_histories(episodes, law):
 
 
 class FeasiblePayoff:
-    def __init__(self, law, history, *, monotone, binary):
-        self.keys = tuple((profile, state) for profile, terms in reachable(law).items() for state in sorted(terms))
+    def __init__(self, law, history, *, monotone, binary, feasible_stocks=None):
+        self.available = reachable(law) if feasible_stocks is None else feasible_stocks
+        planned = {(profile, state) for profile, terms in self.available.items() for state in terms}
+        logged = {key for ends, _ in history for key in ends}
+        self.keys = tuple(sorted(planned | logged))
         self.index = {key: number for number, key in enumerate(self.keys)}
         self.eye = np.eye(len(self.keys))
         x = np.zeros((len(history), len(self.keys)))
@@ -115,8 +118,9 @@ class FeasiblePayoff:
                     higher = self.index.get((profile, successor))
                     if higher is not None:
                         rows.append(self.eye[index] - self.eye[higher])
-            constraints.append(np.array(rows))
-            limits.append(np.zeros(len(rows)))
+            if rows:
+                constraints.append(np.array(rows))
+                limits.append(np.zeros(len(rows)))
         if constraints:
             self.arguments.update(A_ub=np.vstack(constraints), b_ub=np.concatenate(limits))
         self.observation_constraints = 0 if binary else 2 * len(history)
@@ -140,9 +144,9 @@ class FeasiblePayoff:
             raise ValueError(f'the gain threshold slack program failed: {result.message}')
         return float(result.fun)
 
-    def plan(self, law, *, radius=False):
+    def plan(self, *, radius=False):
         maximizers, individually = [], []
-        for profile, terms in reachable(law).items():
+        for profile, terms in sorted(self.available.items()):
             choices = [self.index[profile, state] for state in terms]
             lower, winner = max((self.lower(self.eye[i]), -i) for i in choices)
             maximizers.append(-winner)
@@ -267,7 +271,7 @@ def run():
             results_by_model = {}
             for name, flag, binary in (('stock_return', False, False), ('monotone_stock_return', True, False),
                                         ('binary_stock_return_relaxation', True, True)):
-                fitted = FeasiblePayoff(law, train, monotone=flag, binary=binary).plan(law)
+                fitted = FeasiblePayoff(law, train, monotone=flag, binary=binary).plan()
                 results_by_model[name] = score_plan(fitted, law)
             results_by_model['known_three_quota_class'] = quotas(law, train)
             support = assess_support(episodes[:size], commands, horizon, law)
