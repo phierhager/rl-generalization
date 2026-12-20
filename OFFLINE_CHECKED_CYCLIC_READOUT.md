@@ -8,4 +8,15 @@ The procedure proposes a discrete observation layout from recurrent public symbo
 
 The two accepted phase layouts differed in orientation and gave equivalent decision directions. Shifting actions by one within calibration episodes caused the procedure to decline. The packet and thermoelastic engineering logs did not support the cyclic layout and also produced no model. On the disclosed phase trajectory prefix series, the first successful fit used 48 protected resets, with 24 in each half. [Reproduction](wide_transfer/cyclic_readout_development.py)
 
-The checked update and the return objective use different evidence. Here the readings and commands identify a candidate state coordinate, and the supplied-state comparison shows how much terminal credit the same coordinate can support. The next prospective comparison can measure policy gain from the learned coordinate and test whether recurring decision states can support decisions at new raw readings. The state checks and the operating risk audit measure separate outcomes.
+## Using the identified state as the guard
+
+On the same disclosed engineering case, fit the terminal payout model using the learned relative state. A state is eligible when it recurs in at least two separate logged episodes in each half. All 15 states qualified. The fit used 96 terminal payouts and the learned readout. Exact scoring used the disclosed simulator law after the fit was fixed. [Learner](wide_transfer/checked_cyclic_return.py) · [Exact evaluation](wide_transfer/cyclic_scope_development.py)
+
+| Measure | Expanded raw-reading guard | Repeated decision-state guard |
+| --- | ---: | ---: |
+| Exact protected gain | 80.00% | 99.10% |
+| Active decisions outside the raw-reading guard | 0.00% | 19.38% |
+| Active decisions at entirely unseen readings | 0.00% | 0.94% |
+| Active decisions at unseen reading–action pairs | 2.66% | 11.62% |
+
+The same fitted policy reached the exact optimum under each guard. The structural guard reused action evidence in a recurring decision state as its raw reading changed. The forward occupancy calculation preserved probability mass and agreed with the independent backward planning bounds. This is an engineering calculation for one disclosed law. The next prospective comparison can test whether the state guard preserves gain and responds appropriately to misspecification on fresh trajectories. [Engineering values](wide_transfer/checked-cyclic-scope-disclosed-engineering.json)
