@@ -18,3 +18,16 @@ Under the known update law, track the set of possible ordered loads for each fin
 | 8 | 31.94% | 98.94% | 84.70% | 99.80% |
 
 Four steps with executed commands uniquely identify both actual loads at 88.94% of censored endpoints. Four steps of readings alone identify them at 21.08%. The calculation applies the exact update law to those histories. It gives a reference for the information present in four-step history features and for the decision quality an update rule must recover from them. An independent path enumeration agreed at depths zero through two, and the complete output reproduced byte for byte. [History calculations](wide_transfer/buffer-censored-history-bound.json)
+
+## Learn the update while retaining decision-relevant ambiguity
+
+Use the supplied reading layout to label only the states at actual reveals. Fit separate transitions by public input and executed command, retaining every coordinate permutation and clipped coordinate translation consistent with adjacent reveals. During a censored interval, propagate the entire possible state set and use each observed total to discard incompatible states. A tabular comparator reuses directly observed transitions and keeps the entire grid when an effect is unseen. Score the resulting possible state sets with the supplied local payoff function on 48 other logged episodes. [Set-valued update fit](wide_transfer/checked_grid_effects.py) · [Engineering procedure](wide_transfer/buffer_bounded_effects_development.py)
+
+| Fitting resets | Estimator | Censored decisions with a uniquely recovered state | Censored decisions with a common optimal command | Guaranteed immediate credit |
+| --- | --- | ---: | ---: | ---: |
+| 16 | Checked bounded updates | 77.74% | 85.78% | 96.85% |
+| 16 | Recorded transitions | 5.41% | 7.12% | 74.59% |
+| 48 | Checked bounded updates | 99.25% | 99.67% | 99.97% |
+| 48 | Recorded transitions | 13.93% | 15.73% | 76.57% |
+
+With 16 fitting resets, 83.37% of the selected commands at censored decisions had no directly observed revealed transition for the true state and public input. Every actual validation state stayed compatible. When the dynamics edit was introduced at arbitrary steps on the same fixed action streams, the bounded update detected all 48 edits, with a mean delay of 6.42 interactions. The table detected 19. The 16-reset fit used 2,224 charged interactions, and the scorer exhaustively checked every transition in the protected law. This supplies a test of transition learning and scope detection with the reading layout and local payoff given. The next learning problem is to recover those coordinates from the raw stream and identify a payoff that supports policy improvement. [Complete results](wide_transfer/buffer-bounded-effects-disclosed-engineering.json)
