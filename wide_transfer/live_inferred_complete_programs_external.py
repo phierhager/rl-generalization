@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 from functools import partial
 import gzip
 from importlib import import_module
@@ -104,8 +105,11 @@ def matrix(shards=study.SHARDS):
     return [dict(task=family, law=law, shard=shard) for family in FAMILIES for law, shard in product(regimes(family), range(shards))]
 
 
+@contextmanager
 def registration():
-    return learner.registration(import_module(__name__))
+    panel = import_module(__name__)
+    with learner.registration(panel), patch.object(study.harness.trial, 'case', partial(evaluate_case, panel.__name__)):
+        yield
 
 
 def qualify(output):
