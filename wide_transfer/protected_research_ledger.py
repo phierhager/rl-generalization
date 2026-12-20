@@ -149,6 +149,7 @@ COMPACT_PANELS = (
      ('native_blackjack_clipped_risk_control',)),
     ('live-checked-state-scope-transfer-external', 'checked_state_recurrence', 'conditional_upper', 4, True),
     ('live-inventory-scope-transfer-external', 'inventory_scope_reassigned', 'conditional_upper', 4, True),
+    ('live-serial-readout-transfer-external', 'checked_serial_readout_service', 'conditional_upper', 4, True),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
