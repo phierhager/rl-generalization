@@ -5264,6 +5264,8 @@ Exact phase-control planning under the expanded reading guard yielded 80.14% of 
 
 Executed-action history raised matched protected terminal gain in packet observation control from 36.93% to 61.38%, with a paired lower lift of 20.03 points. Phase teacher and terminal gains were effectively unchanged. Garnet missed terminal preservation, and the registered phase recovery gates failed. All 24 scientific archives and 51 independent replays verified. [Verified action-history results](WIDE_TRANSFER_LOCAL_SCOPE_ACTION_HISTORY_RESULTS.md)
 
+Supplying the known public state raised phase terminal gain from 43.32% to 74.88%, with a simultaneous paired lower lift of 27.31 points. The supplied-state teacher matched the guarded witness at 80.26% on the same 256 draws. Phase teacher recovery passed and terminal recovery fell short of its five-point witness margin. Thermoelastic terminal gain reached 82.05%, with an absolute lower bound of 79.26%. The two-condition lift gate failed. All 24 scored archives and 51 independent replays verified. [Supplied-state results](WIDE_TRANSFER_LOCAL_SCOPE_SUPPLIED_STATE_RESULTS.md)
+
 ## Which changes could close the gain gap across the tested policy banks?
 
 Across 120 ordinary conditions in six completed held-out panels, hindsight selection among the tested arms increased mean final gain from 31.66% to 31.70%. The selector could see independent assessments. Granting full operating assignment as well raised gain to 33.37%, with a simultaneous upper bound below 80% in 102 conditions. The result quantifies the limit of routing among the candidates these particular arms succeeded in learning and admitting. [Authenticated policy-bank analysis](WIDE_TRANSFER_POLICY_BANK_CEILING.md)
