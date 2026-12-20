@@ -17,3 +17,9 @@ All 96 arm records reproduced byte for byte. Both methods identified two availab
 | Independent reward | 49.96% | 48.92% |
 
 Both sensors supplied evidence about their own hidden state. The complete-policy return comparison identified which state mattered for a decision at the matched cost. The independent-reward gain remains on the original full-information scale, with a constant public action attaining about one half. [Decision and scoring code](wide_transfer/serial_sensor_selection_development.py)
+
+## Decision information without a payoff intervention
+
+Couple the two productive laws by assigning the same latent bit paths, noise and deadlines to their public sensors. Keep the two independent fair bits fixed to their sensor identities and swap which bit determines the payoff. Preterminal histories then have identical laws. A behavior that issues only sensing commands at the binding decisions also has the same terminal payoff under both laws. Its offline trajectories therefore cannot identify the payoff-relevant sensor.
+
+Even an actor given both latent bits before every decision can match both target actions only when the bits agree. If the bits disagree it matches at most one target. Averaging equally over the two compatible laws bounds the success probability at \(\tfrac12\cdot 1 + \tfrac12\cdot\tfrac12=\tfrac34\). The worse law cannot exceed that average. Equal randomization on disagreements attains the bound with both bits supplied, so more accurate sensing alone cannot cross 75% of the known-law gain in this information class. Positive payoff feedback under the binding decisions distinguishes the laws. [Matched outcome test](wide_transfer/serial-sensor-selection-development.csv)
