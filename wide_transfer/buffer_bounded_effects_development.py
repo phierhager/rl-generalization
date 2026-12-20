@@ -24,7 +24,7 @@ def decode(word):
     return checked.Reading(context, state, sum(state) if state is not None else value - Buffer.hidden)
 
 
-def collect(count, purpose):
+def collect(count, purpose, *, decoder=decode):
     namespace = f'disclosed-buffer-bounded-effects-dec20:{purpose}'
 
     def scout(_, allowed, fallback):
@@ -34,7 +34,7 @@ def collect(count, purpose):
         (episodes, commands, _), charge = guards.prior.collect(disclosed.tasks.BUFFERS, 'observation', namespace, count, scout)
     if charge != sum(len(pressed) + 1 for _, pressed, _ in episodes):
         raise ValueError('every training or assessment command must be accounted for')
-    return [(tuple(map(decode, words)), pressed) for words, pressed, _ in episodes], commands, charge
+    return [(tuple(map(decoder, words)), pressed) for words, pressed, _ in episodes], commands, charge
 
 
 def replay_world(episode, edit=None):
