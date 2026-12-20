@@ -48,3 +48,14 @@ On one disclosed fit with 96 protected resets, the learner recovered the grid an
 | Learned grid with unrestricted support | 94.93% | 0.596% |
 
 The successor guard preserved 94.34% gain using 402 recurrent context–successor directions. Exact reference-destination recurrence removed useful decisions. Checking the reference transition in both fitting halves recovered 5.52 points of that loss. This comparison measures policy quality within the protected law and locates the cost of requiring evidence for both commands. The successor rule still needs a separate audit of complete-policy advantage over the reference and a current bound on harm before operational release. All six engineering arms reproduced byte for byte. [Complete engineering results](wide_transfer/buffer-grid-return-disclosed-engineering.json)
+
+## Measure episode exposure before withholding a risky deviation
+
+A small fraction of decisions outside raw support can expose many episodes. For the same disclosed buffer fit, compute the first-visit probability of every unseen reading–command pair using the exact protected simulator. The closed-loop state records the actual loads, the controller's feasible loads and the previous target. If an alternative leaves all other pairs unchanged and makes its selected pair terminal and harmful, the chance of harm equals that pair's first-visit probability. Such an alternative agrees with all finite fitting trajectories. Under a class that can alter several pairs, use the probability of hitting any pair in the class. [Exact propagation](wide_transfer/buffer_grid_first_visit.py)
+
+| Closed-loop policy | Protected oracle gain | Worst single unseen pair, conditional exposure | Any unseen pair, conditional exposure | Pairs with more than 5% exposure |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated successor support | 94.62% | 33.03% | 51.76% | 1 |
+| Withhold the highest-exposure pair | 94.31% | 2.71% | 27.51% | 0 |
+
+When the raw pair with reading 17627 and command 2 would be chosen, the second policy keeps both queues and updates its state from that executed command. Future visits are recomputed under the resulting policy. Conditioning is on episodes with any nonreference command. Both policies expose more than 99.99999% of episodes. The 2.71% bound applies to a single unseen exception in a known benign transition law. If any subset of the remaining absent pairs could change, the corresponding worst-case exposure is still 27.51%. The simulator supplies these probabilities. An operational certificate would need independent evidence for the scope restriction and for the nominal first-visit probabilities. [Complete diagnostic](wide_transfer/buffer-grid-first-visit-disclosed-engineering.json)
