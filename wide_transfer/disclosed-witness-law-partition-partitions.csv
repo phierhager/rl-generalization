@@ -1,0 +1,9 @@
+certified_partition,family,necessary_groups,possible_partition,sufficient_groups,target
+stationary+dynamics | objective | observation | actions,continuous_eddy_brake_with_thermal_fade,3,stationary+objective | dynamics+observation | actions,4,0.8
+stationary+dynamics | objective | observation | actions,continuous_eddy_brake_with_thermal_fade,4,stationary+dynamics | objective | observation | actions,4,0.9
+stationary | dynamics+objective+actions | observation,stochastic_censored_frequency_switching,3,stationary | dynamics+objective+actions | observation,3,0.8
+stationary | dynamics+objective+actions | observation,stochastic_censored_frequency_switching,3,stationary | dynamics+objective+actions | observation,3,0.9
+stationary+dynamics | objective+actions | observation,irreversible_phase_cancelling_laminate,3,stationary+dynamics | objective+actions | observation,3,0.8
+stationary+dynamics | objective+actions | observation,irreversible_phase_cancelling_laminate,3,stationary+dynamics | objective+actions | observation,3,0.9
+stationary | dynamics | objective | observation | actions,native_sheriff_active_inspection,3,stationary+dynamics | objective+actions | observation,5,0.8
+stationary | dynamics | objective | observation | actions,native_sheriff_active_inspection,5,stationary | dynamics | objective | observation | actions,5,0.9
