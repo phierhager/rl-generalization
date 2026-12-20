@@ -13,6 +13,8 @@ Sampled and final gain and gain bounds coincide in the primary arm for these nom
 
 After removing abstention and the fixed operating-assignment discount, the primary arm's mean gain within the assigned portion was 78.75% for the pull-in nomination, 45.00% for serial correlation, 99.25% for casting and 48.81% for native matching. At their observed quality, full assignment would still leave three nominated policies below the 80% target. Casting establishes that the inventory candidate class can improve discovery and repair under the live service. Identical scores for the two inventory arms leave the incremental value of effect-based support unresolved. The result applies to the registered interaction budgets and simulator laws. [Gain decomposition](wide_transfer/live-inventory-scope-transfer-external-gain-decomposition.csv)
 
+A separate audit found no novel productive raw pairs or projected effects in 13,440 decisions of the replayed policies. Exact enumeration found that the objective edit keeps a common optimal stock in every casting profile. [Decision-support and objective audit](WIDE_TRANSFER_CASTING_DECISION_SUPPORT.md)
+
 ## Harm and gates
 
 The maximum simultaneous harm bounds across all arms and qualified laws were 2.60% conditional on exposure and 2.42% unconditional. Two distinct censored-correlation histories had operating raw losses, one in each adverse law, shared by all three arms. The study recorded zero assessment-loss histories, paid losses or scope failures. Every adverse condition had zero active policies at both late clocks. Harm, exposure precision, preservation, adverse withdrawal, stationary alarms and scope passed. [Registered cells](wide_transfer/live-inventory-scope-transfer-external-cells.csv)
