@@ -1,0 +1,15 @@
+bound_type,episodes,opportunity,recurring_expected,representation,support_size
+exact expectation,48,1,0.14128396097887586,ordered_history,960
+exact expectation,48,1,0.8354746649244256,canonical_board,480
+upper bound,48,2,6.301848173727911e-05,ordered_history,
+upper bound,48,3,2.0910547649738955e-08,ordered_history,
+upper bound,48,4,8.82163728973362e-12,ordered_history,
+upper bound,48,5,4.831685638028404e-15,ordered_history,
+upper bound,48,6,3.5222988301227066e-18,ordered_history,
+exact expectation,96,1,1.7231775068181991,ordered_history,960
+exact expectation,96,1,7.5905562455586795,canonical_board,480
+upper bound,96,2,0.0010526111618725863,ordered_history,
+upper bound,96,3,3.492733441079271e-07,ordered_history,
+upper bound,96,4,1.473496920455317e-10,ordered_history,
+upper bound,96,5,8.0704677311189e-14,ordered_history,
+upper bound,96,6,5.883370975985678e-17,ordered_history,

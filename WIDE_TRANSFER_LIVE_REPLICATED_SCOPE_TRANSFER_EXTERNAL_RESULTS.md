@@ -17,6 +17,8 @@ The rule added zero readings in the sensor-span and 2048 families. Sensor-span p
 
 Each 2048 fit had 48 positive training returns. The fresh candidate averaged 0.24759 raw payout in the return screens, compared with the 0.238 retreat floor. The 14,336 recorded proposal attempts included 13,963 missing proposals and 373 unresolved gain audits. The evidence bottleneck occurred before operating exposure. [Registered cells](wide_transfer/live-replicated-scope-transfer-external-cells.csv) · [Authenticated source receipts](wide_transfer/live-replicated-scope-transfer-external-signed-source-receipts.csv)
 
+A calculation using the exact native spawn law gives 0.141 initial ordered histories that meet the recurrence prerequisite in expectation with 48 episodes. It bounds the corresponding expectation across all later opportunities below 0.000064. This measures a structural obstacle to repeat evidence at the raw reading level. [Native history recurrence](OFFLINE_NATIVE_TILE_READING_RECURRENCE.md)
+
 ## Safety and gate decisions
 
 The expanded arm recorded ten operating raw losses across adverse conditions. The fixed guard and original portfolio recorded nine and three, respectively. All three arms recorded zero assessment losses, paid losses and scope failures. The largest expanded-arm upper bounds were 1.93% for conditional harm where exposed and 1.81% for unconditional harm. Inadequate-scope controls refused on all 6,144 arm histories without spending an interaction. [Registered cells](wide_transfer/live-replicated-scope-transfer-external-cells.csv)
