@@ -33,3 +33,18 @@ Use the supplied reading layout to label only the states at actual reveals. Fit 
 With 16 fitting resets, 83.37% of the selected commands at censored decisions had no directly observed revealed transition for the true state and public input. Every actual validation state stayed compatible. When the dynamics edit was introduced at arbitrary steps on the same fixed action streams, the bounded update detected all 48 edits, with a mean delay of 6.42 interactions. The table detected 19. The 16-reset fit used 2,224 charged interactions, and the scorer exhaustively checked every transition in the protected law. [Complete results](wide_transfer/buffer-bounded-effects-disclosed-engineering.json)
 
 An unwrapped integer-layout search recovered the same coordinates from raw buffer readings at every fitting budget. It searched grid size, context blocks, offset and spacing. It fitted transitions on the first half, required compatible predictions on the second half and declined ambiguous layouts. At 16 resets it identified the seven-by-seven grid and six contexts, then refitted the update on the qualifying layout. Every coordinate on the 48 separate assessment episodes agreed with the supplied decoder, and the learned transition set attained the same 96.85% guaranteed immediate credit. The same layout search declined the two disclosed packet and thermoelastic controls. The local payoff remains supplied for this comparison. [Raw layout comparison](wide_transfer/buffer-grid-readout-disclosed-engineering.json) · [Readout learner](wide_transfer/checked_grid_readout.py)
+
+## Fit terminal payoff and compare support rules
+
+On one disclosed fit with 96 protected resets, the learner recovered the grid and fitted a payoff score from terminal episode returns. The score is linear in per-context successor-state features and a command effect. When possible successor states vary, the policy scores a command by its lowest fitted value over those states. The six arms share 96 independent matched protected assessments. The grid arms use the same readout, transition set and payoff score. [Payoff and guard](wide_transfer/checked_grid_return.py) · [Matched evaluation](wide_transfer/buffer_grid_return_development.py)
+
+| Policy and support rule | Protected gain | Decisions at unseen reading–action pairs |
+| --- | ---: | ---: |
+| Action history | 87.18% | 0.038% |
+| Learned grid with raw-reading support | 86.19% | 0.008% |
+| Learned grid with repeated successor support | 94.34% | 0.581% |
+| Repeated successor support for both commands | 67.13% | 0.317% |
+| Repeated successor support with independent reference-update agreement | 72.65% | 0.476% |
+| Learned grid with unrestricted support | 94.93% | 0.596% |
+
+The successor guard preserved 94.34% gain using 402 recurrent context–successor directions. Exact reference-destination recurrence removed useful decisions. Checking the reference transition in both fitting halves recovered 5.52 points of that loss. This comparison measures policy quality within the protected law and locates the cost of requiring evidence for both commands. The successor rule still needs a separate audit of complete-policy advantage over the reference and a current bound on harm before operational release. All six engineering arms reproduced byte for byte. [Complete engineering results](wide_transfer/buffer-grid-return-disclosed-engineering.json)

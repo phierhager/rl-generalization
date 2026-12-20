@@ -89,17 +89,24 @@ class Evidence:
     contradicted: bool
 
 
+def compatible_states(model, states, reading):
+    if reading.coordinate is not None:
+        return states & {reading.coordinate}
+    return frozenset(state for state in states if sum(state) == reading.total)
+
+
+def successor_states(model, reading, action, states):
+    return frozenset().union(*(model.outcomes(reading.context, action, state) for state in states))
+
+
 def replay(readings, commands, model):
     """Propagate feasible states and latch after an emission excludes all forecasts."""
     states = model.grid
     contradicted = False
     for index, reading in enumerate(readings):
         if index:
-            previous, action = readings[index - 1], commands[index - 1]
-            states = frozenset().union(*(model.outcomes(previous.context, action, state) for state in states))
-        observed = (frozenset((reading.coordinate,)) if reading.coordinate is not None else
-                    frozenset(state for state in model.grid if sum(state) == reading.total))
-        compatible = states & observed
+            states = successor_states(model, readings[index - 1], commands[index - 1], states)
+        compatible = compatible_states(model, states, reading)
         contradicted = contradicted or not compatible
         yield Evidence(reading, compatible, states, contradicted)
         if contradicted:
