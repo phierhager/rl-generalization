@@ -21,6 +21,17 @@ On the same disclosed engineering case, fit the terminal payout model using the 
 
 The same fitted policy reached the exact optimum under each guard. The structural guard reused action evidence in a recurring decision state as its raw reading changed. The forward occupancy calculation preserved probability mass and agreed with the independent backward planning bounds. This is an engineering calculation for one disclosed law. The next prospective comparison can test whether the state guard preserves gain and responds appropriately to misspecification on fresh trajectories. [Engineering values](wide_transfer/checked-cyclic-scope-disclosed-engineering.json)
 
+## The risk left by unseen effects
+
+For each active reading–command pair absent from the finite training log, construct an alternative that produces a harmful terminal outcome on its first occurrence. The likelihood of every logged trajectory stays identical, since none contains the edited pair. The reference action leaves these pairs untouched. Exact first-visit calculation in the disclosed simulator gives the harmful alternative's deployment risk, because it agrees with the benign law until the pair occurs.
+
+| Guard | Probability of visiting any unseen pair | Largest probability for one unseen pair | Unseen pairs with a visit probability above 5% |
+| --- | ---: | ---: | ---: |
+| Expanded raw-reading guard | 96.09% | 12.73% | 17 |
+| Repeated decision-state guard | 99.99998% | 13.25% | 76 |
+
+The 11.62% unseen-pair rate for the state guard is a fraction of decisions. The one-pair alternative has a 13.25% probability of harm among deployed episodes. A mixture with the reference can restrict unconditional harm to 5% by deploying the fitted policy on at most 37.75% of episodes. The alternative lies outside the protected simulator law used to measure the 99.10% gain. Rejecting such effects requires independent evidence that reaches their decision directions or an independently justified scope restriction. [First-visit calculation](wide_transfer/cyclic_untested_effect_risk.py) · [Engineering values](wide_transfer/checked-cyclic-untested-effect-risk.json)
+
 ## Monitoring arbitrary-time edits
 
 An engineering replay used a model fitted from uncoded stationary readings. A new observation is checked against the predicted state after each executed command. An unreadable symbol or a contradictory reveal withdraws the candidate for the rest of that episode. In 96 paired traces per law with changes inside the episode, the monitor detected every dynamics, observation and command-semantics edit. Median delays were three, one and three interactions respectively. There were zero pre-edit alarms and zero alarms across the stationary traces. [Monitor reproduction](wide_transfer/cyclic_scope_change_development.py)

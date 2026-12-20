@@ -73,7 +73,7 @@ def measure(policy, known, observed, observed_pairs, *, raw_guard):
                 active_unseen_reading=unseen_reading / exact.TURNS, active_unseen_pair=unseen_pair / exact.TURNS)
 
 
-def engineering():
+def fitted_engineering_case():
     episodes, commands, charged = disclosed.training(*prior.PHASE)
     actor = model.propose(episodes, commands, PhaseUnwrapping.horizon)
     if actor is None or len(actor.supported) != exact.PHASES:
@@ -86,14 +86,21 @@ def engineering():
               for word, command in zip(observations[:-1], pressed, strict=True)]
     observed = sorted({word for word, _ in visits})
     observed_pairs = sorted({word * len(MOVES) + MOVES.index(command) for word, command in visits})
+    return dict(actor=actor, policy=policy, known=known, observed=observed, observed_pairs=observed_pairs,
+                charged=charged, episodes=len(episodes))
+
+
+def engineering():
+    case = fitted_engineering_case()
+    policy, known, observed, observed_pairs = (case[field] for field in ('policy', 'known', 'observed', 'observed_pairs'))
     raw = measure(policy, known, observed, observed_pairs, raw_guard=True)
     semantic = measure(policy, known, observed, observed_pairs, raw_guard=False)
     raw_upper = exact.guarded_value(set(known), optimize=True)
     oracle = exact.guarded_value(None, optimize=True)
     if raw['gain'] > raw_upper + 1.e-12 or semantic['gain'] > oracle + 1.e-12:
         raise ValueError('the fitted policy must respect the independent backward value bounds')
-    return dict(reserve=prior.RESERVED, fitting_interactions=charged, fitting_episodes=len(episodes),
-                supported_decision_states=len(actor.supported), seen_readings=len(observed), guarded_readings=len(known),
+    return dict(reserve=prior.RESERVED, fitting_interactions=case['charged'], fitting_episodes=case['episodes'],
+                supported_decision_states=len(case['actor'].supported), seen_readings=len(observed), guarded_readings=len(known),
                 raw_guard=raw, state_guard=semantic, raw_guard_upper=raw_upper, oracle=oracle)
 
 
