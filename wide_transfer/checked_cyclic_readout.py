@@ -142,7 +142,7 @@ def readouts(counts):
                                                          readout.origin, readout.step, readout.censored)))
 
 
-def updates(episodes, readout, commands):
+def revealed_changes(episodes, readout):
     evidence, null = defaultdict(Counter), defaultdict(Counter)
     witnesses = defaultdict(set)
     for reset, (words, pressed, _) in enumerate(episodes):
@@ -155,6 +155,11 @@ def updates(episodes, readout, commands):
             evidence[cue, command][delta] += 1
             null[cue][delta] += 1
             witnesses[cue, command].add(reset)
+    return evidence, witnesses, null
+
+
+def updates(episodes, readout, commands):
+    evidence, witnesses, null = revealed_changes(episodes, readout)
     required = {(cue, command) for cue in readout.cues for command in commands}
     if any(len(witnesses[key]) < MIN_EPISODES or len(evidence[key]) != 1 for key in required):
         return None
