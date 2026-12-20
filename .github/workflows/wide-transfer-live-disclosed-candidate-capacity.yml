@@ -54,7 +54,7 @@ jobs:
           expected = {(job["task"], job["law"], job["shard"]) for job in cases}
           if len(cases) != len(expected) or len(cases) != 12 * design.study.SHARDS:
               raise ValueError("the job list must contain the exact registered families, laws and shards")
-          with design.study.registration(design), patch.object(design.study.harness, 'seal', lambda: registration):
+          with design.registration(), patch.object(design.study.harness, 'seal', lambda: registration):
               for job in cases:
                   if job['shard'] == 0:
                       design.study.harness.generate(job['task'], job['law'], 0, Path('results/engineering'), True, 1)
