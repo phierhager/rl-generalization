@@ -38,3 +38,16 @@ The prior anchor costs 16 protected returns. A live mechanism can reuse independ
 Keeping the pre-edit readout makes it possible to repair the action effects separately. A proposed additive update assigns one shift to the public cue and one to the executed command. Observed cue–command effects form a bipartite graph. Within a connected component they determine every implied cue–command shift, since the fitted node potentials differ only by a common offset. Alternating sums around observed cycles provide checks of the additive assumption. The engineering procedure requires at least two independent cycles and then checks all complete reveal gaps in a separate set of episodes.
 
 On the disclosed phase dynamics edit, the additive update predicted every validation reveal in all 12 blocks of eight resets, using four resets for fitting and four for checking. A full update table with the same minimum of one observation per cell passed one of those 12 blocks. In 11 blocks the validation log directly exercised cue–command cells absent from the fit, covering 15 such block–cell pairs. Shifting the calibration actions by one caused every additive check to fail. This measures the sample savings from reusing a checked observation layout and testing an additive transition hypothesis. [Reproduction](wide_transfer/cyclic_additive_repair_development.py) · [Engineering comparisons](wide_transfer/cyclic-additive-repair-disclosed-engineering.json)
+
+## Direct exploration toward falsifiable directions
+
+An exact evidence-design calculation uses four equiprobable public cues, four commands, and an independent probability of 0.28 for a revealed state at each next decision. A measurement is usable when two successive states are revealed. The additive target is a connected cue–command graph with two independent cycles. The table target requires all sixteen cells. The directed scout chooses a command after seeing the cue to maximize the remaining probability of reaching its target.
+
+| Evidence design | Usable measurements for 90% acquisition probability | Interactions for 90% acquisition probability |
+| --- | ---: | ---: |
+| Directed additive design | 13 | 205 |
+| Uniform additive design | 17 | 257 |
+| Directed full table | 33 | 453 |
+| Uniform full table | 79 | 1,033 |
+
+These are fixed budgets in the stated acquisition model. The graph records which update directions can be identified and which structural constraints have evidence. Later prediction checks and a return audit remain separate evidence. [Exact calculation](wide_transfer/cyclic_query_evidence_budget.py) · [Budget table](wide_transfer/cyclic-query-evidence-budgets.json)
