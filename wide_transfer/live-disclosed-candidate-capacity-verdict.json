@@ -1,0 +1,1 @@
+{"gates": {"adverse_withdrawal": true, "candidate_capacity": true, "refusal": true, "scope": true}, "paired_tail": 0.0125, "passed": true, "supported": ["irreversible_bottleneck_relay_assignment", "native_cribbage_public_pegging"]}

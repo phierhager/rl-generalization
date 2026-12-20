@@ -1,0 +1,13 @@
+arm,before_early,draws,family,fresh,law,median_admission_delay,median_after_early_clock,median_attempt_charge,median_start_delay
+frozen_service,0,64,continuous_capstan_web_tension,0,dynamics,,,,
+stationary_candidate,0,64,continuous_capstan_web_tension,0,dynamics,,,,
+current_candidate,0,64,continuous_capstan_web_tension,0,dynamics,,,,
+frozen_service,0,64,irreversible_bottleneck_relay_assignment,0,objective,,,,
+stationary_candidate,0,64,irreversible_bottleneck_relay_assignment,64,objective,21347.5,8824.5,15544.0,5803.5
+current_candidate,0,64,irreversible_bottleneck_relay_assignment,64,objective,20811.5,8288.5,15008.0,5803.5
+frozen_service,0,64,native_cribbage_public_pegging,0,actions,,,,
+stationary_candidate,0,64,native_cribbage_public_pegging,64,actions,20772.0,8896.5,15029.0,5805.0
+current_candidate,0,64,native_cribbage_public_pegging,64,actions,20639.0,8763.5,14896.0,5805.0
+frozen_service,0,64,stochastic_censored_renewal_dispersion,63,observation,17975,6027,13446,4551
+stationary_candidate,0,64,stochastic_censored_renewal_dispersion,0,observation,,,,
+current_candidate,0,64,stochastic_censored_renewal_dispersion,64,observation,17168.0,5128.5,12960.0,4208.0
