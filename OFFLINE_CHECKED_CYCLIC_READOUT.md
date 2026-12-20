@@ -20,3 +20,9 @@ On the same disclosed engineering case, fit the terminal payout model using the 
 | Active decisions at unseen reading–action pairs | 2.66% | 11.62% |
 
 The same fitted policy reached the exact optimum under each guard. The structural guard reused action evidence in a recurring decision state as its raw reading changed. The forward occupancy calculation preserved probability mass and agreed with the independent backward planning bounds. This is an engineering calculation for one disclosed law. The next prospective comparison can test whether the state guard preserves gain and responds appropriately to misspecification on fresh trajectories. [Engineering values](wide_transfer/checked-cyclic-scope-disclosed-engineering.json)
+
+## Monitoring arbitrary-time edits
+
+An engineering replay used a model fitted from uncoded stationary readings. A new observation is checked against the predicted state after each executed command. An unreadable symbol or a contradictory reveal withdraws the candidate for the rest of that episode. In 96 paired traces per law with changes inside the episode, the monitor detected every dynamics, observation and command-semantics edit. Median delays were three, one and three interactions respectively. There were zero pre-edit alarms and zero alarms across the stationary traces. [Monitor reproduction](wide_transfer/cyclic_scope_change_development.py)
+
+The pure objective edit preserved all transition predictions and reduced mean gain from 93.78% to 69.93%, with zero structural alarms. Each fixed law's refit recovered all calibration reveals again from its independently split protected logs. These results show when structural evidence can invalidate the learned state and why return evidence needs its own check. [Engineering traces](wide_transfer/checked-cyclic-scope-change-engineering.json)

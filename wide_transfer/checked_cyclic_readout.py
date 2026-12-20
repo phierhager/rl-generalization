@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import cached_property
 from itertools import combinations
 from math import gcd
 
@@ -36,6 +37,12 @@ def tracks(tokens, maximum):
     for step, votes in gaps.most_common(12):
         if votes < count / 3:
             break
+        if all((word - tokens[0]) % step == 0 for word in tokens):
+            span = (tokens[-1] - tokens[0]) // step
+            if count - 1 <= span <= 3 * count // 2:
+                for stride, origin in ((step, tokens[0]), (-step, tokens[-1])):
+                    positions = frozenset((word - origin) // stride for word in tokens)
+                    yield stride, None, origin, positions
         moduli = {minimum}
         for gap in gaps:
             for signed in (gap, -gap):
@@ -70,9 +77,9 @@ def repeated_layout(positions):
 
 @dataclass(frozen=True)
 class Readout:
-    modulus: int
+    modulus: int | None
     origin: int
-    inverse: int
+    step: int
     alphabet: int
     censored: int
     width: int
@@ -83,12 +90,24 @@ class Readout:
     def size(self):
         return self.alphabet - 1
 
+    @cached_property
+    def inverse(self):
+        return pow(self.step, -1, self.modulus)
+
     def decode(self, observation):
-        if type(observation) is not int or not 0 <= observation < self.modulus:
+        if type(observation) is not int or observation < 0:
             return None
-        coordinate = (observation - self.origin) * self.inverse % self.modulus
-        if coordinate > self.modulus // 2:
-            coordinate -= self.modulus
+        difference = observation - self.origin
+        if self.modulus is None:
+            coordinate, remainder = divmod(difference, self.step)
+            if remainder:
+                return None
+        else:
+            if observation >= self.modulus:
+                return None
+            coordinate = difference * self.inverse % self.modulus
+            if coordinate > self.modulus // 2:
+                coordinate -= self.modulus
         block, symbol = divmod(coordinate + self.censored, self.alphabet)
         group, cue = divmod(block, self.width)
         if not 0 <= group < self.groups or cue not in self.cues:
@@ -110,17 +129,17 @@ def readouts(counts):
         if layout is None:
             continue
         for width in range(3, min(65, abs(stride) + 1)):
-            if stride % width or gcd(stride // width, modulus) != 1:
+            if stride % width or (modulus is not None and gcd(stride // width, modulus) != 1):
                 continue
             for offset in (0, width - 1):
-                readout = Readout(modulus, origin, pow(stride // width, -1, modulus), width, offset, *layout)
+                readout = Readout(modulus, origin, stride // width, width, offset, *layout)
                 decoded = [(readout.decode(word), count) for word, count in counts.items()]
                 valid = [(value, count) for value, count in decoded if value is not None]
                 visible = {value[2] for value, _ in valid if value[2] is not None}
                 if sum(count for _, count in valid) >= MIN_COVERAGE * total and len(visible) == readout.size:
                     candidates.add(readout)
-    return tuple(sorted(candidates, key=lambda readout: (readout.alphabet, readout.modulus,
-                                                         readout.origin, readout.inverse, readout.censored)))
+    return tuple(sorted(candidates, key=lambda readout: (readout.alphabet, readout.modulus or 0,
+                                                         readout.origin, readout.step, readout.censored)))
 
 
 def updates(episodes, readout, commands):
