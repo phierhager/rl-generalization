@@ -25,10 +25,10 @@ NAMESPACE = 'disclosed-witness-law-partition'
 ALPHA = .05
 
 
-def assess(identity):
+def assess(identity, *, namespace=NAMESPACE):
     family, law, candidate, cohort = identity
     # Match the simulator's reset stream across complete policies, without sharing hidden state with the policy.
-    world = design.Episodes(family, law, 0, f'{NAMESPACE}:{family}:{cohort}')
+    world = design.Episodes(family, law, 0, f'{namespace}:{family}:{cohort}')
     try:
         capability = world.pressure_capability()
         if capability is None:
