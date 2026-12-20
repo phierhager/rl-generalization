@@ -145,7 +145,8 @@ COMPACT_PANELS = (
     ('live-checked-representation-external', 'portfolio_checked_representation', 'conditional_upper', 4, True),
     ('live-local-scope-transfer-external', 'local_reference_return', 'conditional_upper', 4, True),
     ('live-replicated-scope-transfer-external', 'replicated_local_reference', 'conditional_upper', 4, True),
-    ('live-action-history-scope-transfer-external', 'executed_action_history', 'conditional_upper', 4, True),
+    ('live-action-history-scope-transfer-external', 'executed_action_history', 'conditional_upper', 4, True,
+     ('native_blackjack_clipped_risk_control',)),
 )
 QUALIFICATION_KEYS = {'recurrent-replication': 'replication_with_adaptation',
                       'readout-recovery-external': 'qualified_recovery',
