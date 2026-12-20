@@ -73,3 +73,15 @@ In the dynamics replay, observing a different inventory update was enough to inv
 Suppose a protected pressure assay activates every harmful effect on contact and preserves the candidate's normal action path until that contact. Each reset draws five independent lot profiles from six equiprobable profiles. When all six profiles contain an unseen pair, six complete candidate resets cover them all with probability 97.48%. Coverage is observed from the actual trajectories. A clean outcome after complete coverage can rule out a deterministic single-pair fault in this pressure scope. Inclusion–exclusion and independent subset propagation give the same coverage probabilities. [Exact pressure calculations](wide_transfer/procurement-pressure-scope-disclosed-engineering.json)
 
 If the harmful exception instead fires with probability 9% on the first exposure in an episode, a pair associated with a single profile causes 5.38% episode harm. Sixteen independent candidate resets detect this alternative only 58.74% of the time. With zero observed losses, a fixed 95% binomial upper bound needs 59 independent representative deployments to certify at most 5% harm. The deterministic scope test has higher power because its intervention exposes every active fault on contact. The validity of that intervention is a separate, falsifiable requirement.
+
+## Reuse motion only after checking it in the current law
+
+Fit a stationary archive, then give cold and archive-assisted repair the same eight current scout resets and eight follow-up resets. Reuse requires a matching inferred counter layout, at least 80% covered motions in each half of the current scout and no conflicting covered response. When those checks pass, one protected trial tests the archived stock targets. Later assignments fit the current payoff. Both arms use 48 separate protected assessment resets. This comparison starts repair after the changed law has taken effect. The arbitrary-time replay measures the preceding detection delay separately. [Repair implementation](wide_transfer/procurement_repair_scope_development.py)
+
+| Changed law, eight matched fits per row | Cold protected gain | Archive-assisted protected gain | Motion archives reused |
+| --- | ---: | ---: | ---: |
+| Dynamics | 72.01% | 72.01% | 0/8 |
+| Objective | 59.55% | 95.17% | 8/8 |
+| Observation | 92.12% | 99.25% | 8/8 |
+
+The objective change preserved counter transitions and invalidated the stock target. Reusing the checked motion spent more of the common 2,416-interaction repair allowance on current terminal directions. The observation case recovered a new integer layout and retained the checked motion. Every dynamics fit declined archive reuse. This is a protected development comparison across edits of one environment. [Matched repair outcomes](wide_transfer/procurement-repair-disclosed-engineering.json)
