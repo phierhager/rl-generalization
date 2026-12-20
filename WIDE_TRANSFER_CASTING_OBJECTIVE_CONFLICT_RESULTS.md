@@ -19,6 +19,8 @@ The two checked arms were active on 252 of 256 final draws. Each renewed nine pr
 
 The charged intervention scope in this disclosed simulator supported recovery after a consequential goal change. The matched comparison distinguishes the contribution of the effect-based guard from target reassignment. The next external objective qualification uses independent witnesses to require a decision-relevant change before it scores held-out learning. [Prospective external criterion](WIDE_TRANSFER_LIVE_SERIAL_READOUT_FREEZE.md)
 
+In an exact same-target audit, applying the original raw vocabulary to the checked stationary policies made 37 of 48 targets unreachable and lowered independent gain from 91.38% to 19.82%. Both masks executed the same checked objective-edit targets on the audited histories. [Support audit](WIDE_TRANSFER_SCARCE_CASTING_SUPPORT.md)
+
 ## Reproduction
 
 All 66 jobs succeeded on the original attempt. Independent reconstruction reproduced all three official files from 64 authenticated science archives separated into 2,048 matched histories. All 32 independent replays matched, covering eight engineering identities, sixteen shard boundaries and eight final identities. [Workflow](https://github.com/phierhager/rl-generalization/actions/runs/50593125921) · [Archive receipts](wide_transfer/casting-objective-conflict-development-signed-source-receipts.csv) · [Exact replays](wide_transfer/casting-objective-conflict-development-independent-replays.csv) · [Verification](wide_transfer/casting-objective-conflict-development-verification.json)
