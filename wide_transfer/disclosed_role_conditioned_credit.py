@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
+from functools import partial
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -18,7 +19,9 @@ from wide_transfer.scope_monitor_tasks import KEEP
 
 NAMESPACE = 'disclosed-role-conditioned-credit'
 RESERVE, DRAWS = 2326399, range(2326400, 2326408)
+SWEEP_RESERVE, SWEEP_DRAWS = 2326499, range(2326500, 2326512)
 FIT, ASSESS = 64, 24
+BUDGETS = 16, 32, 48, FIT
 ACQUISITION, MEMORY = ('independent', 'coherent'), ('reactive', 'remember')
 CASES = tuple(case for case in roles.CASES if case[2] != 'aliased')
 evidence = roles.collection.evidence
@@ -168,10 +171,11 @@ class Credit(Actor):
         return max(supported, key=lambda action: self.value(head, previous, word, opening, action), default=KEEP)
 
 
-def assess(identity):
+def assess(identity, sweep=False):
     (source, family, law), draw = identity
     panel = roles.DESIGNS[source]
     seed = f'{NAMESPACE}:{family}:{law}:{draw}'
+    budgets = BUDGETS if sweep else (FIT,)
 
     def gather(stage, count, factory):
         data, commands, charge, failed = evidence.gather(panel, family, law, f'{seed}:{stage}', count, factory)
@@ -186,22 +190,26 @@ def assess(identity):
     identified = bool(pattern and roles.check(words[roles.FOLD:], pattern)['passed'] and KEEP in choices)
     common = dict(family=family, law=law, draw=draw, identified=identified, scouting_charge=scouting)
     if not identified:
-        return [dict(common, acquisition=method, memory=mode, gain=0.) for method, mode in product(ACQUISITION, MEMORY)]
+        return [dict(common, **({'fit_resets': budget} if sweep else {}), acquisition=method, memory=mode, gain=0.)
+                for method, mode, budget in product(ACQUISITION, MEMORY, budgets)]
     output = []
     for acquisition in ACQUISITION:
         data, commands, charged = gather('fit', FIT, lambda allowed, fallback: Logger(
             pattern, allowed, fallback, f'{seed}:programs', acquisition == 'coherent'))
-        for memory in MEMORY:
+        if sweep and sum(len(actions) + 1 for _, actions, _ in data) != charged:
+            raise ValueError('the observed reset and command charges must reconcile for the prefix comparison')
+        for memory, budget in product(MEMORY, budgets):
             model = None
 
             def fitted(allowed, fallback):
                 nonlocal model
-                model = Credit(pattern, allowed, fallback, data, memory == 'remember')
+                model = Credit(pattern, allowed, fallback, data[:budget], memory == 'remember')
                 return model
 
             judgments, _, evaluation_charge = gather('assessment', ASSESS, fitted)
-            output.append(dict(common, acquisition=acquisition, memory=memory,
-                               gain=mean(record[-1] for record in judgments), fit_charge=charged,
+            fit_charge = sum(len(actions) + 1 for _, actions, _ in data[:budget]) if sweep else charged
+            output.append(dict(common, **({'fit_resets': budget} if sweep else {}), acquisition=acquisition, memory=memory,
+                               gain=mean(record[-1] for record in judgments), fit_charge=fit_charge,
                                evaluation_charge=evaluation_charge, commands=len(commands), roles=len(pattern.words),
                                fit=model.fitted, usable_fit_resets=model.usable_episodes))
     return output
@@ -212,7 +220,9 @@ if __name__ == '__main__':
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--budget-sweep', action='store_true')
     args = parser.parse_args()
+    reserved, draws = (SWEEP_RESERVE, SWEEP_DRAWS) if args.budget_sweep else (RESERVE, DRAWS)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        rows = pool.map(assess, product(CASES, (RESERVE,) if args.smoke else DRAWS))
+        rows = pool.map(partial(assess, sweep=args.budget_sweep), product(CASES, (reserved,) if args.smoke else draws))
         write_csv(args.output, [row for group in rows for row in group])
