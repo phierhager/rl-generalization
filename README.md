@@ -75,3 +75,7 @@ The structural study maximizes displacement subject to a positive lower bound on
 The `audit-center` profile tests whether propagating signed audit discrepancies through both policies improves error-budget calibration in the approximate families. It uses the same candidate rules and fresh controlled draws and reset seeds. [Replication protocol](AUDIT_CENTER_PROTOCOL.md)
 
 The `native-center` profile adds an audit-validated native survival forecast to the same score. It checks whether retaining the termination coordinate improves calibration on the public corpus. [Native validation protocol](NATIVE_VALIDATION_PROTOCOL.md)
+
+## What held-out success certifies
+
+The coverage study asks whether passing held-out tasks says anything about tasks that demand more independent rules. It varies the number of rules while the horizon, decisions, noise and payoff stay fixed, and forecasts where standard memory agents fail before the held-out run. No confirmatory result exists yet. [Study protocol](COVERAGE_PROTOCOL.md) · [Commands](coverage_study/README.md)
