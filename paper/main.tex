@@ -1,0 +1,82 @@
+% DRAFT. Swap to the official icml2027 style file when released:
+%   \usepackage{icml2027}  (anonymous submission; 8 pages main text)
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,graphicx}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}\newtheorem{definition}{Definition}
+\DeclareMathOperator{\KL}{KL}
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+\usepackage{xcolor}
+
+\title{When Can Reinforcement Learning Generalize? Decision-Specific Identifiability and the Limits of Reliable Policy Improvement}
+\author{Anonymous Authors}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Offline and online RL generalization is usually analysed through coverage of the environment. We argue the relevant question is narrower: does the available evidence \emph{identify the consequences of a particular decision}? We formalise decision-specific identifiability and a \emph{reliable improvement frontier}: the best gain achievable while keeping harm below a stated limit in every environment compatible with the evidence. We show (i) complete marginal action coverage can fail to identify sequential consequences, (ii) unsupported actions can be reliably improved when shared structure identifies their effect, and (iii) a joint evidence-cost lower bound shows that pairwise distinguishability does not suffice: a bank of environments in which every pair shares a winning policy can still require strictly more protected evidence than any single pair. Controlled experiments (0/2,048 harmful deployments under the stated structural model; $\sim$92\% lower frontier-prediction error than legacy predictors) agree with the theory, and a model-misspecified control family shows the predicted failure.
+\end{abstract}
+
+\section{Introduction}
+Claim: generalisation is possible exactly when evidence identifies the consequences of the decision to be made, not the whole environment. Contributions:
+\begin{enumerate}
+\item A decision-specific identifiability framework and reliable improvement frontier (\S\ref{sec:framework}).
+\item Information-theoretic lower bounds and counterexamples showing conventional coverage is insufficient (\S\ref{sec:theory}).
+\item Controlled and external experiments showing when the theory predicts success and failure (\S\ref{sec:exp}).
+\end{enumerate}
+\paragraph{Scope.} We do \emph{not} claim a universal generalising algorithm. Results hold under the structural model stated in each experiment.
+
+\section{Related work}
+\todo{Must precisely separate from: robust baseline-relative policy improvement (Petrik, Chow \& Ghavamzadeh, NeurIPS 2016); pessimism/coverage in offline RL (Jin et al.; Rashidinejad et al.; Xie et al.); SPIBB; pure exploration with multiple correct answers (Degenne \& Koolen, NeurIPS 2019); partial identification / OPE under confounding (sensitivity analysis); Lattimore--Szepesv\'ari lower-bound techniques. State what is new: the \emph{joint} multi-policy charge bound and the decision-specific frontier.}
+
+\section{Framework}\label{sec:framework}
+Let $\mathcal W$ be a set of environments (worlds), $\pi_0$ a baseline, and $E$ the evidence (log or protected queries). $\mathcal W(E)$ is the set of worlds compatible with $E$.
+\begin{definition}[Decision-identifiability]
+Decision $d$ (a policy change) is \emph{identified at tolerance $\delta$} by $E$ if $\sup_{w\in\mathcal W(E)} \Pr_w[\text{harm}\mid d]\le\delta$ and $\inf_{w\in\mathcal W(E)} \mathbb E_w[\text{gain}(d)]>0$.
+\end{definition}
+\begin{definition}[Reliable improvement frontier]
+$F_\delta(E)=\sup_{\pi}\inf_{w\in\mathcal W(E)}\mathbb E_w[G_w(\pi)]$ subject to $\Pr_w[\text{harm}]\le\delta$ for all $w\in\mathcal W(E)$ (randomised $\pi$ allowed).
+\end{definition}
+\todo{Align exactly with the repository definitions in PRINCIPLE.md and RESULTS.md (conditional vs.\ unconditional harm); state the relation to Petrik et al.'s baseline-relative objective.}
+
+\section{Theory}\label{sec:theory}
+\begin{proposition}[Aliasing]
+If worlds $w,w'$ induce identical evidence distributions and no policy is safe and gainful in both, then $F_\delta\le\delta$-level gain in each: no reliable improvement exists at any finite budget.
+\end{proposition}
+
+\begin{theorem}[Joint protected-evidence charge bound]\label{thm:joint}
+Let worlds $i=1..m$ have release distributions $q_i$ over a policy bank (including retreat) with gains $g_i$, harms $h_i$, exposures $e_i$. Suppose reliable release requires $q_i^\top g_i\ge\eta G_i$, $q_i^\top h_i\le\rho$, $q_i^\top(h_i-\rho e_i)\le 0$. Let protected query $a$ have cost $c_a$ and outcome law $P_{ia}$ in world $i$ (common starting evidence), and $n_{ia}$ the expected uses in world $i$ under any adaptive rule with $\sum_a c_a n_{ia}\le B$. Then for all $i\neq j$
+\[
+\KL(q_i\Vert q_j)\le\sum_a n_{ia}\KL(P_{ia}\Vert P_{ja}).
+\]
+Hence $B\ge B^\star$, where $B^\star$ is the optimum of the convex program minimising $B$ over $\{q_i\}$ and $n_{ia}\ge0$ subject to these constraints.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The final release is a randomised function of the public history, with identical conditional rules across worlds. By the chain rule for KL divergence the history divergence equals $\sum_a\mathbb E_i[N_a]\KL(P_{ia}\Vert P_{ja})$ (Wald-type identity for adaptive sampling); data processing through the release map gives the claim. \todo{Write full proof with stopping-time integrability; independently verify (see paper/verify\_three\_specialists.py).}
+\end{proof}
+\textbf{Consequence (pairwise distinguishability is insufficient).} In the three-specialist bank every pair shares a winning specialist, yet at 80\% (90\%) of oracle gain the joint bound is 50.3 (56.6) interaction-charge units while the strongest pair-only bound is 0; with exactly aliased evidence the target is unattainable. In the one-candidate bank with two disjoint failure modes the joint bound is exactly twice the strongest pair bound (163.2 vs.\ 81.6 at 80\%). Where a shared policy earns 92\% in every world the bound is 0: environments need not be identified when a common policy suffices.
+
+\section{Experiments}\label{sec:exp}
+\paragraph{Offline, controlled.} Table~\ref{tab:offline}. Numbers from RESULTS.md (offline) \todo{re-run from frozen protocol and cite hashes}.
+\begin{table}[h]\centering\small
+\begin{tabular}{lrr}\toprule
+Family & Branching & Damped control\\\midrule
+Reliable unsupported-action mass (5\% harm, positive gain), best comparator & 9.91\% & 11.64\%\\
+Same, identified structural planner & 25.66\% & 100.00\%\\\bottomrule
+\end{tabular}\caption{Harmful deployments of the planner: 0/2,048; simultaneous upper harm bound per family 0.89\%. Conditional on the identified affine class; outside it, 16/16 deployments were harmful per family.}\label{tab:offline}
+\end{table}
+\paragraph{Error budget.} Paired error budget: Brier 0.1972, frontier error 0.0013, vs.\ 0.3554--0.4180 and 0.0160 for coverage, disagreement, joint-margin predictors ($\approx92\%$ reduction).
+\paragraph{External check and negative result.} On Minari Inverted Pendulum the rare-action frontier is zero and disagreement beats our native blend on Brier; we report this as a limitation.
+\paragraph{Online breadth (appendix only).} The ledger (411 families, 2,055 first-assessment conditions, 328 joint 80\% gain/safety passes at both late clocks) comes from an evolving program with different learner versions; it is \emph{not} evidence for a single universal algorithm. \todo{Decisive frozen comparison with matched evidence budgets and strong baselines (pessimistic offline RL, SPIBB, robust baseline-relative improvement).}
+
+\section{Limitations}
+Structural-model dependence of the 100\% result; weak external offline benefit; lower bounds assume known probe laws and common-support queries.
+
+\section*{AI disclosure}
+\todo{ICML 2027 requires disclosure of substantive AI assistance (math reasoning, experimental design, code). Document role of AI agents in this repository and independently verify all claims.}
+
+\bibliographystyle{plain}
+% \bibliography{refs}
+\end{document}
