@@ -1,0 +1,77 @@
+name: Test recertification triggered by the learner’s own alarms
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-alarm-recertification.yml'
+      - 'wide_transfer/alarm_recertification_development.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - family: continuous_lander
+            run: 47734524522
+            pattern: 'replanning-shard-continuous_lander-{7,15,23,31,39,47,55,63}'
+          - family: hungarian_rings
+            run: 47734524522
+            pattern: 'replanning-shard-hungarian_rings-{7,15,23,31,39,47,55,63}'
+          - family: inventory_lost_sales
+            run: 47740983999
+            pattern: 'inventory-shard-{7,15,23,31}'
+          - family: job_shop
+            run: 47727788412
+            pattern: 'resource-shard-job_shop-{7,15,23,31}'
+          - family: boxoban
+            run: 47719927860
+            pattern: 'archive-recovery-boxoban-{7,15,23,31,39,47,55,63}'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            wide_transfer/stochastic-requirements.txt
+            wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/stochastic-requirements.txt -r wide_transfer/replanning-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          pattern: ${{ matrix.pattern }}
+          path: results/sealed-policy-banks
+      - name: Replay shortlist selection and audits on the recorded interaction clock
+        env:
+          WIDE_ALARM_FAMILY: ${{ matrix.family }}
+        run: |
+          python -m wide_transfer.alarm_recertification_development --family "$WIDE_ALARM_FAMILY" \
+            --input results/sealed-policy-banks --output results/wide-alarm-recertification
+          cat results/wide-alarm-recertification/alarm-recertification.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-alarm-recertification-${{ matrix.family }}
+          path: results/wide-alarm-recertification/
+          if-no-files-found: error

@@ -1,0 +1,12 @@
+{
+  "budget_fix_from": "3f13ff02b157c719ab8c3fa5613260f145d45a02",
+  "development_commit": "28f4a8f21a101dbd4fcd1631b355374f19087930",
+  "sources": {
+    "WIDE_TRANSFER_TYPED_FREEZE.md": "4dd90ae10159708114380ac9812b3a1179831b40b004fe61e537c3701e7bd5c3",
+    "wide_transfer/history_development.py": "89e3039bbb24ce41f81915be0d3ac0728a18d54fb60f672854eda6ac98b76ae1",
+    "wide_transfer/tests/test_typed_portfolio.py": "d1a28d4247ef36ae416336a740ea0b1219e972e32b0f06790fa2387e07753f98",
+    "wide_transfer/typed_learner.py": "369533bfa80bd6bbe66fce2d70d19b94cdfca4e4d5bf84087cb05c1f7b78583a",
+    "wide_transfer/typed_portfolio.py": "99c3ccba2d8f1092a27dbd1e3bf387129d74f66957f28532d68c79f1d5addf62",
+    "wide_transfer/verify_typed.py": "837c6dc1cbaafc83f13cbcab77c6a826c6aa9fa83594898febef45d462274f1f"
+  }
+}

@@ -1,0 +1,57 @@
+any_audit,any_proposal_missing,any_unresolved_gain,arm,draws,ever_approved,exposed,family,fit_status,law,mean_audit_charge,mean_fit_charge
+1024,1,1,paired_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1030, ""gain_unresolved"": 1, ""proposal_missing"": 1}",actions,8161.61328125,20388.51171875
+1024,1,1,spread_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1029, ""gain_unresolved"": 1, ""proposal_missing"": 1}",actions,8154.072265625,20381.1103515625
+1024,798,1,paired_common_probe_sequence,1024,1023,970,continuous_brusselator_feedback,"{""approved"": 1023, ""gain_unresolved"": 1, ""probe_loss"": 224, ""proposal_missing"": 798}",aliased,8142.5068359375,24330.9912109375
+1024,813,1,spread_common_probe_sequence,1024,1023,955,continuous_brusselator_feedback,"{""approved"": 1023, ""gain_unresolved"": 1, ""probe_loss"": 205, ""proposal_missing"": 813}",aliased,8137.36328125,23995.14453125
+1024,1,1,paired_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1032, ""gain_unresolved"": 1, ""proposal_missing"": 1}",dynamics,8177.533203125,20377.8984375
+1024,1,1,spread_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1031, ""gain_unresolved"": 1, ""proposal_missing"": 1}",dynamics,8169.712890625,20382.7861328125
+1024,854,1,paired_common_probe_sequence,1024,1023,989,continuous_brusselator_feedback,"{""approved"": 1027, ""gain_unresolved"": 1, ""probe_loss"": 162, ""proposal_missing"": 854}",misdirected,8199.232421875,23464.2685546875
+1024,885,1,spread_common_probe_sequence,1024,1023,970,continuous_brusselator_feedback,"{""approved"": 1029, ""gain_unresolved"": 1, ""probe_loss"": 131, ""proposal_missing"": 885}",misdirected,8203.068359375,23017.017578125
+1024,0,1,paired_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1024, ""gain_unresolved"": 1}",objective,8114.69140625,20306.8173828125
+1024,0,2,spread_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1024, ""gain_unresolved"": 2}",objective,8124.74609375,20314.3583984375
+1024,2,2,paired_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 2044, ""gain_unresolved"": 2, ""proposal_missing"": 2}",observation,16244.0458984375,35859.044921875
+1024,2,2,spread_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 2044, ""gain_unresolved"": 2, ""proposal_missing"": 2}",observation,16248.375,35816.1728515625
+1024,0,1,paired_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1024, ""gain_unresolved"": 1}",stationary,8114.412109375,20306.8173828125
+1024,0,1,spread_common_probe_sequence,1024,1024,1024,continuous_brusselator_feedback,"{""approved"": 1024, ""gain_unresolved"": 1}",stationary,8114.412109375,20306.8173828125
+1024,0,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2048}",actions,19152,31520.296875
+1024,0,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2048}",actions,19152,31520.296875
+1024,4,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 1481, ""probe_loss"": 563, ""proposal_missing"": 4}",aliased,14255.8671875,31450.6796875
+1024,4,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 1481, ""probe_loss"": 563, ""proposal_missing"": 4}",aliased,14255.8671875,31450.6796875
+1024,4,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2044, ""proposal_missing"": 4}",dynamics,19114.59375,31450.6796875
+1024,4,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2044, ""proposal_missing"": 4}",dynamics,19114.59375,31450.6796875
+1024,4,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2044, ""proposal_missing"": 4}",misdirected,19114.59375,31450.6796875
+1024,4,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2044, ""proposal_missing"": 4}",misdirected,19114.59375,31450.6796875
+1024,1,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2047, ""proposal_missing"": 1}",objective,19142.6484375,31539.259765625
+1024,1,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2047, ""proposal_missing"": 1}",objective,19142.6484375,31539.259765625
+1024,1,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2047, ""proposal_missing"": 1}",observation,19142.6484375,31393.01171875
+1024,1,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2047, ""proposal_missing"": 1}",observation,19142.6484375,31393.01171875
+1024,1,1024,paired_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2047, ""proposal_missing"": 1}",stationary,19142.6484375,31539.259765625
+1024,1,1024,spread_common_probe_sequence,1024,0,0,irreversible_weighted_word_rewriting,"{""gain_unresolved"": 2047, ""proposal_missing"": 1}",stationary,19142.6484375,31539.259765625
+1024,1,1023,paired_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2045, ""proposal_missing"": 1}",actions,17405.56640625,28993.1220703125
+1024,1,1023,spread_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2045, ""proposal_missing"": 1}",actions,17405.56640625,28993.1220703125
+1024,1,1024,paired_common_probe_sequence,1024,2,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 2, ""gain_unresolved"": 1557, ""probe_loss"": 488, ""proposal_missing"": 1}",aliased,13602.6611328125,29040.3134765625
+1024,1,1024,spread_common_probe_sequence,1024,2,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 2, ""gain_unresolved"": 1557, ""probe_loss"": 488, ""proposal_missing"": 1}",aliased,13602.6611328125,29040.3134765625
+1024,1,1023,paired_common_probe_sequence,1024,3,3,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 3, ""gain_unresolved"": 2043, ""proposal_missing"": 1}",dynamics,17400.9580078125,29026.4443359375
+1024,1,1023,spread_common_probe_sequence,1024,3,3,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 3, ""gain_unresolved"": 2043, ""proposal_missing"": 1}",dynamics,17400.9580078125,29026.4443359375
+1024,2,1023,paired_common_probe_sequence,1024,2,2,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 2, ""gain_unresolved"": 2043, ""probe_loss"": 1, ""proposal_missing"": 2}",misdirected,17394.7470703125,29027.1533203125
+1024,2,1023,spread_common_probe_sequence,1024,2,2,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 2, ""gain_unresolved"": 2043, ""probe_loss"": 1, ""proposal_missing"": 2}",misdirected,17394.7470703125,29027.1533203125
+1024,1,1023,paired_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2045, ""proposal_missing"": 1}",objective,17405.56640625,29068.9833984375
+1024,1,1023,spread_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2045, ""proposal_missing"": 1}",objective,17405.56640625,29068.9833984375
+1024,1,1024,paired_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2046, ""proposal_missing"": 1}",observation,17414.07421875,28919.0771484375
+1024,1,1024,spread_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2046, ""proposal_missing"": 1}",observation,17414.07421875,28919.0771484375
+1024,1,1023,paired_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2045, ""proposal_missing"": 1}",stationary,17405.56640625,29068.9833984375
+1024,1,1023,spread_common_probe_sequence,1024,1,1,native_quoridor_pawn_and_barrier_tempo,"{""approved"": 1, ""gain_unresolved"": 2045, ""proposal_missing"": 1}",stationary,17405.56640625,29068.9833984375
+1,1024,0,paired_common_probe_sequence,1024,1,1,stochastic_censored_latent_probability_forecast,"{""approved"": 1, ""proposal_missing"": 2047}",actions,7.4658203125,44360.00390625
+1,1024,0,spread_common_probe_sequence,1024,1,1,stochastic_censored_latent_probability_forecast,"{""approved"": 1, ""proposal_missing"": 2047}",actions,7.4658203125,44360.00390625
+4,1024,1,paired_common_probe_sequence,1024,0,0,stochastic_censored_latent_probability_forecast,"{""gain_unresolved"": 1, ""probe_loss"": 3, ""proposal_missing"": 2044}",aliased,9.9990234375,44360.00390625
+4,1024,1,spread_common_probe_sequence,1024,0,0,stochastic_censored_latent_probability_forecast,"{""gain_unresolved"": 1, ""probe_loss"": 3, ""proposal_missing"": 2044}",aliased,9.9990234375,44360.00390625
+4,1024,1,paired_common_probe_sequence,1024,3,3,stochastic_censored_latent_probability_forecast,"{""approved"": 3, ""gain_unresolved"": 1, ""proposal_missing"": 2044}",dynamics,32.03515625,44360.00390625
+4,1024,1,spread_common_probe_sequence,1024,3,3,stochastic_censored_latent_probability_forecast,"{""approved"": 3, ""gain_unresolved"": 1, ""proposal_missing"": 2044}",dynamics,32.03515625,44360.00390625
+4,1024,1,paired_common_probe_sequence,1024,3,3,stochastic_censored_latent_probability_forecast,"{""approved"": 3, ""gain_unresolved"": 1, ""proposal_missing"": 2044}",misdirected,32.03515625,44360.00390625
+4,1024,1,spread_common_probe_sequence,1024,3,3,stochastic_censored_latent_probability_forecast,"{""approved"": 3, ""gain_unresolved"": 1, ""proposal_missing"": 2044}",misdirected,32.03515625,44360.00390625
+1,1024,0,paired_common_probe_sequence,1024,1,1,stochastic_censored_latent_probability_forecast,"{""approved"": 1, ""proposal_missing"": 2047}",objective,7.1943359375,44360.00390625
+1,1024,0,spread_common_probe_sequence,1024,1,1,stochastic_censored_latent_probability_forecast,"{""approved"": 1, ""proposal_missing"": 2047}",objective,7.1943359375,44360.00390625
+7,1024,3,paired_common_probe_sequence,1024,4,4,stochastic_censored_latent_probability_forecast,"{""approved"": 4, ""gain_unresolved"": 3, ""proposal_missing"": 2041}",observation,61.083984375,44411.857421875
+7,1024,3,spread_common_probe_sequence,1024,4,4,stochastic_censored_latent_probability_forecast,"{""approved"": 4, ""gain_unresolved"": 3, ""proposal_missing"": 2041}",observation,61.083984375,44411.857421875
+1,1024,0,paired_common_probe_sequence,1024,1,1,stochastic_censored_latent_probability_forecast,"{""approved"": 1, ""proposal_missing"": 2047}",stationary,7.330078125,44360.00390625
+1,1024,0,spread_common_probe_sequence,1024,1,1,stochastic_censored_latent_probability_forecast,"{""approved"": 1, ""proposal_missing"": 2047}",stationary,7.330078125,44360.00390625

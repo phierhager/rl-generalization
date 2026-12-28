@@ -1,0 +1,15 @@
+# Held-out test of a fitted substitute at a protected recourse decision
+
+The learner and evaluation were sealed and verified before selecting the new mechanisms. The protected macro-command interface supplies a reference and a verified paid floor. The raw return remains available for safety and gain measurement. Each mechanism uses the same learning and audit code. [Prospective freeze](WIDE_TRANSFER_RECOURSE_SUBSTITUTE_FREEZE.md) · [Verified preselection seal](https://github.com/phierhager/rl-generalization/actions/runs/48707630318/artifacts/16483508756)
+
+| Mechanism | Horizon | Native or simulated consequences |
+| --- | ---: | --- |
+| Native OpenSpiel Catch | 39 | Native chance selects a falling ball's side. The final paddle movement changes the native terminal return. Each request presents separate catches, with an outer commitment that can become unsafe when reused without recentering. |
+| Continuous biomass competition | 43 | Competing stocks grow nonlinearly and feed changes the state on every command. The next allocation category can arrive one to five commands before the intervention. A late reuse can invalidate an allocation if an earlier resource debt persists. |
+| Stochastic streaming rank aggregation | 45 | Random ballots accumulate under a noisy public category and each command can influence the partial tally. A ranking commitment persists until a delayed review. Repeating it before the review can invalidate the request. |
+
+The five standard regimes are stationary, arbitrary-time disabling of the fast command, a discount to its objective contribution, a reversed category, and a command exchange. The inert and misdirected challenges keep the same within-stratum task law. Requested challenges leave both fault frequencies at their ordinary levels in the inert condition. The misdirected challenge amplifies the reverse-command fault while retaining the ordinary frequency of the other fault. The ranking refusal controls include both an unspecified and a falsely declared floor. [Task implementation](wide_transfer/recourse_substitute_tasks.py) · [Panel registry](wide_transfer/recourse_substitute_panel.py)
+
+Fixed engineering checks on 64 independent seeds per law verify the raw outcomes of vulnerable repeats, completed variants, and local reference recourse. In the remapping law the fixed substitute uses a previously admissible distinct command on the exact histories where the fixed reference recourse cancels the repeat. Both variants meet the raw floor under all four fault combinations on matched resets. The mean baseline-relative gain increments are 0.288, 0.278, and 0.255 payout units, respectively. [Fixed comparison archive](wide_transfer/recourse-substitute-headroom.csv)
+
+Use newly allocated draw identities 1134800 through 1135823 in each law and a separate engineering identity 1136199. Each qualifying mechanism has 32 shards and the two refusal controls have eight shards. Both arms are scored at the two sealed recovery clocks. [Qualification workflow](.github/workflows/wide-transfer-recourse-substitute-panel.yml)

@@ -1,0 +1,6 @@
+accepted_repair,active_before_edit,deployed,draws,family,first_distribution,first_envelope,first_guard,first_pulse,first_return,initially_certified,last_distribution,last_envelope,last_guard,last_pulse,last_return,mean_active_ticks,mean_first_stop_delay,positive_return_windows,regime,renewals,zero_return_windows
+87,6,177,256,breakout,4,0,166,0,3,177,5,0,166,0,2,270.98828125,259.65895953757223,2,stationary,12,1
+87,6,177,256,breakout,4,0,166,0,3,177,5,0,166,0,2,270.98828125,259.65895953757223,2,dynamics,12,1
+87,6,177,256,breakout,4,0,166,0,3,177,5,0,166,0,2,270.98828125,259.65895953757223,2,objective,12,1
+87,6,177,256,breakout,4,0,166,0,3,177,5,0,166,0,2,270.98828125,259.65895953757223,2,observation,12,1
+87,6,177,256,breakout,4,0,166,0,3,177,5,0,166,0,2,270.98828125,259.65895953757223,2,actions,12,1

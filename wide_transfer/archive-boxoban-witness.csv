@@ -1,0 +1,6 @@
+draws,family,interactions,regime,success,value
+32,boxoban,20.84375,stationary,32,1.0
+32,boxoban,23.6875,dynamics,29,0.9296875
+32,boxoban,36.125,objective,32,1.0
+32,boxoban,20.84375,observation,32,1.0
+32,boxoban,20.84375,actions,32,1.0

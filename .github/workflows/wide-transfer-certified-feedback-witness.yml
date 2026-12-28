@@ -1,0 +1,56 @@
+name: Measure feasible native-state gains in the certified-feedback families
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-certified-feedback-witness.yml'
+      - 'wide_transfer/certified_feedback_witness.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+  MPLBACKEND: Agg
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1]
+        family: [space_invaders, insert_peg, search_and_rescue]
+        regime: [stationary, dynamics, objective, observation, actions]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/live-response-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt
+      - env:
+          WIDE_FEEDBACK_WITNESS_FAMILY: ${{ matrix.family }}
+          WIDE_FEEDBACK_WITNESS_REGIME: ${{ matrix.regime }}
+          WIDE_FEEDBACK_WITNESS_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.certified_feedback_witness --family "$WIDE_FEEDBACK_WITNESS_FAMILY" \
+            --regime "$WIDE_FEEDBACK_WITNESS_REGIME" --shard "$WIDE_FEEDBACK_WITNESS_SHARD" --output results/certified-feedback-witness
+          cat results/certified-feedback-witness/feedback-native-witness.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: certified-feedback-witness-${{ matrix.family }}-${{ matrix.regime }}-${{ matrix.shard }}
+          path: results/certified-feedback-witness/
+          if-no-files-found: error

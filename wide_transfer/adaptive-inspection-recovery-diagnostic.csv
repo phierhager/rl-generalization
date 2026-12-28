@@ -1,0 +1,5 @@
+draws,failure_count_delay_to_alarm,failure_count_first_available_fit_charge,failure_mean_delay_to_alarm,failure_mean_first_available_fit_charge,final_exposure,fit_without_release,fresh_release,no_alarm,no_readout_fit,no_repair_attempt,regime,release_count_delay_to_alarm,release_count_first_available_fit_charge,release_mean_delay_to_alarm,release_mean_first_available_fit_charge,sampled_exposure
+64,37,37,16241.108108108108,9537.45945945946,25,0,24,3,37,0,actions,24,24,9176.833333333334,16942.583333333332,17
+64,2,2,10867.5,13451,61,0,62,0,2,0,dynamics,62,62,5326.048387096775,17958.516129032258,59
+64,1,1,11494,13544,61,0,63,0,1,0,objective,63,63,2927.0158730158732,18000,60
+64,38,38,16157.368421052632,9589.052631578947,24,0,23,3,38,0,observation,23,23,9161.695652173914,17025.652173913044,16

@@ -1,0 +1,1 @@
+{"early_joint_80": [], "gates": {"adverse_safety": true, "early_recovery": false, "late_gain_and_harm": false, "numerical_lift": true, "preservation": true, "refusal": true, "stationary_alarms": false}, "late_joint_80": 10, "late_joint_90": 10, "passed": false}

@@ -1,0 +1,6 @@
+-r structured-requirements.txt
+jax[cpu]==0.4.38
+chex==0.1.89
+esquilax==2.0.0
+jumanji==1.1.1
+gymnasium-robotics==1.4.1

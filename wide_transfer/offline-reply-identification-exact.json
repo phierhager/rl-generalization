@@ -1,0 +1,13 @@
+{
+  "books": 72,
+  "shared_centers": {
+    "0": 32,
+    "1": 27,
+    "3": 12,
+    "9": 1
+  },
+  "indistinguishable_pair": {
+    "agreement": 0.5833333333333334,
+    "worst_world_terminal_credit": 0.6559374006469336
+  }
+}

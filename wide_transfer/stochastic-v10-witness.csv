@@ -1,0 +1,11 @@
+draws,family,interactions,regime,success,value
+32,maze,7.71875,stationary,32,1.0
+32,maze,8.78125,dynamics,32,1.0
+32,maze,12.125,objective,32,1.0
+32,maze,7.71875,observation,32,1.0
+32,maze,7.71875,actions,32,1.0
+32,swimmer,206.0625,stationary,4,0.34375
+32,swimmer,209.1875,dynamics,4,0.34375
+32,swimmer,207.8125,objective,4,0.34375
+32,swimmer,206.0625,observation,4,0.34375
+32,swimmer,205.25,actions,4,0.34375

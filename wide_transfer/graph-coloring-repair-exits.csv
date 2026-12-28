@@ -1,0 +1,6 @@
+active_at_cutoff,analytic_positive_return_exit,any_live_at_cutoff,distribution,draws,envelope,family,first_live,fresh_proof,guard,lease_end_without_alarm,mean_delay_to_proof,mean_live_interactions,never_live,panel,pulse,regime,replaced,return,same_live_at_cutoff
+0,0,256,0,256,0,graph_coloring,0,0,0,0,,,0,partial_repair,0,stationary,0,0,0
+0,0,0,0,256,0,graph_coloring,147,147,147,0,5574.265306122449,48.08163265306123,0,partial_repair,0,dynamics,0,0,0
+0,0,256,0,256,0,graph_coloring,0,0,0,0,,,0,partial_repair,0,objective,0,0,0
+244,0,254,2,256,0,graph_coloring,246,246,0,0,5603.024390243902,2571.6544715447153,0,partial_repair,0,observation,0,0,244
+243,0,243,3,256,0,graph_coloring,246,246,0,0,5411.552845528456,2752.471544715447,0,partial_repair,0,actions,0,0,243

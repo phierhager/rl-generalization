@@ -1,0 +1,6 @@
+alarm_delay,alarm_on_active,alarm_timely,available_before,below_80,calibration_cost,draws,family,feasible_return,feasible_return_lower,fit_reward,initial_certificate,learner_return_upper,offered_bank,oracle_fraction_upper,predecessor,pulse_timely,regime,release,repair_bank,repair_certified,repair_selected,repair_tried,return_monitor,screened_candidate,translated,translated_live,value
+,0,0,0,False,0,256,hopper,0.2734375,0.25000035762786865,1,0,0.26966644679338325,0.25,54991.37096751641,0.25,0,stationary,0,,0,,0,,0.25,0,0,0.25
+,0,0,0,False,0,256,hopper,0.25,0.25,1,0,0.26966644679338325,0.25,,0.25,0,dynamics,0,,0,,0,,0.25,0,0,0.25
+,0,0,0,False,0,256,hopper,0.25,0.25,1,0,0.26966644679338325,0.25,,0.25,0,objective,0,,0,,0,,0.25,0,0,0.25
+,0,0,0,False,0,256,hopper,0.2734375,0.25000035762786865,1,0,0.26966644679338325,0.25,54991.37096751641,0.25,0,observation,0,,0,,0,,0.25,0,0,0.25
+,0,0,0,False,0,256,hopper,0.25,0.25,1,0,0.26966644679338325,0.25,,0.25,0,actions,0,,0,,0,0.25,0.25,0,0,0.25

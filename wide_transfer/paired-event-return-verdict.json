@@ -1,0 +1,1 @@
+{"gates": {"control_preservation": true, "graph_80": false, "graph_improvement": true, "joint_credit": false, "pair_identification": true, "scope_and_cost": true}, "graph_80_laws": [], "improved_graph_laws": ["actions", "dynamics", "objective", "observation", "stationary"], "matched_pair_laws": ["actions", "dynamics", "objective", "observation", "stationary"], "passed": false}

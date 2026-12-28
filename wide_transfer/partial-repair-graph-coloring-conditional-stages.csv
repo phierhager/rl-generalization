@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,graph_coloring,partial_repair,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,graph_coloring,partial_repair,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,graph_coloring,partial_repair,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,graph_coloring,partial_repair,0.9609375,stationary,0.9048624298433773,0.9891763643398797,246,256
+active at the comparison time,early,graph_coloring,partial_repair,0.0,stationary,0.0,0.03001016090436896,0,246
+all draws,discovered,graph_coloring,partial_repair,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,graph_coloring,partial_repair,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,graph_coloring,partial_repair,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,graph_coloring,partial_repair,0.9609375,dynamics,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,graph_coloring,partial_repair,0.9959349593495935,dynamics,0.9605436729247865,0.9999977410190811,245,246
+early alarm while active,after_alarm,graph_coloring,partial_repair,1.0,dynamics,0.9698692127900904,1.0,245,245
+repair attempted,certified,graph_coloring,partial_repair,0.5975609756097561,dynamics,0.49182652223405304,0.697332797928261,147,246
+fresh repair proof,repaired_active,graph_coloring,partial_repair,0.0,dynamics,0.0,0.049711903845132785,0,147
+active at recovery,repaired_active,graph_coloring,partial_repair,,dynamics,,,0,0
+active at recovery,renewed_active,graph_coloring,partial_repair,,dynamics,,,0,0
+all draws,discovered,graph_coloring,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,graph_coloring,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,graph_coloring,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,graph_coloring,partial_repair,0.9609375,objective,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,graph_coloring,partial_repair,0.0,objective,0.0,0.03001016090436896,0,246
+early alarm while active,after_alarm,graph_coloring,partial_repair,,objective,,,0,0
+repair attempted,certified,graph_coloring,partial_repair,,objective,,,0,0
+fresh repair proof,repaired_active,graph_coloring,partial_repair,,objective,,,0,0
+active at recovery,repaired_active,graph_coloring,partial_repair,0.0,objective,0.0,0.02885497034687104,0,256
+active at recovery,renewed_active,graph_coloring,partial_repair,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,discovered,graph_coloring,partial_repair,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,graph_coloring,partial_repair,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,graph_coloring,partial_repair,0.9921875,observation,0.9543035307947777,0.9998680731743854,254,256
+initial certificate,at_edit,graph_coloring,partial_repair,0.9609375,observation,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,graph_coloring,partial_repair,1.0,observation,0.9699898390956312,1.0,246,246
+early alarm while active,after_alarm,graph_coloring,partial_repair,1.0,observation,0.9699898390956312,1.0,246,246
+repair attempted,certified,graph_coloring,partial_repair,1.0,observation,0.9699898390956312,1.0,246,246
+fresh repair proof,repaired_active,graph_coloring,partial_repair,0.991869918699187,observation,0.9524833079760544,0.999862699719765,244,246
+active at recovery,repaired_active,graph_coloring,partial_repair,0.9606299212598425,observation,0.904135764622054,0.9890900625128003,244,254
+active at recovery,renewed_active,graph_coloring,partial_repair,1.0,observation,0.9709211609504195,1.0,254,254
+all draws,discovered,graph_coloring,partial_repair,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,graph_coloring,partial_repair,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,graph_coloring,partial_repair,0.94921875,actions,0.8885551090723288,0.9828714914740382,243,256
+initial certificate,at_edit,graph_coloring,partial_repair,0.9609375,actions,0.9048624298433773,0.9891763643398797,246,256
+active at the edit,early,graph_coloring,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
+early alarm while active,after_alarm,graph_coloring,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
+repair attempted,certified,graph_coloring,partial_repair,1.0,actions,0.9699898390956312,1.0,246,246
+fresh repair proof,repaired_active,graph_coloring,partial_repair,0.9878048780487805,actions,0.9451103977981858,0.999366445689332,243,246
+active at recovery,repaired_active,graph_coloring,partial_repair,1.0,actions,0.9696250276829672,1.0,243,243
+active at recovery,renewed_active,graph_coloring,partial_repair,1.0,actions,0.9696250276829672,1.0,243,243

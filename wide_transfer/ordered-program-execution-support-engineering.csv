@@ -1,0 +1,7 @@
+active,assessed,assessed_gain,assessment_charge,complete_program_total,complete_program_unseen,draw,family,fresh_ordered,law,reading_action_total,reading_action_unseen,receipt,source,source_episodes,stage_action_total,stage_action_unseen
+True,16,0.9732407701718238,2368,112,112,2342598,irreversible_directed_edge_orientation,True,objective,560,522,0d2c21791cb5de151afc85afba64ce5a461cb5b0faaed7605dd0cd7db11ee9b5,current_fit,53,560,0
+True,16,0.9732407701718238,2368,112,100,2342598,irreversible_directed_edge_orientation,True,objective,560,469,0d2c21791cb5de151afc85afba64ce5a461cb5b0faaed7605dd0cd7db11ee9b5,current_offers,69,560,0
+True,16,0.9732407701718238,2368,112,112,2342598,irreversible_directed_edge_orientation,True,objective,560,480,0d2c21791cb5de151afc85afba64ce5a461cb5b0faaed7605dd0cd7db11ee9b5,all_fit,109,560,0
+True,16,0.8906943144751677,2144,112,112,2342598,native_shapley_adaptive_opponent,True,actions,336,156,7513587066126dbdb73f83710d33d3bcde585754b6d40b65f9f2270813eb436a,current_fit,8,336,0
+True,16,0.8906943144751677,2144,112,0,2342598,native_shapley_adaptive_opponent,True,actions,336,0,7513587066126dbdb73f83710d33d3bcde585754b6d40b65f9f2270813eb436a,current_offers,23,336,0
+True,16,0.8906943144751677,2144,112,0,2342598,native_shapley_adaptive_opponent,True,actions,336,0,7513587066126dbdb73f83710d33d3bcde585754b6d40b65f9f2270813eb436a,all_fit,64,336,0

@@ -1,0 +1,16 @@
+arm,attempts,calibrated,calibration_attempts,calibration_return,calibration_scores,candidates,crossed,delay,draws,early,false_alarm,family,gate,observed_return,prior_cost,regime,scores,timely
+favorable_reset,660.0,8,227.0,0.7336178414096917,227.0,8,7,608.4285714285714,8,7,0,inventory_lost_sales,0,0.441383864965935,2039.375,actions,660.0,7
+full_controller,660.0,8,227.0,0.7336178414096917,227.0,8,7,608.4285714285714,8,7,0,inventory_lost_sales,0,0.441383864965935,2039.375,actions,660.0,7
+short_pulse,2045.875,8,819.0,0.25,819.0,8,6,,8,0,0,inventory_lost_sales,0,0.25,2039.375,actions,2045.875,0
+favorable_reset,505.875,8,227.0,0.7336178414096917,227.0,8,7,,8,0,0,inventory_lost_sales,0,0.8663348798459093,2039.375,dynamics,505.875,0
+full_controller,505.875,8,227.0,0.7336178414096917,227.0,8,7,,8,0,0,inventory_lost_sales,0,0.8663348798459093,2039.375,dynamics,505.875,0
+short_pulse,2045.875,8,819.0,0.25,819.0,8,6,,8,0,0,inventory_lost_sales,0,0.25,2039.375,dynamics,2045.875,0
+favorable_reset,527.625,8,227.0,0.7336178414096917,227.0,8,7,,8,0,0,inventory_lost_sales,0,0.6838512478881331,2039.375,objective,527.625,0
+full_controller,527.625,8,227.0,0.7336178414096917,227.0,8,7,,8,0,0,inventory_lost_sales,0,0.6838512478881331,2039.375,objective,527.625,0
+short_pulse,2045.875,8,819.0,0.25,819.0,8,6,,8,0,0,inventory_lost_sales,0,0.25,2039.375,objective,2045.875,0
+favorable_reset,757.625,8,227.0,0.7336178414096917,227.0,8,7,,8,0,0,inventory_lost_sales,0,0.7121155842968203,2039.375,observation,757.625,0
+full_controller,757.625,8,227.0,0.7336178414096917,227.0,8,7,,8,0,0,inventory_lost_sales,0,0.7121155842968203,2039.375,observation,757.625,0
+short_pulse,2045.875,8,819.0,0.25,819.0,8,6,,8,0,0,inventory_lost_sales,0,0.25,2039.375,observation,2045.875,0
+favorable_reset,528.5,8,227.0,0.7336178414096917,227.0,8,0,,8,0,0,inventory_lost_sales,0,0.729770023977341,2039.375,stationary,528.5,0
+full_controller,528.5,8,227.0,0.7336178414096917,227.0,8,0,,8,0,0,inventory_lost_sales,0,0.729770023977341,2039.375,stationary,528.5,0
+short_pulse,2045.875,8,819.0,0.25,819.0,8,0,,8,0,0,inventory_lost_sales,0,0.25,2039.375,stationary,2045.875,0

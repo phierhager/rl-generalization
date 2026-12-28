@@ -1,0 +1,11 @@
+draws,family,regime,success,value
+32,babyai,actions,32,1.0
+32,babyai,dynamics,32,1.0
+32,babyai,objective,32,1.0
+32,babyai,observation,32,1.0
+32,babyai,stationary,32,1.0
+32,point_mass,actions,14,0.578125
+32,point_mass,dynamics,3,0.3203125
+32,point_mass,objective,13,0.5546875
+32,point_mass,observation,14,0.578125
+32,point_mass,stationary,14,0.578125

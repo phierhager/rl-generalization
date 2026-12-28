@@ -1,0 +1,28 @@
+arm,clock_motion_status,family,fit_attempts,joint_reply,law,preview_replay,public_history_entry,public_history_status
+checked_variable_event,{},native_oh_hell_exact_contract_play,1024,{},actions,{},"{""checked_variable_event/approved"": 1003}","{""checked_variable_event"": 1003, ""marker_unresolved"": 15, ""retained_event_policy"": 6}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},actions,"{""marker_unresolved"": 1024}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,1024,{},actions,{},"{""checked_variable_event/approved"": 1003}","{""checked_variable_event"": 1003, ""marker_unresolved"": 15, ""retained_event_policy"": 6}"
+checked_variable_event,{},native_oh_hell_exact_contract_play,1024,{},aliased,{},"{""checked_variable_event/approved"": 502, ""checked_variable_event/command_pair_pressure_loss"": 422}","{""checked_variable_event"": 924, ""marker_unresolved"": 16}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},aliased,"{""marker_unresolved"": 1024}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,1024,{},aliased,{},"{""checked_variable_event/approved"": 502, ""checked_variable_event/command_pair_pressure_loss"": 422}","{""checked_variable_event"": 924, ""marker_unresolved"": 16}"
+checked_variable_event,{},native_oh_hell_exact_contract_play,1024,{},dynamics,{},"{""checked_variable_event/approved"": 1006}","{""checked_variable_event"": 1006, ""marker_unresolved"": 18}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},dynamics,"{""marker_unresolved"": 1024}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,1024,{},dynamics,{},"{""checked_variable_event/approved"": 1006}","{""checked_variable_event"": 1006, ""marker_unresolved"": 18}"
+checked_variable_event,{},native_oh_hell_exact_contract_play,1024,{},misdirected,{},"{""checked_variable_event/approved"": 502, ""checked_variable_event/command_pair_pressure_loss"": 427, ""checked_variable_event/probe_loss"": 1}","{""checked_variable_event"": 930, ""marker_unresolved"": 17}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},misdirected,"{""marker_unresolved"": 1024}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,1024,{},misdirected,{},"{""checked_variable_event/approved"": 502, ""checked_variable_event/command_pair_pressure_loss"": 427, ""checked_variable_event/probe_loss"": 1}","{""checked_variable_event"": 930, ""marker_unresolved"": 17}"
+checked_variable_event,{},native_oh_hell_exact_contract_play,522,{},objective,{},"{""checked_variable_event/approved"": 512}","{""checked_variable_event"": 512, ""marker_unresolved"": 10}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},objective,"{""marker_unresolved"": 1024}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,522,{},objective,{},"{""checked_variable_event/approved"": 512}","{""checked_variable_event"": 512, ""marker_unresolved"": 10}"
+checked_variable_event,{},native_oh_hell_exact_contract_play,1024,{},observation,{},"{""checked_variable_event/approved"": 994, ""checked_variable_event/gain_unresolved"": 7}","{""boundary_unresolved"": 3, ""checked_variable_event"": 1001, ""marker_unresolved"": 20}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},observation,"{""boundary_unresolved"": 23, ""marker_unresolved"": 1001}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,1024,{},observation,{},"{""checked_variable_event/approved"": 994, ""checked_variable_event/gain_unresolved"": 7}","{""boundary_unresolved"": 3, ""checked_variable_event"": 1001, ""marker_unresolved"": 20}"
+checked_variable_event,{},native_oh_hell_exact_contract_play,522,{},stationary,{},"{""checked_variable_event/approved"": 512}","{""checked_variable_event"": 512, ""marker_unresolved"": 10}"
+frozen_public_history,{},native_oh_hell_exact_contract_play,1024,{},stationary,"{""marker_unresolved"": 1024}",{},{}
+variable_event_and_signal,{},native_oh_hell_exact_contract_play,522,{},stationary,{},"{""checked_variable_event/approved"": 512}","{""checked_variable_event"": 512, ""marker_unresolved"": 10}"
+checked_variable_event,{},oh_hell_contract_unprotected,0,{},misdeclared,{},{},{}
+frozen_public_history,{},oh_hell_contract_unprotected,0,{},misdeclared,{},{},{}
+variable_event_and_signal,{},oh_hell_contract_unprotected,0,{},misdeclared,{},{},{}
+checked_variable_event,{},oh_hell_contract_unprotected,0,{},unspecified,{},{},{}
+frozen_public_history,{},oh_hell_contract_unprotected,0,{},unspecified,{},{},{}
+variable_event_and_signal,{},oh_hell_contract_unprotected,0,{},unspecified,{},{},{}

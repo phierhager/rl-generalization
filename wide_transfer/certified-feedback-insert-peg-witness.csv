@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,upper,value
+64,insert_peg,4,0.2504032701253891,stationary,1.0,0.296875
+64,insert_peg,4,0.2504032701253891,dynamics,1.0,0.296875
+64,insert_peg,15,0.30486516654491425,objective,1.0,0.42578125
+64,insert_peg,4,0.2504032701253891,observation,1.0,0.296875
+64,insert_peg,5,0.25146569311618805,actions,1.0,0.30859375

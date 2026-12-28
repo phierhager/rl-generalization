@@ -1,0 +1,152 @@
+name: Typed learner external panel
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-typed-panel.yml'
+      - 'wide_transfer/typed-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+
+jobs:
+  prior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    steps:
+      - name: Wait for the original shards to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47672181166" --jq .status || true)" != completed ]]; do
+            sleep 30
+          done
+
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/typed-requirements.txt
+      - run: python -m pip install -r wide_transfer/typed-requirements.txt
+      - run: python -m unittest discover -s wide_transfer/tests -v
+      - run: python -m wide_transfer.typed_adapter_check
+      - name: Verify typed observation adapters on disjoint engineering draws
+        run: |
+          for family in pendulum tiger goofspiel; do
+            python -m wide_transfer.typed_study smoke --family "$family" --output results/typed-panel-smoke
+          done
+
+  held-out:
+    needs: [adapter, prior]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        family: [pendulum, tiger, goofspiel]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/typed-requirements.txt
+      - run: python -m pip install -r wide_transfer/typed-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        continue-on-error: true
+        with:
+          name: typed-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          github-token: ${{ github.token }}
+          run-id: 47672181166
+          path: results/typed-panel-original
+      - name: Verify the original shard or evaluate its missing draws
+        env:
+          TYPED_PANEL_FAMILY: ${{ matrix.family }}
+          TYPED_PANEL_SHARD: ${{ matrix.shard }}
+        run: |
+          original="results/typed-panel-original/$TYPED_PANEL_FAMILY-$TYPED_PANEL_SHARD"
+          if [[ -f "$original.jsonl.gz" && -f "$original.jsonl.json" ]]; then
+            python -m wide_transfer.typed_reuse --family "$TYPED_PANEL_FAMILY" \
+              --shard "$TYPED_PANEL_SHARD" --input results/typed-panel-original --output results/typed-panel-shard
+          else
+            python -m wide_transfer.typed_study generate --family "$TYPED_PANEL_FAMILY" \
+              --shard "$TYPED_PANEL_SHARD" --output results/typed-panel-shard
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: typed-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/typed-panel-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: typed-panel-shard-*
+          path: results/typed-panel-shards
+      - name: Verify all shards and summarize the registered assessment
+        run: |
+          python -m wide_transfer.typed_study summarize --input results/typed-panel-shards \
+            --output results/typed-panel
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("results/typed-panel-shards")
+          sources = {path.parent.name: json.loads(path.read_text())
+                     for path in sorted(root.rglob("reused-from.json"))}
+          Path("results/typed-panel/provenance.json").write_text(json.dumps(sources, sort_keys=True) + "\n")
+          print("Original shards reused", len(sources))
+          PY
+          cat results/typed-panel/cells.csv
+          cat results/typed-panel/verdict.json
+          {
+            echo '## Held-out typed observation portfolios'
+            echo
+            echo 'A successful workflow means the registered analysis ran.'
+            echo
+            echo '```json'
+            cat results/typed-panel/verdict.json
+            echo '```'
+            echo
+            echo 'See the artifact for each gain, safety, and mechanism result.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: typed-panel-registered-report
+          path: |
+            results/typed-panel/
+            wide_transfer/typed-panel-lock.json
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+complete_reset_charge,earliest_remaining_for_detection_and_fit,early_clock_max,early_clock_min,family,full_horizon_charge,horizon,ordinary_ceiling_trials,pressure_trials
+129,1484,16384,8192,fatigue_limited_regenerative_sensor,6708,129,4,48
+127,1588,16384,8192,within_episode_switching_beacon,6604,127,4,48
+111,2420,16384,8192,native_ultimate_subboard_routing,5772,111,4,48
+134,1224,16384,8192,latent_heat_phase_storage,6968,134,4,48
+114,2264,16384,8192,stochastic_phase_slip_order,5928,114,4,48
+115,2212,16384,8192,streamed_irreversible_rank_selection,5980,115,4,48

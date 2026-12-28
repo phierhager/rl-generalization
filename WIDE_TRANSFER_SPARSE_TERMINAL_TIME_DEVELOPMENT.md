@@ -1,0 +1,18 @@
+# Which randomized edits preserve information about terminal decisions?
+
+Fit the same four disclosed continuation classes on fresh histories. For each draw, replay the fitted policy on 24 independent resets. Replay two edited versions on the matched resets. Each version replaces commands at randomly assigned ages, with exactly two assignments per age in each 12-reset fold for the sparse arm and six for the dense arm. Estimate the difference in terminal return between assigned and unassigned trials at each age, after subtracting the paired unedited return. Rank ages by the product of the two fold contrasts. This prioritizes effects with a repeatable direction. The observation-only comparisons reuse random command response and observation activity. [Matched probe implementation](wide_transfer/sparse_terminal_time_development.py)
+
+Evaluate every ranker on a fresh protected reset. At eight selected ages, make either one cyclic command substitution or four consecutive substitutions, holding the rest of the learned continuation fixed. The two terminal rankers each pay for 48 protected executions. The observation rankers pay for 48 randomized executions and 12 reference executions for the stride check. Mean absolute effects below are percentage points of available improvement, averaged over 320 matched contrasts per cell. [Law-level outcomes and charged interactions](wide_transfer/sparse-terminal-time-development.csv)
+
+| Family | One edit, activity / randomized response / sparse return / dense return | Four edits, activity / randomized response / sparse return / dense return |
+| --- | ---: | ---: |
+| Irreversible stack routing | 8.06 / 38.57 / 12.62 / 4.39 | 47.92 / 41.90 / 17.29 / 17.76 |
+| Stochastic grouping | 62.50 / 0.00 / 18.75 / 3.12 | 73.75 / 10.62 / 34.38 / 28.12 |
+| Continuous converter | 0.55 / 0.52 / 0.51 / 0.55 | 1.18 / 1.13 / 1.07 / 1.16 |
+| Irreversible melody construction | 0.00 / 5.84 / 11.37 / 5.67 | 24.06 / 11.08 / 14.14 / 10.40 |
+
+Sparse assignments improved single-command localization over dense assignments in three families with the same paid interaction cost. The dense episodes in grouping changed gain by at least five points in 95.8% of training pairs, compared with 61.4% for the sparse episodes. The denser changes made it harder to tell which command produced the drop. The most effective observation ranking still found larger one-command effects in stack and grouping. Sparse return performed best for individual commands in melody. Across the four families, the evenly spaced effects were at most 0.50 points for single substitutions and 25.00 points for four substitutions.
+
+Suppose a complete policy loses payoff $\Delta$ if a replacement changes any of its $m$ necessary commitments. With independently assigned replacements at rate $p$, the absolute terminal contrast for one commitment is $\Delta(1-p)^{m-1}$. With eight commitments, rates of one sixth and one half retain 27.91% and 0.78% of the isolated effect respectively, even though the denser probes yield more losses. Additive contributions yield a contrast independent of the other assignments. This gives a reason to vary the edit density and measure whether the resulting probe still distinguishes individual effects. [Completion test budgets](OFFLINE_TERMINAL_DECISION_EVIDENCE.md)
+
+The two local executions on draws 2244800–2244807 reproduced all 12,800 contrasts byte for byte. The raw CSV SHA-256 is `f9a84e2b1dc0570e31f4c7bdcb95db1df64895043ee05e49e05df112ba025f9a`. This disclosed test estimates where an existing learned continuation is sensitive. Which edit density improves the search for replacement policies is a separate empirical question.

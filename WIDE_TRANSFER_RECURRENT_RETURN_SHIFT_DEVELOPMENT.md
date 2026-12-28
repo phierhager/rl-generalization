@@ -1,0 +1,24 @@
+# Detect a loss of useful return while a controller still improves on retreat
+
+In the previous chronological chromatography cohort, the survey arm recovered 95% of the gain ceiling on 465 of 3,072 objective-change draws. Another 2,607 retained a live controller without an alarm and averaged 74.26%. A separate pure-law comparison found a pooled global option at 95% on every new objective draw. The positive certificate and the alarm for crossing its lower gain anchor can both remain valid after a material decline. Even an admission sample of 24 payoffs at the chromatography ceiling of 0.988 yields an alarm anchor of 0.7364. [Chronological results and direct option check](WIDE_TRANSFER_RECURRENT_PREFIX_CHOICE_DEVELOPMENT.md)
+
+Compare the original return watch with a watch that uses the same ordinary admission and monitoring payoffs. Retain the 32-request blocks and divide the original block's return-test error allowance equally between the certified-floor test and a paired decline test. In block $j$, each test receives $0.0025/[2j(j+1)]$. Match the 24 admission values to the first 24 ordinary values in the new block in collection order. Drop ties and use the exact one-sided binomial tail for earlier payouts that exceed later payouts. Require a simultaneous observed drop of at least 0.04 between the admission mean and the full monitoring block mean. Use the same verified protected reset interface, original short pressure and gain checks, harm and relative monitors, and repair after an alarm. Both arms use the survey proposer. [Implementation](wide_transfer/recurrent_return_shift_development.py)
+
+For a fixed controller under independent resets from a common payoff distribution, every non-tied pair is equally likely to favor either sample. Each block's exact sign test is valid under that law. The admission values are reused, so summing the block error bounds controls their joint probability without requiring independent block tests. The calibration and service selection are part of the original admission mechanism. The argument applies to a fixed attempted candidate before observing its admission results. An overall alarm assessment includes stationary draws and all attempted candidates. Detection depends on observable returns and can miss edits that change only an untested continuation.
+
+Use the same six disclosed families as the earlier prefix study and distinct draws 1848820–1848831 per law. Keep the same arbitrary switch and both time clocks. A next prospective qualification requires at least 0.04 mean lift in the objective condition with a one-sided exact paired sign test at $0.05/12$ at both clocks in at least two families. Also require no increase in observed operational loss counts across the development cohort and at most one additional stationary alarm per family. Report the point estimates for all laws, when alarms and new certificates appear, ordinary first-assessment losses, and every missed criterion. The current replication remains frozen and uses its original return watch.
+
+## Development outcomes
+
+One of the two required families met the objective lift criterion. Chromatographic cutting rose from 73.69% to 95.00% of the gain ceiling at both clocks, with 12 of 12 paired improvements and a one-sided sign-test probability of 0.000244. The original watch raised no objective alarm on these draws. The paired watch alarmed and recertified all 12, at median delays of 4,802 and 12,782 charged interactions after the change, respectively. [Verified chronological outcomes](wide_transfer/recurrent-return-shift-dev.csv)
+
+| Family | Original objective gain | Paired-watch objective gain | Paired-watch objective approvals after the edit |
+| --- | ---: | ---: | ---: |
+| Acoustic array | 47.24% | 47.56% | 3 / 12 |
+| Chromatographic cut | 73.69% | 95.00% | 12 / 12 |
+| Intermittent checkpoint | 92.65% | 92.65% | 0 / 12 |
+| Latent mosaic | 38.71% | 40.19% | 3 / 12 |
+| Phase buffer | 85.03% | 77.95% | 0 / 12 |
+| Reactor recycle | 67.60% | 67.60% | 0 / 12 |
+
+Both clocks gave the same objective results in this table. In the phase buffer, an extra objective alarm interrupted a useful policy and no replacement took service by either clock. Under action remapping, the same monitor gave eight further alarms and repairs, increasing final gain from 84.44% to 87.62%. Outside these cases and the small objective changes in acoustic control and mosaic, the paired monitor preserved the original outcomes. Both arms raised zero stationary alarms and observed zero first-assessment losses. Each arm had one ordinary operational-loss draw and two adverse loss draws in acoustic control, with shared draw identities across the affected laws. All 2,016 records reproduced byte for byte, with matching pre-edit release timelines on every matched draw. [Complete results and verification](wide_transfer/recurrent-return-shift-dev.csv)

@@ -1,0 +1,289 @@
+arm,candidate,charge,draw,exact,family,jittered,law,matched,mean_error,opportunities
+clock,46,9438,2221700,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,,5808,2221700,0,native_banqi_capture_trade,False,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221700,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221701,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,False,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221702,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,False,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221703,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,"('departure', 7)",8712,2221703,32,native_banqi_capture_trade,False,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221703,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221704,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,"('departure', 7)",8712,2221704,32,native_banqi_capture_trade,False,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221704,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221705,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,,5808,2221705,0,native_banqi_capture_trade,False,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221705,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221706,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,"('departure', 7)",8712,2221706,32,native_banqi_capture_trade,False,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221706,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221707,32,native_banqi_capture_trade,False,stationary,32,0,32
+event,,5808,2221707,0,native_banqi_capture_trade,False,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221707,32,native_banqi_capture_trade,False,stationary,32,0,32
+clock,46,9438,2221700,32,native_banqi_capture_trade,False,observation,32,0,32
+event,,5808,2221700,0,native_banqi_capture_trade,False,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221700,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221701,32,native_banqi_capture_trade,False,observation,32,0,32
+event,"('departure', 664)",8712,2221701,32,native_banqi_capture_trade,False,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221701,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221702,32,native_banqi_capture_trade,False,observation,32,0,32
+event,"('departure', 664)",8712,2221702,32,native_banqi_capture_trade,False,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221702,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221703,32,native_banqi_capture_trade,False,observation,32,0,32
+event,"('departure', 664)",8712,2221703,32,native_banqi_capture_trade,False,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221703,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221704,32,native_banqi_capture_trade,False,observation,32,0,32
+event,"('departure', 664)",8712,2221704,32,native_banqi_capture_trade,False,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221704,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221705,32,native_banqi_capture_trade,False,observation,32,0,32
+event,,5808,2221705,0,native_banqi_capture_trade,False,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221705,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221706,32,native_banqi_capture_trade,False,observation,32,0,32
+event,"('departure', 664)",8712,2221706,32,native_banqi_capture_trade,False,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221706,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221707,32,native_banqi_capture_trade,False,observation,32,0,32
+event,,5808,2221707,0,native_banqi_capture_trade,False,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221707,32,native_banqi_capture_trade,False,observation,32,0,32
+clock,46,9438,2221700,32,native_banqi_capture_trade,False,actions,32,0,32
+event,,5808,2221700,0,native_banqi_capture_trade,False,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221700,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221701,32,native_banqi_capture_trade,False,actions,32,0,32
+event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,False,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221702,32,native_banqi_capture_trade,False,actions,32,0,32
+event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,False,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221703,32,native_banqi_capture_trade,False,actions,32,0,32
+event,"('departure', 7)",8712,2221703,32,native_banqi_capture_trade,False,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221703,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221704,32,native_banqi_capture_trade,False,actions,32,0,32
+event,"('departure', 7)",8712,2221704,32,native_banqi_capture_trade,False,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221704,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221705,32,native_banqi_capture_trade,False,actions,32,0,32
+event,,5808,2221705,0,native_banqi_capture_trade,False,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221705,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221706,32,native_banqi_capture_trade,False,actions,32,0,32
+event,"('departure', 7)",8712,2221706,32,native_banqi_capture_trade,False,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221706,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,46,9438,2221707,32,native_banqi_capture_trade,False,actions,32,0,32
+event,,5808,2221707,0,native_banqi_capture_trade,False,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221707,32,native_banqi_capture_trade,False,actions,32,0,32
+clock,59,9750,2221700,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,,9000,2221700,0,irreversible_network_capacity_investment,False,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221700,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221701,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,,9000,2221701,0,irreversible_network_capacity_investment,False,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221701,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221702,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,,9000,2221702,0,irreversible_network_capacity_investment,False,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221702,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221703,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+balanced_event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221704,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,"('symbol', 21)",9000,2221704,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+balanced_event,"('symbol', 21)",9000,2221704,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221705,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,"('symbol', 21)",9000,2221705,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+balanced_event,"('symbol', 21)",9000,2221705,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221706,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,,9000,2221706,0,irreversible_network_capacity_investment,False,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221706,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221707,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+event,,9000,2221707,0,irreversible_network_capacity_investment,False,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221707,32,irreversible_network_capacity_investment,False,stationary,32,0,32
+clock,59,9750,2221700,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,,9000,2221700,0,irreversible_network_capacity_investment,False,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221700,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221701,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,,9000,2221701,0,irreversible_network_capacity_investment,False,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221701,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221702,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,,9000,2221702,0,irreversible_network_capacity_investment,False,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221702,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221703,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,"('symbol', 1324)",9000,2221703,32,irreversible_network_capacity_investment,False,observation,32,0,32
+balanced_event,"('symbol', 1324)",9000,2221703,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221704,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,"('symbol', 1324)",9000,2221704,32,irreversible_network_capacity_investment,False,observation,32,0,32
+balanced_event,"('symbol', 1324)",9000,2221704,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221705,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,"('symbol', 1324)",9000,2221705,32,irreversible_network_capacity_investment,False,observation,32,0,32
+balanced_event,"('symbol', 1324)",9000,2221705,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221706,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,,9000,2221706,0,irreversible_network_capacity_investment,False,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221706,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221707,32,irreversible_network_capacity_investment,False,observation,32,0,32
+event,,9000,2221707,0,irreversible_network_capacity_investment,False,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221707,32,irreversible_network_capacity_investment,False,observation,32,0,32
+clock,59,9750,2221700,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,,9000,2221700,0,irreversible_network_capacity_investment,False,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221700,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221701,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,,9000,2221701,0,irreversible_network_capacity_investment,False,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221701,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221702,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,,9000,2221702,0,irreversible_network_capacity_investment,False,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221702,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221703,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,False,actions,32,0,32
+balanced_event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221704,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,"('symbol', 21)",9000,2221704,32,irreversible_network_capacity_investment,False,actions,32,0,32
+balanced_event,"('symbol', 21)",9000,2221704,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221705,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,"('symbol', 21)",9000,2221705,32,irreversible_network_capacity_investment,False,actions,32,0,32
+balanced_event,"('symbol', 21)",9000,2221705,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221706,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,,9000,2221706,0,irreversible_network_capacity_investment,False,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221706,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,59,9750,2221707,32,irreversible_network_capacity_investment,False,actions,32,0,32
+event,,9000,2221707,0,irreversible_network_capacity_investment,False,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221707,32,irreversible_network_capacity_investment,False,actions,32,0,32
+clock,,8712,2221700,0,native_banqi_capture_trade,True,stationary,0,,32
+event,"('departure', 7)",8712,2221700,32,native_banqi_capture_trade,True,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221700,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221701,0,native_banqi_capture_trade,True,stationary,0,,32
+event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,True,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221702,0,native_banqi_capture_trade,True,stationary,0,,32
+event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,True,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221703,0,native_banqi_capture_trade,True,stationary,0,,32
+event,,5808,2221703,0,native_banqi_capture_trade,True,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221703,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221704,0,native_banqi_capture_trade,True,stationary,0,,32
+event,,5808,2221704,0,native_banqi_capture_trade,True,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221704,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221705,0,native_banqi_capture_trade,True,stationary,0,,32
+event,,5808,2221705,0,native_banqi_capture_trade,True,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221705,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221706,0,native_banqi_capture_trade,True,stationary,0,,32
+event,,5808,2221706,0,native_banqi_capture_trade,True,stationary,0,,32
+balanced_event,"('departure', 7)",8712,2221706,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221707,0,native_banqi_capture_trade,True,stationary,0,,32
+event,"('departure', 7)",8712,2221707,32,native_banqi_capture_trade,True,stationary,32,0,32
+balanced_event,"('departure', 7)",8712,2221707,32,native_banqi_capture_trade,True,stationary,32,0,32
+clock,,8712,2221700,0,native_banqi_capture_trade,True,observation,0,,32
+event,"('departure', 664)",8712,2221700,32,native_banqi_capture_trade,True,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221700,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221701,0,native_banqi_capture_trade,True,observation,0,,32
+event,"('departure', 664)",8712,2221701,32,native_banqi_capture_trade,True,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221701,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221702,0,native_banqi_capture_trade,True,observation,0,,32
+event,"('departure', 664)",8712,2221702,32,native_banqi_capture_trade,True,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221702,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221703,0,native_banqi_capture_trade,True,observation,0,,32
+event,,5808,2221703,0,native_banqi_capture_trade,True,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221703,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221704,0,native_banqi_capture_trade,True,observation,0,,32
+event,,5808,2221704,0,native_banqi_capture_trade,True,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221704,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221705,0,native_banqi_capture_trade,True,observation,0,,32
+event,,5808,2221705,0,native_banqi_capture_trade,True,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221705,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221706,0,native_banqi_capture_trade,True,observation,0,,32
+event,,5808,2221706,0,native_banqi_capture_trade,True,observation,0,,32
+balanced_event,"('departure', 664)",8712,2221706,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221707,0,native_banqi_capture_trade,True,observation,0,,32
+event,"('departure', 664)",8712,2221707,32,native_banqi_capture_trade,True,observation,32,0,32
+balanced_event,"('departure', 664)",8712,2221707,32,native_banqi_capture_trade,True,observation,32,0,32
+clock,,8712,2221700,0,native_banqi_capture_trade,True,actions,0,,32
+event,"('departure', 7)",8712,2221700,32,native_banqi_capture_trade,True,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221700,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221701,0,native_banqi_capture_trade,True,actions,0,,32
+event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,True,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221701,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221702,0,native_banqi_capture_trade,True,actions,0,,32
+event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,True,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221702,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221703,0,native_banqi_capture_trade,True,actions,0,,32
+event,,5808,2221703,0,native_banqi_capture_trade,True,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221703,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221704,0,native_banqi_capture_trade,True,actions,0,,32
+event,,5808,2221704,0,native_banqi_capture_trade,True,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221704,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221705,0,native_banqi_capture_trade,True,actions,0,,32
+event,,5808,2221705,0,native_banqi_capture_trade,True,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221705,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221706,0,native_banqi_capture_trade,True,actions,0,,32
+event,,5808,2221706,0,native_banqi_capture_trade,True,actions,0,,32
+balanced_event,"('departure', 7)",8712,2221706,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,8712,2221707,0,native_banqi_capture_trade,True,actions,0,,32
+event,"('departure', 7)",8712,2221707,32,native_banqi_capture_trade,True,actions,32,0,32
+balanced_event,"('departure', 7)",8712,2221707,32,native_banqi_capture_trade,True,actions,32,0,32
+clock,,9000,2221700,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,"('symbol', 21)",9000,2221700,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+balanced_event,"('symbol', 21)",9000,2221700,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9750,2221701,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,"('symbol', 21)",9000,2221701,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+balanced_event,"('symbol', 21)",9000,2221701,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9750,2221702,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,,9000,2221702,0,irreversible_network_capacity_investment,True,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221702,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9000,2221703,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+balanced_event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9000,2221704,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,,9000,2221704,0,irreversible_network_capacity_investment,True,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221704,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9000,2221705,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,,9000,2221705,0,irreversible_network_capacity_investment,True,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221705,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9000,2221706,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,,9000,2221706,0,irreversible_network_capacity_investment,True,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221706,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9000,2221707,0,irreversible_network_capacity_investment,True,stationary,0,,32
+event,,9000,2221707,0,irreversible_network_capacity_investment,True,stationary,0,,32
+balanced_event,"('symbol', 21)",9000,2221707,32,irreversible_network_capacity_investment,True,stationary,32,0,32
+clock,,9000,2221700,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,"('symbol', 1324)",9000,2221700,32,irreversible_network_capacity_investment,True,observation,32,0,32
+balanced_event,"('symbol', 1324)",9000,2221700,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9750,2221701,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,"('symbol', 1324)",9000,2221701,32,irreversible_network_capacity_investment,True,observation,32,0,32
+balanced_event,"('symbol', 1324)",9000,2221701,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9750,2221702,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,,9000,2221702,0,irreversible_network_capacity_investment,True,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221702,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9000,2221703,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,"('symbol', 1324)",9000,2221703,32,irreversible_network_capacity_investment,True,observation,32,0,32
+balanced_event,"('symbol', 1324)",9000,2221703,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9000,2221704,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,,9000,2221704,0,irreversible_network_capacity_investment,True,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221704,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9000,2221705,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,,9000,2221705,0,irreversible_network_capacity_investment,True,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221705,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9000,2221706,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,,9000,2221706,0,irreversible_network_capacity_investment,True,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221706,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9000,2221707,0,irreversible_network_capacity_investment,True,observation,0,,32
+event,,9000,2221707,0,irreversible_network_capacity_investment,True,observation,0,,32
+balanced_event,"('symbol', 1324)",9000,2221707,32,irreversible_network_capacity_investment,True,observation,32,0,32
+clock,,9000,2221700,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,"('symbol', 21)",9000,2221700,32,irreversible_network_capacity_investment,True,actions,32,0,32
+balanced_event,"('symbol', 21)",9000,2221700,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9750,2221701,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,"('symbol', 21)",9000,2221701,32,irreversible_network_capacity_investment,True,actions,32,0,32
+balanced_event,"('symbol', 21)",9000,2221701,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9750,2221702,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,,9000,2221702,0,irreversible_network_capacity_investment,True,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221702,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9000,2221703,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,True,actions,32,0,32
+balanced_event,"('symbol', 21)",9000,2221703,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9000,2221704,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,,9000,2221704,0,irreversible_network_capacity_investment,True,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221704,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9000,2221705,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,,9000,2221705,0,irreversible_network_capacity_investment,True,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221705,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9000,2221706,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,,9000,2221706,0,irreversible_network_capacity_investment,True,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221706,32,irreversible_network_capacity_investment,True,actions,32,0,32
+clock,,9000,2221707,0,irreversible_network_capacity_investment,True,actions,0,,32
+event,,9000,2221707,0,irreversible_network_capacity_investment,True,actions,0,,32
+balanced_event,"('symbol', 21)",9000,2221707,32,irreversible_network_capacity_investment,True,actions,32,0,32

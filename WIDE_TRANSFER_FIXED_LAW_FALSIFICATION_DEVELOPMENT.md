@@ -1,0 +1,25 @@
+# Check learned law assumptions separately from a candidate's gain
+
+The supplied-bank query comparison sometimes selected a policy with nominal 95% confidence even though every witness fell short of 50% gain under a mixture of conflicting laws. Test whether calibrated evidence against individual laws exposes that failure, and measure the additional cost of an independent gain check that can still qualify a policy when the law bank fails. [Observed failure](WIDE_TRANSFER_DECISION_INFORMATION_DEVELOPMENT.md#results)
+
+Fit the same five-law return model using 256 ordinary protected returns per law and witness from fresh cohort 2326100. Calibrate upper bounds for each conditional return-bin probability and lower bounds for each witness gain, sharing 1.5% error across all four families. Use six law-information queries to select a candidate and keep it fixed for confirmation. All rules consume the same candidate returns during confirmation, up to 32 extra episodes. Report at 0, 2, 4, 8, 12, 20 and 32 extra episodes. For the compatible-law rule, compare each fixed law with a uniform mixture over the five fitted likelihoods and their ten equally weighted pairwise mixtures. For each possible report, divide the alternative's predictive probability by the calibrated upper probability under the law. The product is an evidence process for rejecting that law. Use a 1.5% anytime error allowance and stop using a law when its evidence process crosses the threshold. Release on compatible-law evidence when the remaining set is nonempty and every member supplies an 80% lower gain bound for the chosen policy. [Falsification and confirmation code](wide_transfer/disclosed_fixed_law_falsification.py)
+
+The independent gain check shares none of the six selection returns. It tests mean gain at least 80% using the complete confirmation returns, with 2% anytime error. Also record nominal 95% release and the union of compatible-law and independent gain release. Calibrated bounds and anytime evidence give the union a total 5% gain-certification error allowance under an included fixed law. Outside that model class, the independent gain test applies when the confirmation returns retain the tested conditional mean property. These are tests of oracle-relative gain. The existing independent pressure evidence remains necessary for operational harm.
+
+Use 4,096 simulated query and confirmation paths per family and law, resampling protected returns from disjoint cohort 2326101. Include both resampled mixtures from the query comparison. The response tables determine the expected gain of any selected witness. At 12 extra episodes, assess whether the calibrated compatibility rule halves the average low-gain release rate on the two mixtures while preserving the ordinary high-gain release rate within five points of nominal release. Report insufficient gain and an empty compatible-law set separately. Track independent gain recovery by 32 extra episodes. [Fresh cohorts and scoring](wide_transfer/disclosed_fixed_law_falsification.py)
+
+## Results
+
+The development comparison met both targets at 12 extra episodes. Compatible-law checks lowered the low-gain release rate on the resampled mixtures from 34.52% to 10.71%. Both rules released a high-gain witness in all tested fixed-law paths at that clock. With 32 extra episodes the compatible-law low-gain release rate was 1.30%. Independent gain testing released all fixed-law witnesses by 32 and made zero observed low-gain releases in the resampled cases. [Complete gain and compatibility records](wide_transfer/disclosed-fixed-law-falsification.csv)
+
+| Extra confirmation episodes | Nominal low-gain release on mixtures | Compatible-law low-gain release on mixtures | Mixture histories with every fixed law rejected | Independent high-gain release under fixed laws |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 41.83% | 32.33% | 5.03% | 0.00% |
+| 4 | 35.59% | 26.33% | 25.01% | 0.00% |
+| 12 | 34.52% | 10.71% | 52.21% | 0.00% |
+| 20 | 33.71% | 4.48% | 63.90% | 0.00% |
+| 32 | 33.19% | 1.30% | 70.01% | 100.00% |
+
+At 12 extra episodes, compatible-law checks rejected every law in 86.18% of frequency-switching and 92.50% of laminate stationary–objective paths. Low-gain releases fell in those two cases from 53.34% to 6.25% and from 61.67% to 7.20%. The corresponding Sheriff path fell from 72.07% to 38.67%. In the ordinary fixed laws the calibrated rule excluded the actual law on zero tested paths through 32 extra episodes. [Per-case records](wide_transfer/disclosed-fixed-law-falsification.csv)
+
+The fast nominal methods still released some weak policies before the falsifying evidence accrued. At 32 extra episodes, combining the model-based and direct routes carried forward the calibrated rule's 1.30% low-gain release rate on the mixtures. These results use resampled complete returns from supplied witnesses under declared ordinary scopes. Each table row reports a checkpoint decision on the full evidence available then. All 784 records reproduced exactly. [Reproduction](wide_transfer/disclosed_fixed_law_falsification.py)

@@ -1,0 +1,17 @@
+arm,draws,family,first_check_observed,law,median_first_check,timely,timely_circuit,timely_other,timely_when_other_missed
+full_fit_paired_pressure,1024,continuous_magnetocaloric_regenerator,474,aliased,3816.0,327,242,85,47
+full_fit_spread_pressure,1024,continuous_magnetocaloric_regenerator,499,aliased,2014,431,357,74,151
+full_fit_paired_pressure,1024,continuous_magnetocaloric_regenerator,542,misdirected,4010.5,291,267,24,54
+full_fit_spread_pressure,1024,continuous_magnetocaloric_regenerator,543,misdirected,2071,405,384,21,168
+full_fit_paired_pressure,1024,irreversible_sparse_factor_elimination,997,aliased,3940,499,499,0,130
+full_fit_spread_pressure,1024,irreversible_sparse_factor_elimination,995,aliased,1815,755,755,0,386
+full_fit_paired_pressure,1024,irreversible_sparse_factor_elimination,1000,misdirected,3954.0,492,491,1,143
+full_fit_spread_pressure,1024,irreversible_sparse_factor_elimination,998,misdirected,1848.0,720,720,0,371
+full_fit_paired_pressure,1024,native_spades_partnership_contract,832,aliased,2462.5,800,611,189,108
+full_fit_spread_pressure,1024,native_spades_partnership_contract,957,aliased,1526,841,715,126,149
+full_fit_paired_pressure,1024,native_spades_partnership_contract,831,misdirected,2492,787,589,198,127
+full_fit_spread_pressure,1024,native_spades_partnership_contract,956,misdirected,1544.0,808,660,148,148
+full_fit_paired_pressure,1024,stochastic_antithetic_sample_recovery,780,aliased,3964.0,526,401,125,101
+full_fit_spread_pressure,1024,stochastic_antithetic_sample_recovery,867,aliased,1415,737,649,88,312
+full_fit_paired_pressure,1024,stochastic_antithetic_sample_recovery,835,misdirected,4042,490,411,79,115
+full_fit_spread_pressure,1024,stochastic_antithetic_sample_recovery,899,misdirected,1439,702,651,51,327

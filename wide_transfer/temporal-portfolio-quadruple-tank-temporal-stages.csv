@@ -1,0 +1,6 @@
+assignment_clock,assignment_cutoff,assignment_initial,assignment_offered,calibrated_before_edit,draws,early_structural_release,family,regime,structural_repair_attempted,window_clock,window_final,window_initial,window_offered
+0,0,0,0,49,256,0,quadruple_tank,stationary,0,0,0,0,0
+0,0,0,0,49,256,0,quadruple_tank,dynamics,0,0,0,0,0
+0,0,0,0,49,256,0,quadruple_tank,objective,0,0,0,0,0
+0,0,0,0,49,256,0,quadruple_tank,observation,0,0,0,0,0
+0,0,0,0,49,256,0,quadruple_tank,actions,0,0,0,0,0

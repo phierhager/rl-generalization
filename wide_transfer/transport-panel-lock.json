@@ -1,0 +1,11 @@
+{
+  "learner_freeze_commit": "2365653a0354094bbb62862615ef6da31c98d586",
+  "sources": {
+    ".github/workflows/wide-transfer-transport-panel.yml": "4a3a36992528c24d63ffce723eef2b8a0c1d14191a0f38c61ab05f37c007e035",
+    "WIDE_TRANSFER_TRANSPORT_PANEL.md": "19349e7a31419647cb490e28397ea721364a59a90ae9aac4a3cab12d4c4532b3",
+    "wide_transfer/envelope-requirements.txt": "a6154c3becf8c83f1e956da96ee7efaa545e0d57a53c9463ceae4e76d8357fcb",
+    "wide_transfer/transport-learner-lock.json": "f2abc4e8506574aaa00bc34161c06120931e835f119bea5cd9b3c9878388150c",
+    "wide_transfer/transport_panel.py": "1636380da0a919a1040a3df0c5fe3ca12f4a90cb158965d87156335918214a77",
+    "wide_transfer/transport_study.py": "f73b0aca701af6ba943d8aaed735e5f9e6e22986e85d3a4bb6c24971b8d719d7"
+  }
+}

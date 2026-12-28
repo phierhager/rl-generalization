@@ -1,0 +1,11 @@
+draws,family,regime,steps,success,value
+32,hungarian_rings,stationary,7.625,32,1.0
+32,hungarian_rings,dynamics,9.125,32,1.0
+32,hungarian_rings,objective,8.21875,32,1.0
+32,hungarian_rings,observation,7.625,32,1.0
+32,hungarian_rings,actions,7.625,32,1.0
+32,continuous_lander,stationary,208.3125,28,0.90625
+32,continuous_lander,dynamics,230.15625,8,0.4375
+32,continuous_lander,objective,208.59375,16,0.625
+32,continuous_lander,observation,208.3125,28,0.90625
+32,continuous_lander,actions,208.3125,28,0.90625

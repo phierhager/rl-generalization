@@ -1,0 +1,20 @@
+# Joint reply evidence can identify a decoder that marginal logs leave ambiguous
+
+The held-out learner issued no controller in the delayed ternary reply task. A reduced exact calculation shows why the shape of logged histories matters. A logger that exposes every pair of report channels leaves all 72 candidate decoders indistinguishable. Logging the same three channels leaves six candidates. Varying which trio is read makes the decoder identifiable, and observing all four channels together substantially reduces experience needed by the likelihood certificate. [Held-out results](WIDE_TRANSFER_CLOCK_CONTEXT_MOTION_EXTERNAL_RESULTS.md) · [Reply task](wide_transfer/clock_context_motion_external_tasks.py)
+
+The reduced comparison supplies aligned discrete replies and the known retention probability. The latent decoder is unknown. Its nine codewords partition the 81 possible four-symbol reports into disjoint neighborhoods of Hamming radius one. An episode draws a latent codeword uniformly. It reports that codeword with probability \(r\), or changes one coordinate and reports a uniformly chosen neighbor with probability \(1-r\). Enumerating exact radius-one covers and enumerating orthogonal Latin squares independently give the same 72 candidate books. The candidate distributions over observed replies follow by marginalizing the missing channels and recording the observation mask.
+
+Certify a candidate when its likelihood on independent logged replies exceeds every alternative likelihood by a factor of \(71/0.05\). For any true book in the class, each false book's likelihood ratio against the true one is a nonnegative supermartingale. A union bound over the 71 alternatives gives at most 5% probability of ever issuing a wrong certificate during repeated checks. The guarantee is about the decoder in this observation model. The objective and the safety of decisions based on it still require evidence. [Reproduction](wide_transfer/offline_reply_identification.mjs)
+
+| Logged replies with one altered symbol | Indistinguishable books with unlimited logs | Certified by 64 replies | By 256 | By 1,024 |
+| --- | ---: | ---: | ---: | ---: |
+| Pairs balanced across all channels | 72 | 0.00% | 0.00% | 0.00% |
+| The same three channels | 6 | 0.00% | 0.00% | 0.00% |
+| A randomly selected trio | 1 | 0.00% | 1.03% | 94.82% |
+| All four jointly | 1 | 93.97% | 100.00% | 100.00% |
+
+Each cell uses 4,096 independent logging replicates. Independent repeats gave 94.97% correct certification at 1,024 replies for varying triples and 93.73% at 64 for complete replies. At 5% retention, complete replies certified 7.64% by 256 and 99.90% by 1,024. The similarly sampled varying triples certified 3.03% by 1,024. The rare false certificates are tabulated separately. [Primary results](wide_transfer/offline-reply-identification.csv) · [Independent results](wide_transfer/offline-reply-identification-independent.csv)
+
+At retention \(r=1/9\), all 81 full replies are equally probable under every candidate. Even complete passive logs then have zero identifying information. Two observationally equivalent decoders obtained by translating the first latent symbol agree on the requested command in 58.33% of the four-field query contexts. An exact dynamic program gives a 65.59% maximum worst-world terminal credit in a six-commitment episode that pays for at least five correct choices. It supplies the controller with every reply and request before each commitment and tracks correct choices in both possible worlds. This is a first-deployment bound before decision rewards reveal the latent rule. The same terminal criterion is compatible with near-oracle service after the rule is independently identified. [Exact enumeration and decision bound](wide_transfer/offline-reply-identification-exact.json)
+
+With exactly one altered symbol, surviving books can agree on individual requested actions while the complete decoder remains ambiguous. The follow-up measures how this agreement and new replies during operation change the reliable decision frontier. [Decision-level comparison](OFFLINE_REPLY_DECISION_FRONTIER.md)

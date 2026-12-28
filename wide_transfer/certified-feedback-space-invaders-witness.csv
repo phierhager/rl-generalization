@@ -1,0 +1,6 @@
+draws,family,gains,lower,regime,upper,value
+64,space_invaders,63,0.8913514912128448,stationary,1.0,0.98828125
+64,space_invaders,61,0.8446220010519028,dynamics,1.0,0.96484375
+64,space_invaders,63,0.8913514912128448,objective,1.0,0.98828125
+64,space_invaders,63,0.8913514912128448,observation,1.0,0.98828125
+64,space_invaders,63,0.8913514912128448,actions,1.0,0.98828125

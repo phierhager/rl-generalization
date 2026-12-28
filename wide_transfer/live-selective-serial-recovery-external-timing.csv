@@ -1,0 +1,17 @@
+early_high,early_miss_late_high,family,fresh_checked_early_miss,histories,late_high,law,median_audit,median_duration,median_fit,median_wait,median_window,ready_after_cut_12_reset_lengths,ready_after_cut_6_reset_lengths,ready_early_below_target,ready_if_no_wait,ready_if_no_wait_and_six_shorter,retained_or_other,too_slow_even_without_wait
+0,0,continuous_capstan_web_tension,0,1024,0,actions,,,,,,0,0,0,0,0,0,0
+0,0,continuous_capstan_web_tension,0,1024,0,dynamics,,,,,,0,0,0,0,0,0,0
+0,0,continuous_capstan_web_tension,0,1024,0,objective,,,,,,0,0,0,0,0,0,0
+0,0,continuous_capstan_web_tension,0,1024,0,observation,,,,,,0,0,0,0,0,0,0
+0,0,irreversible_bottleneck_relay_assignment,0,1024,0,actions,,,,,,0,0,0,0,0,0,0
+0,0,irreversible_bottleneck_relay_assignment,0,1024,0,dynamics,,,,,,0,0,0,0,0,0,0
+0,0,irreversible_bottleneck_relay_assignment,0,1024,0,objective,,,,,,0,0,0,0,0,0,0
+0,0,irreversible_bottleneck_relay_assignment,0,1024,0,observation,,,,,,0,0,0,0,0,0,0
+0,0,native_cribbage_public_pegging,0,1024,0,actions,,,,,,0,0,0,0,0,0,0
+0,0,native_cribbage_public_pegging,0,1024,0,dynamics,,,,,,0,0,0,0,0,0,0
+0,0,native_cribbage_public_pegging,0,1024,0,objective,,,,,,0,0,0,0,0,0,0
+0,0,native_cribbage_public_pegging,0,1024,0,observation,,,,,,0,0,0,0,0,0,0
+0,0,stochastic_censored_renewal_dispersion,0,1024,0,actions,,,,,,0,0,0,0,0,0,0
+0,0,stochastic_censored_renewal_dispersion,0,1024,0,dynamics,,,,,,0,0,0,0,0,0,0
+0,0,stochastic_censored_renewal_dispersion,0,1024,0,objective,,,,,,0,0,0,0,0,0,0
+0,0,stochastic_censored_renewal_dispersion,0,1024,0,observation,,,,,,0,0,0,0,0,0,0

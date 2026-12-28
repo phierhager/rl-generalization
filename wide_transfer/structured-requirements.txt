@@ -1,0 +1,4 @@
+-r typed-requirements.txt
+dm-control==1.0.38
+mujoco==3.6.0
+MinAtar==1.0.15

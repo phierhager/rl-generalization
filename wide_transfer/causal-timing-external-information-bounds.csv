@@ -1,0 +1,15 @@
+episodes,links,quantity,value
+,,reply_presence_known_law,0.21144348174628572
+,,reply_timing_known_law,0.9934717703751924
+,,worst_objective_before_terminal_returns,0.5
+,,matching_best_blind_feasibility,0.021429811714229165
+,,matching_uniform_blind_feasibility,0.009338310203595926
+1,6,forced_command_orientation_error,0.19360545726654488
+2,12,forced_command_orientation_error,0.10600304489700768
+3,18,forced_command_orientation_error,0.061894426106571906
+4,24,forced_command_orientation_error,0.03727212971175711
+5,30,forced_command_orientation_error,0.022866467243020324
+6,36,forced_command_orientation_error,0.014206370981909923
+7,42,forced_command_orientation_error,0.008907154632551586
+8,48,forced_command_orientation_error,0.005623690901748864
+12,,matching_uniform_no_feasible_scout,0.8935202982059611

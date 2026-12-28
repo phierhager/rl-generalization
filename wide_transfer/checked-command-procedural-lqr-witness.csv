@@ -1,0 +1,6 @@
+draws,family,known_expectation,lower,regime,steps,success,upper,value
+64,procedural_lqr,,0.63653564453125,stationary,81,64,1.0,0.7307580481674749
+64,procedural_lqr,,0.8346798568964005,dynamics,81,64,1.0,0.9020209370681629
+64,procedural_lqr,,0.25,objective,81,35,1.0,0.250197919864742
+64,procedural_lqr,,0.63653564453125,observation,81,64,1.0,0.7307580481674754
+64,procedural_lqr,,0.63653564453125,actions,81,64,1.0,0.7307580481674749

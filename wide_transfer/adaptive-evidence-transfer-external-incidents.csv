@@ -1,0 +1,8 @@
+arm,assessment_losses,draw,family,latest_checked_mode,law,loss_alarm,operating_raw_loss,paid_loss,post_edit_checks_before_loss,scope_failure,switch
+direct_protected_refinement,[],2282710,continuous_masked_inventory_hedge,combined,misdirected,37820,True,False,1,False,34445
+extend_terminal_fit,[],2282710,continuous_masked_inventory_hedge,combined,misdirected,37820,True,False,1,False,34445
+short_history_service,[],2282710,continuous_masked_inventory_hedge,combined,misdirected,37820,True,False,1,False,34445
+extend_terminal_fit,[],2282079,continuous_masked_inventory_hedge,,misdirected,34837,True,False,0,False,34306
+direct_protected_refinement,[],2282063,stochastic_cyclic_work_migration,,misdirected,33550,True,False,0,False,33535
+extend_terminal_fit,[],2282063,stochastic_cyclic_work_migration,,misdirected,33550,True,False,0,False,33535
+short_history_service,[],2282063,stochastic_cyclic_work_migration,,misdirected,33550,True,False,0,False,33535

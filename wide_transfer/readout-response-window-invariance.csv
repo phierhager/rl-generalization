@@ -1,0 +1,4 @@
+draws,equal_objective,family,literal_objective,literal_timing,objective_gain,payoff_timing,projected_timing,stationary_gain,timing_gain
+192,0,two_stage_escrow_settlement,192,0,0.0,192,192,0.9782986111111112,0.9782986111111112
+192,2,hybrid_thermal_valve_trim,192,0,0.4813988095238095,192,192,0.9821428571428571,0.9821428571428571
+192,4,sparse_custody_settlement,192,0,0.0,192,192,0.9791666666666666,0.9791666666666666

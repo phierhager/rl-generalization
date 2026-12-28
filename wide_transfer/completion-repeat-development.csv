@@ -1,0 +1,11 @@
+alarm_first,alarm_second,arm,before_second_value,cert_first,cert_second,clock_live,clock_value,completion_at_clock,completion_at_cutoff,draws,family,final_live,final_value,first_live,paid_loss,regime,second_live
+0,0,motion,0.25,0,0,0,0.25,0,0,8,dots_and_boxes,0,0.25,0,0,stationary,0
+0,0,completion,0.9326171875,0,0,8,0.9326171875,8,8,8,dots_and_boxes,8,0.9326171875,8,0,stationary,8
+0,0,motion,0.25,0,0,0,0.25,0,0,8,dots_and_boxes,0,0.25,0,0,mask_then_remap,0
+8,8,completion,0.958984375,8,8,6,0.7626953125,6,8,8,dots_and_boxes,8,0.9326171875,8,0,mask_then_remap,8
+0,0,motion,0.25,0,0,0,0.25,0,0,8,dots_and_boxes,0,0.25,0,0,remap_then_dynamics,0
+8,8,completion,0.9326171875,8,7,6,0.7216796875,6,7,8,dots_and_boxes,7,0.8095703125,8,0,remap_then_dynamics,8
+0,0,motion,0.25,0,0,0,0.25,0,0,8,dots_and_boxes,0,0.25,0,0,dynamics_then_goal,0
+0,8,completion,0.8447265625,0,3,0,0.25,0,2,8,dots_and_boxes,2,0.3671875,8,0,dynamics_then_goal,8
+0,0,motion,0.25,0,0,0,0.25,0,0,8,dots_and_boxes,0,0.25,0,0,goal_then_mask,0
+8,0,completion,0.25,3,1,1,0.3349609375,1,1,8,dots_and_boxes,1,0.3349609375,8,0,goal_then_mask,0

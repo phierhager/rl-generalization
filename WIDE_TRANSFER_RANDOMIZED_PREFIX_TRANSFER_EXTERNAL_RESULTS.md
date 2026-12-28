@@ -1,0 +1,14 @@
+# Randomized prefix adjustment transferred across two new decision mechanisms
+
+The registered comparison passed all five gates. At 16 protected resets, common-prefix adjustment reduced pooled squared error by 61.79% across fitted ordinary cases. It passed the preregistered cross-family test in two-pass material tempering and stochastic redundant placement. This was a comparison-prediction result. The measured gain from the selected candidate rose by about 0.7 oracle points in each of those nominated edits. [Frozen protocol](WIDE_TRANSFER_RANDOMIZED_PREFIX_TRANSFER_FREEZE.md) · [Authenticated report](https://github.com/phierhager/rl-generalization/actions/runs/49730181182/artifacts/16968625263)
+
+| Nominated edit | Fitted draws | Material contrasts | Constant squared error | Contextual squared error | Wrong direction, constant → contextual |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tempering objective | 472 of 512 | 161 | 0.07847 | 0.00770 | 47 → 24 |
+| Redundant placement dynamics | 443 of 512 | 337 | 0.03641 | 0.02755 | 46 → 23 |
+
+The paired exact lower probability of a closer estimate was 77.38% in tempering objective and 50.12% in placement dynamics. Contextual adjustment had less effect on selected-policy gain than on squared error. It raised measured oracle-normalized gain from 82.54% to 83.24% in tempering and from 58.38% to 59.07% in placement dynamics, including every unfitted draw. [Per-condition estimates and choices](wide_transfer/prefix-comparison-transfer-external-cells.csv)
+
+No fitted comparison was offered in cascade suppression or stack moment. Only 4,575 of 10,240 ordinary histories produced a fitted pair. The observation edits yielded zero material contrasts in both fitted families, and placement observation squared error increased from 0.02731 to 0.03705. The comparison is most informative when the two policies reach a common public decision history and continue to differ under the current law. Restoring a lost decision opportunity requires discovering its changed public evidence and checking the resulting controller. [Registered verdict](wide_transfer/prefix-comparison-transfer-external-verdict.json)
+
+At commit `fdc056a850e1500fa8ada38f2b31850618f41348`, the verifier authenticated all 120 scientific archives and reconstructed the hosted report over 15,360 paired histories. All 90 independent replays matched byte for byte, including all 30 engineering cases and both boundary shards of every condition. The report archive SHA-256 was `a54bf55384fd20528159fcbe3c1660eab79740312af12273e3db561c2723ce26`. Both inadequate-protection controls refused at zero spend. This study measured protected fixed-law comparisons, leaving operational qualification in the separate live-study ledger. [Verification](wide_transfer/prefix-comparison-transfer-external-verification.json) · [Independent replays](wide_transfer/prefix-comparison-transfer-external-independent-replays.csv)

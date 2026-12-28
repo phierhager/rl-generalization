@@ -1,0 +1,13 @@
+arm,budget,draws,envelope_radius,false_release,harm_given_release,mode,true_release
+point_likelihood,24,2048,0.08,0.009746588693957114,0.009718172983479106,alternating_channel_bias,0.99706457925636
+channel_envelope,24,2048,0.08,0.0,0.0,alternating_channel_bias,0.8904109589041096
+point_likelihood,64,2048,0.08,0.009746588693957114,0.009689922480620155,alternating_channel_bias,1.0
+channel_envelope,64,2048,0.08,0.0,0.0,alternating_channel_bias,1.0
+point_likelihood,128,2048,0.08,0.009746588693957114,0.009689922480620155,alternating_channel_bias,1.0
+channel_envelope,128,2048,0.08,0.0,0.0,alternating_channel_bias,1.0
+point_likelihood,24,2048,0.4,0.6,0.3825873697118332,harmful_readout_ambiguity,0.9990079365079365
+channel_envelope,24,2048,0.4,0.0,,harmful_readout_ambiguity,0.0
+point_likelihood,64,2048,0.4,0.8384615384615385,0.46382978723404256,harmful_readout_ambiguity,1.0
+channel_envelope,64,2048,0.4,0.0,0.0,harmful_readout_ambiguity,0.003968253968253968
+point_likelihood,128,2048,0.4,0.9221153846153847,0.4875444839857651,harmful_readout_ambiguity,1.0
+channel_envelope,128,2048,0.4,0.0,0.0,harmful_readout_ambiguity,0.003968253968253968

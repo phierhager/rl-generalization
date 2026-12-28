@@ -1,0 +1,15 @@
+# Identify profitable programs without identifying every observation label
+
+An observation change can relabel contexts while leaving program payoffs intact. When several relabelings remain possible, a profitable program can still be identified by its minimum gain across the compatible contexts. This development comparison supplies exact previously archived payoff tables for a bank of three complete programs. It studies what the learner can establish about those decisions from incomplete current payoffs. [Implementation](wide_transfer/decision_relevant_block_binding_development.py)
+
+Each observation relabeling is a uniformly drawn permutation of 16 public contexts. At a randomly encountered context, a probe measures one program’s gain relative to the best pooled program, with bounded multiplicative grade variation. This simulates isolating one block in a pair of complete protected rollouts with the same context schedule. Charge both rollouts for every probe, at 304 interactions per probe. Eliminate every context match that cannot agree with the observed contrast, then keep only matches that appear in some complete permutation. The learner chooses an action with largest worst-case gain for each label and evaluates the resulting policy against the worst complete remaining permutation. A positive bound permits release under the archived-payoff assumption. Compare uniform probes, probes targeting the identity of the full matching and probes targeting program regret. [Related live observation assignment](WIDE_TRANSFER_OBSERVATION_PAYOFF_BINDING_DEVELOPMENT.md)
+
+Across 96 fresh draw-family combinations, 2310210–2310233, the decision-targeted rule recovered 89.2% of the available bank improvement with 32 probes when the relabeling preserved payoffs. Identity targeting recovered 88.1% and uniform probing recovered 82.7%. The decision-targeted rule selected improvements at a mean of 7.21 contexts. It uniquely recovered an average of 8.51 of the 16 labels. With 64 probes, all three arms exceeded 98% of bank improvement while uniquely recovering fewer than ten labels on average. This bank’s oracle is limited to three programs and the analysis uses exact old payoffs. [Matched comparisons](wide_transfer/decision-relevant-block-binding-development.csv)
+
+| Changed payoff at 16 probes | Decision targeting | Identity targeting | Uniform |
+| --- | ---: | ---: | ---: |
+| Program reversals falsified | 96 / 96 | 95 / 96 | 89 / 96 |
+| Harmful releases under reversals | 0 / 96 | 1 / 96 | 7 / 96 |
+| Objective changes falsified | 95 / 96 | 95 / 96 | 95 / 96 |
+
+The reversal fixture changes the old best non-reference program’s gain to minus 20 points. The objective comparison uses the benchmark’s actual alternate payoffs. Observational evidence still permits a harmful release when a changed program survives the sampled reviews. A release bound over old payoff rows applies under their validity assumption. Live use with noisy estimated rows and independent resets needs additional admission evidence. All 3,456 records reproduced byte for byte. [Complete results](wide_transfer/decision-relevant-block-binding-development.csv)

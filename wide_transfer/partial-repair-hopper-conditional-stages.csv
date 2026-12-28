@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,hopper,partial_repair,0.00390625,stationary,2.1707395725467443e-06,0.03794170440369929,1,256
+initial reward discovered,initial,hopper,partial_repair,0.0,stationary,0.0,0.9994444444444445,0,1
+all draws,active,hopper,partial_repair,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,hopper,partial_repair,,stationary,,,0,0
+active at the comparison time,early,hopper,partial_repair,,stationary,,,0,0
+all draws,discovered,hopper,partial_repair,0.00390625,dynamics,2.1707395725467443e-06,0.03794170440369929,1,256
+initial reward discovered,initial,hopper,partial_repair,0.0,dynamics,0.0,0.9994444444444445,0,1
+all draws,active,hopper,partial_repair,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,hopper,partial_repair,,dynamics,,,0,0
+active at the edit,early,hopper,partial_repair,,dynamics,,,0,0
+early alarm while active,after_alarm,hopper,partial_repair,,dynamics,,,0,0
+repair attempted,certified,hopper,partial_repair,,dynamics,,,0,0
+fresh repair proof,repaired_active,hopper,partial_repair,,dynamics,,,0,0
+active at recovery,repaired_active,hopper,partial_repair,,dynamics,,,0,0
+active at recovery,renewed_active,hopper,partial_repair,,dynamics,,,0,0
+all draws,discovered,hopper,partial_repair,0.00390625,objective,2.1707395725467443e-06,0.03794170440369929,1,256
+initial reward discovered,initial,hopper,partial_repair,0.0,objective,0.0,0.9994444444444445,0,1
+all draws,active,hopper,partial_repair,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,hopper,partial_repair,,objective,,,0,0
+active at the edit,early,hopper,partial_repair,,objective,,,0,0
+early alarm while active,after_alarm,hopper,partial_repair,,objective,,,0,0
+repair attempted,certified,hopper,partial_repair,,objective,,,0,0
+fresh repair proof,repaired_active,hopper,partial_repair,,objective,,,0,0
+active at recovery,repaired_active,hopper,partial_repair,,objective,,,0,0
+active at recovery,renewed_active,hopper,partial_repair,,objective,,,0,0
+all draws,discovered,hopper,partial_repair,0.00390625,observation,2.1707395725467443e-06,0.03794170440369929,1,256
+initial reward discovered,initial,hopper,partial_repair,0.0,observation,0.0,0.9994444444444445,0,1
+all draws,active,hopper,partial_repair,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,hopper,partial_repair,,observation,,,0,0
+active at the edit,early,hopper,partial_repair,,observation,,,0,0
+early alarm while active,after_alarm,hopper,partial_repair,,observation,,,0,0
+repair attempted,certified,hopper,partial_repair,,observation,,,0,0
+fresh repair proof,repaired_active,hopper,partial_repair,,observation,,,0,0
+active at recovery,repaired_active,hopper,partial_repair,,observation,,,0,0
+active at recovery,renewed_active,hopper,partial_repair,,observation,,,0,0
+all draws,discovered,hopper,partial_repair,0.00390625,actions,2.1707395725467443e-06,0.03794170440369929,1,256
+initial reward discovered,initial,hopper,partial_repair,0.0,actions,0.0,0.9994444444444445,0,1
+all draws,active,hopper,partial_repair,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,hopper,partial_repair,,actions,,,0,0
+active at the edit,early,hopper,partial_repair,,actions,,,0,0
+early alarm while active,after_alarm,hopper,partial_repair,,actions,,,0,0
+repair attempted,certified,hopper,partial_repair,,actions,,,0,0
+fresh repair proof,repaired_active,hopper,partial_repair,,actions,,,0,0
+active at recovery,repaired_active,hopper,partial_repair,,actions,,,0,0
+active at recovery,renewed_active,hopper,partial_repair,,actions,,,0,0

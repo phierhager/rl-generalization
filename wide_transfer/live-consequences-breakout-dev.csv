@@ -1,0 +1,6 @@
+active,active_recertification_after_drop,draws,early_alarm_after_drop,family,mean_active_loss,mean_alarmed_loss,mean_recovered_gain_after_drop,mean_unalarmed_loss,other_early_alarm,recertified_after_drop,regime,substantial_drop
+6,0,256,0,breakout,0.0,0.0,,0.0,2,0,stationary,0
+6,0,256,4,breakout,0.25,0.3046875,-0.21354166666666666,0.140625,0,1,dynamics,6
+6,0,256,2,breakout,0.25,0.28125,-0.203125,0.234375,0,1,objective,4
+6,0,256,6,breakout,0.4635416666666667,0.4635416666666667,0.0,,0,0,observation,6
+6,3,256,6,breakout,0.4635416666666667,0.4635416666666667,0.11979166666666667,,0,4,actions,6

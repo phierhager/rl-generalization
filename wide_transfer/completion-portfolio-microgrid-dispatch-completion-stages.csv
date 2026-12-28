@@ -1,0 +1,6 @@
+assignment_clock,assignment_cutoff,assignment_initial,assignment_offered,calibrated_before_edit,completion_clock,completion_final,completion_initial,completion_offered,completion_repair_attempted,completion_repair_certified,coverage_clock,coverage_final,coverage_initial,coverage_offered,draws,early_structural_release,family,layout_repair_attempted,layout_repair_certified,regime,structural_repair_attempted,window_clock,window_final,window_initial,window_offered
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,256,0,microgrid_dispatch,0,0,stationary,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,256,0,microgrid_dispatch,0,0,dynamics,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,256,0,microgrid_dispatch,0,0,objective,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,256,0,microgrid_dispatch,0,0,observation,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,256,0,microgrid_dispatch,0,0,actions,0,0,0,0,0

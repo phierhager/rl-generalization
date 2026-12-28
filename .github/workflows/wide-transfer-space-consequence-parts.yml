@@ -1,0 +1,94 @@
+name: Reproduce Space Invaders counterfactual consequences in parallel
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-space-consequence-parts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MPLBACKEND: Agg
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/live-response-requirements.txt
+      - run: python -m pip install -r wide_transfer/live-response-requirements.txt
+      - id: selection
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python - <<'PY'
+          from os import environ
+          from pathlib import Path
+
+          indices = ','.join(str(index) for index in range(int(environ['PART']), 32, 8))
+          with Path(environ['GITHUB_OUTPUT']).open('a') as output:
+              print('pattern=certified-feedback-shard-space_invaders-{' + indices + '}', file=output)
+          PY
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47776878824
+          pattern: ${{ steps.selection.outputs.pattern }}
+          path: results/source
+      - env:
+          PART: ${{ matrix.part }}
+        run: |
+          python -m wide_transfer.live_change_consequences --family space_invaders --part "$PART" --parts 8 \
+            --input results/source --output results/part
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: space-invaders-consequences-part-${{ matrix.part }}
+          path: results/part/
+          if-no-files-found: error
+
+  combine:
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: space-invaders-consequences-part-*
+          path: results/parts
+      - run: |
+          python -m wide_transfer.live_change_consequences --family space_invaders --parts 8 --combine \
+            --input results/parts --output results/report
+          cat results/report/consequences.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: live-consequences-space-invaders-combined
+          path: results/report/
+          if-no-files-found: error

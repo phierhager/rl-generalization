@@ -1,0 +1,6 @@
+active_at_cutoff,analytic_positive_return_exit,any_live_at_cutoff,distribution,draws,envelope,family,first_live,fresh_proof,guard,lease_end_without_alarm,mean_delay_to_proof,mean_live_interactions,never_live,panel,pulse,regime,replaced,return,same_live_at_cutoff
+5,16,6,2,256,0,search_and_rescue,33,33,0,0,3167.969696969697,2155.5151515151515,0,certified_feedback,0,stationary,0,26,5
+3,20,11,1,256,0,search_and_rescue,35,35,0,0,2858.942857142857,2002.142857142857,0,certified_feedback,0,dynamics,0,31,3
+1,5,1,2,256,0,search_and_rescue,17,17,0,0,2427.5882352941176,1518.0588235294117,0,certified_feedback,0,objective,0,14,1
+2,16,6,3,256,0,search_and_rescue,31,31,0,0,2687.451612903226,1867.1935483870968,0,certified_feedback,0,observation,0,26,2
+2,20,2,0,256,0,search_and_rescue,30,30,0,0,2777.3,1893.5666666666666,0,certified_feedback,0,actions,0,28,2

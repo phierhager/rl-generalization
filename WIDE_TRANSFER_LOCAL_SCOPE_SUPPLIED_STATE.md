@@ -1,0 +1,16 @@
+# Supplied public state as a positive control for terminal credit
+
+Executed-action history improved protected packet control by 24.45 points. Phase control kept a 33.90-point teacher gap under the same reading guard. In the known phase law, the exact optimizer and the guarded witness obtain the same value. This study supplies compact public state coordinates to measure how much of the feasible gain terminal feedback can recover after this representation problem is removed. [Action-history result](WIDE_TRANSFER_LOCAL_SCOPE_ACTION_HISTORY_RESULTS.md) · [Exact phase guard limit](OFFLINE_PHASE_READING_GUARD_LIMIT.md)
+
+## Matched comparison
+
+- Use 256 fresh protected draws in each disclosed condition, phase observation recoding, packet observation recoding, and thermoelastic dynamics. Use draws 2319000 through 2319255, eight shards per condition and engineering reserve 2318999.
+- Reuse the same 96 logged training episodes, authorized commands, original reading features, expanded reading guard, reset budgets and 64 matched independent assessments for each fit. Compare the registered executed-action features with supplied public coordinates. Fit both representations using either the same repeated-command terminal objective or the same witness labels. Hold the ridge penalties, fallback, and guarded and full witness assessments fixed.
+- For phase control supply the known public update as a diagnostic. Reconstruct phase from the most recent absolute pulse, intervening observed ticks and the actual executed commands. Encode the phase after the current tick relative to the current goal as one of 15 values. The supplied coordinate uses the same inputs that are available before each decision.
+- For packet control supply the decoded vector of source ages and the most recent reported interference mode. Encode age indicators conditional on that mode. For thermoelastic control supply the decoded position, target-relative position, velocity, heat and latch side, with their quadratic products. These are disclosed observation laws and coordinate choices. Terminal fits receive the new coordinates and the original episode payouts. The teacher diagnostic separately supplies preferred actions on the training histories.
+
+## Outcomes
+
+Use the fresh matched draw as the unit for simultaneous two-sided bounded-mean intervals across all 30 condition-statistic combinations. In phase control, closing the teacher gap requires a paired lift lower bound of ten points and a lower bound within five points of the guarded witness. Closing the terminal gap requires a five-point lift and the same five-point witness margin. Both phase gates must pass for the primary comparison. Report the separate absolute 80% gain gates, full-witness 95% gate and whether the terminal lift clears five points in at least two conditions.
+
+A teacher recovery with a remaining terminal gap separates the evidence needed to fit rewards from the evidence needed to reconstruct state. A terminal recovery demonstrates attainable gain with provided public coordinates and the existing feedback budget. Discovering the coordinates autonomously, transferring to held-out environment families and verifying ordinary deployment harm require further studies. [Workflow](.github/workflows/wide-transfer-local-scope-supplied-state.yml)

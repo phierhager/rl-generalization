@@ -1,0 +1,16 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+0,0.0,,256,bin_pack,live_response,stationary
+0,0.0,,256,bin_pack,live_response,dynamics
+0,0.0,,256,bin_pack,live_response,objective
+0,0.0,,256,bin_pack,live_response,observation
+0,0.0,,256,bin_pack,live_response,actions
+177,0.3153076171875,0.4560381355932203,256,breakout,live_response,stationary
+0,0.0,,256,breakout,live_response,dynamics
+2,0.0003662109375,0.046875,256,breakout,live_response,objective
+0,0.0,,256,breakout,live_response,observation
+3,0.001953125,0.16666666666666666,256,breakout,live_response,actions
+131,0.1702880859375,0.3327767175572519,256,space_invaders,certified_feedback,stationary
+115,0.1307373046875,0.2910326086956522,256,space_invaders,certified_feedback,dynamics
+53,0.0391845703125,0.1892688679245283,256,space_invaders,certified_feedback,objective
+103,0.1280517578125,0.31826456310679613,256,space_invaders,certified_feedback,observation
+5,0.0072021484375,0.36875,256,space_invaders,certified_feedback,actions

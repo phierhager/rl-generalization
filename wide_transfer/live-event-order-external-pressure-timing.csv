@@ -1,0 +1,8 @@
+active_at_cutoff,adverse_active_upper,combined_checked_before_cutoff,draws,family,first_late_alarm_pressure,fresh_repair,late_combined_pressure_alarm,late_control_pressure_alarm,late_pressure_delay_max,late_pressure_delay_mean,late_pressure_delay_min,late_pressure_delay_total,late_response_pressure_alarm,law,motion_route,pre_repair_alarm,pressure_checked_before_cutoff,repair_challenge
+1019,,1004,1024,stochastic_water_hammer_valve_damping,0,87,,,,,,,,actions,4,87,1007,949
+68,0.1016983669206705,9,1024,stochastic_water_hammer_valve_damping,30,68,18,6,4180,1315.7666666666667,1,39473,6,aliased,67,68,36,0
+999,,661,1024,stochastic_water_hammer_valve_damping,0,824,,,,,,,,dynamics,363,824,859,521
+77,0.11215846540301452,4,1024,stochastic_water_hammer_valve_damping,33,77,18,2,3756,1315.4545454545455,4,43410,13,misdirected,77,77,46,0
+1020,,1015,1024,stochastic_water_hammer_valve_damping,0,17,,,,,,,,objective,0,17,1018,908
+1003,,865,1024,stochastic_water_hammer_valve_damping,0,1003,,,,,,,,observation,10,1003,981,703
+1024,,1024,1024,stochastic_water_hammer_valve_damping,0,0,,,,,,,,stationary,0,0,1024,896

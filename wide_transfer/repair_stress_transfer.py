@@ -1,0 +1,103 @@
+"""Compare ordinary and protected challenge selection before a repair lease."""
+
+from random import Random
+
+from wide_transfer.compose_decisions_transfer import ARMS as FIT_ARMS, choose
+from wide_transfer.composition_backoff_transfer import stress
+from wide_transfer.decision_guard import EvidenceEpisodes
+from wide_transfer.envelope_learner import DeadlineController
+from wide_transfer.exploration_gate_development import permits_exploration
+from wide_transfer.guarded_transfer import ARMS as GUARD_ARMS, OPERATIONAL, SCOPE_ALARM, guarded_policy, qualify
+from wide_transfer.monitored_composition_transfer import TOTAL, Watch
+from wide_transfer.observed_decision_transfer import scout
+from wide_transfer.paid_outcome_review import PayoffObserver
+from wide_transfer.relative_monitor_transfer import checked_return, monitor_pair
+from wide_transfer.repair_bank import select as base_repair
+from wide_transfer.repair_stress import EXTRA_EPISODES, select as stress_repair
+from wide_transfer.stream_advantage import AdvantageStream
+from wide_transfer.transport_learner import CheckedTrials
+from wide_transfer.triggered_audit_transfer import CLOCK
+
+
+ARMS = ("ordinary_screen", "challenge_screen")
+GUARD = GUARD_ARMS[1]
+
+
+def run(environment, reference, seed, floor, arm, score):
+    if not permits_exploration(environment.interface, floor):
+        return dict(refused=True, spent=environment.spent)
+    horizon = environment.interface.horizon
+    if arm not in ARMS or not 12 <= horizon <= 63:
+        raise ValueError("the repair challenge requires a registered arm and horizon")
+    ledger = PayoffObserver(environment)
+    reference = DeadlineController(reference)
+    world, cap = CheckedTrials(environment), horizon + 1
+    augmented = EvidenceEpisodes(environment, environment.read_before_action)
+    checked_augmented = CheckedTrials(augmented)
+    guarded_reference = guarded_policy(reference, None, horizon, GUARD)
+    evidence = scout(environment, reference, seed, score)
+    choices = choose(evidence)
+    single, proposed = (choices[name] for name in FIT_ARMS)
+    screening = stress(environment, reference, proposed, score)
+    selected = single if screening and screening[-1] < floor else proposed
+    active, anchor, initial_proof = qualify(world, augmented, reference, selected, CLOCK[1] - len(screening),
+                                            f"initial:{seed}", floor, GUARD, score)
+    initial_time = world.spent
+    timeline = [(0, None)]
+    if active is not None:
+        timeline.append((initial_time, active))
+    policy = guarded_policy(reference, active, horizon, GUARD)
+    absolute, relative = Watch(anchor), AdvantageStream()
+    order = Random(f"monitor-order:{seed}")
+    assignment = Random(f"decision-guard-roles:{seed}")
+    alarms, scope_exits, live_times, live_losses, raw_losses = [], [], [], [], []
+    repair = None
+    consecutive = protected_losses = monitored = 0
+    while world.spent + cap * (1 if active is None else 2) <= TOTAL:
+        if active is None:
+            checked_return(world, reference, floor, score, False)
+            continue
+        live = assignment.random() < OPERATIONAL
+        trial, value, baseline, finished = monitor_pair(checked_augmented, guarded_reference, policy, order.getrandbits(1), score, floor)
+        monitored += 1
+        withdrawal = policy.base.withdrawal(trial)
+        consecutive = consecutive + 1 if withdrawal is not None else 0
+        if withdrawal is not None:
+            scope_exits.append((trial.start, finished, *withdrawal, value < floor))
+        if live:
+            live_times.append(finished)
+        if value < floor:
+            raw_losses.append(finished)
+            if live:
+                live_losses.append(finished)
+            else:
+                protected_losses += 1
+            cause = "raw_loss"
+        elif consecutive >= SCOPE_ALARM:
+            cause = "scope"
+        else:
+            return_alarm, relative_alarm = absolute.add(value), relative.add(value, baseline)
+            cause = "return" if return_alarm else "relative" if relative_alarm else None
+        if cause is None:
+            continue
+        alarm = world.spent
+        alarms.append(dict(time=alarm, cause=cause, operational=live))
+        timeline.append((alarm, None))
+        previous, active = active[0], None
+        if repair is None and world.spent + (CLOCK[1] + EXTRA_EPISODES) * cap <= TOTAL:
+            primary, selection = base_repair(world, reference, evidence, previous, single, seed, floor, score)
+            proposal, screen = stress_repair(world, reference, primary, seed, floor, score, arm == ARMS[1])
+            active, anchor, proof = qualify(world, augmented, reference, proposal, CLOCK[1] - selection["episodes"],
+                                            f"repair:{seed}", floor, GUARD, score)
+            repair = dict(start=alarm, finish=world.spent, selection=selection, primary=primary, screen=screen, candidate=proposal,
+                          proof=proof, approved=active is not None)
+            if active is not None:
+                policy = guarded_policy(reference, active, horizon, GUARD)
+                absolute, relative, consecutive = Watch(anchor), AdvantageStream(), 0
+                timeline.append((world.spent, active))
+    if environment.blocked or world.spent > TOTAL or ledger.incomplete or ledger.active:
+        raise ValueError("repair screening exceeded its verified interface or interaction reserve")
+    return dict(refused=False, spent=world.spent, paid=any(payment.reward < ledger.floor for payment in ledger.paid),
+                timeline=timeline, selected=selected, initial_proof=initial_proof, initial_time=initial_time, alarms=alarms,
+                scope_exits=scope_exits, repair=repair, live_times=live_times, live_losses=live_losses,
+                raw_losses=raw_losses, protected_losses=protected_losses, monitored_episodes=monitored)

@@ -1,0 +1,17 @@
+# Which permissions admit a second response that causes harm?
+
+The held-out adaptive audit passed final ordinary safety in all 15 conditions and missed cumulative safety in misdirected Crazyhouse. Test which part of the guard admitted the late command. Preselect 18 original draws per family and law in dynamics and misdirected conditions. Retain the 87 draws whose repaired policy with two proposed responses earned approval. Assess the recorded controller at release, including controllers later withdrawn. Use 24 fresh matched resets per policy and forced pressure stratum. [Held-out result](RESULTS.md#does-adaptive-auditing-and-broader-cue-search-improve-held-out-recovery) · [Reproduction](wide_transfer/second_response_scope_development.py)
+
+Keep the original decisions up to the second response. Compare its original scope, requiring the same time and antecedent role in the recorded safe scope episodes, and withholding the response only when it arrives later than all safe recorded instances of the same role. Both additional learned scopes keep exact adverse vetoes. An evaluator comparison knows the latest hazardous time and vetoes a second response there if it changes the prior response's command. The evaluator comparison measures the value of identifying that timing rule. Assess each complete controller under both ordinary dynamics and the misdirected law. [Scope and forced resets](wide_transfer/second_response_scope_development.py)
+
+| Misdirected family | Original late losses in repair-pressure-only stratum | Permitted by exact time | Requiring time and role | Limiting to latest checked role | Evaluator veto |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Crazyhouse | 47 / 288 | 22 | 38 | 38 | 0 |
+| Hydrodynamic lubrication | 52 / 384 | 15 | 41 | 41 | 0 |
+| Stochastic resighting | 58 / 336 | 22 | 46 | 46 | 0 |
+
+In those three forced comparisons, the original guard admitted 98 harmed paths through shared role permission and 59 through exact-time permission. Checking the joint time and role or the latest supported time removed 32 of the 157 losses. Requiring joint matches cost 3.43–5.26 oracle percentage points in ordinary dynamics. Limiting only the latest checked time cost 0.89–1.86 points and retained the same measured harm reduction. The evaluator veto removed all losses in the repair-pressure-only stratum at a cost of 3.49–3.90 ordinary oracle percentage points. [Matched strata and returns](wide_transfer/allocated-repair-second-response-strata-development.csv)
+
+Reweighting the four forced strata by the ordinary reset probabilities gives estimated late harm of 0.034–0.045% per complete episode. The available misdirected challenge leaves those late rates unchanged at the reported precision. For each repaired policy, project the chance of observing at least one late loss in 384 independent candidate episodes from its measured stratum rates. Averaging these projections gives 12.0–15.3% under either ordinary resets or the available challenge. An evaluator mixture that also raises repair pressure yields 91.7–100.0%. The projections use measured rates from the disclosed repairs and hold each policy fixed. The actual audit also assigns some trials to the reference. [Pressure projections](wide_transfer/allocated-repair-second-response-challenge-development.csv)
+
+All 1,392 policy-by-stratum assessments, comprising 33,408 protected resets, and the resulting summaries matched an independent replay byte for byte.

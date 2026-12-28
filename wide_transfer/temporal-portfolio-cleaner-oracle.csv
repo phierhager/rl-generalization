@@ -1,0 +1,6 @@
+draws,expected_payout,family,lock,max_decisions,mean_decisions,regime
+64,1.0,cleaner,0326d5042e18f927444abefbccede5b8201aac14bee85195be87933011b9d0c4,30,24.8125,stationary
+64,1.0,cleaner,0326d5042e18f927444abefbccede5b8201aac14bee85195be87933011b9d0c4,30,24.8125,dynamics
+64,1.0,cleaner,0326d5042e18f927444abefbccede5b8201aac14bee85195be87933011b9d0c4,26,18.71875,objective
+64,1.0,cleaner,0326d5042e18f927444abefbccede5b8201aac14bee85195be87933011b9d0c4,30,24.8125,observation
+64,1.0,cleaner,0326d5042e18f927444abefbccede5b8201aac14bee85195be87933011b9d0c4,30,24.8125,actions

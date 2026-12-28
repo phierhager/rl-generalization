@@ -1,0 +1,15 @@
+# The fifth held-out panel reached no joint gain target
+
+All 94 jobs passed. Independent verification matched 92 source archives and their 11,776 paired draws, 23 engineering histories, 46 scientific replays, and the three hosted report files. The report SHA-256 is `f8b2e7257d00a0f2f36f253c773fd05fd5b1ddb2d8df41b5d85a73702e2574e5`. Both learner arms produced identical histories and outcomes across all registered draws. [Registration](WIDE_TRANSFER_VALIDATED_STRUCTURE_EXTERNAL.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49169349185/artifacts/16699497178) · [Signed sources](wide_transfer/validated-structure-external-signed-sources.csv) · [Independent replays](wide_transfer/validated-structure-external-independent-replays.csv)
+
+| Held-out family | Initial admissions per ordinary law | Best ordinary final gain | Final exposed draws per ordinary law |
+| --- | ---: | ---: | ---: |
+| Latent response latency | 7 of 512 | 0% | 0 |
+| Nonlinear elastic balancing | 0 of 512 | 0% | 0 |
+| Irreversible interval allocation | 0 of 512 | 0.078% | 1–5 |
+
+All 15 conditions fell short of joint 80% and 90% at both late clocks. All three nominated edits missed early joint 80%. The paired improvement, ordinary conditional safety, and stationary false-alarm gates failed. The stationary false-alarm upper bounds were 6.11% in latency and 13.16% in interval allocation. Every final unconditional harm upper bound was 1.92%. The adverse unconditional, preservation, and both zero-spend refusal gates passed. Independent witnesses established at least 85.07% protected gain in every ordinary condition. [Cells](wide_transfer/validated-structure-external-cells.csv) · [Registered decision](wide_transfer/validated-structure-external-panel-verdict.json) · [Witness checks](wide_transfer/validated-structure-external-headroom.csv)
+
+All ten named ordinary elastic fits found positive return in all twelve scout resets and collected zero transition trajectories. Each reported a budget refusal. The engineering replay shows the arithmetic. The earlier fit charged 5,772 interactions, leaving 12,228 of the transition allowance, and the fixed 112-reset request required 12,544. The next preregistered study tests a quota of up to 109 under that budget, with the same fitting and independent admission machinery. None of the ten initial latency or interval fits yielded a proposal. Interval scouts supplied ten positive returns in total, while the latency scouts supplied none. The latency calculation also shows that retaining reply presence without its timing limits raw gain to 5.47% even when the active law is known. [Replay stages](wide_transfer/validated-structure-external-replayed-stages.csv) · [Exact information bounds](wide_transfer/validated-structure-external-information-bounds.csv) · [Budget comparison](WIDE_TRANSFER_BUDGETED_TRANSITION.md)
+
+The first-assessment ledger now covers 56 panels, 168 families, and 840 ordinary conditions. At both late clocks, 191 conditions cleared joint 80% and 69 cleared joint 90%. One panel passed all of its registered gates. [Ledger](wide_transfer/protected-research-ledger.json)

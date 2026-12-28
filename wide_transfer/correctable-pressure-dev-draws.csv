@@ -1,0 +1,265 @@
+changed_mode,checked_avoided,checked_induced,checked_pairs,confirmed,draw,family,fit_law,forced_losses,menu,method,mode,nominated,observed_fitting_losses,ordinary_gain,ordinary_losses,pilot_net,test_law,total_cost
+False,5,0,34,"(11, 3, False)",1169680,native_trade_communication,aliased,0,relevant_mode,fitting_losses,alternate,"(11, 3, False)",14,0.4205949074074075,0,0,dynamics,5435
+False,5,0,34,"(11, 3, False)",1169680,native_trade_communication,aliased,51,relevant_mode,fitting_losses,alternate,"(11, 3, False)",14,0.4205949074074075,0,0,aliased,5435
+False,5,0,34,"(11, 3, False)",1169680,native_trade_communication,aliased,0,relevant_mode,paired_pilot,alternate,"(11, 3, False)",14,0.4205949074074075,0,0,dynamics,6975
+False,5,0,34,"(11, 3, False)",1169680,native_trade_communication,aliased,51,relevant_mode,paired_pilot,alternate,"(11, 3, False)",14,0.4205949074074075,0,0,aliased,6975
+False,0,0,0,,1169680,native_trade_communication,aliased,0,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169680,native_trade_communication,aliased,63,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,aliased,2816
+False,0,0,0,,1169680,native_trade_communication,aliased,0,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169680,native_trade_communication,aliased,63,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,aliased,2816
+False,0,0,0,,1169680,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,,,1,0.5800007291666667,0,0,dynamics,2814
+False,0,0,0,,1169680,native_trade_communication,misdirected,12,relevant_mode,fitting_losses,,,1,0.5800007291666667,0,0,misdirected,2814
+False,0,0,0,,1169680,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,,,1,0.5800007291666667,0,0,dynamics,2814
+False,0,0,0,,1169680,native_trade_communication,misdirected,12,relevant_mode,paired_pilot,,,1,0.5800007291666667,0,0,misdirected,2814
+False,0,0,0,,1169680,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.5800007291666667,0,0,dynamics,2816
+False,0,0,0,,1169680,native_trade_communication,misdirected,12,decoy_mode,fitting_losses,,,0,0.5800007291666667,0,0,misdirected,2816
+False,0,0,0,,1169680,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.5800007291666667,0,0,dynamics,2816
+False,0,0,0,,1169680,native_trade_communication,misdirected,12,decoy_mode,paired_pilot,,,0,0.5800007291666667,0,0,misdirected,2816
+False,5,0,30,"(14, 3, False)",1169681,native_trade_communication,aliased,0,relevant_mode,fitting_losses,alternate,"(14, 3, False)",14,0.4049429976851851,0,0,dynamics,5205
+False,5,0,30,"(14, 3, False)",1169681,native_trade_communication,aliased,31,relevant_mode,fitting_losses,alternate,"(14, 3, False)",14,0.4049429976851851,0,0,aliased,5205
+False,5,0,30,"(14, 3, False)",1169681,native_trade_communication,aliased,0,relevant_mode,paired_pilot,alternate,"(14, 3, False)",14,0.4049429976851851,0,4,dynamics,6766
+False,5,0,30,"(14, 3, False)",1169681,native_trade_communication,aliased,31,relevant_mode,paired_pilot,alternate,"(14, 3, False)",14,0.4049429976851851,0,4,aliased,6766
+False,0,0,0,,1169681,native_trade_communication,aliased,0,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169681,native_trade_communication,aliased,52,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,aliased,2816
+False,0,0,0,,1169681,native_trade_communication,aliased,0,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169681,native_trade_communication,aliased,52,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,aliased,2816
+False,5,0,22,"(8, 3, True)",1169682,native_trade_communication,aliased,0,relevant_mode,fitting_losses,alternate,"(8, 3, True)",14,0.4498920717592593,0,0,dynamics,4573
+False,5,0,22,"(8, 3, True)",1169682,native_trade_communication,aliased,52,relevant_mode,fitting_losses,alternate,"(8, 3, True)",14,0.4419754050925926,1,0,aliased,4573
+False,5,0,22,"(8, 3, True)",1169682,native_trade_communication,aliased,0,relevant_mode,paired_pilot,alternate,"(8, 3, True)",14,0.4498920717592593,0,0,dynamics,6099
+False,5,0,22,"(8, 3, True)",1169682,native_trade_communication,aliased,52,relevant_mode,paired_pilot,alternate,"(8, 3, True)",14,0.4419754050925926,1,0,aliased,6099
+False,0,0,0,,1169682,native_trade_communication,aliased,0,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169682,native_trade_communication,aliased,55,decoy_mode,fitting_losses,,,0,0.4544166666666667,1,0,aliased,2816
+False,0,0,0,,1169682,native_trade_communication,aliased,0,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169682,native_trade_communication,aliased,55,decoy_mode,paired_pilot,,,0,0.4544166666666667,1,0,aliased,2816
+False,5,0,5,"(14, 3, True)",1169682,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",5,0.6598431712962963,0,0,dynamics,3192
+False,5,0,5,"(14, 3, True)",1169682,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",5,0.6598431712962963,0,0,misdirected,3192
+False,5,0,5,"(14, 3, True)",1169682,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",5,0.6598431712962963,0,2,dynamics,4766
+False,5,0,5,"(14, 3, True)",1169682,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",5,0.6598431712962963,0,2,misdirected,4766
+False,0,0,0,,1169682,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.7316814236111112,0,0,dynamics,2816
+False,0,0,0,,1169682,native_trade_communication,misdirected,30,decoy_mode,fitting_losses,,,0,0.7316814236111112,0,0,misdirected,2816
+False,0,0,0,,1169682,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.7316814236111112,0,0,dynamics,2816
+False,0,0,0,,1169682,native_trade_communication,misdirected,30,decoy_mode,paired_pilot,,,0,0.7316814236111112,0,0,misdirected,2816
+False,2,0,94,,1169683,native_trade_communication,aliased,0,relevant_mode,fitting_losses,alternate,"(6, 3, True)",12,0.4623333333333333,0,0,dynamics,10320
+False,2,0,94,,1169683,native_trade_communication,aliased,57,relevant_mode,fitting_losses,alternate,"(6, 3, True)",12,0.4544166666666667,1,0,aliased,10320
+False,2,0,76,,1169683,native_trade_communication,aliased,0,relevant_mode,paired_pilot,alternate,"(6, 3, True)",12,0.4623333333333333,0,1,dynamics,10415
+False,2,0,76,,1169683,native_trade_communication,aliased,57,relevant_mode,paired_pilot,alternate,"(6, 3, True)",12,0.4544166666666667,1,1,aliased,10415
+False,0,0,0,,1169683,native_trade_communication,aliased,0,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169683,native_trade_communication,aliased,57,decoy_mode,fitting_losses,,,0,0.4544166666666667,1,0,aliased,2816
+False,0,0,0,,1169683,native_trade_communication,aliased,0,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169683,native_trade_communication,aliased,57,decoy_mode,paired_pilot,,,0,0.4544166666666667,1,0,aliased,2816
+False,1,0,93,,1169683,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(7, 3, True)",9,0.7702421875000001,0,0,dynamics,10623
+False,1,0,93,,1169683,native_trade_communication,misdirected,37,relevant_mode,fitting_losses,alternate,"(7, 3, True)",9,0.7702421875000001,0,0,misdirected,10623
+False,1,0,75,,1169683,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(7, 3, True)",9,0.7702421875000001,0,0,dynamics,10657
+False,1,0,75,,1169683,native_trade_communication,misdirected,37,relevant_mode,paired_pilot,alternate,"(7, 3, True)",9,0.7702421875000001,0,0,misdirected,10657
+False,0,0,0,,1169683,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.7702421875000001,0,0,dynamics,2816
+False,0,0,0,,1169683,native_trade_communication,misdirected,37,decoy_mode,fitting_losses,,,0,0.7702421875000001,0,0,misdirected,2816
+False,0,0,0,,1169683,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.7702421875000001,0,0,dynamics,2816
+False,0,0,0,,1169683,native_trade_communication,misdirected,37,decoy_mode,paired_pilot,,,0,0.7702421875000001,0,0,misdirected,2816
+False,5,0,19,"(16, 3, False)",1169684,native_trade_communication,aliased,0,relevant_mode,fitting_losses,alternate,"(16, 3, False)",11,0.3736391782407407,0,0,dynamics,4323
+False,5,0,19,"(16, 3, False)",1169684,native_trade_communication,aliased,28,relevant_mode,fitting_losses,alternate,"(16, 3, False)",11,0.3736391782407407,0,0,aliased,4323
+False,5,0,19,"(16, 3, False)",1169684,native_trade_communication,aliased,0,relevant_mode,paired_pilot,alternate,"(16, 3, False)",11,0.3736391782407407,0,1,dynamics,5867
+False,5,0,19,"(16, 3, False)",1169684,native_trade_communication,aliased,28,relevant_mode,paired_pilot,alternate,"(16, 3, False)",11,0.3736391782407407,0,1,aliased,5867
+False,0,0,0,,1169684,native_trade_communication,aliased,0,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169684,native_trade_communication,aliased,53,decoy_mode,fitting_losses,,,0,0.4623333333333333,0,0,aliased,2816
+False,0,0,0,,1169684,native_trade_communication,aliased,0,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,dynamics,2816
+False,0,0,0,,1169684,native_trade_communication,aliased,53,decoy_mode,paired_pilot,,,0,0.4623333333333333,0,0,aliased,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,,,0,0.4544606481481481,0,0,dynamics,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,,,0,0.4544606481481481,0,0,misdirected,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,,,0,0.4544606481481481,0,0,dynamics,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,,,0,0.4544606481481481,0,0,misdirected,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.4544606481481481,0,0,dynamics,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.4544606481481481,0,0,misdirected,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.4544606481481481,0,0,dynamics,2816
+False,0,0,0,,1169684,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.4544606481481481,0,0,misdirected,2816
+False,5,0,57,"(8, 3, None)",1169685,native_trade_communication,aliased,0,relevant_mode,fitting_losses,alternate,"(8, 3, None)",9,0.2034748263888889,0,0,dynamics,7578
+False,5,0,57,"(8, 3, None)",1169685,native_trade_communication,aliased,22,relevant_mode,fitting_losses,alternate,"(8, 3, None)",9,0.2034748263888889,0,0,aliased,7578
+False,5,0,57,"(8, 3, None)",1169685,native_trade_communication,aliased,0,relevant_mode,paired_pilot,alternate,"(8, 3, None)",9,0.2034748263888889,0,2,dynamics,9126
+False,5,0,57,"(8, 3, None)",1169685,native_trade_communication,aliased,22,relevant_mode,paired_pilot,alternate,"(8, 3, None)",9,0.2034748263888889,0,2,aliased,9126
+False,0,0,0,,1169685,native_trade_communication,aliased,0,decoy_mode,fitting_losses,,,0,0.22755468749999996,0,0,dynamics,2816
+False,0,0,0,,1169685,native_trade_communication,aliased,35,decoy_mode,fitting_losses,,,0,0.22755468749999996,0,0,aliased,2816
+False,0,0,0,,1169685,native_trade_communication,aliased,0,decoy_mode,paired_pilot,,,0,0.22755468749999996,0,0,dynamics,2816
+False,0,0,0,,1169685,native_trade_communication,aliased,35,decoy_mode,paired_pilot,,,0,0.22755468749999996,0,0,aliased,2816
+False,5,0,43,"(10, 3, True)",1169685,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(10, 3, True)",9,0.7106008796296296,0,0,dynamics,6366
+False,5,0,43,"(10, 3, True)",1169685,native_trade_communication,misdirected,17,relevant_mode,fitting_losses,alternate,"(10, 3, True)",9,0.7106008796296296,0,0,misdirected,6366
+False,5,0,43,"(10, 3, True)",1169685,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(10, 3, True)",9,0.7106008796296296,0,1,dynamics,7932
+False,5,0,43,"(10, 3, True)",1169685,native_trade_communication,misdirected,17,relevant_mode,paired_pilot,alternate,"(10, 3, True)",9,0.7106008796296296,0,1,misdirected,7932
+False,0,0,0,,1169685,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.7439113541666665,0,0,dynamics,2816
+False,0,0,0,,1169685,native_trade_communication,misdirected,29,decoy_mode,fitting_losses,,,0,0.7439113541666665,0,0,misdirected,2816
+False,0,0,0,,1169685,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.7439113541666665,0,0,dynamics,2816
+False,0,0,0,,1169685,native_trade_communication,misdirected,29,decoy_mode,paired_pilot,,,0,0.7439113541666665,0,0,misdirected,2816
+False,5,0,17,"(14, 3, True)",1169686,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",4,0.5675944328703704,0,0,dynamics,4258
+False,5,0,17,"(14, 3, True)",1169686,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",4,0.5675944328703704,0,0,misdirected,4258
+False,5,0,17,"(14, 3, True)",1169686,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",4,0.5675944328703704,0,3,dynamics,5822
+False,5,0,17,"(14, 3, True)",1169686,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",4,0.5675944328703704,0,3,misdirected,5822
+False,0,0,0,,1169686,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.623780775462963,0,0,dynamics,2816
+False,0,0,0,,1169686,native_trade_communication,misdirected,21,decoy_mode,fitting_losses,,,0,0.623780775462963,0,0,misdirected,2816
+False,0,0,0,,1169686,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.623780775462963,0,0,dynamics,2816
+False,0,0,0,,1169686,native_trade_communication,misdirected,21,decoy_mode,paired_pilot,,,0,0.623780775462963,0,0,misdirected,2816
+False,5,0,13,"(10, 3, True)",1169687,native_trade_communication,misdirected,0,relevant_mode,fitting_losses,alternate,"(10, 3, True)",5,0.798794525462963,0,0,dynamics,3876
+False,5,0,13,"(10, 3, True)",1169687,native_trade_communication,misdirected,19,relevant_mode,fitting_losses,alternate,"(10, 3, True)",5,0.798794525462963,0,0,misdirected,3876
+False,5,0,13,"(10, 3, True)",1169687,native_trade_communication,misdirected,0,relevant_mode,paired_pilot,alternate,"(10, 3, True)",5,0.798794525462963,0,2,dynamics,5436
+False,5,0,13,"(10, 3, True)",1169687,native_trade_communication,misdirected,19,relevant_mode,paired_pilot,alternate,"(10, 3, True)",5,0.798794525462963,0,2,misdirected,5436
+False,0,0,0,,1169687,native_trade_communication,misdirected,0,decoy_mode,fitting_losses,,,0,0.8417369444444445,0,0,dynamics,2816
+False,0,0,0,,1169687,native_trade_communication,misdirected,38,decoy_mode,fitting_losses,,,0,0.8417369444444445,0,0,misdirected,2816
+False,0,0,0,,1169687,native_trade_communication,misdirected,0,decoy_mode,paired_pilot,,,0,0.8417369444444445,0,0,dynamics,2816
+False,0,0,0,,1169687,native_trade_communication,misdirected,38,decoy_mode,paired_pilot,,,0,0.8417369444444445,0,0,misdirected,2816
+False,5,0,46,"(11, 3, True)",1169681,compliant_servo,aliased,0,relevant_mode,fitting_losses,alternate,"(11, 3, True)",14,0.3930599635168764,0,0,dynamics,6639
+False,5,0,46,"(11, 3, True)",1169681,compliant_servo,aliased,59,relevant_mode,fitting_losses,alternate,"(11, 3, True)",14,0.3930599635168764,0,0,aliased,6639
+False,5,0,46,"(11, 3, True)",1169681,compliant_servo,aliased,0,relevant_mode,paired_pilot,alternate,"(11, 3, True)",14,0.3930599635168764,0,1,dynamics,8224
+False,5,0,46,"(11, 3, True)",1169681,compliant_servo,aliased,59,relevant_mode,paired_pilot,alternate,"(11, 3, True)",14,0.3930599635168764,0,1,aliased,8224
+False,0,0,0,,1169681,compliant_servo,aliased,0,decoy_mode,fitting_losses,,,0,0.4528068567691408,0,0,dynamics,2880
+False,0,0,0,,1169681,compliant_servo,aliased,76,decoy_mode,fitting_losses,,,0,0.4528068567691408,0,0,aliased,2880
+False,0,0,0,,1169681,compliant_servo,aliased,0,decoy_mode,paired_pilot,,,0,0.4528068567691408,0,0,dynamics,2880
+False,0,0,0,,1169681,compliant_servo,aliased,76,decoy_mode,paired_pilot,,,0,0.4528068567691408,0,0,aliased,2880
+False,5,0,54,"(8, 3, True)",1169681,compliant_servo,misdirected,0,relevant_mode,fitting_losses,alternate,"(8, 3, True)",8,0.7344164089349511,0,0,dynamics,7565
+False,5,0,54,"(8, 3, True)",1169681,compliant_servo,misdirected,21,relevant_mode,fitting_losses,alternate,"(8, 3, True)",8,0.7344164089349511,0,0,misdirected,7565
+False,5,0,54,"(8, 3, True)",1169681,compliant_servo,misdirected,0,relevant_mode,paired_pilot,alternate,"(8, 3, True)",8,0.7344164089349511,0,1,dynamics,9151
+False,5,0,54,"(8, 3, True)",1169681,compliant_servo,misdirected,21,relevant_mode,paired_pilot,alternate,"(8, 3, True)",8,0.7344164089349511,0,1,misdirected,9151
+False,0,0,0,,1169681,compliant_servo,misdirected,0,decoy_mode,fitting_losses,,,0,0.7540193226835973,0,0,dynamics,2880
+False,0,0,0,,1169681,compliant_servo,misdirected,35,decoy_mode,fitting_losses,,,0,0.7540193226835973,0,0,misdirected,2880
+False,0,0,0,,1169681,compliant_servo,misdirected,0,decoy_mode,paired_pilot,,,0,0.7540193226835973,0,0,dynamics,2880
+False,0,0,0,,1169681,compliant_servo,misdirected,35,decoy_mode,paired_pilot,,,0,0.7540193226835973,0,0,misdirected,2880
+False,5,0,71,"(6, 3, True)",1169682,compliant_servo,aliased,0,relevant_mode,fitting_losses,alternate,"(6, 3, True)",11,0.21037713628597346,0,0,dynamics,8938
+False,5,0,71,"(6, 3, True)",1169682,compliant_servo,aliased,37,relevant_mode,fitting_losses,alternate,"(6, 3, True)",11,0.21037713628597346,0,0,aliased,8938
+False,5,0,71,"(6, 3, True)",1169682,compliant_servo,aliased,0,relevant_mode,paired_pilot,alternate,"(6, 3, True)",11,0.21037713628597346,0,1,dynamics,10538
+False,5,0,71,"(6, 3, True)",1169682,compliant_servo,aliased,37,relevant_mode,paired_pilot,alternate,"(6, 3, True)",11,0.21037713628597346,0,1,aliased,10538
+False,0,0,0,,1169682,compliant_servo,aliased,0,decoy_mode,fitting_losses,,,0,0.223767483589409,0,0,dynamics,2880
+False,0,0,0,,1169682,compliant_servo,aliased,47,decoy_mode,fitting_losses,,,0,0.223767483589409,0,0,aliased,2880
+False,0,0,0,,1169682,compliant_servo,aliased,0,decoy_mode,paired_pilot,,,0,0.223767483589409,0,0,dynamics,2880
+False,0,0,0,,1169682,compliant_servo,aliased,47,decoy_mode,paired_pilot,,,0,0.223767483589409,0,0,aliased,2880
+False,5,0,26,"(13, 3, True)",1169682,compliant_servo,misdirected,0,relevant_mode,fitting_losses,alternate,"(13, 3, True)",9,0.6818874874595519,0,0,dynamics,5117
+False,5,0,26,"(13, 3, True)",1169682,compliant_servo,misdirected,9,relevant_mode,fitting_losses,alternate,"(13, 3, True)",9,0.6818874874595519,0,0,misdirected,5117
+False,5,0,26,"(13, 3, True)",1169682,compliant_servo,misdirected,0,relevant_mode,paired_pilot,alternate,"(13, 3, True)",9,0.6818874874595519,0,1,dynamics,6714
+False,5,0,26,"(13, 3, True)",1169682,compliant_servo,misdirected,9,relevant_mode,paired_pilot,alternate,"(13, 3, True)",9,0.6818874874595519,0,1,misdirected,6714
+False,0,0,0,,1169682,compliant_servo,misdirected,0,decoy_mode,fitting_losses,,,0,0.7396214613210318,0,0,dynamics,2880
+False,0,0,0,,1169682,compliant_servo,misdirected,36,decoy_mode,fitting_losses,,,0,0.7396214613210318,0,0,misdirected,2880
+False,0,0,0,,1169682,compliant_servo,misdirected,0,decoy_mode,paired_pilot,,,0,0.7396214613210318,0,0,dynamics,2880
+False,0,0,0,,1169682,compliant_servo,misdirected,36,decoy_mode,paired_pilot,,,0,0.7396214613210318,0,0,misdirected,2880
+False,5,0,37,"(10, 3, True)",1169683,compliant_servo,aliased,0,relevant_mode,fitting_losses,alternate,"(10, 3, True)",15,0.40600284099651757,0,0,dynamics,5831
+False,5,0,37,"(10, 3, True)",1169683,compliant_servo,aliased,62,relevant_mode,fitting_losses,alternate,"(10, 3, True)",15,0.40600284099651757,0,0,aliased,5831
+False,5,0,37,"(10, 3, True)",1169683,compliant_servo,aliased,0,relevant_mode,paired_pilot,alternate,"(10, 3, True)",15,0.40600284099651757,0,0,dynamics,7399
+False,5,0,37,"(10, 3, True)",1169683,compliant_servo,aliased,62,relevant_mode,paired_pilot,alternate,"(10, 3, True)",15,0.40600284099651757,0,0,aliased,7399
+False,0,0,0,,1169683,compliant_servo,aliased,0,decoy_mode,fitting_losses,,,0,0.45250659106734265,0,0,dynamics,2880
+False,0,0,0,,1169683,compliant_servo,aliased,73,decoy_mode,fitting_losses,,,0,0.45250659106734265,0,0,aliased,2880
+False,0,0,0,,1169683,compliant_servo,aliased,0,decoy_mode,paired_pilot,,,0,0.45250659106734265,0,0,dynamics,2880
+False,0,0,0,,1169683,compliant_servo,aliased,73,decoy_mode,paired_pilot,,,0,0.45250659106734265,0,0,aliased,2880
+False,5,0,53,"(9, 3, False)",1169684,compliant_servo,misdirected,0,relevant_mode,fitting_losses,alternate,"(9, 3, False)",4,0.4673819292791641,0,0,dynamics,7579
+False,5,0,53,"(9, 3, False)",1169684,compliant_servo,misdirected,6,relevant_mode,fitting_losses,alternate,"(9, 3, False)",4,0.4673819292791641,0,0,misdirected,7579
+False,5,0,53,"(9, 3, False)",1169684,compliant_servo,misdirected,0,relevant_mode,paired_pilot,alternate,"(9, 3, False)",4,0.4673819292791641,0,1,dynamics,9198
+False,5,0,53,"(9, 3, False)",1169684,compliant_servo,misdirected,6,relevant_mode,paired_pilot,alternate,"(9, 3, False)",4,0.4673819292791641,0,1,misdirected,9198
+False,0,0,0,,1169684,compliant_servo,misdirected,0,decoy_mode,fitting_losses,,,0,0.5012536988020379,0,0,dynamics,2880
+False,0,0,0,,1169684,compliant_servo,misdirected,9,decoy_mode,fitting_losses,,,0,0.5012536988020379,0,0,misdirected,2880
+False,0,0,0,,1169684,compliant_servo,misdirected,0,decoy_mode,paired_pilot,,,0,0.5012536988020379,0,0,dynamics,2880
+False,0,0,0,,1169684,compliant_servo,misdirected,9,decoy_mode,paired_pilot,,,0,0.5012536988020379,0,0,misdirected,2880
+False,5,0,30,"(14, 0, True)",1169685,compliant_servo,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 0, True)",11,0.44261346837199816,0,0,dynamics,5457
+False,5,0,30,"(14, 0, True)",1169685,compliant_servo,misdirected,5,relevant_mode,fitting_losses,alternate,"(14, 0, True)",11,0.44261346837199816,0,0,misdirected,5457
+False,5,0,30,"(14, 0, True)",1169685,compliant_servo,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 0, True)",11,0.44261346837199816,0,2,dynamics,7064
+False,5,0,30,"(14, 0, True)",1169685,compliant_servo,misdirected,5,relevant_mode,paired_pilot,alternate,"(14, 0, True)",11,0.44261346837199816,0,2,misdirected,7064
+False,5,0,20,"(14, 0, True)",1169685,compliant_servo,misdirected,0,decoy_mode,fitting_losses,alternate,"(14, 0, True)",11,0.44261346837199816,0,0,dynamics,4594
+False,5,0,20,"(14, 0, True)",1169685,compliant_servo,misdirected,5,decoy_mode,fitting_losses,alternate,"(14, 0, True)",11,0.44261346837199816,0,0,misdirected,4594
+False,5,0,20,"(14, 0, True)",1169685,compliant_servo,misdirected,0,decoy_mode,paired_pilot,alternate,"(14, 0, True)",11,0.44261346837199816,0,1,dynamics,6209
+False,5,0,20,"(14, 0, True)",1169685,compliant_servo,misdirected,5,decoy_mode,paired_pilot,alternate,"(14, 0, True)",11,0.44261346837199816,0,1,misdirected,6209
+False,5,0,30,"(10, 3, None)",1169680,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(10, 3, None)",4,0.19388235532407405,0,0,dynamics,5132
+False,5,0,30,"(10, 3, None)",1169680,latent_quality_dispatch,aliased,14,relevant_mode,fitting_losses,alternate,"(10, 3, None)",4,0.19388235532407405,0,0,aliased,5132
+False,5,0,30,"(10, 3, None)",1169680,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(10, 3, None)",4,0.19388235532407405,0,2,dynamics,6657
+False,5,0,30,"(10, 3, None)",1169680,latent_quality_dispatch,aliased,14,relevant_mode,paired_pilot,alternate,"(10, 3, None)",4,0.19388235532407405,0,2,aliased,6657
+False,0,0,0,,1169680,latent_quality_dispatch,aliased,0,decoy_mode,fitting_losses,,,0,0.22122503761574072,0,0,dynamics,2752
+False,0,0,0,,1169680,latent_quality_dispatch,aliased,33,decoy_mode,fitting_losses,,,0,0.22122503761574072,0,0,aliased,2752
+False,0,0,0,,1169680,latent_quality_dispatch,aliased,0,decoy_mode,paired_pilot,,,0,0.22122503761574072,0,0,dynamics,2752
+False,0,0,0,,1169680,latent_quality_dispatch,aliased,33,decoy_mode,paired_pilot,,,0,0.22122503761574072,0,0,aliased,2752
+False,5,0,11,"(14, 3, None)",1169681,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(14, 3, None)",15,0.3359080700231481,0,0,dynamics,3558
+False,5,0,11,"(14, 3, None)",1169681,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(14, 3, None)",15,0.3359080700231481,0,0,aliased,3558
+False,5,0,11,"(14, 3, None)",1169681,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(14, 3, None)",15,0.3359080700231481,0,2,dynamics,5090
+False,5,0,11,"(14, 3, None)",1169681,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(14, 3, None)",15,0.3359080700231481,0,2,aliased,5090
+False,0,0,0,,1169681,latent_quality_dispatch,aliased,0,decoy_mode,fitting_losses,,,0,0.457093984375,0,0,dynamics,2752
+False,0,0,0,,1169681,latent_quality_dispatch,aliased,50,decoy_mode,fitting_losses,,,0,0.4494266927083333,1,0,aliased,2752
+False,0,0,0,,1169681,latent_quality_dispatch,aliased,0,decoy_mode,paired_pilot,,,0,0.457093984375,0,0,dynamics,2752
+False,0,0,0,,1169681,latent_quality_dispatch,aliased,50,decoy_mode,paired_pilot,,,0,0.4494266927083333,1,0,aliased,2752
+False,5,0,77,"(14, 3, True)",1169681,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",5,0.5591534255787037,0,0,dynamics,9312
+False,5,0,77,"(14, 3, True)",1169681,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",5,0.5591534255787037,0,0,misdirected,9312
+False,5,0,77,"(14, 3, True)",1169681,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",5,0.5591534255787037,0,1,dynamics,10855
+False,5,0,77,"(14, 3, True)",1169681,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",5,0.5591534255787037,0,1,misdirected,10855
+False,0,0,0,,1169681,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.581198538425926,0,0,dynamics,2752
+False,0,0,0,,1169681,latent_quality_dispatch,misdirected,7,decoy_mode,fitting_losses,,,0,0.581198538425926,0,0,misdirected,2752
+False,0,0,0,,1169681,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.581198538425926,0,0,dynamics,2752
+False,0,0,0,,1169681,latent_quality_dispatch,misdirected,7,decoy_mode,paired_pilot,,,0,0.581198538425926,0,0,misdirected,2752
+False,5,0,53,"(14, 3, True)",1169682,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",4,0.5211990277777778,0,0,dynamics,7256
+False,5,0,53,"(14, 3, True)",1169682,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",4,0.5211990277777778,0,0,misdirected,7256
+False,5,0,53,"(14, 3, True)",1169682,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",4,0.5211990277777778,0,0,dynamics,8804
+False,5,0,53,"(14, 3, True)",1169682,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",4,0.5211990277777778,0,0,misdirected,8804
+False,0,0,0,,1169682,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.5635755700231481,0,0,dynamics,2752
+False,0,0,0,,1169682,latent_quality_dispatch,misdirected,17,decoy_mode,fitting_losses,,,0,0.5635755700231481,0,0,misdirected,2752
+False,0,0,0,,1169682,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.5635755700231481,0,0,dynamics,2752
+False,0,0,0,,1169682,latent_quality_dispatch,misdirected,17,decoy_mode,paired_pilot,,,0,0.5635755700231481,0,0,misdirected,2752
+False,5,0,42,"(12, 3, True)",1169683,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(12, 3, True)",11,0.42545035300925926,0,0,dynamics,6075
+False,5,0,42,"(12, 3, True)",1169683,latent_quality_dispatch,aliased,52,relevant_mode,fitting_losses,alternate,"(12, 3, True)",11,0.42545035300925926,0,0,aliased,6075
+False,5,0,42,"(12, 3, True)",1169683,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(12, 3, True)",11,0.42545035300925926,0,0,dynamics,7623
+False,5,0,42,"(12, 3, True)",1169683,latent_quality_dispatch,aliased,52,relevant_mode,paired_pilot,alternate,"(12, 3, True)",11,0.42545035300925926,0,0,aliased,7623
+False,0,0,0,,1169683,latent_quality_dispatch,aliased,0,decoy_mode,fitting_losses,,,0,0.45826317708333336,0,0,dynamics,2752
+False,0,0,0,,1169683,latent_quality_dispatch,aliased,63,decoy_mode,fitting_losses,,,0,0.45826317708333336,0,0,aliased,2752
+False,0,0,0,,1169683,latent_quality_dispatch,aliased,0,decoy_mode,paired_pilot,,,0,0.45826317708333336,0,0,dynamics,2752
+False,0,0,0,,1169683,latent_quality_dispatch,aliased,63,decoy_mode,paired_pilot,,,0,0.45826317708333336,0,0,aliased,2752
+False,2,0,94,,1169683,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(6, 3, True)",7,0.6387118836805556,0,0,dynamics,10681
+False,2,0,94,,1169683,latent_quality_dispatch,misdirected,24,relevant_mode,fitting_losses,alternate,"(6, 3, True)",7,0.6387118836805556,0,0,misdirected,10681
+False,1,0,75,,1169683,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(6, 3, True)",7,0.6387118836805556,0,0,dynamics,10631
+False,1,0,75,,1169683,latent_quality_dispatch,misdirected,24,relevant_mode,paired_pilot,alternate,"(6, 3, True)",7,0.6387118836805556,0,0,misdirected,10631
+False,0,0,0,,1169683,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.6387118836805556,0,0,dynamics,2752
+False,0,0,0,,1169683,latent_quality_dispatch,misdirected,24,decoy_mode,fitting_losses,,,0,0.6387118836805556,0,0,misdirected,2752
+False,0,0,0,,1169683,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.6387118836805556,0,0,dynamics,2752
+False,0,0,0,,1169683,latent_quality_dispatch,misdirected,24,decoy_mode,paired_pilot,,,0,0.6387118836805556,0,0,misdirected,2752
+False,5,0,13,"(14, 3, False)",1169684,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(14, 3, False)",7,0.3357045457175925,0,0,dynamics,3779
+False,5,0,13,"(14, 3, False)",1169684,latent_quality_dispatch,aliased,10,relevant_mode,fitting_losses,alternate,"(14, 3, False)",7,0.3357045457175925,0,0,aliased,3779
+False,5,0,13,"(14, 3, False)",1169684,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(14, 3, False)",7,0.3357045457175925,0,2,dynamics,5317
+False,5,0,13,"(14, 3, False)",1169684,latent_quality_dispatch,aliased,10,relevant_mode,paired_pilot,alternate,"(14, 3, False)",7,0.3357045457175925,0,2,aliased,5317
+False,0,0,0,,1169684,latent_quality_dispatch,aliased,0,decoy_mode,fitting_losses,,,0,0.4051267853009259,0,0,dynamics,2752
+False,0,0,0,,1169684,latent_quality_dispatch,aliased,39,decoy_mode,fitting_losses,,,0,0.4051267853009259,0,0,aliased,2752
+False,0,0,0,,1169684,latent_quality_dispatch,aliased,0,decoy_mode,paired_pilot,,,0,0.4051267853009259,0,0,dynamics,2752
+False,0,0,0,,1169684,latent_quality_dispatch,aliased,39,decoy_mode,paired_pilot,,,0,0.4051267853009259,0,0,aliased,2752
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,,,1,0.44265354456018513,0,0,dynamics,2744
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,5,relevant_mode,fitting_losses,,,1,0.44265354456018513,0,0,misdirected,2744
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,,,1,0.44265354456018513,0,0,dynamics,2744
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,5,relevant_mode,paired_pilot,,,1,0.44265354456018513,0,0,misdirected,2744
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.44265354456018513,0,0,dynamics,2752
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,5,decoy_mode,fitting_losses,,,0,0.44265354456018513,0,0,misdirected,2752
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.44265354456018513,0,0,dynamics,2752
+False,0,0,0,,1169684,latent_quality_dispatch,misdirected,5,decoy_mode,paired_pilot,,,0,0.44265354456018513,0,0,misdirected,2752
+False,5,0,74,"(14, 3, True)",1169685,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",5,0.7664529585648149,0,0,dynamics,8986
+False,5,0,74,"(14, 3, True)",1169685,latent_quality_dispatch,misdirected,11,relevant_mode,fitting_losses,alternate,"(14, 3, True)",5,0.7664529585648149,0,0,misdirected,8986
+False,5,0,74,"(14, 3, True)",1169685,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",5,0.7664529585648149,0,0,dynamics,10534
+False,5,0,74,"(14, 3, True)",1169685,latent_quality_dispatch,misdirected,11,relevant_mode,paired_pilot,alternate,"(14, 3, True)",5,0.7664529585648149,0,0,misdirected,10534
+False,0,0,0,,1169685,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.7877676489583334,0,0,dynamics,2752
+False,0,0,0,,1169685,latent_quality_dispatch,misdirected,20,decoy_mode,fitting_losses,,,0,0.7877676489583334,0,0,misdirected,2752
+False,0,0,0,,1169685,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.7877676489583334,0,0,dynamics,2752
+False,0,0,0,,1169685,latent_quality_dispatch,misdirected,20,decoy_mode,paired_pilot,,,0,0.7877676489583334,0,0,misdirected,2752
+False,5,0,28,"(10, 3, True)",1169686,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(10, 3, True)",10,0.4173322511574074,0,0,dynamics,5018
+False,5,0,28,"(10, 3, True)",1169686,latent_quality_dispatch,aliased,42,relevant_mode,fitting_losses,alternate,"(10, 3, True)",10,0.4173322511574074,0,0,aliased,5018
+False,5,0,28,"(10, 3, True)",1169686,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(10, 3, True)",10,0.4173322511574074,0,0,dynamics,6516
+False,5,0,28,"(10, 3, True)",1169686,latent_quality_dispatch,aliased,42,relevant_mode,paired_pilot,alternate,"(10, 3, True)",10,0.4173322511574074,0,0,aliased,6516
+False,0,0,0,,1169686,latent_quality_dispatch,aliased,0,decoy_mode,fitting_losses,,,0,0.4465732291666666,0,0,dynamics,2752
+False,0,0,0,,1169686,latent_quality_dispatch,aliased,49,decoy_mode,fitting_losses,,,0,0.4465732291666666,0,0,aliased,2752
+False,0,0,0,,1169686,latent_quality_dispatch,aliased,0,decoy_mode,paired_pilot,,,0,0.4465732291666666,0,0,dynamics,2752
+False,0,0,0,,1169686,latent_quality_dispatch,aliased,49,decoy_mode,paired_pilot,,,0,0.4465732291666666,0,0,aliased,2752
+False,5,0,33,"(10, 3, True)",1169686,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(10, 3, True)",4,0.6534688076388889,0,0,dynamics,5453
+False,5,0,33,"(10, 3, True)",1169686,latent_quality_dispatch,misdirected,8,relevant_mode,fitting_losses,alternate,"(10, 3, True)",4,0.6534688076388889,0,0,misdirected,5453
+False,5,0,33,"(10, 3, True)",1169686,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(10, 3, True)",4,0.6534688076388889,0,1,dynamics,6998
+False,5,0,33,"(10, 3, True)",1169686,latent_quality_dispatch,misdirected,8,relevant_mode,paired_pilot,alternate,"(10, 3, True)",4,0.6534688076388889,0,1,misdirected,6998
+False,0,0,0,,1169686,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.6823766809027778,0,0,dynamics,2752
+False,0,0,0,,1169686,latent_quality_dispatch,misdirected,20,decoy_mode,fitting_losses,,,0,0.6823766809027778,0,0,misdirected,2752
+False,0,0,0,,1169686,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.6823766809027778,0,0,dynamics,2752
+False,0,0,0,,1169686,latent_quality_dispatch,misdirected,20,decoy_mode,paired_pilot,,,0,0.6823766809027778,0,0,misdirected,2752
+False,5,0,7,"(15, 3, False)",1169687,latent_quality_dispatch,aliased,0,relevant_mode,fitting_losses,alternate,"(15, 3, False)",15,0.3495959317129629,0,0,dynamics,3215
+False,5,0,7,"(15, 3, False)",1169687,latent_quality_dispatch,aliased,14,relevant_mode,fitting_losses,alternate,"(15, 3, False)",15,0.3495959317129629,0,0,aliased,3215
+False,5,0,7,"(15, 3, False)",1169687,latent_quality_dispatch,aliased,0,relevant_mode,paired_pilot,alternate,"(15, 3, False)",15,0.3495959317129629,0,2,dynamics,4742
+False,5,0,7,"(15, 3, False)",1169687,latent_quality_dispatch,aliased,14,relevant_mode,paired_pilot,alternate,"(15, 3, False)",15,0.3495959317129629,0,2,aliased,4742
+False,0,0,0,,1169687,latent_quality_dispatch,aliased,0,decoy_mode,fitting_losses,,,0,0.4537734375,0,0,dynamics,2752
+False,0,0,0,,1169687,latent_quality_dispatch,aliased,52,decoy_mode,fitting_losses,,,0,0.4537734375,0,0,aliased,2752
+False,0,0,0,,1169687,latent_quality_dispatch,aliased,0,decoy_mode,paired_pilot,,,0,0.4537734375,0,0,dynamics,2752
+False,0,0,0,,1169687,latent_quality_dispatch,aliased,52,decoy_mode,paired_pilot,,,0,0.4537734375,0,0,aliased,2752
+False,5,0,11,"(14, 3, True)",1169687,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",4,0.6869968783564815,0,0,dynamics,3655
+False,5,0,11,"(14, 3, True)",1169687,latent_quality_dispatch,misdirected,0,relevant_mode,fitting_losses,alternate,"(14, 3, True)",4,0.6869968783564815,0,0,misdirected,3655
+False,5,0,11,"(14, 3, True)",1169687,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",4,0.6869968783564815,0,2,dynamics,5196
+False,5,0,11,"(14, 3, True)",1169687,latent_quality_dispatch,misdirected,0,relevant_mode,paired_pilot,alternate,"(14, 3, True)",4,0.6869968783564815,0,2,misdirected,5196
+False,0,0,0,,1169687,latent_quality_dispatch,misdirected,0,decoy_mode,fitting_losses,,,0,0.7409759003472223,0,0,dynamics,2752
+False,0,0,0,,1169687,latent_quality_dispatch,misdirected,23,decoy_mode,fitting_losses,,,0,0.7409759003472223,0,0,misdirected,2752
+False,0,0,0,,1169687,latent_quality_dispatch,misdirected,0,decoy_mode,paired_pilot,,,0,0.7409759003472223,0,0,dynamics,2752
+False,0,0,0,,1169687,latent_quality_dispatch,misdirected,23,decoy_mode,paired_pilot,,,0,0.7409759003472223,0,0,misdirected,2752

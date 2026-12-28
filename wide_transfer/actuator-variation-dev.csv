@@ -1,0 +1,3 @@
+arm,bank_best_fixed,bank_oracle,draws,positive_oracle,positive_programs,programs,protected_spent
+native_reset_law,0.30859375,0.38671875,8,0.25390625,0.5,50.0,8010.375
+fixed_actuator_map,0.30859375,0.39453125,8,0.25,0.5,50.0,8010.0

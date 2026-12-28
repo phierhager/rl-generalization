@@ -1,0 +1,6 @@
+draws,family,known_expectation,lower,regime,steps,success,upper,value
+64,seaquest,,0.8665489703416824,stationary,68.8125,62,1.0,0.9765625
+64,seaquest,,0.6398065984249115,dynamics,63.6875,48,1.0,0.8125
+64,seaquest,,0.9245888888835907,objective,43.15625,64,1.0,1.0
+64,seaquest,,0.8665489703416824,observation,68.8125,62,1.0,0.9765625
+64,seaquest,,0.8243570625782013,actions,67.78125,60,1.0,0.953125

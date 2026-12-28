@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+255,0.2337646484375,0.2346813725490196,256,open_spiel_pig,completion_portfolio,stationary
+252,0.3759765625,0.3819444444444444,256,open_spiel_pig,completion_portfolio,dynamics
+240,0.1163330078125,0.12408854166666666,256,open_spiel_pig,completion_portfolio,objective
+249,0.2342529296875,0.24083835341365462,256,open_spiel_pig,completion_portfolio,observation
+233,0.20849609375,0.2290772532188841,256,open_spiel_pig,completion_portfolio,actions

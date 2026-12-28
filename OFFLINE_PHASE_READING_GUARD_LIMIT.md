@@ -1,0 +1,13 @@
+# Exact gain limits of the phase-control reading guard
+
+The expanded reading guard allowed **80.14% of oracle improvement on average** across the 256 previously verified phase-control fits. The unguarded optimum was 99.10%. The guard therefore cost 18.96 points even with the correct observation law and perfect phase reconstruction. The guarded optimum ranged from 78.64% to 82.22%, and 146 fitted guards allowed at least 80%. [Authenticated fitting draws](WIDE_TRANSFER_LOCAL_SCOPE_FIRST_ASSIGNMENT_CREDIT_RESULTS.md)
+
+The exact optimum agreed with the value of the guarded public-history witness on every fitted vocabulary. The witness earned 80.11% in the independent sampled assessments. The teacher fit earned 46.23% and the terminal-return fit earned 43.39%, leaving 33.91 and 36.75 points below the attainable guarded optimum. The fixed reading guard limits the gain from better inference, while the observed fitting gap measures how much improvement remains feasible within it. [Exact solver](wide_transfer/phase_guard_value.py)
+
+## Calculation
+
+A public pulse reveals the phase at reset. Every subsequent tick is observed, and the known dynamics update the phase deterministically from the preceding phase, tick and executed command. This makes the physical phase reconstructible from the public history in the disclosed observation law. The calculation gives the controller that law and retains the same rule that forces the reference command on unfamiliar readings.
+
+The backward recursion uses phase and goal as its state, and integrates over the new tick and whether a pulse is available. For a familiar reading, the controller maximizes immediate expected credit plus continuation over the three active commands and the reference. At unfamiliar readings it has only the reference. The goal stays fixed with probability 0.79 and is redrawn uniformly otherwise. Each later reading reveals a pulse with probability 0.28. At reset the goal and phase are uniform and the pulse is always present. The recursion also evaluates the witness's actual greedy decisions under the same guard. The difference directly measures the value of steering under each vocabulary.
+
+The all-reading guard recovers the exact mean grade of 0.991. The empty guard earns zero. An independent enumeration reproduced the values of the witness and optimal controllers at horizons one, two and three. For the full calculation, all 256 vocabularies are read from shards with the previously published source hashes. The calculation reuses the registered data and applies to protected phase control with a supplied law. [Source hashes](wide_transfer/local-scope-first-assignment-credit-signed-source-receipts.csv)

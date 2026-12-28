@@ -1,0 +1,6 @@
+assignment_clock,assignment_cutoff,assignment_initial,assignment_offered,draws,early_structural_release,family,regime,structural_repair_attempted
+0,0,0,0,256,0,flat_pack,stationary,0
+0,0,0,0,256,0,flat_pack,dynamics,0
+0,0,0,0,256,0,flat_pack,objective,0
+0,0,0,0,256,0,flat_pack,observation,0
+0,0,0,0,256,0,flat_pack,actions,0

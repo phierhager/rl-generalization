@@ -1,0 +1,1 @@
+{"gates": {"harm": true, "preservation": true, "recoded_projection_upper": true, "recoded_safety": true, "recoded_scope": true, "refusal": true, "thermal_joint_80": true, "thermal_lift": true, "verified_scope": true}, "passed": true, "projection_upper_under_recoding": 0.019156878499696373}

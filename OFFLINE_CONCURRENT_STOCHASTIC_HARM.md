@@ -1,0 +1,16 @@
+# Bound a stochastic repeated fault from offline trajectories
+
+Use the disclosed five-commitment repair problem with graded terminal feedback and the two offline loggers already compared. A path with three consecutive equal-bit states and their associated repair becomes eligible for a loss. Conditional on reaching that conjunction, the terminal reward is replaced by a loss of one quarter with a common unknown probability $\eta$. Any overwritten trajectory still reveals whether the conjunction occurred. Its missing graded count supplies no reward-binding evidence. The controlled transition law, public state and conjunction are given. [Deterministic comparison](OFFLINE_CONCURRENT_BINDING_LOGS.md)
+
+For a candidate $\pi$, exact trajectory propagation gives its nominal gain $G_0$, gain $G_1$ when the fault always occurs at the trigger, and trigger probability $q_\pi$. A one-sided 95% binomial interval estimates an upper limit $u$ on $\eta$ using the eligible offline episodes. With zero eligible episodes, use $u=1$. Each candidate formed by retaining or retreating on identified commands then has simultaneous bounds $G(\pi)\ge G_0+u(G_1-G_0)$ and $P(\mathrm{loss}\mid\pi)\le q_\pi u$ at a fixed log size. Choose the highest lower gain among candidates with a loss upper bound at most 5%. The comparison uses the observed failure proportion and assigns zero after no eligible exposures. [Exact propagation and selection](wide_transfer/offline_concurrent_harm_bound.py)
+
+| Logger at $\eta=.35$ | Offline paths | Mean eligible paths | Plug-in selections above 5% true harm | Interval selections above 5% true harm | Interval certified gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent commands | 16 | 0.49 | 83.59% | 0.00% | 34.47% |
+| Episode mappings | 16 | 2.00 | 46.48% | 0.00% | 34.76% |
+| Independent commands | 128 | 3.91 | 26.56% | 0.00% | 35.22% |
+| Episode mappings | 128 | 15.89 | 2.73% | 0.00% | 36.17% |
+
+All interval-selected policies had true loss probability at most 5% in the 256 matched log cohorts for each of the three loss rates and seven log sizes. The interval costs improvement when the fault is absent. With 128 clean episodes under $\eta=0$, the observed mean true gain was 38.65% with independent commands and 41.71% with episode mappings. The plug-in rule attained 100% in both loggers for that law. The unrestricted nominal program reaches the conjunction with probability 58.36%. At least 34 eligible episodes with no failures are required for its 95% upper loss bound to clear 5%. Under $\eta=.35$ its true loss probability is 20.43%, so additional logs alone cannot certify that program. [Full matched summary](wide_transfer/offline-concurrent-harm-summary.csv)
+
+Coverage of the common $\eta$ transfers across all searched policies at each fixed log size because policy selection changes $q_\pi$. Validity requires independent episodes and a shared conditional loss probability after the declared trigger. The report uses fixed log sizes and gives no simultaneous coverage claim across the seven sizes. All 21,504 rows on disclosed draws 2246900–2247155 reproduced byte for byte. The raw CSV SHA-256 is `3e6dca1944c0ef5a6df16e758602f418d65bc9493972a027a074384b31439279`.

@@ -1,0 +1,11 @@
+{
+  "learner_freeze_commit": "45863b1737818c8a8ad600ba374737d196bf639c",
+  "sources": {
+    ".github/workflows/wide-transfer-continual-panel.yml": "8a21280a753e39fa8ac480177ff87fe79e217bde7fd8cf467ee7540247dd8140",
+    "WIDE_TRANSFER_CONTINUAL_PANEL.md": "8c384d25774e5d8c720001dddb7d9757731a42cc4f0e31ae04eabacfff450c92",
+    "wide_transfer/continual-learner-lock.json": "31fda18d8c7cd4f6ef4067d6363437144cb39f560cdd5f60425e8906c46bcf2f",
+    "wide_transfer/continual-requirements.txt": "e4d03338651d0476d6a8179558e1530b3014a20edb723a0eb2505ad2b16dc8b9",
+    "wide_transfer/continual_panel.py": "7ed720586ebded8bb622da80673c24d6da3da358ec5debeed3864b50d4786627",
+    "wide_transfer/continual_study.py": "79fd3b40fb4f7164d9b0e975d7ee269acaf465930255a97808a59071ccb9886f"
+  }
+}

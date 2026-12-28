@@ -1,0 +1,16 @@
+family,arm,regime,draws,inverse_eligible,approved,released,gain_fraction,nodes,queries,hits
+top_spin,released_controller,stationary,32,32,32,0.8095703125,0.74609375,0,0,0
+top_spin,forward_search,stationary,32,32,32,0.709228515625,0.6123046875,0,0,0
+top_spin,inverse_search,stationary,32,32,32,1.0,1.0,8192,28,28
+top_spin,released_controller,dynamics,32,0,21,0.560546875,0.4140625,0,0,0
+top_spin,forward_search,dynamics,32,0,21,0.560546875,0.4140625,0,0,0
+top_spin,inverse_search,dynamics,32,0,21,0.560546875,0.4140625,0,0,0
+top_spin,released_controller,objective,32,26,7,0.302734375,0.0703125,0,0,0
+top_spin,forward_search,objective,32,26,27,0.556884765625,0.4091796875,0,0,0
+top_spin,inverse_search,objective,32,26,27,0.864501953125,0.8193359375,6656,23.09375,23.09375
+top_spin,released_controller,observation,32,31,28,0.565673828125,0.4208984375,0,0,0
+top_spin,forward_search,observation,32,31,31,0.687255859375,0.5830078125,0,0,0
+top_spin,inverse_search,observation,32,31,31,0.9765625,0.96875,7936,27.125,27.125
+top_spin,released_controller,actions,32,11,29,0.759033203125,0.6787109375,0,0,0
+top_spin,forward_search,actions,32,11,29,0.71875,0.625,0,0,0
+top_spin,inverse_search,actions,32,11,29,0.814697265625,0.7529296875,2816,9.8125,9.8125

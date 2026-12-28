@@ -1,0 +1,15 @@
+{
+  "developmentCommit": "9bfd8d6ba920a7631af32ce45eb21c643c9264d5",
+  "sources": {
+    ".github/workflows/wide-transfer-available-feedback-freeze.yml": "0596b79b88216b8cadbb1fef9c55872fd6d95f3d3150f9fead1f13bce48c8994",
+    "WIDE_TRANSFER_AVAILABLE_FEEDBACK_FREEZE.md": "41b6c74542e1bbdcc8bbec853d45ec17acde19aa0c78c30bc7ed7363ef6fadc8",
+    "wide_transfer/availability_composition_development.py": "ec52bd6c027a16e99a55d14a3c4d5462c39e873d961bbad2237630e4f8b6f6b4",
+    "wide_transfer/availability_structure_development.py": "333edd3e4a0004187c027546f1be40659c147cf991f2103292a932f9724ba835",
+    "wide_transfer/available_feedback_evaluation.py": "da46c0cdf36e997f8cb8bd119994a695a5a81e2ad65786e7ef15f1d724886762",
+    "wide_transfer/certified-feedback-learner-lock.json": "2deb7f65c644a15a633bdad7c3d0b194fd79d7770b1cec039752c4cbdbcdaf93",
+    "wide_transfer/certified_available_feedback.py": "674ad9b5375ca2f921f0c0aa6eb0ff850b8f1e195da1f33fa387500b44c1c068",
+    "wide_transfer/spatial_permutation.py": "e2083c99718bd133f31e852881e15ce41e113e43eb4e1bf7b2756cb0b60e2aa3",
+    "wide_transfer/verify_available_feedback.py": "a2409b64fcf6fe1bb25e27c533742d3246c45a0f487b55faf1c88d0e58ed9915",
+    "wide_transfer/viability_discovery_development.py": "c87465df02b7000cd23c75fc45c3e9eba39d47b76691476a58ea37820ce0a4c2"
+  }
+}

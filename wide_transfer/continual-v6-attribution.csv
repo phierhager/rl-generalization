@@ -1,0 +1,11 @@
+active_clock,any_distribution_alarm,any_envelope_alarm,any_guard_alarm,any_return_alarm,discovery,draws,early_alarm,exposed_early_alarm,family,fresh_fit_certified,fresh_renewal,incumbent_recertified,initial_audit_positive,initial_live,live_at_change,post_fit_finished,post_fit_started,recovery_live,recovery_useful,regime,transported,upgrade_certified,useful_initial_bank,useful_initial_selection
+0.04038667678833008,3,0,1,71,176,256,5,5,point_mass,4,7,5,69,69,6,31,254,7,0,stationary,5,0,5,6
+0.023097515106201172,3,0,1,45,176,256,5,5,point_mass,3,2,1,69,69,6,25,255,3,0,dynamics,1,0,5,6
+0.03081226348876953,3,0,3,52,176,256,3,3,point_mass,6,5,8,69,69,6,29,256,6,0,objective,1,0,5,6
+0.048460960388183594,5,0,0,78,176,256,6,5,point_mass,1,11,13,69,69,6,21,255,9,2,observation,6,0,5,6
+0.039868831634521484,8,0,1,70,176,256,5,5,point_mass,9,6,6,69,69,6,35,255,2,0,actions,3,0,5,6
+0.0004506111145019531,0,0,0,1,256,256,0,0,babyai,0,0,0,0,0,0,0,256,0,0,stationary,0,0,0,0
+0.0,0,0,0,0,256,256,0,0,babyai,0,0,0,0,0,0,0,256,0,0,dynamics,0,0,0,0
+0.0,0,0,0,0,256,256,0,0,babyai,0,0,0,0,0,0,0,256,0,0,objective,0,0,0,0
+0.0,0,0,0,0,256,256,0,0,babyai,0,0,0,0,0,0,0,256,0,0,observation,0,0,0,0
+0.0,0,0,0,0,256,256,0,0,babyai,0,0,0,0,0,0,0,256,0,0,actions,0,0,0,0

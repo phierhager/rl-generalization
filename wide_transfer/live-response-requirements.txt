@@ -1,0 +1,2 @@
+-r stochastic-requirements.txt
+MinAtar==1.0.15

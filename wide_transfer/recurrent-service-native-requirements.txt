@@ -1,0 +1,6 @@
+-r ../confirmatory/requirements-core.txt
+gymnasium==1.2.3
+mpe2==1.2.0
+pettingzoo==1.28.0
+pygame-ce==2.5.8
+typing-extensions==4.16.0

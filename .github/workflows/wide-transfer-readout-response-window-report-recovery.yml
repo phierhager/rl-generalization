@@ -1,0 +1,49 @@
+name: Recover the sealed reply-window summary
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths: ['wide_transfer/readout-response-window-report-recovery.json']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/recurrent-replication-native-requirements.txt
+      - run: |
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          python -m pip install -r wide_transfer/readout-boundary-native-requirements.txt
+          python -m pip install -r wide_transfer/renewal-readout-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49115132535
+          pattern: readout-response-window-external-report-*
+          path: results/families/
+      - run: python -m wide_transfer.readout_response_window_report_recovery --source results/families --output results/report
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: readout-response-window-external-recovered-report
+          path: results/report/
+          if-no-files-found: error

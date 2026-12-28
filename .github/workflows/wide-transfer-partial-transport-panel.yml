@@ -1,0 +1,129 @@
+name: Qualify frozen partial response repair on new families
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'wide_transfer/partial-transport-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  REGISTRATION: wide_transfer.partial_transport_panel
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      engineering: ${{ steps.plan.outputs.engineering }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/checked-progress-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/checked-progress-native-requirements.txt
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from wide_transfer.partial_transport_panel import FAMILIES
+          from wide_transfer.partial_transport_study import matrix
+          from wide_transfer import partial_transport_panel
+
+          with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
+              print('matrix=' + json.dumps(matrix(partial_transport_panel)), file=output)
+              print('engineering=' + json.dumps({'family': list(FAMILIES)}), file=output)
+          PY
+
+  engineering:
+    needs: design
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.design.outputs.engineering) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/checked-progress-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/checked-progress-native-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+        run: python -m wide_transfer.partial_transport_study --registration "$REGISTRATION" generate --family "$FAMILY" --shard 0 --engineering --output results/engineering
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: partial-transport-engineering-${{ matrix.family }}
+          path: results/engineering/
+          if-no-files-found: error
+
+  qualification:
+    needs: [design, engineering]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix: ${{ fromJSON(needs.design.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/checked-progress-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/checked-progress-native-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+        run: python -m wide_transfer.partial_transport_study --registration "$REGISTRATION" generate --family "$FAMILY" --shard "$SHARD" --output results/qualification
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: partial-transport-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/qualification/
+          if-no-files-found: error
+
+  report:
+    needs: qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/checked-progress-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/checked-progress-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: partial-transport-shard-*
+          path: results/qualification/
+      - run: python -m wide_transfer.partial_transport_study --registration "$REGISTRATION" report --source results/qualification --output results/report
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: partial-transport-report
+          path: results/report/
+          if-no-files-found: error

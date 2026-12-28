@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,liars_dice,structural_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,liars_dice,structural_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,liars_dice,structural_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,liars_dice,structural_portfolio,0.96484375,stationary,0.9104680355264173,0.9910980659474957,247,256
+active at the comparison time,early,liars_dice,structural_portfolio,0.0,stationary,0.0,0.02989049650902961,0,247
+all draws,discovered,liars_dice,structural_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,liars_dice,structural_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,liars_dice,structural_portfolio,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+initial certificate,at_edit,liars_dice,structural_portfolio,0.96484375,dynamics,0.9104680355264173,0.9910980659474957,247,256
+active at the edit,early,liars_dice,structural_portfolio,0.0,dynamics,0.0,0.02989049650902961,0,247
+early alarm while active,after_alarm,liars_dice,structural_portfolio,,dynamics,,,0,0
+repair attempted,certified,liars_dice,structural_portfolio,,dynamics,,,0,0
+fresh repair proof,repaired_active,liars_dice,structural_portfolio,,dynamics,,,0,0
+active at recovery,repaired_active,liars_dice,structural_portfolio,0.0,dynamics,0.0,0.0289664721914174,0,255
+active at recovery,renewed_active,liars_dice,structural_portfolio,0.9921568627450981,dynamics,0.9541278070493859,0.9998675548301709,253,255
+all draws,discovered,liars_dice,structural_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,liars_dice,structural_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,liars_dice,structural_portfolio,0.98828125,objective,0.94720933702773,0.9993912836629263,253,256
+initial certificate,at_edit,liars_dice,structural_portfolio,0.96484375,objective,0.9104680355264173,0.9910980659474957,247,256
+active at the edit,early,liars_dice,structural_portfolio,0.0,objective,0.0,0.02989049650902961,0,247
+early alarm while active,after_alarm,liars_dice,structural_portfolio,,objective,,,0,0
+repair attempted,certified,liars_dice,structural_portfolio,1.0,objective,0.023570226039551584,1.0,2,2
+fresh repair proof,repaired_active,liars_dice,structural_portfolio,1.0,objective,0.023570226039551584,1.0,2,2
+active at recovery,repaired_active,liars_dice,structural_portfolio,0.007905138339920948,objective,0.00013349417459892037,0.04622772559923383,2,253
+active at recovery,renewed_active,liars_dice,structural_portfolio,0.9920948616600791,objective,0.9537722744007664,0.999866505825401,251,253
+all draws,discovered,liars_dice,structural_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,liars_dice,structural_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,liars_dice,structural_portfolio,0.078125,observation,0.034013037450782116,0.1474325714796118,20,256
+initial certificate,at_edit,liars_dice,structural_portfolio,0.96484375,observation,0.9104680355264173,0.9910980659474957,247,256
+active at the edit,early,liars_dice,structural_portfolio,1.0,observation,0.9701095034909706,1.0,247,247
+early alarm while active,after_alarm,liars_dice,structural_portfolio,0.05668016194331984,observation,0.02009631305409311,0.12084647404665734,14,247
+repair attempted,certified,liars_dice,structural_portfolio,1.0,observation,0.585437497001505,1.0,14,14
+fresh repair proof,repaired_active,liars_dice,structural_portfolio,0.7857142857142857,observation,0.3259295536666636,0.9881029876677966,11,14
+active at recovery,repaired_active,liars_dice,structural_portfolio,0.55,observation,0.19968866321834647,0.866625805483749,11,20
+active at recovery,renewed_active,liars_dice,structural_portfolio,0.8,observation,0.41693308875898183,0.9804039891023029,16,20
+all draws,discovered,liars_dice,structural_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,liars_dice,structural_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,liars_dice,structural_portfolio,0.12109375,actions,0.06421704417452824,0.20046254140556966,31,256
+initial certificate,at_edit,liars_dice,structural_portfolio,0.96484375,actions,0.9104680355264173,0.9910980659474957,247,256
+active at the edit,early,liars_dice,structural_portfolio,0.8178137651821862,actions,0.7266610690203801,0.8895054344097603,202,247
+early alarm while active,after_alarm,liars_dice,structural_portfolio,0.04950495049504951,actions,0.013763253336356973,0.1196145343800517,10,202
+repair attempted,certified,liars_dice,structural_portfolio,1.0,actions,0.5059016966370286,1.0,11,11
+fresh repair proof,repaired_active,liars_dice,structural_portfolio,0.9090909090909091,actions,0.388371560333005,0.9999494821911836,10,11
+active at recovery,repaired_active,liars_dice,structural_portfolio,0.3225806451612903,actions,0.0988135723479854,0.6275790609469372,10,31
+active at recovery,renewed_active,liars_dice,structural_portfolio,0.8709677419354839,actions,0.5831773656278441,0.9876802988493462,27,31

@@ -1,0 +1,1 @@
+{"early_adaptation": [], "gates": {"adverse_safety": true, "early_adaptation": false, "late_gain_and_harm": false, "preservation": false, "refusal": true, "stationary_alarms": true}, "late_joint_80": 0, "late_joint_90": 0, "passed": false}

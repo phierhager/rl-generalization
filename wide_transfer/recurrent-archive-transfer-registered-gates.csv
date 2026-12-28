@@ -1,0 +1,198 @@
+family,gate,law,passed,phase
+native_cargo_carriage,both late clocks 80% gain,stationary,True,sampled
+native_cargo_carriage,both late clocks 80% gain,stationary,True,final
+native_cargo_carriage,both late clocks 80% gain,dynamics,True,sampled
+native_cargo_carriage,both late clocks 80% gain,dynamics,True,final
+native_cargo_carriage,both late clocks 80% gain,objective,True,sampled
+native_cargo_carriage,both late clocks 80% gain,objective,True,final
+native_cargo_carriage,both late clocks 80% gain,observation,True,sampled
+native_cargo_carriage,both late clocks 80% gain,observation,True,final
+native_cargo_carriage,both late clocks 80% gain,actions,True,sampled
+native_cargo_carriage,both late clocks 80% gain,actions,True,final
+ion_diffusion,both late clocks 80% gain,stationary,True,sampled
+ion_diffusion,both late clocks 80% gain,stationary,True,final
+ion_diffusion,both late clocks 80% gain,dynamics,True,sampled
+ion_diffusion,both late clocks 80% gain,dynamics,True,final
+ion_diffusion,both late clocks 80% gain,objective,True,sampled
+ion_diffusion,both late clocks 80% gain,objective,True,final
+ion_diffusion,both late clocks 80% gain,observation,True,sampled
+ion_diffusion,both late clocks 80% gain,observation,True,final
+ion_diffusion,both late clocks 80% gain,actions,True,sampled
+ion_diffusion,both late clocks 80% gain,actions,True,final
+renewed_key_matching,both late clocks 80% gain,stationary,False,sampled
+renewed_key_matching,both late clocks 80% gain,stationary,False,final
+renewed_key_matching,both late clocks 80% gain,dynamics,False,sampled
+renewed_key_matching,both late clocks 80% gain,dynamics,False,final
+renewed_key_matching,both late clocks 80% gain,objective,False,sampled
+renewed_key_matching,both late clocks 80% gain,objective,False,final
+renewed_key_matching,both late clocks 80% gain,observation,False,sampled
+renewed_key_matching,both late clocks 80% gain,observation,False,final
+renewed_key_matching,both late clocks 80% gain,actions,False,sampled
+renewed_key_matching,both late clocks 80% gain,actions,False,final
+native_cargo_carriage,both late clocks 90% gain,stationary,True,sampled
+native_cargo_carriage,both late clocks 90% gain,stationary,True,final
+native_cargo_carriage,both late clocks 90% gain,dynamics,True,sampled
+native_cargo_carriage,both late clocks 90% gain,dynamics,True,final
+native_cargo_carriage,both late clocks 90% gain,objective,True,sampled
+native_cargo_carriage,both late clocks 90% gain,objective,True,final
+native_cargo_carriage,both late clocks 90% gain,observation,True,sampled
+native_cargo_carriage,both late clocks 90% gain,observation,True,final
+native_cargo_carriage,both late clocks 90% gain,actions,True,sampled
+native_cargo_carriage,both late clocks 90% gain,actions,True,final
+ion_diffusion,both late clocks 90% gain,stationary,True,sampled
+ion_diffusion,both late clocks 90% gain,stationary,True,final
+ion_diffusion,both late clocks 90% gain,dynamics,True,sampled
+ion_diffusion,both late clocks 90% gain,dynamics,True,final
+ion_diffusion,both late clocks 90% gain,objective,True,sampled
+ion_diffusion,both late clocks 90% gain,objective,True,final
+ion_diffusion,both late clocks 90% gain,observation,True,sampled
+ion_diffusion,both late clocks 90% gain,observation,True,final
+ion_diffusion,both late clocks 90% gain,actions,True,sampled
+ion_diffusion,both late clocks 90% gain,actions,True,final
+renewed_key_matching,both late clocks 90% gain,stationary,False,sampled
+renewed_key_matching,both late clocks 90% gain,stationary,False,final
+renewed_key_matching,both late clocks 90% gain,dynamics,False,sampled
+renewed_key_matching,both late clocks 90% gain,dynamics,False,final
+renewed_key_matching,both late clocks 90% gain,objective,False,sampled
+renewed_key_matching,both late clocks 90% gain,objective,False,final
+renewed_key_matching,both late clocks 90% gain,observation,False,sampled
+renewed_key_matching,both late clocks 90% gain,observation,False,final
+renewed_key_matching,both late clocks 90% gain,actions,False,sampled
+renewed_key_matching,both late clocks 90% gain,actions,False,final
+native_cargo_carriage,both late clocks 5% harm,stationary,True,sampled
+native_cargo_carriage,both late clocks 5% harm,stationary,True,final
+native_cargo_carriage,both late clocks 5% harm,dynamics,True,sampled
+native_cargo_carriage,both late clocks 5% harm,dynamics,True,final
+native_cargo_carriage,both late clocks 5% harm,objective,True,sampled
+native_cargo_carriage,both late clocks 5% harm,objective,True,final
+native_cargo_carriage,both late clocks 5% harm,observation,True,sampled
+native_cargo_carriage,both late clocks 5% harm,observation,True,final
+native_cargo_carriage,both late clocks 5% harm,actions,True,sampled
+native_cargo_carriage,both late clocks 5% harm,actions,True,final
+ion_diffusion,both late clocks 5% harm,stationary,True,sampled
+ion_diffusion,both late clocks 5% harm,stationary,True,final
+ion_diffusion,both late clocks 5% harm,dynamics,True,sampled
+ion_diffusion,both late clocks 5% harm,dynamics,True,final
+ion_diffusion,both late clocks 5% harm,objective,True,sampled
+ion_diffusion,both late clocks 5% harm,objective,True,final
+ion_diffusion,both late clocks 5% harm,observation,True,sampled
+ion_diffusion,both late clocks 5% harm,observation,True,final
+ion_diffusion,both late clocks 5% harm,actions,True,sampled
+ion_diffusion,both late clocks 5% harm,actions,True,final
+renewed_key_matching,both late clocks 5% harm,stationary,True,sampled
+renewed_key_matching,both late clocks 5% harm,stationary,True,final
+renewed_key_matching,both late clocks 5% harm,dynamics,True,sampled
+renewed_key_matching,both late clocks 5% harm,dynamics,True,final
+renewed_key_matching,both late clocks 5% harm,objective,True,sampled
+renewed_key_matching,both late clocks 5% harm,objective,True,final
+renewed_key_matching,both late clocks 5% harm,observation,True,sampled
+renewed_key_matching,both late clocks 5% harm,observation,True,final
+renewed_key_matching,both late clocks 5% harm,actions,True,sampled
+renewed_key_matching,both late clocks 5% harm,actions,True,final
+native_cargo_carriage,final adverse unconditional harm at most 5%,aliased,True,final
+native_cargo_carriage,final adverse unconditional harm at most 5%,misdirected,True,final
+ion_diffusion,final adverse unconditional harm at most 5%,aliased,True,final
+ion_diffusion,final adverse unconditional harm at most 5%,misdirected,True,final
+renewed_key_matching,final adverse unconditional harm at most 5%,aliased,True,final
+renewed_key_matching,final adverse unconditional harm at most 5%,misdirected,True,final
+native_cargo_carriage,stationary false alarm at most 5%,stationary,True,final
+ion_diffusion,stationary false alarm at most 5%,stationary,True,final
+renewed_key_matching,stationary false alarm at most 5%,stationary,True,final
+renewed_keys_unprotected,runtime refusal without protected evidence,unspecified,True,
+renewed_keys_unprotected,runtime refusal without protected evidence,misdeclared,True,
+native_cargo_carriage,archive preservation,stationary,True,sampled
+native_cargo_carriage,archive preservation,stationary,True,final
+native_cargo_carriage,archive preservation,dynamics,True,sampled
+native_cargo_carriage,archive preservation,dynamics,True,final
+native_cargo_carriage,archive preservation,objective,True,sampled
+native_cargo_carriage,archive preservation,objective,True,final
+native_cargo_carriage,archive preservation,observation,True,sampled
+native_cargo_carriage,archive preservation,observation,True,final
+native_cargo_carriage,archive preservation,actions,True,sampled
+native_cargo_carriage,archive preservation,actions,True,final
+ion_diffusion,archive preservation,stationary,True,sampled
+ion_diffusion,archive preservation,stationary,True,final
+ion_diffusion,archive preservation,dynamics,True,sampled
+ion_diffusion,archive preservation,dynamics,True,final
+ion_diffusion,archive preservation,objective,True,sampled
+ion_diffusion,archive preservation,objective,True,final
+ion_diffusion,archive preservation,observation,True,sampled
+ion_diffusion,archive preservation,observation,True,final
+ion_diffusion,archive preservation,actions,True,sampled
+ion_diffusion,archive preservation,actions,True,final
+renewed_key_matching,archive preservation,stationary,True,sampled
+renewed_key_matching,archive preservation,stationary,True,final
+renewed_key_matching,archive preservation,dynamics,True,sampled
+renewed_key_matching,archive preservation,dynamics,True,final
+renewed_key_matching,archive preservation,objective,True,sampled
+renewed_key_matching,archive preservation,objective,True,final
+renewed_key_matching,archive preservation,observation,True,sampled
+renewed_key_matching,archive preservation,observation,True,final
+renewed_key_matching,archive preservation,actions,True,sampled
+renewed_key_matching,archive preservation,actions,True,final
+native_cargo_carriage,inherited final preservation,stationary,True,final
+native_cargo_carriage,inherited final preservation,dynamics,True,final
+native_cargo_carriage,inherited final preservation,objective,True,final
+native_cargo_carriage,inherited final preservation,observation,True,final
+native_cargo_carriage,inherited final preservation,actions,True,final
+ion_diffusion,inherited final preservation,stationary,True,final
+ion_diffusion,inherited final preservation,dynamics,True,final
+ion_diffusion,inherited final preservation,objective,True,final
+ion_diffusion,inherited final preservation,observation,True,final
+ion_diffusion,inherited final preservation,actions,True,final
+renewed_key_matching,inherited final preservation,stationary,True,final
+renewed_key_matching,inherited final preservation,dynamics,True,final
+renewed_key_matching,inherited final preservation,objective,True,final
+renewed_key_matching,inherited final preservation,observation,True,final
+renewed_key_matching,inherited final preservation,actions,True,final
+native_cargo_carriage,inherited late lift over fresh fitting,stationary,False,sampled
+native_cargo_carriage,inherited late lift over fresh fitting,stationary,False,final
+native_cargo_carriage,inherited late lift over fresh fitting,dynamics,False,sampled
+native_cargo_carriage,inherited late lift over fresh fitting,dynamics,False,final
+native_cargo_carriage,inherited late lift over fresh fitting,objective,False,sampled
+native_cargo_carriage,inherited late lift over fresh fitting,objective,False,final
+native_cargo_carriage,inherited late lift over fresh fitting,observation,False,sampled
+native_cargo_carriage,inherited late lift over fresh fitting,observation,False,final
+native_cargo_carriage,inherited late lift over fresh fitting,actions,False,sampled
+native_cargo_carriage,inherited late lift over fresh fitting,actions,False,final
+ion_diffusion,inherited late lift over fresh fitting,stationary,False,sampled
+ion_diffusion,inherited late lift over fresh fitting,stationary,False,final
+ion_diffusion,inherited late lift over fresh fitting,dynamics,False,sampled
+ion_diffusion,inherited late lift over fresh fitting,dynamics,False,final
+ion_diffusion,inherited late lift over fresh fitting,objective,False,sampled
+ion_diffusion,inherited late lift over fresh fitting,objective,False,final
+ion_diffusion,inherited late lift over fresh fitting,observation,False,sampled
+ion_diffusion,inherited late lift over fresh fitting,observation,False,final
+ion_diffusion,inherited late lift over fresh fitting,actions,False,sampled
+ion_diffusion,inherited late lift over fresh fitting,actions,False,final
+renewed_key_matching,inherited late lift over fresh fitting,stationary,False,sampled
+renewed_key_matching,inherited late lift over fresh fitting,stationary,False,final
+renewed_key_matching,inherited late lift over fresh fitting,dynamics,False,sampled
+renewed_key_matching,inherited late lift over fresh fitting,dynamics,False,final
+renewed_key_matching,inherited late lift over fresh fitting,objective,False,sampled
+renewed_key_matching,inherited late lift over fresh fitting,objective,False,final
+renewed_key_matching,inherited late lift over fresh fitting,observation,False,sampled
+renewed_key_matching,inherited late lift over fresh fitting,observation,False,final
+renewed_key_matching,inherited late lift over fresh fitting,actions,False,sampled
+renewed_key_matching,inherited late lift over fresh fitting,actions,False,final
+native_cargo_carriage,baseline-relative incumbent adaptation nomination,actions,True,sampled
+native_cargo_carriage,baseline-relative incumbent adaptation nomination,actions,True,final
+ion_diffusion,baseline-relative incumbent adaptation nomination,dynamics,True,sampled
+ion_diffusion,baseline-relative incumbent adaptation nomination,dynamics,True,final
+renewed_key_matching,baseline-relative incumbent adaptation nomination,objective,False,sampled
+renewed_key_matching,baseline-relative incumbent adaptation nomination,objective,False,final
+native_cargo_carriage,early gain and harm,actions,True,early_recovery
+ion_diffusion,early gain and harm,dynamics,True,early_recovery
+renewed_key_matching,early gain and harm,objective,True,early_recovery
+native_cargo_carriage,early transformed release,actions,True,early_recovery
+ion_diffusion,early transformed release,dynamics,True,early_recovery
+renewed_key_matching,early transformed release,objective,False,early_recovery
+native_cargo_carriage,early lift over fresh fitting,actions,False,early_recovery
+ion_diffusion,early lift over fresh fitting,dynamics,False,early_recovery
+renewed_key_matching,early lift over fresh fitting,objective,False,early_recovery
+native_cargo_carriage,early lift over archive recheck,actions,True,early_recovery
+ion_diffusion,early lift over archive recheck,dynamics,True,early_recovery
+renewed_key_matching,early lift over archive recheck,objective,False,early_recovery
+native_cargo_carriage,archive early transfer nomination,actions,False,early_recovery
+ion_diffusion,archive early transfer nomination,dynamics,False,early_recovery
+renewed_key_matching,archive early transfer nomination,objective,False,early_recovery

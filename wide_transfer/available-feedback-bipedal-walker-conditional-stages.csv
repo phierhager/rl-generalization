@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,bipedal_walker,available_feedback,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,bipedal_walker,available_feedback,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,bipedal_walker,available_feedback,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+initial certificate,at_edit,bipedal_walker,available_feedback,0.9647058823529412,stationary,0.9101270457107054,0.9910627544619206,246,255
+active at the comparison time,early,bipedal_walker,available_feedback,0.04878048780487805,stationary,0.015564209203598493,0.11025444579204378,12,246
+all draws,discovered,bipedal_walker,available_feedback,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,bipedal_walker,available_feedback,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,bipedal_walker,available_feedback,0.609375,dynamics,0.5059258543972986,0.7063995012243913,156,256
+initial certificate,at_edit,bipedal_walker,available_feedback,0.9647058823529412,dynamics,0.9101270457107054,0.9910627544619206,246,255
+active at the edit,early,bipedal_walker,available_feedback,0.08130081300813008,dynamics,0.03542660381988156,0.15318559588901828,20,246
+early alarm while active,after_alarm,bipedal_walker,available_feedback,1.0,dynamics,0.6874424945750819,1.0,20,20
+repair attempted,certified,bipedal_walker,available_feedback,0.8469387755102041,dynamics,0.6988202865457358,0.941687730691411,83,98
+fresh repair proof,repaired_active,bipedal_walker,available_feedback,0.6506024096385542,dynamics,0.4664639150833341,0.8077251764654446,54,83
+active at recovery,repaired_active,bipedal_walker,available_feedback,0.34615384615384615,dynamics,0.22846533889062082,0.47865428222731005,54,156
+active at recovery,renewed_active,bipedal_walker,available_feedback,1.0,dynamics,0.9530877081815259,1.0,156,156
+all draws,discovered,bipedal_walker,available_feedback,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,bipedal_walker,available_feedback,0.99609375,objective,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,bipedal_walker,available_feedback,0.09375,objective,0.044589896127799934,0.16710843024330893,24,256
+initial certificate,at_edit,bipedal_walker,available_feedback,0.9647058823529412,objective,0.9101270457107054,0.9910627544619206,246,255
+active at the edit,early,bipedal_walker,available_feedback,0.35772357723577236,objective,0.26156600277105857,0.4625812316970311,88,246
+early alarm while active,after_alarm,bipedal_walker,available_feedback,0.9886363636363636,objective,0.8931924009036094,0.9999936851343284,87,88
+repair attempted,certified,bipedal_walker,available_feedback,0.22666666666666666,objective,0.14359410750566387,0.32807281865333615,51,225
+fresh repair proof,repaired_active,bipedal_walker,available_feedback,0.37254901960784315,objective,0.17320754964850565,0.6084855324030185,19,51
+active at recovery,repaired_active,bipedal_walker,available_feedback,0.7916666666666666,objective,0.4439661639228775,0.9709287644874004,19,24
+active at recovery,renewed_active,bipedal_walker,available_feedback,1.0,objective,0.7317515408829393,1.0,24,24
+all draws,discovered,bipedal_walker,available_feedback,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,bipedal_walker,available_feedback,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,bipedal_walker,available_feedback,0.234375,observation,0.15476204013558567,0.3296433142713595,60,256
+initial certificate,at_edit,bipedal_walker,available_feedback,0.9647058823529412,observation,0.9101270457107054,0.9910627544619206,246,255
+active at the edit,early,bipedal_walker,available_feedback,0.8780487804878049,observation,0.7966524813152442,0.9360918403674215,216,246
+early alarm while active,after_alarm,bipedal_walker,available_feedback,1.0,observation,0.9658936122572044,1.0,216,216
+repair attempted,certified,bipedal_walker,available_feedback,0.6311475409836066,observation,0.5255435592383717,0.7286675604998458,154,244
+fresh repair proof,repaired_active,bipedal_walker,available_feedback,0.38311688311688313,observation,0.260286574393646,0.5173388284361558,59,154
+active at recovery,repaired_active,bipedal_walker,available_feedback,0.9833333333333333,observation,0.8469435073133453,0.9999907382106619,59,60
+active at recovery,renewed_active,bipedal_walker,available_feedback,1.0,observation,0.882562475365853,1.0,60,60
+all draws,discovered,bipedal_walker,available_feedback,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,bipedal_walker,available_feedback,0.99609375,actions,0.9620582955963008,0.9999978292604275,255,256
+all draws,active,bipedal_walker,available_feedback,0.38671875,actions,0.2899868608735465,0.49010501082000185,99,256
+initial certificate,at_edit,bipedal_walker,available_feedback,0.9647058823529412,actions,0.9101270457107054,0.9910627544619206,246,255
+active at the edit,early,bipedal_walker,available_feedback,0.7601626016260162,actions,0.6622970765714014,0.8420747031640184,187,246
+early alarm while active,after_alarm,bipedal_walker,available_feedback,1.0,actions,0.9607095893393358,1.0,187,187
+repair attempted,certified,bipedal_walker,available_feedback,0.5491803278688525,actions,0.44302911338599404,0.6523021975317951,134,244
+fresh repair proof,repaired_active,bipedal_walker,available_feedback,0.7313432835820896,actions,0.5922871998649807,0.8444483270410764,98,134
+active at recovery,repaired_active,bipedal_walker,available_feedback,0.98989898989899,actions,0.9045318942720547,0.9999943867841004,98,99
+active at recovery,renewed_active,bipedal_walker,available_feedback,1.0,actions,0.9270826629113874,1.0,99,99

@@ -1,0 +1,68 @@
+name: Separate the availability model from its inspection schedule
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-availability-matched-timing.yml'
+      - 'wide_transfer/availability_timing_control.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MPLBACKEND: Agg
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        family: [bipedal_walker, knapsack]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/available-feedback-requirements.txt
+      - run: python -m pip install -r wide_transfer/available-feedback-requirements.txt
+      - env:
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python - <<'PY'
+          from csv import DictReader
+          from os import environ
+          from pathlib import Path
+          from wide_transfer import passive_availability_development as comparison
+          from wide_transfer.availability_timing_control import AvailabilityTimingControl
+          from wide_transfer.certified_available_feedback import AvailableMemoryFit
+
+          output = Path('results/availability-matched-timing')
+          comparison.ARMS = {'base': AvailabilityTimingControl, 'budget_boundaries': AvailableMemoryFit}
+          comparison.DRAWS = range(1055100, 1055108)
+          comparison.study(environ['FAMILY'], int(environ['SHARD']), output)
+          with (output / 'draws.csv').open(newline='') as draws:
+              for row in DictReader(draws):
+                  if row['arm'] == 'budget_boundaries' and row['matched'] == 'False' and row['unchanged'] != 'True':
+                      raise ValueError('the scheduled arms diverged without an accepted availability model')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: availability-matched-timing-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/availability-matched-timing/
+          if-no-files-found: error

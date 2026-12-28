@@ -1,0 +1,96 @@
+name: Online held-out Gymnasium goal recovery
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'online_external_goal_study.py'
+      - 'ONLINE_EXTERNAL_GOAL_PROTOCOL.md'
+      - '.github/workflows/external-goal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt gymnasium==1.2.3
+      - run: python -m online_external_goal_study --stage smoke --output-dir results/external-goal-registered-smoke
+
+  held-out:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        family: [frozen_lake]
+        horizon: [100, 200]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt gymnasium==1.2.3
+      - name: Freeze and score recovery under an external goal change
+        env:
+          EXTERNAL_GOAL_FAMILY: ${{ matrix.family }}
+          EXTERNAL_GOAL_HORIZON: ${{ matrix.horizon }}
+          EXTERNAL_GOAL_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m online_external_goal_study --stage shard --output-dir results/external-goal-registered-shard \
+            --family "$EXTERNAL_GOAL_FAMILY" --horizon "$EXTERNAL_GOAL_HORIZON" --shard "$EXTERNAL_GOAL_SHARD" --shards 8
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: external-goal-registered-shard-${{ matrix.family }}-${{ matrix.horizon }}-${{ matrix.shard }}
+          path: results/external-goal-registered-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt gymnasium==1.2.3
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: external-goal-registered-shard-*
+          path: results/external-goal-registered-shards
+      - name: Publish the held-out external recovery results
+        run: |
+          python -m online_external_goal_study --stage report --input-dir results/external-goal-registered-shards --output-dir results/external-goal-registered-report
+          cat results/external-goal-registered-report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: frozen-lake-registered-goal-recovery
+          path: results/external-goal-registered-report/
+          if-no-files-found: error

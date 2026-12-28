@@ -1,0 +1,113 @@
+alarms,approval_by_early,approval_serialized,arm,draws,family,first_approval,first_paired_probe,first_serial_approval,first_serial_labeled_prediction,initial_routes,law,median_alarm_delay,median_rapid_delay,median_rapid_fit,median_repair_audit,median_repair_delay,median_repair_fit,post_edit_approval,post_edit_attempt,pressure_decline,rapid_approval_by_early,rapid_approvals,raw_loss,short_survey_attempt
+510,188,509,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",actions,4437.0,13860,2329,7124,13860,2329,509,509,0,188,509,0,509
+510,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",actions,4437.0,,,,,,0,510,0,0,0,0,0
+510,388,509,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",actions,4617.5,10706,3151,3014,10706,3151,509,509,0,388,509,0,509
+502,228,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",actions,552.0,,,3014,13325,9864,495,502,0,0,0,0,0
+400,0,4,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",aliased,12311.5,16930.0,1507.0,7124.0,16930.0,1507.0,4,308,0,0,4,3,280
+400,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",aliased,12311.5,,,,,,0,306,0,0,0,3,0
+510,0,0,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",aliased,2538.5,,,,,,0,510,66,0,0,0,66
+502,0,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",aliased,1910.5,,,,,,0,500,61,0,0,1,0
+0,0,0,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",dynamics,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",dynamics,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",dynamics,,,,,,,0,0,0,0,0,0,0
+358,0,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",dynamics,5504.0,,,7261,27708,18084,19,344,0,0,0,0,0
+0,0,0,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",misdirected,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",misdirected,,,,,,,0,0,0,0,0,0,0
+510,0,0,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",misdirected,3029.0,,,,,,0,510,0,0,0,0,0
+510,0,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",misdirected,2638.5,,,,,,0,502,5,0,0,0,0
+509,187,509,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",objective,4437,13872,2329,7124,13872,2329,509,509,0,187,509,0,509
+509,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",objective,4437,,,,,,0,509,0,0,0,0,0
+509,385,509,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",objective,4652,10770,3151,3014,10770,3151,509,509,0,385,509,0,509
+500,71,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",objective,2967.5,,,3014,15238,10001,495,500,0,0,0,0,0
+510,238,509,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",observation,4436.0,13066,1507,7124,13066,1507,509,510,0,238,509,0,510
+510,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",observation,4436.0,,,,,,0,510,0,0,0,0,0
+510,509,509,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",observation,551.5,5895,2329,3014,5895,2329,509,510,0,509,509,0,510
+502,199,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",observation,559.0,,,3014.0,13495.5,10001.0,498,502,0,0,0,0,0
+0,0,0,composition_archive,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,collision_backoff_receipts,510,510,510,510,"{""compiled_serial_labeled_replies"": 510, ""retained_public_cue"": 2}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,collision_backoff_receipts,502,0,0,0,"{""checked_terminal_transition_plan"": 7, ""compiled_delayed_reply_overlap"": 502, ""retained_public_cue"": 2, ""unidentified"": 1}",stationary,,,,,,,0,0,0,0,0,0,0
+3,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,3915,,,,,,0,3,0,0,0,0,0
+3,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,3915,,,,,,0,3,0,0,0,0,0
+3,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,3915,,,,,,0,3,0,0,0,0,0
+3,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,3915,,,,,,0,3,0,0,0,0,0
+13,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,4035,,,,,,0,13,0,0,0,0,0
+3,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,3915,,,,,,0,3,0,0,0,0,0
+3,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,3915,,,,,,0,3,0,0,0,0,0
+3,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,3915,,,,,,0,3,0,0,0,0,0
+3,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,3915,,,,,,0,3,0,0,0,0,0
+13,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,4035,,,,,,0,13,0,0,0,0,0
+13,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,4035,,,,,,0,13,0,0,0,0,0
+0,0,0,composition_archive,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,hysteretic_siphon_service,13,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",aliased,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",dynamics,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",misdirected,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",observation,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,irreversible_weighted_triangulation,0,0,0,0,"{""checked_terminal_transition_plan"": 512}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",actions,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",actions,,,,,,,0,0,0,0,0,0,0
+483,0,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",aliased,3346,,,7326,19656,9657,93,477,0,0,0,1,0
+483,0,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",aliased,3346,,,7326,19656,9657,93,477,0,0,0,1,0
+483,0,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",aliased,3346,,,7326,19656,9657,93,477,0,0,0,1,0
+483,0,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",aliased,3346,,,7326,19656,9657,93,477,0,0,0,1,0
+339,0,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",dynamics,3327,,,5883.0,18975.5,9657.0,184,335,0,0,0,0,0
+339,0,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",dynamics,3327,,,5883.0,18975.5,9657.0,184,335,0,0,0,0,0
+339,0,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",dynamics,3327,,,5883.0,18975.5,9657.0,184,335,0,0,0,0,0
+339,0,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",dynamics,3327,,,5883.0,18975.5,9657.0,184,335,0,0,0,0,0
+360,0,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",misdirected,3344.0,,,5772.0,18724.0,9657.0,128,355,0,0,0,0,0
+360,0,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",misdirected,3344.0,,,5772.0,18724.0,9657.0,128,355,0,0,0,0,0
+360,0,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",misdirected,3344.0,,,5772.0,18724.0,9657.0,128,355,0,0,0,0,0
+360,0,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",misdirected,3344.0,,,5772.0,18724.0,9657.0,128,355,0,0,0,0,0
+0,0,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",objective,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",objective,,,,,,,0,0,0,0,0,0,0
+488,9,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",observation,2360.5,,,5994,17449,9657,449,487,0,0,0,0,0
+488,9,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",observation,2360.5,,,5994,17449,9657,449,487,0,0,0,0,0
+488,9,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",observation,2360.5,,,5994,17449,9657,449,487,0,0,0,0,0
+488,9,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",observation,2360.5,,,5994,17449,9657,449,487,0,0,0,0,0
+0,0,0,composition_archive,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_cold,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,composition_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",stationary,,,,,,,0,0,0,0,0,0,0
+0,0,0,transfer_watch,512,native_first_price_auction_commitment,487,0,0,0,"{""checked_terminal_transition_plan"": 199, ""motion"": 313}",stationary,,,,,,,0,0,0,0,0,0,0

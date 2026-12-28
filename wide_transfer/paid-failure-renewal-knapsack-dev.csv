@@ -1,0 +1,7 @@
+arm,clock_live,clock_value,clock_value_declined,clock_value_difference,clock_value_improved,completed_floor_events,distribution_alarms,draws,family,final_live,final_value,final_value_declined,final_value_difference,final_value_improved,fresh_certificate,guard_alarms,has_paid_loss,initially_certified,middle_live,middle_value,paid_losses,regime,return_alarms
+registered,8,0.8517783616650801,,,,0,0,8,knapsack,8,0.8517783616650801,,,,0,0,0,8,8,0.8517783616650801,0,stationary,0
+retain_after_paid_failure,8,0.8517783616650801,0,0.0,0,0,0,8,knapsack,8,0.8517783616650801,0,0.0,0,0,0,0,8,8,0.8517783616650801,0,stationary,0
+registered,8,0.8239803400250689,,,,0,0,8,knapsack,8,0.8239803400250689,,,,8,0,0,8,8,0.8239803400250689,0,dynamics,0
+retain_after_paid_failure,8,0.8239803400250689,0,0.0,0,0,0,8,knapsack,8,0.8239803400250689,0,0.0,0,8,0,0,8,8,0.8239803400250689,0,dynamics,0
+registered,4,0.5522328654829954,,,,0,0,8,knapsack,5,0.6280201990217057,,,,5,8,0,8,5,0.6280201990217057,0,actions,0
+retain_after_paid_failure,4,0.5522328654829954,0,0.0,0,0,0,8,knapsack,5,0.6280201990217057,0,0.0,0,5,8,0,8,5,0.6280201990217057,0,actions,0

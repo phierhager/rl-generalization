@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,1.0,1.0,256,car_racing,structural_portfolio,stationary
+238,0.9296875,1.0,256,car_racing,structural_portfolio,dynamics
+4,0.0115966796875,0.7421875,256,car_racing,structural_portfolio,objective
+252,0.984375,1.0,256,car_racing,structural_portfolio,observation
+249,0.97265625,1.0,256,car_racing,structural_portfolio,actions

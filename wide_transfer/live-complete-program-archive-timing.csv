@@ -1,0 +1,7 @@
+after_edit_alarms,archive_gain_declines,archive_readback_declines,arm,checked_histories_without_alarm,draws,family,fresh,fresh_by_early,law,median_alarm,median_fit_charge,median_fresh_delay,median_fresh_start,median_independent_audit,readback_checks_after_edit,silent_histories_with_mismatch
+256,0,0,archived_complete_program,0,256,irreversible_bottleneck_relay_assignment,256,53,objective,5792.5,2010.0,14770.5,5792.5,6968.0,19953,0
+256,0,0,cold_complete_program,0,256,irreversible_bottleneck_relay_assignment,256,0,objective,5792.5,4422.0,17182.5,5792.5,6968.0,0,0
+256,0,0,readback_and_archived_program,0,256,irreversible_bottleneck_relay_assignment,256,53,objective,5792.5,2010.0,14770.5,5792.5,6968.0,19953,0
+0,0,0,archived_complete_program,256,256,native_cribbage_public_pegging,0,0,actions,,,,,,30654,210
+0,0,0,cold_complete_program,0,256,native_cribbage_public_pegging,0,0,actions,,,,,,0,0
+210,21,0,readback_and_archived_program,46,256,native_cribbage_public_pegging,210,159,actions,626.0,1995.0,9709.0,626.0,7049.0,23749,0

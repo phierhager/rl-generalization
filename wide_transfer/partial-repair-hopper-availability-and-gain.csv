@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+0,0.0,,256,hopper,partial_repair,stationary
+0,0.0,,256,hopper,partial_repair,dynamics
+0,0.0,,256,hopper,partial_repair,objective
+0,0.0,,256,hopper,partial_repair,observation
+0,0.0,,256,hopper,partial_repair,actions

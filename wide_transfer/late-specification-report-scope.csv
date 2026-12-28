@@ -1,0 +1,16 @@
+active,checked_readout_attempts,continuation,draw,family,law,learned_roles,retained_report_tokens,retained_tokens,sha256,tag
+True,0,False,1962000,late_specification_sampling,stationary,0,0,"(41, 42)",67476f70c67832ff061cd59cbf23404b13f70086da8f1603c3ef20a1aad3fe27,persistent_event_feedback
+True,0,False,1962000,late_specification_sampling,dynamics,0,0,"(41, 42)",7c6fe23df2a534e92cd5986a111e1a9cf0bd27758251b800313ef735070a32a7,persistent_event_feedback
+True,0,False,1962000,late_specification_sampling,objective,0,0,"(41, 42)",28d2bbe5ecc615a86069556fd199ff113f631ae5aebbffa42cb8b03fb20977ff,persistent_event_feedback
+True,0,False,1962000,late_specification_sampling,observation,0,0,"(41, 42)",3f64abef607fb02541e91e6d2055012a6f2a9b408e6dbd8bb11293460079aa05,persistent_event_feedback
+True,0,False,1962000,late_specification_sampling,actions,0,0,"(41, 42)",dbd2c648fbdc9ea5ce470b674dd5040d823490cef03636e3ca3a511659b52498,persistent_event_feedback
+True,0,False,1962017,late_specification_sampling,stationary,0,0,"(41, 42)",d0b67f8ced3230780c7969c9cdeb4fd396d6e5154d9db882f6d0975fbbf4bc1a,persistent_event_feedback
+True,0,False,1962017,late_specification_sampling,dynamics,0,0,"(41, 42)",51724d4710994c825a912830fce81335f2c30534aa23856a26a90517a3dce8f8,persistent_event_feedback
+True,0,False,1962017,late_specification_sampling,objective,0,0,"(41, 42)",7de6dca279190a2eed80cae56e3b55895e32af5b3de1af65d039529a5707cd18,persistent_event_feedback
+True,0,False,1962017,late_specification_sampling,observation,0,0,"(41, 42)",2e53cbb9bb2f7b2a51d649aad90e1e3ebdb2ed7d42e9ab5b6e6cff98f1f16aab,persistent_event_feedback
+True,0,False,1962017,late_specification_sampling,actions,0,0,"(41, 42)",f07bbd2dfdaf7079d2087692669587226fc5616407d66d93477a879e1df97d1a,persistent_event_feedback
+True,0,False,1962063,late_specification_sampling,stationary,0,0,"(41, 42)",78361e0d247d8ea7fb6e1f8370e2be8c7d9816145ad92e178903274dfc9585c1,persistent_event_feedback
+True,0,False,1962063,late_specification_sampling,dynamics,0,0,"(41, 42)",d49da255781fc0c3850ef5178d409973164f81214d7e45f00254a959ad6a20ab,persistent_event_feedback
+True,0,False,1962063,late_specification_sampling,objective,0,0,"(41, 42)",bd74d975236bde6933487d3c2eaea8af7d99bc7c9c375ff966ddb349fb4a6334,persistent_event_feedback
+True,0,False,1962063,late_specification_sampling,observation,0,0,"(41, 42)",3cd14aa3ea045b01be2e54d414fecb58f41d64012e244f6b7cf3387689b66777,persistent_event_feedback
+True,0,False,1962063,late_specification_sampling,actions,0,0,"(41, 42)",df671b614ea1409229bd980576e2d5564ad415cbcb91dd830743d83317fbe90e,persistent_event_feedback

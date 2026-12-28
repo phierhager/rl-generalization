@@ -1,0 +1,11 @@
+arm,draws,family,normalized_gain_lower,regime,steps,success,value
+native_heuristic,64,continuous_lander,0.8267122061283734,stationary,198.84375,61,0.96484375
+checked_feedback,64,continuous_lander,0.8786775243959919,stationary,216.078125,63,0.98828125
+native_heuristic,64,continuous_lander,0.09545105845827087,dynamics,240.703125,14,0.4140625
+checked_feedback,64,continuous_lander,0.09545105845827087,dynamics,240.703125,14,0.4140625
+native_heuristic,64,continuous_lander,0.4116540967514082,objective,201.75,38,0.6953125
+checked_feedback,64,continuous_lander,0.4580607500235733,objective,228.53125,41,0.73046875
+native_heuristic,64,continuous_lander,0.8267122061283734,observation,198.84375,61,0.96484375
+checked_feedback,64,continuous_lander,0.8786775243959919,observation,216.078125,63,0.98828125
+native_heuristic,64,continuous_lander,0.8267122061283734,actions,198.84375,61,0.96484375
+checked_feedback,64,continuous_lander,0.8786775243959919,actions,216.078125,63,0.98828125

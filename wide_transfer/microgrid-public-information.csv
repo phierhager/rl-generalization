@@ -1,0 +1,9 @@
+arm,draws,family,final_heat_error,heat_error,regime,relay_errors,spent,success,value
+full_state,64,microgrid_dispatch,0.0,0.0,observation,0,49,64,1.0
+readout_only,64,microgrid_dispatch,0.14772730674751064,0.10834099264253531,observation,1,48.5625,63,0.98828125
+public_history,64,microgrid_dispatch,1.8474135032857386e-05,0.005325547814213596,observation,0,49,64,1.0
+public_upper_heat,64,microgrid_dispatch,3.063563830012651e-05,0.008831350225386449,observation,0,49,64,1.0
+full_state,64,microgrid_dispatch,0.0,0.0,dynamics_shadow_mask,0,49,61,0.96484375
+readout_only,64,microgrid_dispatch,0.3690313713561152,0.23336951339971654,dynamics_shadow_mask,1.0625,44.765625,51,0.84765625
+public_history,64,microgrid_dispatch,2.873789402776071e-05,0.005395439479591815,dynamics_shadow_mask,0,48.65625,60,0.953125
+public_upper_heat,64,microgrid_dispatch,3.063563830011783e-05,0.008831350225386439,dynamics_shadow_mask,0,49,61,0.96484375

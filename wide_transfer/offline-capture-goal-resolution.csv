@@ -1,0 +1,9 @@
+attainable_upper,family,largest_hidden_share_for_80,largest_hidden_share_for_90,report,retained
+0.94335,articulated_reverse_capture,1.0,1.0,full,1.0
+0.94335,articulated_reverse_capture,1.0,1.0,sign,1.0
+0.471675,articulated_reverse_capture,0.30391689192770444,0.09190650341866752,magnitude,0.5
+0.471675,articulated_reverse_capture,0.30391689192770444,0.09190650341866752,absent,0.5
+0.943825,nonlinear_slosh_capture,1.0,1.0,full,1.0
+0.82490305,nonlinear_slosh_capture,1.0,0.36851901604371606,sign,0.874
+0.4719125,nonlinear_slosh_capture,0.3047704818160146,0.09286679204301646,magnitude,0.5
+0.412451525,nonlinear_slosh_capture,0.2706665025009011,0.08247494852843379,absent,0.437

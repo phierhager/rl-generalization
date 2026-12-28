@@ -1,0 +1,13 @@
+both_late_lower_passes,both_late_point_passes,cells,early_safe_availability_ceiling_misses,early_safe_fill_every_inactive_misses,early_safe_point_misses,final_safe_availability_ceiling_misses,final_safe_fill_every_inactive_misses,final_safe_point_misses,law,losses_wide_bound,no_exposure,observed_conditional_losses,safety_and_both_late_lower_passes,safety_passes,sampled_safe_availability_ceiling_misses,sampled_safe_fill_every_inactive_misses,sampled_safe_point_misses,studies,target,unconditional_fails,zero_losses_wide_bound
+89,103,805,235,242,392,79,315,337,all,0,248,0,89,441,88,309,338,43,80,0,116
+3,49,805,256,292,416,115,379,392,all,0,248,0,3,441,126,378,392,43,90,0,116
+24,26,161,13,60,62,10,61,62,stationary,0,51,0,24,88,10,61,62,43,80,0,22
+1,15,161,17,72,73,12,72,73,stationary,0,51,0,1,88,12,72,73,43,90,0,22
+20,21,161,34,56,73,16,63,67,dynamics,0,50,0,20,88,16,63,67,43,80,0,23
+2,10,161,36,67,80,19,77,78,dynamics,0,50,0,2,88,20,77,78,43,90,0,23
+15,19,161,43,57,85,13,65,69,objective,0,51,0,15,88,14,65,69,43,80,0,22
+0,8,161,49,70,87,18,78,80,objective,0,51,0,0,88,18,78,80,43,90,0,22
+14,18,161,82,20,86,22,62,71,observation,0,47,0,14,89,28,57,71,43,80,0,25
+0,8,161,83,25,88,32,75,81,observation,0,47,0,0,89,39,74,81,43,90,0,25
+16,19,161,63,49,86,18,64,68,actions,0,49,0,16,88,20,63,69,43,80,0,24
+0,8,161,71,58,88,34,77,80,actions,0,49,0,0,88,37,77,80,43,90,0,24

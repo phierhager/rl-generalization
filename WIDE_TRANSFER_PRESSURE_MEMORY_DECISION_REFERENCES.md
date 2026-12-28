@@ -1,0 +1,17 @@
+# Measure what simple policies can achieve on the new task panel
+
+These reference policies and information bounds use the registered task definitions, independent of the live learner outputs. They help identify which task mechanisms a gain gate actually tests. The qualification still uses its original arms, witness ceilings and registered thresholds. All reference records reproduced byte for byte. [Registered panel](WIDE_TRANSFER_PRESSURE_MEMORY_EXTERNAL.md) · [Reference calculations](wide_transfer/pressure_memory_information_controls.py) · [Reference results](wide_transfer/pressure-memory-information-controls.csv)
+
+## Klondike and elastic wave control
+
+Across the 24 native Klondike tableaux, enumerate all 27 fixed sequences of three move slots. The best shared sequence reaches 53.47% of oracle gain stationary and 44.12% under the changed goal. A law-aware greedy reference sees the scores of immediate native successors and reaches 79.83% stationary and 70.23% after the goal edit. The full continuation witness reaches 100% in the independent headroom audit. High gain after the objective edit requires a decision rule beyond these fixed-slot and immediate-score references on this tableau distribution.
+
+In elastic wave control, assess each constant impedance on 128 independent protected episodes in each pure law. The best fixed choice reaches 92.59% stationary, 92.67% after the dynamics edit, and 65.77% under the reflective objective. The dynamics and observation edits leave substantial headroom for a fixed moderate impedance. A near-oracle gain under the dynamics edit can therefore coexist with a controller that applies the same command throughout an episode. The changed goal is the informative check of a controller's use of the observed material and return wave. [Exact witness audit](wide_transfer/pressure-memory-transfer-external-headroom.csv)
+
+## Interval search and edge balancing
+
+A single query channel in stochastic interval search gives no information about the next correct split. The fresh bias in each block is a fair bit. The noisy comparisons reveal an XOR of that bias and the correct split. Calibration reveals only the bias. Given a uniform target and a single channel per block, the largest terminal success probability is $2^{-4}=6.25\%$, even with an unlimited number of repetitions before each choice.
+
+With both channels, take independent majorities under the known 3.5% error rate. A comparison and a calibration vote with probabilities of correctness $a$ and $b$ give the correct XOR with probability $ab+(1-a)(1-b)$. Four successive correct decisions are necessary. One sample per channel per split yields 75.60% terminal success. One comparison and three calibrations per split yield 85.52%. Three of each yield 97.17%, using 24 measurements across the full trajectory. These values assume the command meanings and sensor relation are known. Discovering the relation and certifying a live policy require separate evidence.
+
+For each announced edge graph, enumerate the net balances induced by all 256 orientations. A policy that retains the graph but discards the requested balance can at best guess the most frequent feasible target. Its exact mean success over the graph catalogue is 2.99% under standard capacities and 0.78% under the weighted dynamics edit. An orientation solving the stated balance achieves the full upper payout under the same graph and action constraints. Graph knowledge alone leaves the corresponding commitments unidentified.

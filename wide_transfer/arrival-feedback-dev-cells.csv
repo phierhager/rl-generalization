@@ -1,0 +1,13 @@
+approvals,arrival_interactions,audit_losses,eligible,family,fresh_released,law,nominated,raw_losses,released_gain,treatment,unguarded_gain
+10,7688,0,10,fuel_cell_hydration,480,dynamics,2,0,0.6648796998376576,False,0.7151485137102996
+10,7688,0,10,fuel_cell_hydration,480,dynamics,2,0,0.7041012588930631,True,0.7359224795190756
+10,7654.1,2,10,fuel_cell_hydration,480,misdirected,0,0,0.647247960549081,False,0.6742539107585115
+10,7654.1,2,10,fuel_cell_hydration,480,misdirected,0,0,0.647247960549081,True,0.6742539107585115
+10,6957.3,0,10,latent_restless_allocation,480,dynamics,0,0,0.644604019861111,False,0.6848227976388888
+10,6957.3,0,10,latent_restless_allocation,480,dynamics,0,0,0.644604019861111,True,0.6848227976388888
+10,6971.4,0,10,latent_restless_allocation,480,misdirected,0,0,0.6634414643055555,False,0.6859759287499999
+10,6971.4,0,10,latent_restless_allocation,480,misdirected,0,0,0.6634414643055555,True,0.6859759287499999
+10,8342.1,1,10,native_repeated_response,480,dynamics,1,0,0.6284593055555555,False,0.71432875
+10,8342.1,1,10,native_repeated_response,480,dynamics,1,0,0.6342640694444444,True,0.7201335138888888
+10,8379.8,2,10,native_repeated_response,480,misdirected,2,0,0.7131829444444444,False,0.7478381527777778
+10,8379.8,2,10,native_repeated_response,480,misdirected,2,0,0.7302993055555556,True,0.7616559027777777

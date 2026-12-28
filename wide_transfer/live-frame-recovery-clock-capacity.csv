@@ -1,0 +1,9 @@
+clock_support,early_fraction_at_zero_delay,entry_resets,family,fastest_fresh_charge,fitting_resets,protected_pressure_resets,reset_charge,screen_resets
+"(8192, 16384)",0.6621506163798364,52,irreversible_perishable_component_dispatch,10960,16,6,137,6
+"(8192, 16384)",0.7792017575979495,52,irreversible_perishable_component_dispatch,10001,9,6,137,6
+"(8192, 16384)",0.7959233492005371,52,irreversible_perishable_component_dispatch,9864,8,6,137,6
+"(8192, 16384)",0.9296960820212377,52,irreversible_perishable_component_dispatch,8768,0,6,137,6
+"(8192, 16384)",0.86720371048456,52,stochastic_streamed_syndrome_reconciliation,9280,16,6,116,6
+"(8192, 16384)",0.9663127059685097,52,stochastic_streamed_syndrome_reconciliation,8468,9,6,116,6
+"(8192, 16384)",0.9804711338947882,52,stochastic_streamed_syndrome_reconciliation,8352,8,6,116,6
+"(8192, 16384)",1.0,52,stochastic_streamed_syndrome_reconciliation,7424,0,6,116,6

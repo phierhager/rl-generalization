@@ -1,0 +1,1 @@
+{"early_joint_80": ["stochastic_rail_capture"], "elastic_late_joint_80": 0, "elastic_late_joint_90": 0, "gates": {"adverse_unconditional": true, "late_joint_80": false, "ordinary_safety": true, "paired_lift": true, "preservation": true, "refusal": true, "source_opening": true, "stationary_alarms": true}, "passed": false}

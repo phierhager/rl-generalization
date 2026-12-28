@@ -1,0 +1,27 @@
+# Do checked numerical effects shorten recertification?
+
+The disclosed continuous weld development study learned a numerical coordinate and a checked commitment, then refit the whole feedback model after withdrawal. Complete fit and admission took about 7,500 charged interactions. In this comparison both arms start at the new law. The warm arm carries an independently certified stationary controller. Neither arm receives an observation decoder, the revised objective, or action semantics. Starting in the revised law isolates fitting and admission time from edit detection. [Previous numerical development](RESULTS.md#use-measured-action-effects-to-propose-continuous-feedback)
+
+The warm arm runs 12 complete protected uniform episodes and independently checks action effects and a reproducible commitment event on two folds in the archived coordinate. It refits the action response in that coordinate and repeats the original independent commitment challenges. It tests at most seven feedback targets around the cached target and its reflection about the median reset position. Screen returns select a single candidate. Both arms then face the original sequential positive-gain and pressure admission on fresh protected episodes. Unsupported scopes, invalid tickets, and unavailable proposals yield the reference. The assay uses 64 separately reset ordinary episodes per arm and draw on matched streams. [Reproduction](wide_transfer/numeric_feedback_transport_development.py)
+
+| Disclosed replacement law | Warm positive certificates | Fresh-fit positive certificates | Warm mean raw oracle gain | Fresh-fit mean raw oracle gain |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 8 / 8 | 8 / 8 | 86.91% | 92.19% |
+| Actions | 8 / 8 | 8 / 8 | 86.33% | 89.65% |
+| Dynamics | 8 / 8 | 8 / 8 | 86.33% | 89.65% |
+| Objective | 7 / 8 | 8 / 8 | 70.70% | 92.77% |
+| Observation | 3 / 8 | 6 / 8 | 36.72% | 66.21% |
+
+Median elapsed time among positive certificates was 4,453 charged interactions under warm repair and 7,519 under fresh fitting in each condition. Seven of eight warm dynamics and action draws reached 80% raw point gain. Both changes reverse the effective continuous response in this simulator. Their matching results represent one mechanism. The unchanged numerical coordinate gave much less help under an objective edit, and four observation draws failed the initial scope check. The ordinary assay observed zero losses in 2,560 episodes per arm. These assessments use disclosed task laws and clustered trajectories, and the table gives point gains with retreat included. [Per-draw receipts](wide_transfer/numeric-feedback-transport-development.jsonl.gz)
+
+Warm reuse cut recertification time by 40.8% among successful repairs. At the registered 95% assignment share, a zero-gain incumbent and a uniform 16,384-interaction window allow about 2,587 charged interactions for total delay at an 80% gain target even with a perfect replacement. The measured warm repair still exceeds that budget before accounting for detection. [Early-clock bound](PRINCIPLE.md#convert-repair-delay-into-a-bound-on-early-improvement)
+
+## Does the checked effect detect a change sooner?
+
+A second development comparison used 12 fresh disclosed draws per law and an arbitrary interaction-time edit. Hold the incumbent fixed so both detectors see the same authenticated ordinary traces. Compare a return monitor with a mixture of the return signal and agreement between the measured next reading and the archived action-conditioned prediction. Both use 12 independent calibration episodes before monitoring starts. The scope score uses completed transition windows in the fitted phase before commitment. The comparison charges complete reset episodes without the extra baseline rollouts or pressure allocation used in a live service lease. [Reproduction](wide_transfer/numeric_feedback_watch_development.py)
+
+Neither detector alarmed on the 12 stationary draws. Both detected every edit on these draws. The median delay fell from 830 to 444.5 charged interactions for observation, dynamics, and action edits. For the objective edit it increased from 830 to 903 interactions. Agreement after the objective edit was 100% in the assessed windows, compared with 0% after the changes to how the readout or actions worked. The objective test still depended on terminal return. These are matched timing measurements for a fixed incumbent. A live policy comparison needs charged pressure, independent recertification, and measurement through the early and late clocks. [Matched traces](wide_transfer/numeric-feedback-watch-development.jsonl.gz)
+
+## Did screening select the wrong target?
+
+For every one of the 36 draws that produced a checked warm candidate bank, assess every candidate on 32 new protected episodes. Compare the winner on this stream with the original three-episode screen. The winners matched on all 36 draws. The independent second assay, using another 32 episodes, gives the same measured mean gain for both rankings. After the objective edit the selected bank members reached 68.75% mean raw oracle gain in this second assay, with fallback counted for the draw that had no positive proposal. A longer ranking screen did not recover the missing performance in this bank. [Ranking comparison](wide_transfer/numeric_feedback_transport_ranking.py) · [Per-draw results](wide_transfer/numeric-feedback-transport-ranking.csv)

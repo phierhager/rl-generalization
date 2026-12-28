@@ -1,0 +1,1 @@
+{"gates": {"harm": false, "joint_80": true, "payoff_lift": true, "preservation": true, "refusal": true, "scope": true, "sequence_lift": false}, "passed": false, "qualified_families": ["stochastic_tether_tracking", "continuous_stick_slip_tracking", "nonlinear_elastic_balancing"]}

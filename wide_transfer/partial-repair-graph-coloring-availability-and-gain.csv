@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+256,0.6134123302641369,0.6134123302641369,256,graph_coloring,partial_repair,stationary
+0,0.0,,256,graph_coloring,partial_repair,dynamics
+256,0.9068539268092105,0.9068539268092105,256,graph_coloring,partial_repair,objective
+254,0.6028192429315476,0.6075658511436071,256,graph_coloring,partial_repair,observation
+243,0.5823245093936013,0.6134776724475799,256,graph_coloring,partial_repair,actions

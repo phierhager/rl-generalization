@@ -1,0 +1,11 @@
+draws,family,regime,success,value
+32,freeway,actions,32,1.0
+32,freeway,dynamics,32,1.0
+32,freeway,objective,24,0.8125
+32,freeway,observation,32,1.0
+32,freeway,stationary,32,1.0
+32,reacher,actions,32,1.0
+32,reacher,dynamics,31,0.9765625
+32,reacher,objective,32,1.0
+32,reacher,observation,32,1.0
+32,reacher,stationary,32,1.0

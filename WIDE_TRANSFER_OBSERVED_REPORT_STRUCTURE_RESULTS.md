@@ -1,0 +1,15 @@
+# Public report groups improved record linkage and left sparse rewards unresolved
+
+The report-group comparison passed six of seven development gates. The grouped method reached 92.42% of oracle gain in disclosed record linkage, compared with 11.92% for fresh return fitting and 18.88% for screened reward credit on the same fitting histories. It earned 8.90% in masked parcel sorting, compared with 0.26% for both controls. The registered five-point improvement gate passed in both targets. The 80% frontier gate missed in parcel sorting. Preservation, structural grouping, matched interaction charges, neutral-scope loss and refusal gates passed. [Registered comparison](WIDE_TRANSFER_OBSERVED_REPORT_STRUCTURE_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49789869675/artifacts/16996076447)
+
+| Observation edit | Grouping found | Positive outcomes in 384 fitting episodes | Group proposals approved by the screen | Primary assessed gain |
+| --- | ---: | ---: | ---: | ---: |
+| Record linkage | 24 / 24 | 341 | 22 / 24 | 92.42% |
+| Parcel sorting | 24 / 24 | 6 | 4 / 24 | 8.90% |
+| Resonance | 24 / 24 | 0 | 0 / 24 | 0% |
+
+All 24 resonance draws recovered the exact period and unordered source groups. None of their 72 coherent screen probes earned a positive payoff. In parcel sorting, four of 60 group proposals produced positive screen payoffs. The independent group-policy diagnostic averaged 10.80% in parcel and 93.13% in record linkage. Grouping localized the relevant public history in every target draw. Fitting evidence differed sharply in how often a payoff could identify the binding between that history and an action. [Cells and diagnostic gains](wide_transfer/observed-report-structure-development-cells.csv) · [Matched arm records](wide_transfer/observed-report-structure-development-arms.csv)
+
+These were fixed-law neutral comparisons on previously disclosed families. The grouped route stayed dormant in the other 18 ordinary conditions. The largest mean gain drop against fresh fitting was 1.33 points, and grouped and screened reward credit matched in all conditions where the grouped route stayed dormant. All 288 refusal arm records had zero spend. The comparison measured protected discovery and assessed gain under neutral laws. The live service still needs separate certification, pressure checks and arbitrary-time repair. [Verdict](wide_transfer/observed-report-structure-development-verdict.json)
+
+All 26 hosted jobs succeeded at `16d035e73efe712afb1071f6a352fa367fd55835`. All 25 authenticated source archives reproduced the hosted report and all 1,800 scientific plus 75 engineering records matched independent execution. Registration SHA-256 `2c2ead2b7bc4dec5b7f2a4374458854461b2d8eab836e8e311feaa1b2ee93b15`, report ZIP SHA-256 `9117a15ca06bee2631e48186e8e2ce1b5076812dc49b451b9c1aefa165932cf7`. [Verification](wide_transfer/observed-report-structure-development-verification.json) · [Source receipts](wide_transfer/observed-report-structure-development-verified-sources.csv)

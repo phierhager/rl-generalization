@@ -1,0 +1,289 @@
+clock_passed,contradictions,draw,event_count,family,inferred,inferred_period,law,passed,resets,roles,spent,test,unknown,verified,vocabularies
+False,,2326300,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326300,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326300,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326301,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326301,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326301,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326302,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326302,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326302,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326303,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326303,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326303,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326304,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326304,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326304,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326305,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326305,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326305,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326306,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326306,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326306,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326307,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,matched,,,
+False,,2326307,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,delays,,,
+False,,2326307,,continuous_eddy_brake_with_thermal_fade,False,,stationary,False,36,,5220,exchange,,,
+False,,2326300,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326300,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326300,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326301,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326301,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326301,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326302,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326302,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326302,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326303,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326303,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326303,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326304,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326304,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326304,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326305,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326305,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326305,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326306,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326306,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326306,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326307,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,matched,,,
+False,,2326307,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,delays,,,
+False,,2326307,,continuous_eddy_brake_with_thermal_fade,False,,dynamics,False,36,,5220,exchange,,,
+False,,2326300,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326300,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326300,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326301,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326301,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326301,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326302,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326302,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326302,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326303,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326303,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326303,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326304,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326304,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326304,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326305,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326305,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326305,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326306,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326306,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326306,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326307,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,matched,,,
+False,,2326307,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,delays,,,
+False,,2326307,,stochastic_censored_frequency_switching,False,,stationary,False,36,,5508,exchange,,,
+False,,2326300,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326300,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326300,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326301,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326301,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326301,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326302,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326302,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326302,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326303,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326303,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326303,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326304,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326304,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326304,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326305,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326305,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326305,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326306,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326306,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326306,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,,2326307,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,matched,,,
+False,,2326307,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,delays,,,
+False,,2326307,,stochastic_censored_frequency_switching,False,,observation,False,36,,5508,exchange,,,
+False,0,2326300,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,matched,26,True,"(2, 8, 21, 27, 25, 23, 22)"
+False,0,2326300,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,delays,26,True,"(2, 8, 21, 27, 25, 23, 22)"
+False,24,2326300,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,26,True,"(2, 8, 21, 27, 25, 23, 22)"
+False,0,2326301,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,matched,28,False,"(2, 8, 21, 20, 22, 20, 19)"
+False,0,2326301,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,delays,28,False,"(2, 8, 21, 20, 22, 20, 19)"
+False,24,2326301,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,28,False,"(2, 8, 21, 20, 22, 20, 19)"
+False,0,2326302,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,matched,26,False,"(2, 8, 21, 21, 23, 20, 19)"
+False,0,2326302,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,delays,26,False,"(2, 8, 21, 21, 23, 20, 19)"
+False,24,2326302,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,26,False,"(2, 8, 21, 21, 23, 20, 19)"
+False,0,2326303,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,matched,44,True,"(2, 8, 21, 21, 23, 22, 18)"
+False,0,2326303,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,delays,44,True,"(2, 8, 21, 21, 23, 22, 18)"
+False,24,2326303,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,44,True,"(2, 8, 21, 21, 23, 22, 18)"
+False,0,2326304,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,matched,24,True,"(2, 8, 19, 23, 23, 21, 19)"
+False,0,2326304,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,delays,24,True,"(2, 8, 19, 23, 23, 21, 19)"
+False,24,2326304,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,24,True,"(2, 8, 19, 23, 23, 21, 19)"
+False,0,2326305,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,matched,20,True,"(2, 8, 20, 24, 25, 24, 23)"
+False,0,2326305,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,delays,20,True,"(2, 8, 20, 24, 25, 24, 23)"
+False,24,2326305,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,20,True,"(2, 8, 20, 24, 25, 24, 23)"
+False,0,2326306,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,matched,20,False,"(2, 8, 21, 24, 24, 22, 21)"
+False,0,2326306,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,delays,20,False,"(2, 8, 21, 24, 24, 22, 21)"
+False,24,2326306,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,20,False,"(2, 8, 21, 24, 24, 22, 21)"
+False,0,2326307,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,matched,9,True,"(2, 8, 21, 26, 24, 22, 21)"
+False,0,2326307,588,irreversible_phase_cancelling_laminate,True,,stationary,True,36,7,5076,delays,9,True,"(2, 8, 21, 26, 24, 22, 21)"
+False,24,2326307,588,irreversible_phase_cancelling_laminate,True,,stationary,False,36,7,5076,exchange,9,True,"(2, 8, 21, 26, 24, 22, 21)"
+False,0,2326300,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,matched,30,True,"(2, 8, 21, 24, 24, 23, 20)"
+False,0,2326300,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,delays,30,True,"(2, 8, 21, 24, 24, 23, 20)"
+False,24,2326300,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,30,True,"(2, 8, 21, 24, 24, 23, 20)"
+False,0,2326301,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,matched,26,True,"(2, 8, 21, 21, 24, 22, 22)"
+False,0,2326301,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,delays,26,True,"(2, 8, 21, 21, 24, 22, 22)"
+False,24,2326301,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,26,True,"(2, 8, 21, 21, 24, 22, 22)"
+False,0,2326302,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,matched,26,False,"(2, 8, 21, 23, 23, 22, 19)"
+False,0,2326302,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,delays,26,False,"(2, 8, 21, 23, 23, 22, 19)"
+False,24,2326302,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,26,False,"(2, 8, 21, 23, 23, 22, 19)"
+False,0,2326303,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,matched,58,False,"(2, 8, 20, 22, 20, 20, 16)"
+False,0,2326303,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,delays,58,False,"(2, 8, 20, 22, 20, 20, 16)"
+False,24,2326303,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,58,False,"(2, 8, 20, 22, 20, 20, 16)"
+False,0,2326304,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,matched,3,True,"(2, 8, 21, 25, 24, 23, 21)"
+False,0,2326304,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,delays,3,True,"(2, 8, 21, 25, 24, 23, 21)"
+False,24,2326304,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,3,True,"(2, 8, 21, 25, 24, 23, 21)"
+False,0,2326305,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,matched,27,True,"(2, 8, 21, 22, 23, 20, 20)"
+False,0,2326305,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,delays,27,True,"(2, 8, 21, 22, 23, 20, 20)"
+False,24,2326305,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,27,True,"(2, 8, 21, 22, 23, 20, 20)"
+False,0,2326306,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,matched,20,True,"(2, 8, 21, 23, 24, 23, 20)"
+False,0,2326306,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,delays,20,True,"(2, 8, 21, 23, 24, 23, 20)"
+False,24,2326306,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,20,True,"(2, 8, 21, 23, 24, 23, 20)"
+False,0,2326307,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,matched,29,True,"(2, 8, 18, 24, 25, 22, 20)"
+False,0,2326307,588,irreversible_phase_cancelling_laminate,True,,objective,True,36,7,5076,delays,29,True,"(2, 8, 18, 24, 25, 22, 20)"
+False,24,2326307,588,irreversible_phase_cancelling_laminate,True,,objective,False,36,7,5076,exchange,29,True,"(2, 8, 18, 24, 25, 22, 20)"
+True,0,2326300,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326300,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326300,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326301,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326301,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326301,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326302,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326302,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326302,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326303,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326303,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326303,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326304,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326304,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326304,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326305,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326305,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326305,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326306,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326306,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326306,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326307,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326307,576,native_sheriff_active_inspection,True,9,stationary,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326307,576,native_sheriff_active_inspection,True,9,stationary,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326300,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326300,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326300,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326301,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326301,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326301,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326302,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326302,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326302,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326303,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326303,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326303,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326304,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326304,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326304,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326305,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326305,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326305,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326306,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326306,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326306,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326307,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326307,576,native_sheriff_active_inspection,True,9,actions,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326307,576,native_sheriff_active_inspection,True,9,actions,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326300,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326300,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326300,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326301,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326301,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326301,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326302,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326302,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326302,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326303,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326303,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326303,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326304,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326304,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326304,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326305,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326305,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326305,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326306,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326306,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326306,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326307,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,matched,0,True,"(4, 4, 4)"
+False,0,2326307,576,native_sheriff_active_inspection,True,9,aliased,True,36,3,5220,delays,0,True,"(4, 4, 4)"
+False,24,2326307,576,native_sheriff_active_inspection,True,9,aliased,False,36,3,5220,exchange,0,True,"(4, 4, 4)"
+True,0,2326300,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326300,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326300,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326301,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326301,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326301,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326302,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326302,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326302,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326303,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326303,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326303,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326304,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326304,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326304,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326305,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326305,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326305,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326306,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326306,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326306,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+True,0,2326307,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,matched,0,True,"(4, 1)"
+False,0,2326307,576,native_triadic_matching_under_reaction,True,6,actions,True,36,2,5220,delays,0,True,"(4, 1)"
+False,24,2326307,576,native_triadic_matching_under_reaction,True,6,actions,False,36,2,5220,exchange,0,True,"(4, 1)"
+False,,2326300,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326300,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326300,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326301,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326301,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326301,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326302,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326302,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326302,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326303,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326303,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326303,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326304,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326304,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326304,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326305,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326305,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326305,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326306,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326306,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326306,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,,2326307,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,matched,,,
+False,,2326307,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,delays,,,
+False,,2326307,,stochastic_censored_serial_correlation,False,,observation,False,36,,5220,exchange,,,
+False,0,2326300,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,240,False,"(168, 198)"
+False,0,2326300,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,240,False,"(168, 198)"
+False,24,2326300,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,240,False,"(168, 198)"
+False,0,2326301,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,277,False,"(165, 185)"
+False,0,2326301,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,277,False,"(165, 185)"
+False,24,2326301,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,277,False,"(165, 185)"
+False,0,2326302,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,231,False,"(155, 182)"
+False,0,2326302,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,231,False,"(155, 182)"
+False,24,2326302,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,231,False,"(155, 182)"
+False,0,2326303,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,244,False,"(169, 192)"
+False,0,2326303,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,244,False,"(169, 192)"
+False,24,2326303,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,244,False,"(169, 192)"
+False,0,2326304,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,221,False,"(173, 194)"
+False,0,2326304,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,221,False,"(173, 194)"
+False,24,2326304,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,221,False,"(173, 194)"
+False,0,2326305,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,288,False,"(161, 181)"
+False,0,2326305,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,288,False,"(161, 181)"
+False,24,2326305,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,288,False,"(161, 181)"
+False,0,2326306,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,260,False,"(165, 193)"
+False,0,2326306,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,260,False,"(165, 193)"
+False,24,2326306,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,260,False,"(165, 193)"
+False,0,2326307,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,matched,217,False,"(163, 175)"
+False,0,2326307,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,delays,217,False,"(163, 175)"
+False,24,2326307,672,irreversible_coproduct_casting,True,,objective,False,36,2,5076,exchange,217,False,"(163, 175)"

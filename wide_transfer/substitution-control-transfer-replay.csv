@@ -1,0 +1,31 @@
+conditional_upper,design,displacement,displacement_lower,family,gain_margin,gain_pass,harm_pass,harm_upper,payout,regime,schedule,witness
+0.049392690,other_families,0.285164407,0.271262646,open_spiel_othello,-0.084589398,False,True,0.047067881,0.763742460,stationary,"fixed_quarter 0.4518, independent_half 0.5482",0.960286458
+0.049392690,other_families,0.288145790,0.274164498,open_spiel_othello,-0.171530789,False,True,0.047067881,0.650740901,dynamics,"fixed_quarter 0.4518, independent_half 0.5482",0.928385417
+0.049392690,other_families,0.269765304,0.256564796,open_spiel_othello,-0.091153997,False,True,0.047067881,0.769301365,objective,"fixed_quarter 0.4518, independent_half 0.5482",0.975585938
+0.049392690,other_families,0.283099057,0.269363284,open_spiel_othello,-0.110511768,False,True,0.047067881,0.701389526,observation,"fixed_quarter 0.4518, independent_half 0.5482",0.912109375
+0.049392690,other_families,0.285896039,0.272005260,open_spiel_othello,-0.093313792,False,True,0.047067881,0.756443808,actions,"fixed_quarter 0.4518, independent_half 0.5482",0.960286458
+0.049392690,fixed_quarter,0.184496977,0.175344825,open_spiel_othello,-0.034678745,False,True,0.047067881,0.820312500,stationary,fixed_quarter 1.0000,0.960286458
+0.049392690,fixed_quarter,0.185004770,0.175860405,open_spiel_othello,-0.101496005,False,True,0.047067881,0.728190104,dynamics,fixed_quarter 1.0000,0.928385417
+0.049392690,fixed_quarter,0.172108904,0.163481832,open_spiel_othello,-0.026608542,False,True,0.047067881,0.838541667,objective,fixed_quarter 1.0000,0.975585938
+0.049392690,fixed_quarter,0.181000890,0.172065258,open_spiel_othello,-0.060820225,False,True,0.047067881,0.758138021,observation,fixed_quarter 1.0000,0.912109375
+0.049392690,fixed_quarter,0.184279429,0.175146520,open_spiel_othello,-0.044412106,False,True,0.047067881,0.810872396,actions,fixed_quarter 1.0000,0.960286458
+0.049392690,other_families,0.081409778,0.077320993,gyroscopic_pointing,0.109478268,True,True,0.047067881,0.994319840,stationary,"reference 0.7212, fixed_half 0.2788",0.999674479
+0.049392690,other_families,0.079049453,0.075020075,gyroscopic_pointing,0.109062982,True,True,0.047067881,0.993631293,dynamics,"reference 0.7212, fixed_half 0.2788",0.999348958
+0.049392690,other_families,0.083861560,0.079685628,gyroscopic_pointing,0.080131495,True,True,0.047067881,0.958585799,objective,"reference 0.7212, fixed_half 0.2788",0.993164062
+0.049392690,other_families,0.080492318,0.076419055,gyroscopic_pointing,0.109825802,True,True,0.047067881,0.994682866,observation,"reference 0.7212, fixed_half 0.2788",0.999674479
+0.049392690,other_families,0.080858104,0.076760352,gyroscopic_pointing,0.110964158,True,True,0.047067881,0.995862702,actions,"reference 0.7212, fixed_half 0.2788",0.999674479
+0.049392690,fixed_quarter,0.131923328,0.124850929,gyroscopic_pointing,0.114939675,True,True,0.047067881,1.000000000,stationary,fixed_quarter 1.0000,0.999674479
+0.049392690,fixed_quarter,0.133434595,0.126372874,gyroscopic_pointing,0.115180430,True,True,0.047067881,1.000000000,dynamics,fixed_quarter 1.0000,0.999348958
+0.049392690,fixed_quarter,0.122639379,0.115973234,gyroscopic_pointing,0.109791362,True,True,0.047067881,0.989908854,objective,fixed_quarter 1.0000,0.993164062
+0.049392690,fixed_quarter,0.132050993,0.124792814,gyroscopic_pointing,0.114616442,True,True,0.047067881,0.999674479,observation,fixed_quarter 1.0000,0.999674479
+0.049392690,fixed_quarter,0.132532717,0.125558496,gyroscopic_pointing,0.114939675,True,True,0.047067881,1.000000000,actions,fixed_quarter 1.0000,0.999674479
+0.049392690,other_families,0.025285015,0.023522198,latent_collateral_allocation,0.068423089,True,True,0.047067881,0.808419121,stationary,"reference 0.7212, fixed_half 0.2788",0.820776862
+0.049392690,other_families,0.060685319,0.056847990,latent_collateral_allocation,0.016962415,True,True,0.047067881,0.519241078,dynamics,"reference 0.7212, fixed_half 0.2788",0.526622394
+0.049392690,other_families,0.017312792,0.016065776,latent_collateral_allocation,0.066690490,True,True,0.047067881,0.755216340,objective,"reference 0.7212, fixed_half 0.2788",0.756816372
+0.049392690,other_families,0.042157365,0.039348543,latent_collateral_allocation,0.050079274,True,True,0.047067881,0.685321231,observation,"reference 0.7212, fixed_half 0.2788",0.690850144
+0.049392690,other_families,0.025219645,0.023488522,latent_collateral_allocation,0.068129709,True,True,0.047067881,0.808108565,actions,"reference 0.7212, fixed_half 0.2788",0.820776862
+0.049392690,fixed_quarter,0.036379394,0.033181250,latent_collateral_allocation,0.063940957,True,True,0.047067881,0.805062826,stationary,fixed_quarter 1.0000,0.820776862
+0.049392690,fixed_quarter,0.097511420,0.091345251,latent_collateral_allocation,0.020560545,True,True,0.047067881,0.526737622,dynamics,fixed_quarter 1.0000,0.526622394
+0.049392690,fixed_quarter,0.029920981,0.027325451,latent_collateral_allocation,0.066026482,True,True,0.047067881,0.754642553,objective,fixed_quarter 1.0000,0.756816372
+0.049392690,fixed_quarter,0.067033973,0.061983526,latent_collateral_allocation,0.052984267,True,True,0.047067881,0.690618274,observation,fixed_quarter 1.0000,0.690850144
+0.049392690,fixed_quarter,0.036572751,0.033347070,latent_collateral_allocation,0.063410282,True,True,0.047067881,0.804542949,actions,fixed_quarter 1.0000,0.820776862

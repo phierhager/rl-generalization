@@ -1,0 +1,1 @@
+{"early_joint_80": ["hybrid_thermal_valve_trim"], "early_joint_90": [], "gates": {"adverse_safety": true, "early_retention": false, "early_timing_gain_and_harm": false, "early_timing_lift": false, "late_gain_and_harm": false, "refusal": true, "stationary_alarms": true, "stationary_and_other_edit_preservation": true}, "late_joint_80": 6, "late_joint_90": 4, "passed": false}

@@ -1,0 +1,12 @@
+{
+  "developmentCommit": "8d0f9601aa5c336cc97310aeb756b2882537b4e1",
+  "sources": {
+    ".github/workflows/wide-transfer-partial-repair-freeze.yml": "03c748188aa4bd6d1d6d17b9c7777e40d466a1e408704f9b24354ceb1600a900",
+    "WIDE_TRANSFER_PARTIAL_REPAIR_FREEZE.md": "33ace2a03e7ef6347891bf8d22760836c9c5eb32919021a8b50cc8ad3c993142",
+    "wide_transfer/availability_rebind_development.py": "bf31c1a03f538d07421ef7029843fca49c9582a9df5bd707450f4b981173a466",
+    "wide_transfer/available-feedback-learner-lock.json": "6eff8841070546d904864c40a7c617955c062385d0f46b89ce7387413f221a7f",
+    "wide_transfer/live_partial_repair_development.py": "5e9d0ee53412cd4ddb3f6b25fd91526fd06775ec7f2c5ce8002ecd1f4afab4f3",
+    "wide_transfer/partial_repair_evaluation.py": "2abcabe894b2fc7da5f9014efbdce177b96664ee3515a46ae7d5efeb90400e5d",
+    "wide_transfer/verify_partial_repair.py": "7dfe0f3fe99e63caa76684c108b9be8cd493c4b0308d8c4dc0d93d16c3e84490"
+  }
+}

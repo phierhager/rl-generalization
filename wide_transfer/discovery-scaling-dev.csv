@@ -1,0 +1,17 @@
+approved,arm,discoveries_16384,discoveries_32768,discoveries_65536,discoveries_8192,draws,explored_steps,family,regime,released,trajectories
+0,continued,0,0,0,0,8,65536,continuous_lander,stationary,0.25,779.75
+0,independent_restarts,0,0,0,0,8,65536,continuous_lander,stationary,0.25,766.875
+0,continued,0,0,0,0,8,65536,continuous_lander,observation,0.25,793.5
+0,independent_restarts,0,0,0,0,8,65536,continuous_lander,observation,0.25,763.125
+8,continued,8,8,8,8,8,8192,ball_in_cup,stationary,0.314453125,50.375
+8,independent_restarts,8,8,8,8,8,8192,ball_in_cup,stationary,0.314453125,50.375
+8,continued,8,8,8,8,8,8192,ball_in_cup,observation,0.3232421875,50.375
+8,independent_restarts,8,8,8,8,8,8192,ball_in_cup,observation,0.3232421875,50.375
+6,continued,8,8,8,8,8,8192,reacher,stationary,0.361328125,54.875
+6,independent_restarts,8,8,8,8,8,8192,reacher,stationary,0.361328125,54.875
+6,continued,8,8,8,8,8,8192,reacher,observation,0.3642578125,55.875
+6,independent_restarts,8,8,8,8,8,8192,reacher,observation,0.3642578125,55.875
+8,continued,2,8,8,1,8,23552,cheetah,stationary,0.8330078125,123.625
+8,independent_restarts,2,5,8,1,8,35840,cheetah,stationary,0.765625,188.125
+8,continued,2,5,8,1,8,32768,cheetah,observation,0.865234375,172
+5,independent_restarts,2,3,5,1,8,46080,cheetah,observation,0.56640625,241.875

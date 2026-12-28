@@ -1,0 +1,15 @@
+# Held-out test of allocating trials to matched interventions
+
+The learner, both controls and the assessment criteria were sealed before inspecting these mechanisms. Each mechanism uses the protected public command interface. The three arms face the same hidden change and interaction cap on each paired draw. [Prospective freeze](WIDE_TRANSFER_EVENT_ALLOCATION_FREEZE.md) · [Verified hosted seal](https://github.com/phierhager/rl-generalization/actions/runs/48728453516/artifacts/16494390252)
+
+| Mechanism | Maximum horizon | Dynamics and observations |
+| --- | ---: | --- |
+| Native OpenSpiel Dou Dizhu | 42 | Sampled private card positions give the two candidate plays opposite native outcomes under a fixed legal continuation. The number of subsequent native plays shifts the time for an effective late move. |
+| Continuous torsional drive | 44 | Motor and load velocities interact through a nonlinear shaft. Earlier commands alter the relative twist that determines the later engagement time. |
+| Stochastic spin feedback | 45 | Three coupled spins respond to a hidden field that can flip within an episode. Public cues show one noisy aspect of the field. Separate feedback commands influence later spin alignment and a delayed terminal payout. |
+
+Each family includes moving opportunities before or after the nominal slot, irrelevant public transitions, the five ordinary edit laws, and both separately checked fault directions. The repeated spin controller combines the fixed event decision with three public feedback decisions. The matched fixed comparisons found event gains of 0.153, 0.150 and 0.128 raw payout units over positive scheduled controllers. The extra spin feedback added 0.089 raw payout on the dynamics law. Those comparisons use disjoint engineering draws and four matched fault strata. [Task definitions](wide_transfer/event_allocation_tasks.py) · [Fixed comparisons](wide_transfer/event-allocation-headroom.csv)
+
+Use paired draws 1144800 through 1146847 and engineering identity 1147199. The 144 eligible shards and eight refusal shards cover 47,104 aligned cases across three arms. The refusal laws include an absent and a falsely declared protection floor. The task definitions, fixed check outputs, and episode budget are sealed before qualification. [Panel registration](wide_transfer/event_allocation_panel.py) · [Actions workflow](.github/workflows/wide-transfer-event-allocation-panel.yml)
+
+The prequalification matrix check found an inherited scheduler built for 1,024 draws and equally sized shards. The corrected scheduler verifies the declared 2,048 draw identities and 48 strided shards, with 42 or 43 draws per eligible shard. The source change covers the matrix check and its regression test. The prespecified learner, controls, interaction budgets, outcome computations and gates are reproduced under the corrected scheduler. No qualification outcomes were collected during the correction. [Original prespecified design](WIDE_TRANSFER_EVENT_ALLOCATION_FREEZE.md) · [Matrix verification](wide_transfer/event_allocation_study.py)

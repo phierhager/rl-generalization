@@ -1,0 +1,6 @@
+active_clock,approved,audit_episodes,bank_value,certified_goal_view,comparator_fraction,conditional_harm_upper,delta,delta_lower,delta_pass,draws,early_upgrades,early_value,envelope_alarms,exposed,family,fitted,fraction,fraction_lower,gain_pass,harm_upper,initial_goal_view,late_upgrades,mechanism_observed,middle_value,potential_harm,proposed_goal_view,qualified,regime,repaired,reward_discovered,risk_pass,rolling_after_shift,selected_value,transported
+0.0,0,3096.375,0.25,0,0.0,,0.0,-0.0327142079671224,False,256,0,0.25,0,0,freeway,256,0.0,-0.009434143702189127,False,0.026984945289176453,0,0,False,0.25,0,0,True,stationary,0,228,False,0,0.25,0
+0.0,0,,,0,,,,,,256,0,0.25,0,0,freeway,0,0.0,-0.009434143702189127,False,0.026984945289176453,0,0,False,0.25,0,0,True,dynamics,0,0,False,0,,0
+0.0,0,,,0,,,,,,256,0,0.25,0,0,freeway,0,0.0,-0.009434143702189127,False,0.026984945289176453,0,0,False,0.25,0,0,True,objective,0,0,False,0,,0
+0.0,0,,,0,,,,,,256,0,0.25,0,0,freeway,0,0.0,-0.009434143702189127,False,0.026984945289176453,0,0,False,0.25,0,0,True,observation,0,0,False,0,,0
+0.0,0,,,0,,,,,,256,0,0.25,0,0,freeway,0,0.0,-0.009434143702189127,False,0.026984945289176453,0,0,False,0.25,0,0,True,actions,0,0,False,0,,0

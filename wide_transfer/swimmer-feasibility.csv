@@ -1,0 +1,11 @@
+arm,draws,family,interactions,regime,successes,value
+original_shooting,16,swimmer,220.6875,actions,1,0.296875
+receding_shooting,16,swimmer,220.5,actions,1,0.296875
+original_shooting,16,swimmer,221,dynamics,0,0.25
+receding_shooting,16,swimmer,220.8125,dynamics,1,0.296875
+original_shooting,16,swimmer,220.5625,objective,1,0.296875
+receding_shooting,16,swimmer,219.75,objective,1,0.296875
+original_shooting,16,swimmer,220.9375,observation,1,0.296875
+receding_shooting,16,swimmer,220.875,observation,1,0.296875
+original_shooting,16,swimmer,220.9375,stationary,1,0.296875
+receding_shooting,16,swimmer,220.875,stationary,1,0.296875

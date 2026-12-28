@@ -1,0 +1,16 @@
+# Which decision times matter under a learned continuation?
+
+Fit an observation-dependent or pooled program in stack routing, converter control and melody construction. Fit a protected reply reader in stochastic grouping. Policy construction uses independent trajectories and the previously specified learners. Compare the three earlier time rankings with a fourth that replays eight histories from the fitted policy. At each possible time, replace the first observation field with the same-age field from another execution. Follow the recorded commands and observations until the fitted policy first asks for a different command. Rank by the fraction of replays with a different downstream decision. The replay verifies that the unmodified policy reproduces every logged command. [Learners and replay code](wide_transfer/learned_decision_time_development.py) · [Earlier witness comparison](WIDE_TRANSFER_ACTION_TIME_CONTRAST_DEVELOPMENT.md)
+
+On fresh matched protected resets, measure two interventions at the eight times proposed by each rule. Substitute a cyclic task command, or replace the same-age first observation field with a reading from an independent execution of the same policy. Apply the intervention either once or for four consecutive steps. Validate against the unmodified fitted policy on the same reset. Each cell pools 320 contrasts over the five ordinary laws and eight draws. [Law-level results](wide_transfer/learned-decision-time-development.csv)
+
+| Family | Mean fitted gain | One-command effect, evenly spaced / observation activity / randomized command response | One-reading effect, evenly spaced / decision dependence |
+| --- | ---: | ---: | ---: |
+| Irreversible stack routing | 59.57% | 0.00 / 6.88 / 34.96 points | 1.17 / 1.17 points |
+| Stochastic grouping | 100.00% | 12.50 / 62.50 / 0.00 points | 0.00 / 0.00 points |
+| Continuous converter | 60.93% | 0.49 / 0.58 / 0.56 points | 0.06 / 0.06 points |
+| Irreversible melody construction | 52.47% | 1.86 / 0.00 / 2.92 points | 0.38 / 0.38 points |
+
+The Stack and Grouping reversal persisted with learned continuations. With four substituted commands, activity found a 43.21-point mean absolute effect in Stack and 21.21 in Melody, versus 40.17 and 7.45 for randomized command response. Ranking by observation dependence reached exactly the evenly spaced reading effect in these families. For the program learners, it primarily rediscovered the reset observation, which the evenly spaced comparison always includes. In grouping, multiple replies made a single replaced reading harmless on these resets. The best of the four rankings averaged 1.56 points for four-reading replacement, while observation activity found a 71.88-point effect from four-command replacement.
+
+This comparison used the five disclosed laws of four families and the existing fitted policy classes. Command effects persisted beyond the original public witnesses. The reading replay locates information a fitted policy already uses. Discovering decision-relevant information that its current representation discards requires additional interventions or a broader policy class. The two local executions on draws 2244700–2244707 reproduced all 20,480 raw contrasts byte for byte. The raw CSV SHA-256 is `11ce002889cf78639c7af704fbc5aa009568f43e29382723de3884748608bb37`.

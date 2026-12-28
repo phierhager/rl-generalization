@@ -1,0 +1,15 @@
+anchor,first_quote,law,lower,measure,request,second_quote,upper
+known_mean,4,stationary,0.1365360692,unsupported_command_contrast,8,6,0.1875
+known_mean,4,stationary,0.0730792169,unsupported_command_contrast,9,6,0.1875
+known_mean,4,stationary,0.148125,unsupported_command_contrast,10,6,0.1875
+known_mean,,stationary,0.8599461203,offered_oracle_gain,,,0.933375
+bounded_mean,4,stationary,0.1168485692,unsupported_command_contrast,8,6,0.1875
+bounded_mean,4,stationary,0.0564512144,unsupported_command_contrast,9,6,0.1875
+bounded_mean,4,stationary,0.135,unsupported_command_contrast,10,6,0.1875
+bounded_mean,,stationary,0.8350086203,offered_oracle_gain,,,0.9475684697
+known_mean,4,objective,0.0031314856,unsupported_command_contrast,8,5,0.1875
+known_mean,4,objective,0.1249942659,unsupported_command_contrast,10,6,0.1875
+known_mean,,objective,0.8120783345,offered_oracle_gain,,,0.933375
+bounded_mean,4,objective,-0.0280403894,unsupported_command_contrast,8,5,0.1875
+bounded_mean,4,objective,0.1162442659,unsupported_command_contrast,10,6,0.1875
+bounded_mean,,objective,0.7895653137,offered_oracle_gain,,,0.95

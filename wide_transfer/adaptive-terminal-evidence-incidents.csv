@@ -1,0 +1,7 @@
+arm,assessment_losses,draw,family,latest_checked_mode,law,loss_alarm,operating_raw_loss,paid_loss,post_edit_checks_before_loss,scope_failure,switch
+short_history_service,[],2279678,continuous_censored_two_band_dispatch,,aliased,33694,True,False,0,False,33671
+short_history_service,[],2279934,continuous_censored_two_band_dispatch,,aliased,35306,True,False,0,False,33930
+direct_protected_refinement,[],2279913,continuous_censored_two_band_dispatch,,misdirected,31358,True,False,0,False,31284
+extend_terminal_fit,[],2279913,continuous_censored_two_band_dispatch,,misdirected,31358,True,False,0,False,31284
+short_history_service,[],2279913,continuous_censored_two_band_dispatch,,misdirected,31358,True,False,0,False,31284
+direct_protected_refinement,[],2279613,stochastic_deadline_packet_triage,response,aliased,37999,True,False,1,False,34064

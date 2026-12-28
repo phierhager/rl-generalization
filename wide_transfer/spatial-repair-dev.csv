@@ -1,0 +1,9 @@
+shard,admitted,alarm,approved,arm,draws,early,goal_missed,interactions,models,regime,value
+0,8,8,5,retain_structure,8,8,0,187.75,11.25,actions,0.71875
+0,8,8,7,refit_structure,8,8,8,729.125,18,objective,0.8828125
+0,8,8,7,retain_structure,8,8,8,379.375,15.75,objective,0.8828125
+0,8,8,8,refit_structure,8,8,0,583.875,18,actions,1.0
+1,8,8,3,retain_structure,8,8,0,113.625,6.75,actions,0.53125
+1,8,8,5,retain_structure,8,8,8,353,13.5,objective,0.6982421875
+1,8,8,6,refit_structure,8,8,8,783.125,18,objective,0.7890625
+1,8,8,8,refit_structure,8,8,0,583.25,17.875,actions,1.0

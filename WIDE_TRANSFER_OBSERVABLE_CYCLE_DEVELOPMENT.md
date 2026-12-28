@@ -1,0 +1,18 @@
+# Learn the phase that makes a control decision useful
+
+The frozen history portfolio offered virtually zero gain in the resonant absorber. A controller that ignores the reset's driver phase can offer at most about 60% of the gain ceiling in the registered oscillator. This development comparison tests whether the learner can recover a predictive phase from protected public trajectories and use it to generate useful long-horizon candidates. [External results](RESULTS.md#the-frozen-portfolio-fell-short-in-three-new-families) · [Phase information bound](PRINCIPLE.md#bound-the-performance-of-a-controller-that-ignores-the-driver-phase)
+
+## Shared evidence and controller choices
+
+- Use the same protected reference discovery across all arms. On the training fold, connect observed successor readings by directed edges. Give a forward edge a phase increment of one and a reverse traversal an increment of minus one. The greatest common divisor of the discrepancies along alternative paths gives a candidate period. Use the component with the most observed training edges among candidate periods three through twelve.
+- On the validation fold, require at least 90% of adjacent reading pairs to be covered by that component, agreement on every covered increment, and a known reading within one period on at least seven eighths of resets. When these checks fail, reuse the focused acquisition fit on the charged discovery evidence.
+- For a verified cycle, enumerate the same bounded bank of programs in the clock and observed-phase arms. A program schedules two commands in opposite parts of the cycle and uses the protected substitute between them. Use the existing protected candidate survey and independent entry audit. The clock arm starts its program at phase zero. The observed arm waits for a recognized reading, sets its phase to the discovered class, and retreats if a later recognized reading contradicts the expected phase. Both arms advance their program by one phase per command. The reference comparison uses the focused acquisition method throughout.
+- Preserve the cumulative return monitor, risk budget, and repair rule. Use 512 fresh paired draws per law, 1911000–1911511, with engineering draw 1911999, in the disclosed absorber, assay, and renewed-key tasks and their existing controls. The phase model and program bank must match exactly across the two cyclic arms' initial fits. [Model and controller](wide_transfer/observable_cycle_feedback.py) · [Registration and validation](wide_transfer/observable_cycle_study.py)
+
+## Gates
+
+- The observed-phase arm must pass the joint 80% gain and 5% harm gates in all five ordinary absorber laws at both late clocks. Its stationary paired gain lower bound over the elapsed-clock arm must exceed 25 percentage points at both clocks. Report joint 90% attainment and the early checkpoint.
+- After the nominated dynamics and objective edits, require a lower bound of at least 50% on newly certified live cyclic feedback at both late clocks.
+- Require preservation within five points of the focused acquisition comparison in every ordinary assay and renewed-key law at both late clocks. Require unconditional harm, stationary false-alarm, and zero-spend refusal checks.
+
+In disclosed engineering, the method identified an eight-step cycle without a phase decoder. Phase-aware candidates earned 97.8% of the raw gain ceiling in stationary screening and 97.3% under the pure edited objective, compared with 33.6% and 35.0% for clock-indexed candidates from the same bank. These are screening values from engineering interactions. The registered assessment uses fresh protected entry and service trials at blind change times. [Workflow](.github/workflows/wide-transfer-observable-cycle.yml)

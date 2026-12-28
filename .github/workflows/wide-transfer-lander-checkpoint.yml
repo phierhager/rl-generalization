@@ -1,0 +1,76 @@
+name: Verify the complete continuous LunarLander family
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-lander-checkpoint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Wait for all registered continuous landing shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for check in $(seq 1 84); do
+            count=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/47734524522/artifacts?per_page=100" | \
+              jq -s '[.[].artifacts[] | select(.expired == false and (.name | startswith("replanning-shard-continuous_lander-")))] | length')
+            if [ "$count" -eq 64 ]; then
+              exit 0
+            fi
+            sleep 30
+          done
+          printf 'Verified landing shard download requires 64 artifacts. Available: %s\n' "$count"
+          exit 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: replanning-shard-continuous_lander-*
+          github-token: ${{ github.token }}
+          run-id: 47734524522
+          path: results/lander-source
+      - name: Retain original uncertainty allocations and quantify feasible oracle gaps
+        run: |
+          python - <<'PY'
+          from csv import DictReader
+          from pathlib import Path
+          from confirmatory.study import write_csv
+          from wide_transfer import replanning_study
+          from wide_transfer.continual_attribution import analyze
+          from wide_transfer.oracle_gap import bound, index
+
+          output = Path('results/lander-checkpoint')
+          analyze(replanning_study, 'continuous_lander', Path('results/lander-source'), output)
+          with Path('wide_transfer/lander-feedback-witness.csv').open(newline='') as file:
+              witness = {(row['family'], row['regime']): row for row in DictReader(file) if row['arm'] == 'checked_feedback'}
+          write_csv(output / 'oracle-gap.csv', list(bound(index(output / 'cells.csv'), witness)))
+          PY
+          cat results/lander-checkpoint/attribution.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verified-family-continuous_lander
+          path: |
+            results/lander-checkpoint/
+            wide_transfer/replanning-panel-lock.json
+          if-no-files-found: error

@@ -1,0 +1,54 @@
+name: Measure attainable outcome-envelope returns
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-envelope-witness.yml'
+      - 'wide_transfer/envelope_witness.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  MUJOCO_GL: disable
+
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        family: [doorkey, ball_in_cup]
+        regime: [stationary, dynamics, objective, observation, actions]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/envelope-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt
+      - name: Evaluate a privileged policy on disjoint resets
+        env:
+          WIDE_WITNESS_FAMILY: ${{ matrix.family }}
+          WIDE_WITNESS_REGIME: ${{ matrix.regime }}
+        run: |
+          python -m wide_transfer.envelope_witness --family "$WIDE_WITNESS_FAMILY" --regime "$WIDE_WITNESS_REGIME" \
+            --output results/envelope-witness
+          cat results/envelope-witness/witness.csv
+          cat results/envelope-witness/witness.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: envelope-witness-${{ matrix.family }}-${{ matrix.regime }}
+          path: results/envelope-witness/
+          if-no-files-found: error

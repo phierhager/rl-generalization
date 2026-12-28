@@ -1,0 +1,7 @@
+draws,family,fixed_alarms,fixed_before_switch,fixed_median_post_switch_charge,law,mean_entry_prefix,original_alarms,original_before_switch,original_median_post_switch_charge,updated_alarms,updated_before_switch,updated_median_post_switch_charge
+48,native_sonar_pursuit,0,0,,actions,4.125,48,0,2862.5,48,0,1919.5
+48,native_sonar_pursuit,0,0,,stationary,4.125,0,0,,0,0,
+48,source_correlated_reports,0,0,,objective,4.25,48,0,2542.0,48,0,1516.5
+48,source_correlated_reports,0,0,,stationary,4.25,0,0,,0,0,
+48,suspension_isolation,0,0,,dynamics,4.0625,48,0,2396.5,48,0,1390.5
+48,suspension_isolation,0,0,,stationary,4.0625,0,0,,0,0,

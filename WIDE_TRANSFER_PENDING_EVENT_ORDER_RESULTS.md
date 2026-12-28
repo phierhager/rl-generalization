@@ -1,0 +1,12 @@
+# Ordered event memory recovered near-oracle gain in the disclosed obligation task
+
+All 74 jobs passed. Independent verification authenticated 72 source archives covering 9,216 paired draws. All 18 engineering histories, 36 scientific replays, and all three hosted report files matched byte for byte. The report SHA-256 is `24aa3218af070ca7e96e3ce3a956092f7d439d8acf8b1765f4765cd094e96715`. [Registration](WIDE_TRANSFER_PENDING_EVENT_ORDER.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49158048401/artifacts/16694732403) · [Signed sources](wide_transfer/pending-event-order-signed-sources.csv) · [Independent replays](wide_transfer/pending-event-order-independent-replays.csv)
+
+| Nested obligation law | Unordered gain | Ordered gain | Ordered gain lower bound | Paired lower lift | Ordered conditional harm upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Last-issued removal | 1.64% | 94.69% | 90.85% | 89.21 points | 1.92% |
+| First-issued removal | 0.19% | 94.69% | 90.85% | 90.66 points | 1.92% |
+
+Both arms used identical twelve-trace acquisitions and the same screened source/request groups and command assignments. Ordered memory found candidates and passed independent admission in all 512 draws per obligation law. Mean fitting, screening, and entry charge was 11,284 interactions in each law. The ordered arm also passed both adverse conditions, where the events were separated enough for the admitted policies to avoid the fixture's repeated-command fault. The relay produced proposals for screening and released zero policies. The rail and booking histories did not produce a role bank in these two ordinary contrasts. All scope, harm, preservation, and refusal gates passed. Preservation refers to the matched unordered control in this comparison. [Cells](wide_transfer/pending-event-order-cells.csv) · [Registered decision](wide_transfer/pending-event-order-verdict.json)
+
+Reference trajectories alone cannot distinguish the two removal laws. Even access to every future public event and issue bit leaves worst-law raw gain bounded by 63.09% before any distinguishing feedback. The ordered arm used the reference trajectories to acquire possible event roles and the independent interventions to choose which order paid under the current law. The two laws were fixed from the first reset. [Offline indistinguishability calculation](PRINCIPLE.md#bound-improvement-from-the-information-retained-at-a-commitment)

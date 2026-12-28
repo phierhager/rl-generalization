@@ -1,0 +1,40 @@
+name: Online external slip-rate engineering
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'online_external_noise.py'
+      - '.github/workflows/external-noise.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  example-maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt gymnasium==1.2.3
+      - name: Check certification on generated maps at intermediate slip rates
+        run: |
+          python -m online_external_noise --output-dir results/external-noise
+          cat results/external-noise/curves.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: frozen-lake-noise-engineering-study
+          path: results/external-noise/
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+active,ceiling_gain,ceiling_gain_given_active,draws,family,panel,regime
+0,0.0,,256,procedural_lqr,checked_command,stationary
+0,0.0,,256,procedural_lqr,checked_command,dynamics
+0,0.0,,256,procedural_lqr,checked_command,objective
+0,0.0,,256,procedural_lqr,checked_command,observation
+0,0.0,,256,procedural_lqr,checked_command,actions

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,knapsack,knapsack_available,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,knapsack,knapsack_available,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,knapsack,knapsack_available,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,knapsack,knapsack_available,1.0,stationary,0.9711450296531291,1.0,256,256
+active at the comparison time,early,knapsack,knapsack_available,0.0,stationary,0.0,0.02885497034687104,0,256
+all draws,discovered,knapsack,knapsack_available,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,knapsack,knapsack_available,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,knapsack,knapsack_available,0.9921875,dynamics,0.9543035307947777,0.9998680731743854,254,256
+initial certificate,at_edit,knapsack,knapsack_available,1.0,dynamics,0.9711450296531291,1.0,256,256
+active at the edit,early,knapsack,knapsack_available,0.96875,dynamics,0.9161789949364276,0.9929080323987112,248,256
+early alarm while active,after_alarm,knapsack,knapsack_available,0.9959677419354839,dynamics,0.960856193751454,0.9999977592366487,247,248
+repair attempted,certified,knapsack,knapsack_available,1.0,dynamics,0.9701095034909706,1.0,247,247
+fresh repair proof,repaired_active,knapsack,knapsack_available,0.9959514170040485,dynamics,0.9607005545635235,0.9999977501647426,246,247
+active at recovery,repaired_active,knapsack,knapsack_available,0.968503937007874,dynamics,0.9155373568132757,0.992851607123551,246,254
+active at recovery,renewed_active,knapsack,knapsack_available,1.0,dynamics,0.9709211609504195,1.0,254,254
+all draws,discovered,knapsack,knapsack_available,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,knapsack,knapsack_available,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,knapsack,knapsack_available,1.0,objective,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,knapsack,knapsack_available,1.0,objective,0.9711450296531291,1.0,256,256
+active at the edit,early,knapsack,knapsack_available,0.0,objective,0.0,0.02885497034687104,0,256
+early alarm while active,after_alarm,knapsack,knapsack_available,,objective,,,0,0
+repair attempted,certified,knapsack,knapsack_available,1.0,objective,0.0005555555555555556,1.0,1,1
+fresh repair proof,repaired_active,knapsack,knapsack_available,1.0,objective,0.0005555555555555556,1.0,1,1
+active at recovery,repaired_active,knapsack,knapsack_available,0.00390625,objective,2.1707395725467443e-06,0.03794170440369929,1,256
+active at recovery,renewed_active,knapsack,knapsack_available,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,discovered,knapsack,knapsack_available,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,knapsack,knapsack_available,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,knapsack,knapsack_available,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+initial certificate,at_edit,knapsack,knapsack_available,1.0,observation,0.9711450296531291,1.0,256,256
+active at the edit,early,knapsack,knapsack_available,0.96484375,observation,0.9104680355264173,0.9910980659474957,247,256
+early alarm while active,after_alarm,knapsack,knapsack_available,1.0,observation,0.9701095034909706,1.0,247,247
+repair attempted,certified,knapsack,knapsack_available,1.0,observation,0.9701095034909706,1.0,247,247
+fresh repair proof,repaired_active,knapsack,knapsack_available,0.9959514170040485,observation,0.9607005545635235,0.9999977501647426,246,247
+active at recovery,repaired_active,knapsack,knapsack_available,0.9647058823529412,observation,0.9101270457107054,0.9910627544619206,246,255
+active at recovery,renewed_active,knapsack,knapsack_available,1.0,observation,0.9710335278085828,1.0,255,255
+all draws,discovered,knapsack,knapsack_available,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,knapsack,knapsack_available,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,knapsack,knapsack_available,0.71875,actions,0.6196995332154311,0.804926664548183,184,256
+initial certificate,at_edit,knapsack,knapsack_available,1.0,actions,0.9711450296531291,1.0,256,256
+active at the edit,early,knapsack,knapsack_available,1.0,actions,0.9711450296531291,1.0,256,256
+early alarm while active,after_alarm,knapsack,knapsack_available,0.96484375,actions,0.9104680355264173,0.9910980659474957,247,256
+repair attempted,certified,knapsack,knapsack_available,0.7489878542510121,actions,0.6503436745259539,0.8324315143388845,185,247
+fresh repair proof,repaired_active,knapsack,knapsack_available,0.9945945945945946,actions,0.9478436545452836,0.999996996167032,184,185
+active at recovery,repaired_active,knapsack,knapsack_available,1.0,actions,0.9600819428770556,1.0,184,184
+active at recovery,renewed_active,knapsack,knapsack_available,1.0,actions,0.9600819428770556,1.0,184,184

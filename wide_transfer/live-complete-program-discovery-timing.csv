@@ -1,0 +1,7 @@
+after_edit_alarm,arm,carried,draws,family,fresh,fresh_by_early,law,median_alarm,median_fit_charge,median_fresh_delay,median_fresh_start,median_independent_audit,median_past_early_clock
+64,aligned_complete_program,0,64,irreversible_bottleneck_relay_assignment,64,0,objective,5806.5,4422.0,17196.5,5806.5,6968.0,4670.0
+0,frozen_service,0,64,irreversible_bottleneck_relay_assignment,0,0,objective,,,,,,
+64,raw_complete_program,0,64,irreversible_bottleneck_relay_assignment,51,0,objective,4709.5,7638,20116,4556,8040,7868
+0,aligned_complete_program,64,64,native_cribbage_public_pegging,0,0,actions,,,,,,
+0,frozen_service,0,64,native_cribbage_public_pegging,0,0,actions,,,,,,
+0,raw_complete_program,64,64,native_cribbage_public_pegging,0,0,actions,,,,,,

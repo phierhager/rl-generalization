@@ -1,0 +1,3 @@
+control_pass,draws,envelope_alarms,exposed,family,harm_upper,paid_harm,paid_harm_before_release,paid_harm_upper,potential_harm,qualified,regime,task_commands,task_episodes,unfinished
+True,256,0,0,diagnosis_unprotected,0.03002381846471015,0,0,0.03002381846471015,0,False,unspecified,0,0,0
+True,256,0,0,diagnosis_unprotected,0.03002381846471015,0,0,0.03002381846471015,0,False,misdeclared,0,0,0

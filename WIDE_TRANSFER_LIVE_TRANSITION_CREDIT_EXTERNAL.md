@@ -1,0 +1,15 @@
+# Held-out qualification of transition feedback and repair
+
+The hosted seal reproduced 23 disclosed service cases before the three new mechanisms were selected. The three arms and their gain, harm, and repair thresholds are specified in the learner seal. The known-law witness is an independent feasibility check using the public observations. Candidate fitting and repair receive only protected interaction evidence. [Sealed learner](WIDE_TRANSFER_LIVE_TRANSITION_CREDIT_FREEZE.md) · [Verified hosted seal](https://github.com/phierhager/rl-generalization/actions/runs/49134921842/artifacts/16685175693)
+
+| Family | Decision mechanism | Nominated unannounced edit |
+| --- | --- | --- |
+| Oscillator crosstalk cancellation | A continuous resonant system emits encoded sensor readings and requires a force applied against one of two channels. Unobserved velocity affects future motion. | Change the payoff channel while preserving observations for matched actions. |
+| Stochastic pallet registration | Rotation and translation compose in different orders, with stochastic actuation and sparse completion reward at handoff. | Exchange the meanings of two commands. |
+| Passive delayed relay | An early passive clue and irregular notice events determine the latent state at later commitments. A complete payoff requires several correct irreversible commitments. | Change the delay between a notice and the hidden state update. |
+
+All three families also run the other ordinary laws and two matched adverse laws. The oscillator's second adverse condition adds a delayed fault from an ordered pair of different commands. This challenges the nonrepeating schedule beyond the failure pattern that motivated it. The two refusal conditions have no authenticated protection. One advertises a floor anyway. The phase clocks come from the existing arbitrary interaction-time switch and the common early and late assessment protocol. [Task mechanics](wide_transfer/live_transition_credit_external_tasks.py) · [Independent headroom evidence](wide_transfer/live-transition-credit-external-headroom.csv)
+
+On the independent feasibility draws, every ordinary condition and switch stratum offered the current-law witness 88.17%–90.02% of oracle gain under protection. At all three nominated edits the stationary witness retained at most 4.03%, so readmission requires an actual change in decisions. These draws are reserved for task qualification. The experiment assesses 512 fresh draws per condition in four shards, with all three arms sharing a draw.
+
+The final report records offered gain, conditional and unconditional harm, initially admitted policies, transition fits, inferred cadences, transport releases and time to recertification. The qualification gates cover all ordinary laws and the nominated early edits. The earlier assembly and grid results informed the learner, so they remain development evidence. This registered cohort uses fresh draws from the three new families. [Workflow](.github/workflows/wide-transfer-live-transition-credit-external.yml)

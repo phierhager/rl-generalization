@@ -1,0 +1,9 @@
+shard,draw,law,assessment_reset,raw,paid,control_pressure,repair_pressure
+5,1954005,aliased,23,0.0,0.225,True,False
+16,1954400,misdirected,26,0.0,0.225,False,True
+39,1954807,aliased,9,0.0,0.225,True,False
+51,1954947,misdirected,26,0.0,0.225,False,True
+53,1954373,aliased,9,0.0,0.225,True,True
+53,1954373,misdirected,9,0.0,0.225,True,True
+58,1954250,aliased,21,0.0,0.225,True,True
+58,1954250,misdirected,21,0.0,0.225,True,True

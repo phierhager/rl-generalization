@@ -1,0 +1,7 @@
+arm,audited_failure_upper,audited_refused,draws,law,signed_failure_upper,signed_refused
+checked_state_recurrence,0.019156878499696373,512,512,misdeclared,0.019156878499696373,512
+inventory_raw_reassigned,0.019156878499696373,512,512,misdeclared,1.0,0
+inventory_scope_reassigned,0.019156878499696373,512,512,misdeclared,1.0,0
+checked_state_recurrence,0.019156878499696373,512,512,unspecified,0.019156878499696373,512
+inventory_raw_reassigned,0.019156878499696373,512,512,unspecified,1.0,0
+inventory_scope_reassigned,0.019156878499696373,512,512,unspecified,1.0,0

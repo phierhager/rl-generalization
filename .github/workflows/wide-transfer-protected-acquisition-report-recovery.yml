@@ -1,0 +1,71 @@
+name: Recover the protected acquisition report
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths: ['.github/workflows/wide-transfer-protected-acquisition-report-recovery.yml']
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      OMP_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify the sealed source and qualification jobs
+        run: |
+          python - <<'PY'
+          import json
+          from subprocess import check_output
+
+          origin = '/repos/phierhager/rl-generalization/actions/runs/49031004523'
+          run = json.loads(check_output(['gh', 'api', origin]))
+          jobs = json.loads(check_output(['gh', 'api', origin+'/jobs?per_page=100']))['jobs']
+          assert run['head_sha'] == '6f4347e82801df040a90c676c7940288734c5d02'
+          assert len(jobs) == 62 and sum(job['conclusion'] == 'success' for job in jobs) == 61
+          assert [job['name'] for job in jobs if job['conclusion'] != 'success'] == ['report']
+          PY
+      - run: python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          run-id: 49031004523
+          github-token: ${{ github.token }}
+          pattern: protected-acquisition-report-*
+          path: results/families/
+      - name: Assemble from the four original family fragments
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from unittest.mock import patch
+
+          from wide_transfer import protected_acquisition_study as study
+
+          assert study.lock() == '06dbbca163396898d6bca618c458ec211eae2dcc4ab4edba3332b7e6efb01ed2'
+          reports = study.previous.reports
+
+          def verdict(cells, family):
+              compatible = [cell if cell['qualified'] else dict(cell, arm=None) for cell in cells]
+              return study.verdict(compatible, family)
+
+          with patch.multiple(reports, DRAWS=study.DRAWS, ARMS=study.ARMS, matrix=study.matrix, verdict=verdict):
+              reports.assemble(study, Path('results/families'), Path('results/report'))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: protected-acquisition-report
+          path: results/report/
+          if-no-files-found: error

@@ -1,0 +1,16 @@
+approved,arm,audit,draws,family,guards,paid_loss,recovered_fields,released,value
+0,current_event,4048.0,8,cleaner,0.0,0,2.625,0.25,0.25
+0,full,4048.0,8,cleaner,0.0,0,2.625,0.25,0.25
+0,last_seen,4048.0,8,cleaner,0.0,0,2.625,0.25,0.25
+0,masked,4048.0,8,cleaner,0.0,0,2.625,0.25,0.25
+0,persistent_event,4048.0,8,cleaner,0.0,0,2.625,0.25,0.25
+0,current_event,4085.75,8,dots_and_boxes,0.0,0,3.0,0.25,0.25
+2,full,3124.5,8,dots_and_boxes,0.0,0,3.0,0.251953125,0.25390625
+0,last_seen,4086.0,8,dots_and_boxes,0.0,0,3.0,0.25,0.25
+0,masked,4086.0,8,dots_and_boxes,0.0,0,3.0,0.25,0.25
+0,persistent_event,4086.25,8,dots_and_boxes,0.0,0,3.0,0.25,0.25
+6,current_event,1039.625,8,sudoku,0.0,0,0.0,0.537109375,0.541015625
+8,full,24.5,8,sudoku,0.125,0,0.0,0.80078125,0.80078125
+6,last_seen,1039.625,8,sudoku,0.0,0,0.0,0.537109375,0.541015625
+3,masked,2536.25,8,sudoku,0.0,0,0.0,0.53125,0.53125
+6,persistent_event,1039.625,8,sudoku,0.0,0,0.0,0.537109375,0.541015625

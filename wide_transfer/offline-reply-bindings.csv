@@ -1,0 +1,3 @@
+actions_for_first,actions_for_second,compatible_models,latent_encodings,models_supporting_third,one_to_one
+0,2,2,2,1,True
+0,0 2,12,2,6,False

@@ -1,0 +1,5 @@
+assumed_harm,displacement,gain,harm_lower,harm_upper,oracle,oracle_fraction,rule,world
+0.05,0.6,0.145,0.0,0.1,0.15625,0.928,assumed_independent_outcomes,public_strata
+0.05,0.5,0.1325,0.0,0.05,0.15625,0.848,sharp_upper_harm,public_strata
+0.05,0.75,0.15375,0.05,0.05,0.15625,0.984,assumed_independent_outcomes,matched_initial_cue
+0.05,0.75,0.15375,0.05,0.05,0.15625,0.984,sharp_upper_harm,matched_initial_cue

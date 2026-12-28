@@ -1,0 +1,17 @@
+# Prospective study of separate sampling for return certificates
+
+Protected edits raised the mean selected gain after a goal change at horizon 128 to 69.2% of oracle gain in gated routing. Only 32.6% was certified within the remaining budget. This study tests whether spending a fixed amount on the cheaper fallback can yield a tighter baseline bound and certify the same selected controllers with fewer full rollouts. In an engineering pilot with 32 gated routing draws at horizon 128, the separate audit certified 61.8% of oracle gain and the paired audit certified 33.8%. [Goal-repair results](RESULTS.md#learning-replacement-segments-after-a-goal-change)
+
+## Design
+
+- Use seeds 261000–261511 in each gated routing and actuator control cell at horizons 64 and 128. Test stationary dynamics, a response reversal, and a goal change. Balance changes after the first or third productive return independently within each family and horizon. Use the same change timing for both shifted regimes within a draw.
+- Fit the bank with 2,048 short-episode interactions. Apply the protected goal-repair rule with caps of 768 for diagnosis and suffix trials and 384 for full-return screening. Freeze one selected controller and charge its actual cost. Each audit gets the same remainder of the 4,096 total interaction budget. Match independent candidate reset streams and independent fallback reset streams across methods. Keep fitting, diagnosis, screening, and confirmation streams separate.
+- The paired audit takes one full candidate rollout and one fresh fallback rollout per pair, applying the existing bounded difference e-process at level 0.025. The separate audit spends up to 128 interactions on 64 independent fallback resets and returns, preserving space for a full candidate rollout. It then audits candidate returns directly. Both methods stop on a positive certificate or insufficient remaining budget for the next trial.
+
+## Certificate
+
+For bounded observations \(Y_i\in[0,1]\), under the null mean at most \(q\), each factor \(1-f+fY_i/q\) has conditional expectation at most one for \(0<q\le1\). Use the same five fixed bet fractions as the paired audit. Average their cumulative products and invert the tests for a one-sided lower bound. Apply the test to \(1-Y_i\) on fallback returns for an upper bound and to \(Y_i\) on candidate returns for a lower bound. Allocate 0.0125 to each bound. Certify when the candidate lower bound exceeds the fallback upper bound. The union bound controls false certification at 0.025 under independent reset sampling with stable return means. Charge every reset and action.
+
+## Acceptance
+
+The primary claim is an increase of at least 0.10 of oracle-normalized certified gain in gated routing after a goal change at horizon 128. Compute paired empirical Bernstein lower bounds separately within each event timing at one-sided level 0.025 and average the two bounds with equal weight. The paired difference lies in [−1, 1] because both arms audit the same policy and use the same fallback on abstention. Report the other families, horizons, and regimes as secondary comparisons. Report the selected and certified gains, audit interactions, and simultaneous exact binomial harm bounds conditional on approval and per draw within each family, horizon, regime, timing, and method. The split audit passes this study's harm gate if each of its bounds is at most 5%. [Workflow](.github/workflows/split-audit.yml)

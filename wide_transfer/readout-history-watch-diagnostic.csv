@@ -1,0 +1,16 @@
+adaptive_alerts,adaptive_before_edit,adaptive_post_edit_median,draws,family,first_refit_approved,first_refit_missing,first_refit_unresolved,first_release_before_edit,fresh_approvals,law,no_refit,original_alerts,original_before_edit,original_post_edit_median,released
+47,0,13283,64,native_interleaved_memory,2,6,1,63,2,actions,55,13,0,15306,64
+0,0,,64,native_interleaved_memory,0,0,0,63,0,dynamics,64,0,0,,64
+46,0,12915.0,64,native_interleaved_memory,2,6,1,63,2,objective,55,13,0,15306,64
+2,0,3396.0,64,native_interleaved_memory,61,1,1,63,62,observation,1,63,0,3285,64
+0,0,,64,native_interleaved_memory,0,0,0,63,0,stationary,64,0,0,,64
+64,0,1641.5,64,ordered_authorization_journal,64,0,0,64,64,actions,0,64,0,2552.0,64
+64,0,1641.5,64,ordered_authorization_journal,64,0,0,64,64,dynamics,0,64,0,2552.0,64
+64,0,1611.0,64,ordered_authorization_journal,64,0,0,64,64,objective,0,64,0,2552.0,64
+64,0,3273.0,64,ordered_authorization_journal,30,32,0,64,30,observation,2,64,0,12620.0,64
+0,0,,64,ordered_authorization_journal,0,0,0,64,0,stationary,64,0,0,,64
+9,0,18566,64,thixotropic_conditioning,0,0,0,63,0,actions,64,0,0,,64
+9,0,18566,64,thixotropic_conditioning,0,0,0,63,0,dynamics,64,0,0,,64
+9,0,18566,64,thixotropic_conditioning,0,0,0,63,0,objective,64,0,0,,64
+1,0,3035,64,thixotropic_conditioning,64,0,0,63,64,observation,0,64,0,3413.5,64
+0,0,,64,thixotropic_conditioning,0,0,0,63,0,stationary,64,0,0,,64

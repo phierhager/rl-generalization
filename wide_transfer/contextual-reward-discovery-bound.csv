@@ -1,0 +1,5 @@
+alternatives,case,chance_uniform_exploration_sees_winner,contexts,maximum_mean_relative_gain,optimal_terminal_accuracy,ordinary_gain,protected_resets,resets_to_80,resets_to_90
+15,capture_scale,0.9999999151446395,96,0.4229166643009331,0.23055555240124415,0.25,236,981,1248
+243,investment_scale,0.5394154477907662,64,0.26215277777777746,0.016203703703703276,0.25,188,11341,13420
+15,shared_capture_winner,0.9999999151446395,1,1.0,1.0,0.25,236,11,12
+243,shared_investment_winner,0.5394154477907662,1,0.8333333333333334,0.7777777777777778,0.25,188,178,210

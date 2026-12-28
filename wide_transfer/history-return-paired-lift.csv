@@ -1,0 +1,7 @@
+control,draws,family,lift_gate,losses,mean_held_mse_delta,p,released_lift,wins
+current_readout,8,open_spiel_hanabi,False,0,-9.327392761492423e-06,1.0,0.0,0
+unpaired_history,8,open_spiel_hanabi,False,0,-2.0594486692777445e-05,1.0,0.0,0
+current_readout,8,chaotic_synchronization,False,0,3.221781497535745e-07,1.0,0.0,0
+unpaired_history,8,chaotic_synchronization,False,0,-4.2418419358839466e-07,1.0,0.0,0
+current_readout,8,delayed_diagnosis,False,2,0.0007291041572969777,0.34375,0.0076171875,4
+unpaired_history,8,delayed_diagnosis,False,2,-0.0016870588833299235,0.14453125,0.0052734375,6

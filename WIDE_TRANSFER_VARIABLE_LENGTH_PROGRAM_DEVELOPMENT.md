@@ -1,0 +1,33 @@
+# Variable commitment counts recover decisions in disclosed cutting stock
+
+The verified external portfolio made one to five deployments in several cutting-stock laws. Both complete-program parsers require a common event count capped at eight, while the simulator presents eight to eleven requests. The development learner checks for paired transitions on each reference history and allows supported counts to vary between resets. It fits from complete authenticated action tapes and records each tape at its actual length. At playback an unexpected additional commitment uses the reference. [Verified external assessment](WIDE_TRANSFER_CONTEXTUAL_PORTFOLIO_TRANSFER_EXTERNAL_RESULTS.md) · [Fixed-law implementation](wide_transfer/variable_length_program_development.py)
+
+Across eight fresh draws per law, the variable-count parser raised protected fixed-law cutting-stock gain from zero to 81.87%–87.39%. It preserved candidate gain for continuous capstan and elastic bracing on every matched condition. Censored service still supplied no eligible paired commitments. An independent score-density calculation predicts 82.95% stationary gain from 48 complete programs, conditional on recognizing offer events. At that budget it estimates a 71.98% chance of obtaining a program that reaches 80% in a randomly drawn public context. [Fixed-law rows](wide_transfer/variable-length-program-disclosed-fixed-law.csv) · [Exact sampling forecast](wide_transfer/variable-length-program-disclosed-forecast.csv)
+
+## Live admission and repair
+
+On 12 further draws per law, the live extension used the same positive gain checks, pressure tests, monitoring and approval schedule. It preserved the full recorded histories of capstan and bracing after removing its added counters. In cutting stock, a 48-program fit produced the following gains as fractions of the oracle improvement. [Live implementation](wide_transfer/variable_length_program_service_development.py) · [Matched live data](wide_transfer/variable-length-program-disclosed-live.csv)
+
+| Law | Earlier portfolio final | Variable 48 early | Variable 48 final | Variable 48 final active |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary | 0.00% | 72.81% | 79.62% | 12 / 12 |
+| Dynamics | 0.00% | 68.88% | 75.46% | 12 / 12 |
+| Objective | 0.00% | 73.49% | 80.59% | 12 / 12 |
+| Observation | 5.73% | 0.00% | 63.37% | 11 / 12 |
+| Actions | 0.00% | 68.91% | 75.65% | 12 / 12 |
+
+The 96-program arm declined variable fits when its requested sample and required audit reserve could not both fit. It reproduced the original portfolio's outputs. Both adverse laws ended with zero active controllers in all arms. Across all draws there were zero observed operating raw losses, paid losses or scope failures. The 12-draw cohorts leave the deployment-conditional 5% harm target unverified.
+
+An independent 16-draw comparison let the larger fit use up to 96 programs while preserving the full audit reserve. It fit 85 programs initially. Stationary final gain increased from 77.68% to 82.30%. Dynamics improved from 74.12% to 78.35%, the objective edit from 77.59% to 80.17%, and actions from 75.42% to 79.91%. Observation recoding still took early gain to zero and produced 57.88% final gain, compared with 57.48% at 48 programs. All adverse final checkpoints were inactive and all three arms recorded zero raw operating losses, paid losses and scope failures. [Available-budget comparison](wide_transfer/variable-length-program-disclosed-adaptive.csv)
+
+The exact score-density forecast at 95% assignment crosses 80% expected gain with 54 programs in the stationary law, 70 in dynamics and 42 after a fresh objective refit. It crosses 90% with 486, 1,211 and 246 programs respectively. Those estimates assume immediate availability of the fitted controller and the specified stable law. They describe mean gain from replay and do not count adaptation time or provide a confidence lower bound.
+
+## A global observation chart fails its own check
+
+One proposed repair aligns complete sequences of public changes while ignoring their wall-clock ages. It transports archived programs only if the observed old and current sequences support a common exact affine chart and all surviving charts propose the same program table. On 12 fresh draws per family for capstan, bracing and cutting stock, it abstained on every observation edit even after 12 calibration histories. Fresh fitting with the variable-count grammar achieved 85.21%–93.65% in the same fixed-law observation comparisons. The observation conditions can alter available information as well as codes. For example, cutting stock hides the residual capacities that contributed to the previous tokens. A validated event order can survive that edit while the affine relationship between start keys fails. [Chart check](wide_transfer/variable_program_codec_repair.py) · [Calibration data](wide_transfer/variable-program-codec-disclosed.csv)
+
+An alternative keeps each ordered assignment of archived start keys to a candidate numerical grid that is consistent with the observed event counts. It transfers a tape only where every surviving assignment gives the same tape. On 16 new disclosed cutting-stock draws, the event-count check proposed a table on 14 draws after eight calibration resets. The independent fixed-law mean was 72.73%, compared with 81.21% from a fresh complete fit and zero from the whole affine chart. Four calibration resets yielded 47.29%. The same check made zero proposals under observation recoding in capstan and bracing, where a common commitment count supplies less information about which program to use. [Event-count agreement](wide_transfer/variable_program_quotient_repair.py) · [Matched calibration data](wide_transfer/variable-program-quotient-disclosed.csv)
+
+On a further 16 live draws per cutting-stock law, the archive arm checked eight new reference histories and four separate candidate outcomes before using the standard audit. With observation recoding it nominated a rebind in 15 of 16 draws, raised early gain from zero to 16.00%, and raised final gain from 51.57% to 83.84%. Median time to the first new approval fell from 23,009 to 13,099 interactions among repaired draws. The two arms had equal gains under stationary, dynamics, objective and action laws. Both adverse laws ended with zero active controllers. The comparison recorded zero operating raw losses, paid losses and scope failures. [Live rebind comparison](wide_transfer/variable-length-program-disclosed-rebind.csv)
+
+Independent runs reproduced all 3,440 rows across the fixed-law forecast, protected fitting, live admission and archive studies.

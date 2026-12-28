@@ -1,0 +1,17 @@
+# Executed-command memory recovers syndrome control with enough protected queries
+
+The action-memory treatment recovered 83.42% of oracle-envelope gain in the nominated syndrome observation law. Both the unrestricted current-frame lookup and the static binary contrasts earned zero there. The paired lower gain lift was 29.42 percentage points against either control. Across all five ordinary syndrome laws, four reached 80% gain with action memory. Dynamics reached 78.58%. The comparison passed six of eight gates. The all-law frontier and eight-query discovery gates failed. [Prospective registration](WIDE_TRANSFER_ACTION_MEMORY_DEVELOPMENT.md) · [Hosted report](https://github.com/phierhager/rl-generalization/actions/runs/49841798845/artifacts/17020813601)
+
+| Syndrome law | Existing frame lookup | Static contrasts | Action memory | Near-ceiling by 8 | Near-ceiling by 16 | Action memory selected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stationary | 0% | 0% | 83.42% | 15/32 | 25/32 | 27/32 |
+| Dynamics | 0% | 0% | 78.58% | 14/32 | 24/32 | 26/32 |
+| Objective | 0% | 0% | 92.67% | 14/32 | 29/32 | 30/32 |
+| Observation | 0% | 0% | 83.42% | 15/32 | 25/32 | 27/32 |
+| Actions | 0.06% | 0% | 89.58% | 19/32 | 27/32 | 29/32 |
+
+The arms shared the same checked frames, eight scouts, 16 follow-up queries, six screen resets and 96 independent assessment resets. The distinction was whether the policy could carry a persistent state updated by its executed commitments. On observation draws with a selected action-memory policy, gain averaged 98.87%. The remaining five draws supplied zero gain. In dynamics, selected policies averaged 96.72%, and six of 32 draws supplied zero gain. The 80% short-query target required at least 26 successes in the nominated law. By query eight the learner had found 15. The analytical query-budget model likewise limits average eight-query gain to 76.74% under a uniform unknown carried-state binding and an uninformative scout. The real development cohort fixes a declared environment law and tests fresh trajectories. [Registered cells](wide_transfer/action-memory-development-cells.csv) · [Query-budget analysis](OFFLINE_ACTION_MEMORY_QUERY_BUDGET.md)
+
+The action-memory arm exactly preserved all 21 ordinary control-cell mean gains and selected static memory on all 160 Hanabi draws. Dispatch retained 99.10% in each fixed law, including the objective law where the prior live experiment reached 63.25% because it spent only eight queries on repair. There were no recorded raw losses, and both unavailable-scope controls refused at zero spend. Each law was fixed before fitting. Evidence on timely recertification after arbitrary-time changes requires the live comparison. [Registered verdict](wide_transfer/action-memory-development-verdict.json) · [Previous live dispatch attribution](WIDE_TRANSFER_LIVE_FRAME_MEMORY_EXTERNAL_RESULTS.md#the-dispatch-learner-found-enough-evidence-in-about-two-thirds-of-repairs)
+
+All 34 GitHub Actions jobs succeeded. The 33 authenticated source archives reproduced the hosted report byte for byte. Independent execution exactly matched all 3,456 scientific and 108 engineering arm records. The report SHA-256 is `e83a0d3f2814063e5cf267fcd69d1c104a38fd574780baa215072c3779dcd9e2`. [Verification](wide_transfer/action-memory-development-verification.json) · [Verified source archives](wide_transfer/action-memory-development-signed-sources.csv)

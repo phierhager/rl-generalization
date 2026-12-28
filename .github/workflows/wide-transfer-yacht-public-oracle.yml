@@ -1,0 +1,45 @@
+name: Solve Yacht under the registered public information
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-yacht-public-oracle.yml'
+      - 'wide_transfer/yacht_public_oracle.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        law: [stationary, dynamics, objective, observation, actions]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/checked-command-requirements.txt
+      - run: python -m pip install -r wide_transfer/checked-command-requirements.txt
+      - env:
+          LAW: ${{ matrix.law }}
+        run: python -m wide_transfer.yacht_public_oracle --law "$LAW" --output results/oracle
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: yacht-public-oracle-${{ matrix.law }}
+          path: results/oracle/
+          if-no-files-found: error

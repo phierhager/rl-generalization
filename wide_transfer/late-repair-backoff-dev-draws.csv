@@ -1,0 +1,757 @@
+approved,arm,audit_losses,draw,family,finish,fitted_stage,fresh_raw_losses,law,mapping,offered_gain,phase,released,screen_interactions,start
+True,reaudit_incumbent,0,1165088,fuel_cell_hydration,44968,substitute,0,observation,,0.4114645198244531,sampled,True,0,37884
+True,reaudit_incumbent,0,1165088,fuel_cell_hydration,44968,substitute,0,observation,,0.4114645198244531,final,True,0,37884
+True,screen_one_remapping,1,1165088,fuel_cell_hydration,49963,substitute,0,observation,"(1, 3)",0.41145445100761974,sampled,True,1056,37884
+True,screen_one_remapping,1,1165088,fuel_cell_hydration,49963,substitute,0,observation,"(1, 3)",0.41145445100761974,final,True,1056,37884
+True,reaudit_incumbent,0,1165232,latent_restless_allocation,48915,challenge,0,objective,,0.564620625,sampled,True,0,41535
+True,reaudit_incumbent,0,1165232,latent_restless_allocation,48915,challenge,0,objective,,0.564620625,final,True,0,41535
+True,screen_one_remapping,0,1165232,latent_restless_allocation,49860,challenge,0,objective,"(1, 3)",0.711609375,sampled,True,1080,41535
+True,screen_one_remapping,0,1165232,latent_restless_allocation,49860,challenge,0,objective,"(1, 3)",0.711609375,final,True,1080,41535
+True,reaudit_incumbent,0,1164848,latent_restless_allocation,46260,challenge,0,observation,,0.44422395833333334,sampled,True,0,38655
+True,reaudit_incumbent,0,1164848,latent_restless_allocation,46260,challenge,0,observation,,0.44422395833333334,final,True,0,38655
+True,screen_one_remapping,0,1164848,latent_restless_allocation,46260,challenge,0,observation,"(1, 0)",0.8282812499999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1164848,latent_restless_allocation,46260,challenge,0,observation,"(1, 0)",0.8282812499999999,final,True,1080,38655
+True,reaudit_incumbent,0,1166096,native_repeated_response,46655,challenge,0,objective,,0.6586666666666666,sampled,True,0,39861
+True,reaudit_incumbent,0,1166096,native_repeated_response,46655,challenge,0,objective,,0.6586666666666666,final,True,0,39861
+True,screen_one_remapping,0,1166096,native_repeated_response,47214,challenge,0,objective,"(1, 2)",0.9104166666666665,sampled,True,1032,39861
+True,screen_one_remapping,0,1166096,native_repeated_response,47214,challenge,0,objective,"(1, 2)",0.9104166666666665,final,True,1032,39861
+True,reaudit_incumbent,0,1166529,fuel_cell_hydration,45892,substitute,0,observation,,0.41092286572582676,sampled,True,0,37884
+True,reaudit_incumbent,0,1166529,fuel_cell_hydration,45892,substitute,0,observation,,0.41092286572582676,final,True,0,37884
+True,screen_one_remapping,0,1166529,fuel_cell_hydration,46948,substitute,0,observation,,0.41092286572582676,sampled,True,1056,37884
+True,screen_one_remapping,0,1166529,fuel_cell_hydration,46948,substitute,0,observation,,0.41092286572582676,final,True,1056,37884
+True,reaudit_incumbent,0,1165281,latent_restless_allocation,45315,challenge,0,objective,,0.6856842708333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165281,latent_restless_allocation,45315,challenge,0,objective,,0.6856842708333333,final,True,0,38655
+True,screen_one_remapping,0,1165281,latent_restless_allocation,46395,challenge,0,objective,"(1, 2)",0.8509555729166666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165281,latent_restless_allocation,46395,challenge,0,objective,"(1, 2)",0.8509555729166666,final,True,1080,38655
+True,reaudit_incumbent,0,1165617,latent_restless_allocation,48645,challenge,0,observation,,0.5053802083333333,sampled,True,0,41535
+True,reaudit_incumbent,0,1165617,latent_restless_allocation,48645,challenge,0,observation,,0.5053802083333333,final,True,0,41535
+True,screen_one_remapping,0,1165617,latent_restless_allocation,49725,challenge,0,observation,,0.5053802083333333,sampled,True,1080,41535
+True,screen_one_remapping,0,1165617,latent_restless_allocation,49725,challenge,0,observation,,0.5053802083333333,final,True,1080,41535
+True,reaudit_incumbent,0,1165810,fuel_cell_hydration,45144,substitute,0,observation,,0.5292980616680389,sampled,True,0,37884
+True,reaudit_incumbent,0,1165810,fuel_cell_hydration,45144,substitute,0,observation,,0.5292980616680389,final,True,0,37884
+True,screen_one_remapping,0,1165810,fuel_cell_hydration,45936,substitute,0,observation,"(1, 0)",0.804164282300492,sampled,True,1056,37884
+True,screen_one_remapping,0,1165810,fuel_cell_hydration,45936,substitute,0,observation,"(1, 0)",0.804164282300492,final,True,1056,37884
+True,reaudit_incumbent,0,1165570,latent_restless_allocation,46125,challenge,0,objective,,0.36236265624999997,sampled,True,0,38655
+True,reaudit_incumbent,0,1165570,latent_restless_allocation,46125,challenge,0,objective,,0.36236265624999997,final,True,0,38655
+True,screen_one_remapping,1,1165570,latent_restless_allocation,51549,challenge,2,objective,"(1, 3)",0.2861611111111111,sampled,True,1080,38655
+True,screen_one_remapping,1,1165570,latent_restless_allocation,51549,challenge,2,objective,"(1, 3)",0.2861611111111111,final,True,1080,38655
+True,reaudit_incumbent,0,1165234,latent_restless_allocation,46845,challenge,0,observation,,0.3887083333333334,sampled,True,0,38655
+True,reaudit_incumbent,0,1165234,latent_restless_allocation,46845,challenge,0,observation,,0.3887083333333334,final,True,0,38655
+True,screen_one_remapping,0,1165234,latent_restless_allocation,45855,challenge,0,observation,"(1, 0)",0.8284791666666665,sampled,True,1080,38655
+True,screen_one_remapping,0,1165234,latent_restless_allocation,45855,challenge,0,observation,"(1, 0)",0.8284791666666665,final,True,1080,38655
+True,reaudit_incumbent,0,1165330,native_repeated_response,52288,challenge,0,objective,,0.6574791666666666,sampled,True,0,45365
+True,reaudit_incumbent,0,1165330,native_repeated_response,52288,challenge,0,objective,,0.6574791666666666,final,True,0,45365
+True,screen_one_remapping,0,1165330,native_repeated_response,53277,challenge,0,objective,"(1, 3)",0.9302083333333333,sampled,True,1032,45365
+True,screen_one_remapping,0,1165330,native_repeated_response,53277,challenge,0,objective,"(1, 3)",0.9302083333333333,final,True,1032,45365
+True,reaudit_incumbent,0,1165907,fuel_cell_hydration,44352,recourse,0,objective,,0.42345322566141674,sampled,True,0,37884
+True,reaudit_incumbent,0,1165907,fuel_cell_hydration,44352,recourse,0,objective,,0.42345322566141674,final,True,0,37884
+True,screen_one_remapping,0,1165907,fuel_cell_hydration,45364,recourse,0,objective,"(1, 2)",0.5677840082233186,sampled,True,1056,37884
+True,screen_one_remapping,0,1165907,fuel_cell_hydration,45364,recourse,0,objective,"(1, 2)",0.5677840082233186,final,True,1056,37884
+False,reaudit_incumbent,0,1165283,fuel_cell_hydration,54252,recourse,0,observation,,0.0,sampled,False,0,37884
+False,reaudit_incumbent,0,1165283,fuel_cell_hydration,54252,recourse,0,observation,,0.0,final,False,0,37884
+True,screen_one_remapping,0,1165283,fuel_cell_hydration,45364,recourse,0,observation,"(1, 0)",0.8427603501605581,sampled,True,1056,37884
+True,screen_one_remapping,0,1165283,fuel_cell_hydration,45364,recourse,0,observation,"(1, 0)",0.8427603501605581,final,True,1056,37884
+True,reaudit_incumbent,0,1165187,latent_restless_allocation,48915,challenge,0,objective,,0.6151368749999999,sampled,True,0,41535
+True,reaudit_incumbent,0,1165187,latent_restless_allocation,48915,challenge,0,objective,,0.6151368749999999,final,True,0,41535
+True,screen_one_remapping,0,1165187,latent_restless_allocation,49950,challenge,0,objective,"(1, 2)",0.808984375,sampled,True,1080,41535
+True,screen_one_remapping,0,1165187,latent_restless_allocation,49950,challenge,0,objective,"(1, 2)",0.808984375,final,True,1080,41535
+False,reaudit_incumbent,0,1165235,latent_restless_allocation,55395,challenge,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1165235,latent_restless_allocation,55395,challenge,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1165235,latent_restless_allocation,48195,challenge,0,observation,"(2, 1)",0.424234375,sampled,True,1080,38655
+True,screen_one_remapping,0,1165235,latent_restless_allocation,48195,challenge,0,observation,"(2, 1)",0.424234375,final,True,1080,38655
+True,reaudit_incumbent,0,1166004,fuel_cell_hydration,49852,challenge,0,objective,,0.6543075161374842,sampled,True,0,43516
+True,reaudit_incumbent,0,1166004,fuel_cell_hydration,49852,challenge,0,objective,,0.6543075161374842,final,True,0,43516
+True,screen_one_remapping,0,1166004,fuel_cell_hydration,50820,challenge,0,objective,"(1, 2)",0.862079789781938,sampled,True,1056,43516
+True,screen_one_remapping,0,1166004,fuel_cell_hydration,50820,challenge,0,objective,"(1, 2)",0.862079789781938,final,True,1056,43516
+True,reaudit_incumbent,0,1166388,fuel_cell_hydration,45188,recourse,0,observation,,0.3525648007140412,sampled,True,0,37884
+True,reaudit_incumbent,0,1166388,fuel_cell_hydration,45188,recourse,0,observation,,0.3525648007140412,final,True,0,37884
+True,screen_one_remapping,0,1166388,fuel_cell_hydration,45232,recourse,0,observation,"(1, 0)",0.7447568883551853,sampled,True,1056,37884
+True,screen_one_remapping,0,1166388,fuel_cell_hydration,45232,recourse,0,observation,"(1, 0)",0.7447568883551853,final,True,1056,37884
+True,reaudit_incumbent,0,1164900,latent_restless_allocation,45360,challenge,0,objective,,0.6009640625,sampled,True,0,38655
+True,reaudit_incumbent,0,1164900,latent_restless_allocation,45360,challenge,0,objective,,0.6009640625,final,True,0,38655
+True,screen_one_remapping,0,1164900,latent_restless_allocation,46305,challenge,0,objective,"(1, 3)",0.8458958333333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1164900,latent_restless_allocation,46305,challenge,0,objective,"(1, 3)",0.8458958333333332,final,True,1080,38655
+False,reaudit_incumbent,0,1166724,latent_restless_allocation,55395,challenge,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1166724,latent_restless_allocation,55395,challenge,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1166724,latent_restless_allocation,46530,challenge,0,observation,"(1, 0)",0.8498541666666667,sampled,True,1080,38655
+True,screen_one_remapping,0,1166724,latent_restless_allocation,46530,challenge,0,observation,"(1, 0)",0.8498541666666667,final,True,1080,38655
+True,reaudit_incumbent,0,1166197,fuel_cell_hydration,45188,substitute,0,observation,,0.41107667786695384,sampled,True,0,37884
+True,reaudit_incumbent,0,1166197,fuel_cell_hydration,45188,substitute,0,observation,,0.41107667786695384,final,True,0,37884
+True,screen_one_remapping,0,1166197,fuel_cell_hydration,46244,substitute,0,observation,,0.41107667786695384,sampled,True,1056,37884
+True,screen_one_remapping,0,1166197,fuel_cell_hydration,46244,substitute,0,observation,,0.41107667786695384,final,True,1056,37884
+True,reaudit_incumbent,0,1165189,latent_restless_allocation,45135,challenge,0,objective,,0.5685116666666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165189,latent_restless_allocation,45135,challenge,0,objective,,0.5685116666666666,final,True,0,38655
+True,screen_one_remapping,0,1165189,latent_restless_allocation,46215,challenge,0,objective,"(1, 2)",0.7747447916666665,sampled,True,1080,38655
+True,screen_one_remapping,0,1165189,latent_restless_allocation,46215,challenge,0,objective,"(1, 2)",0.7747447916666665,final,True,1080,38655
+True,reaudit_incumbent,0,1165141,latent_restless_allocation,45180,recourse,0,observation,,0.4641145833333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165141,latent_restless_allocation,45180,recourse,0,observation,,0.4641145833333333,final,True,0,38655
+True,screen_one_remapping,0,1165141,latent_restless_allocation,46260,recourse,0,observation,,0.4641145833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1165141,latent_restless_allocation,46260,recourse,0,observation,,0.4641145833333333,final,True,1080,38655
+True,reaudit_incumbent,0,1165190,fuel_cell_hydration,47168,challenge,0,objective,,0.6138072491366323,sampled,True,0,40700
+True,reaudit_incumbent,0,1165190,fuel_cell_hydration,47168,challenge,0,objective,,0.6138072491366323,final,True,0,40700
+True,screen_one_remapping,0,1165190,fuel_cell_hydration,48136,challenge,0,objective,"(1, 2)",0.8426358852080061,sampled,True,1056,40700
+True,screen_one_remapping,0,1165190,fuel_cell_hydration,48136,challenge,0,objective,"(1, 2)",0.8426358852080061,final,True,1056,40700
+True,reaudit_incumbent,0,1165094,fuel_cell_hydration,44396,substitute,0,observation,,0.4701083532428076,sampled,True,0,37884
+True,reaudit_incumbent,0,1165094,fuel_cell_hydration,44396,substitute,0,observation,,0.4701083532428076,final,True,0,37884
+True,screen_one_remapping,0,1165094,fuel_cell_hydration,45452,substitute,0,observation,,0.4701083532428076,sampled,True,1056,37884
+True,screen_one_remapping,0,1165094,fuel_cell_hydration,45452,substitute,0,observation,,0.4701083532428076,final,True,1056,37884
+True,reaudit_incumbent,0,1166198,latent_restless_allocation,45900,challenge,0,objective,,0.41505895833333334,sampled,True,0,38655
+True,reaudit_incumbent,0,1166198,latent_restless_allocation,45900,challenge,0,objective,,0.41505895833333334,final,True,0,38655
+True,screen_one_remapping,0,1166198,latent_restless_allocation,46980,challenge,0,objective,"(1, 3)",0.38504687499999996,sampled,True,1080,38655
+True,screen_one_remapping,0,1166198,latent_restless_allocation,46980,challenge,0,objective,"(1, 3)",0.38504687499999996,final,True,1080,38655
+True,reaudit_incumbent,0,1164806,latent_restless_allocation,51930,challenge,0,observation,,0.3866302083333333,sampled,True,0,44415
+True,reaudit_incumbent,0,1164806,latent_restless_allocation,51930,challenge,0,observation,,0.3866302083333333,final,True,0,44415
+True,screen_one_remapping,0,1164806,latent_restless_allocation,52290,challenge,0,observation,"(1, 0)",0.7739531249999999,sampled,True,1080,44415
+True,screen_one_remapping,0,1164806,latent_restless_allocation,52290,challenge,0,observation,"(1, 0)",0.7739531249999999,final,True,1080,44415
+True,reaudit_incumbent,0,1166390,native_repeated_response,47558,challenge,0,objective,,0.55159375,sampled,True,0,39861
+True,reaudit_incumbent,0,1166390,native_repeated_response,47558,challenge,0,objective,,0.55159375,final,True,0,39861
+True,screen_one_remapping,0,1166390,native_repeated_response,48590,challenge,0,objective,"(1, 2)",0.771875,sampled,True,1032,39861
+True,screen_one_remapping,0,1166390,native_repeated_response,48590,challenge,0,objective,"(1, 2)",0.771875,final,True,1032,39861
+True,reaudit_incumbent,0,1165335,fuel_cell_hydration,44572,substitute,0,observation,,0.4707114880188142,sampled,True,0,37884
+True,reaudit_incumbent,0,1165335,fuel_cell_hydration,44572,substitute,0,observation,,0.4707114880188142,final,True,0,37884
+True,screen_one_remapping,0,1165335,fuel_cell_hydration,45628,substitute,0,observation,,0.4707114880188142,sampled,True,1056,37884
+True,screen_one_remapping,0,1165335,fuel_cell_hydration,45628,substitute,0,observation,,0.4707114880188142,final,True,1056,37884
+True,reaudit_incumbent,0,1165095,latent_restless_allocation,45720,challenge,0,objective,,0.4160821875,sampled,True,0,38655
+True,reaudit_incumbent,0,1165095,latent_restless_allocation,45720,challenge,0,objective,,0.4160821875,final,True,0,38655
+True,screen_one_remapping,0,1165095,latent_restless_allocation,46800,challenge,0,objective,,0.4160821875,sampled,True,1080,38655
+True,screen_one_remapping,0,1165095,latent_restless_allocation,46800,challenge,0,objective,,0.4160821875,final,True,1080,38655
+True,reaudit_incumbent,0,1164999,latent_restless_allocation,46035,recourse,0,observation,,0.4609479166666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1164999,latent_restless_allocation,46035,recourse,0,observation,,0.4609479166666666,final,True,0,38655
+True,screen_one_remapping,0,1164999,latent_restless_allocation,47115,recourse,0,observation,,0.4609479166666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1164999,latent_restless_allocation,47115,recourse,0,observation,,0.4609479166666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165719,native_repeated_response,46999,recourse,0,observation,,0.4354166666666666,sampled,True,0,39861
+True,reaudit_incumbent,0,1165719,native_repeated_response,46999,recourse,0,observation,,0.4354166666666666,final,True,0,39861
+True,screen_one_remapping,0,1165719,native_repeated_response,48031,recourse,0,observation,,0.4354166666666666,sampled,True,1032,39861
+True,screen_one_remapping,0,1165719,native_repeated_response,48031,recourse,0,observation,,0.4354166666666666,final,True,1032,39861
+True,reaudit_incumbent,0,1164904,fuel_cell_hydration,44616,recourse,0,objective,,0.6432791311693592,sampled,True,0,37884
+True,reaudit_incumbent,0,1164904,fuel_cell_hydration,44616,recourse,0,objective,,0.6432791311693592,final,True,0,37884
+True,screen_one_remapping,0,1164904,fuel_cell_hydration,45364,recourse,0,objective,"(1, 3)",0.8819848583454037,sampled,True,1056,37884
+True,screen_one_remapping,0,1164904,fuel_cell_hydration,45364,recourse,0,objective,"(1, 3)",0.8819848583454037,final,True,1056,37884
+True,reaudit_incumbent,0,1164904,fuel_cell_hydration,44792,recourse,0,observation,,0.43175607280245726,sampled,True,0,37884
+True,reaudit_incumbent,0,1164904,fuel_cell_hydration,44792,recourse,0,observation,,0.43175607280245726,final,True,0,37884
+True,screen_one_remapping,0,1164904,fuel_cell_hydration,45848,recourse,0,observation,,0.43175607280245726,sampled,True,1056,37884
+True,screen_one_remapping,0,1164904,fuel_cell_hydration,45848,recourse,0,observation,,0.43175607280245726,final,True,1056,37884
+True,reaudit_incumbent,0,1164808,latent_restless_allocation,45630,challenge,0,objective,,0.3901293749999999,sampled,True,0,38655
+True,reaudit_incumbent,0,1164808,latent_restless_allocation,45630,challenge,0,objective,,0.3901293749999999,final,True,0,38655
+True,screen_one_remapping,1,1164808,latent_restless_allocation,50469,challenge,0,objective,"(1, 3)",0.44471875,sampled,True,1080,38655
+True,screen_one_remapping,1,1164808,latent_restless_allocation,50469,challenge,0,objective,"(1, 3)",0.44471875,final,True,1080,38655
+True,reaudit_incumbent,0,1164808,latent_restless_allocation,45315,recourse,0,observation,,0.5798958333333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164808,latent_restless_allocation,45315,recourse,0,observation,,0.5798958333333333,final,True,0,38655
+True,screen_one_remapping,0,1164808,latent_restless_allocation,46350,recourse,0,observation,"(1, 0)",0.7336770833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1164808,latent_restless_allocation,46350,recourse,0,observation,"(1, 0)",0.7336770833333333,final,True,1080,38655
+False,reaudit_incumbent,0,1164953,fuel_cell_hydration,54252,recourse,0,observation,,0.0,sampled,False,0,37884
+False,reaudit_incumbent,0,1164953,fuel_cell_hydration,54252,recourse,0,observation,,0.0,final,False,0,37884
+False,screen_one_remapping,0,1164953,fuel_cell_hydration,55308,recourse,0,observation,,0.0,sampled,False,1056,37884
+False,screen_one_remapping,0,1164953,fuel_cell_hydration,55308,recourse,0,observation,,0.0,final,False,1056,37884
+True,reaudit_incumbent,0,1165049,latent_restless_allocation,45630,challenge,0,objective,,0.7032038541666665,sampled,True,0,38655
+True,reaudit_incumbent,0,1165049,latent_restless_allocation,45630,challenge,0,objective,,0.7032038541666665,final,True,0,38655
+True,screen_one_remapping,0,1165049,latent_restless_allocation,46710,challenge,0,objective,,0.7032038541666665,sampled,True,1080,38655
+True,screen_one_remapping,0,1165049,latent_restless_allocation,46710,challenge,0,objective,,0.7032038541666665,final,True,1080,38655
+True,reaudit_incumbent,0,1165001,latent_restless_allocation,45405,recourse,0,observation,,0.4615416666666667,sampled,True,0,38655
+True,reaudit_incumbent,0,1165001,latent_restless_allocation,45405,recourse,0,observation,,0.4615416666666667,final,True,0,38655
+True,screen_one_remapping,0,1165001,latent_restless_allocation,46485,recourse,0,observation,,0.4615416666666667,sampled,True,1080,38655
+True,screen_one_remapping,0,1165001,latent_restless_allocation,46485,recourse,0,observation,,0.4615416666666667,final,True,1080,38655
+True,reaudit_incumbent,0,1165817,native_repeated_response,49536,challenge,0,objective,,0.5806875,sampled,True,0,42613
+True,reaudit_incumbent,0,1165817,native_repeated_response,49536,challenge,0,objective,,0.5806875,final,True,0,42613
+True,screen_one_remapping,0,1165817,native_repeated_response,50568,challenge,0,objective,"(1, 2)",0.8114583333333333,sampled,True,1032,42613
+True,screen_one_remapping,0,1165817,native_repeated_response,50568,challenge,0,objective,"(1, 2)",0.8114583333333333,final,True,1032,42613
+True,reaudit_incumbent,0,1166249,native_repeated_response,51643,challenge,0,observation,,0.5739583333333332,sampled,True,0,45365
+True,reaudit_incumbent,0,1166249,native_repeated_response,51643,challenge,0,observation,,0.5739583333333332,final,True,0,45365
+True,screen_one_remapping,0,1166249,native_repeated_response,52675,challenge,0,observation,"(1, 0)",0.8312499999999999,sampled,True,1032,45365
+True,screen_one_remapping,0,1166249,native_repeated_response,52675,challenge,0,observation,"(1, 0)",0.8312499999999999,final,True,1032,45365
+True,reaudit_incumbent,0,1165722,fuel_cell_hydration,56408,selection,0,objective,,0.5275220449221975,sampled,True,0,49148
+True,reaudit_incumbent,0,1165722,fuel_cell_hydration,56408,selection,0,objective,,0.5275220449221975,final,True,0,49148
+True,screen_one_remapping,0,1165722,fuel_cell_hydration,57464,selection,0,objective,"(1, 2)",0.7249323844199244,sampled,True,1056,49148
+True,screen_one_remapping,0,1165722,fuel_cell_hydration,57464,selection,0,objective,"(1, 2)",0.7249323844199244,final,True,1056,49148
+True,reaudit_incumbent,0,1165242,fuel_cell_hydration,45804,recourse,0,observation,,0.3914840055403201,sampled,True,0,37884
+True,reaudit_incumbent,0,1165242,fuel_cell_hydration,45804,recourse,0,observation,,0.3914840055403201,final,True,0,37884
+True,screen_one_remapping,0,1165242,fuel_cell_hydration,46860,recourse,0,observation,,0.3914840055403201,sampled,True,1056,37884
+True,screen_one_remapping,0,1165242,fuel_cell_hydration,46860,recourse,0,observation,,0.3914840055403201,final,True,1056,37884
+True,reaudit_incumbent,0,1164906,latent_restless_allocation,45090,challenge,0,objective,,0.39003635416666654,sampled,True,0,38655
+True,reaudit_incumbent,0,1164906,latent_restless_allocation,45090,challenge,0,objective,,0.39003635416666654,final,True,0,38655
+True,screen_one_remapping,0,1164906,latent_restless_allocation,46170,challenge,1,objective,"(1, 3)",0.3360493055555555,sampled,True,1080,38655
+True,screen_one_remapping,0,1164906,latent_restless_allocation,46170,challenge,1,objective,"(1, 3)",0.3360493055555555,final,True,1080,38655
+True,reaudit_incumbent,0,1165578,latent_restless_allocation,45450,challenge,0,observation,,0.48440104166666664,sampled,True,0,38655
+True,reaudit_incumbent,0,1165578,latent_restless_allocation,45450,challenge,0,observation,,0.48440104166666664,final,True,0,38655
+True,screen_one_remapping,0,1165578,latent_restless_allocation,46530,challenge,0,observation,,0.48440104166666664,sampled,True,1080,38655
+True,screen_one_remapping,0,1165578,latent_restless_allocation,46530,challenge,0,observation,,0.48440104166666664,final,True,1080,38655
+True,reaudit_incumbent,0,1165099,latent_restless_allocation,45810,challenge,0,objective,,0.4093381770833333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165099,latent_restless_allocation,45810,challenge,0,objective,,0.4093381770833333,final,True,0,38655
+True,screen_one_remapping,1,1165099,latent_restless_allocation,50424,challenge,0,objective,"(1, 3)",0.4562681770833334,sampled,True,1080,38655
+True,screen_one_remapping,1,1165099,latent_restless_allocation,50424,challenge,0,objective,"(1, 3)",0.4562681770833334,final,True,1080,38655
+True,reaudit_incumbent,0,1165099,latent_restless_allocation,45180,challenge,0,observation,,0.5619843749999999,sampled,True,0,38655
+True,reaudit_incumbent,0,1165099,latent_restless_allocation,45180,challenge,0,observation,,0.5619843749999999,final,True,0,38655
+True,screen_one_remapping,0,1165099,latent_restless_allocation,46080,challenge,0,observation,"(1, 0)",0.7755364583333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1165099,latent_restless_allocation,46080,challenge,0,observation,"(1, 0)",0.7755364583333332,final,True,1080,38655
+True,reaudit_incumbent,0,1166203,native_repeated_response,47644,recourse,0,observation,,0.41562499999999997,sampled,True,0,39861
+True,reaudit_incumbent,0,1166203,native_repeated_response,47644,recourse,0,observation,,0.41562499999999997,final,True,0,39861
+True,screen_one_remapping,0,1166203,native_repeated_response,47558,recourse,0,observation,"(1, 0)",0.8312499999999999,sampled,True,1032,39861
+True,screen_one_remapping,0,1166203,native_repeated_response,47558,recourse,0,observation,"(1, 0)",0.8312499999999999,final,True,1032,39861
+True,reaudit_incumbent,0,1165628,fuel_cell_hydration,45584,recourse,0,observation,,0.3719176033252345,sampled,True,0,37884
+True,reaudit_incumbent,0,1165628,fuel_cell_hydration,45584,recourse,0,observation,,0.3719176033252345,final,True,0,37884
+True,screen_one_remapping,0,1165628,fuel_cell_hydration,46640,recourse,0,observation,,0.3719176033252345,sampled,True,1056,37884
+True,screen_one_remapping,0,1165628,fuel_cell_hydration,46640,recourse,0,observation,,0.3719176033252345,final,True,1056,37884
+True,reaudit_incumbent,0,1165196,latent_restless_allocation,54675,selection,0,objective,,0.5390735416666667,sampled,True,0,47295
+True,reaudit_incumbent,0,1165196,latent_restless_allocation,54675,selection,0,objective,,0.5390735416666667,final,True,0,47295
+True,screen_one_remapping,0,1165196,latent_restless_allocation,55620,selection,0,objective,"(1, 2)",0.7532708333333332,sampled,True,1080,47295
+True,screen_one_remapping,0,1165196,latent_restless_allocation,55620,selection,0,objective,"(1, 2)",0.7532708333333332,final,True,1080,47295
+True,reaudit_incumbent,0,1165820,latent_restless_allocation,45945,challenge,0,observation,,0.4098854166666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165820,latent_restless_allocation,45945,challenge,0,observation,,0.4098854166666666,final,True,0,38655
+True,screen_one_remapping,0,1165820,latent_restless_allocation,47025,challenge,0,observation,,0.4098854166666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165820,latent_restless_allocation,47025,challenge,0,observation,,0.4098854166666666,final,True,1080,38655
+True,reaudit_incumbent,0,1164861,latent_restless_allocation,45315,challenge,0,objective,,0.3810598437499999,sampled,True,0,38655
+True,reaudit_incumbent,0,1164861,latent_restless_allocation,45315,challenge,0,objective,,0.3810598437499999,final,True,0,38655
+True,screen_one_remapping,2,1164861,latent_restless_allocation,53013,challenge,0,objective,"(1, 3)",0.3894010416666666,sampled,True,1080,38655
+True,screen_one_remapping,2,1164861,latent_restless_allocation,53013,challenge,0,objective,"(1, 3)",0.3894010416666666,final,True,1080,38655
+False,reaudit_incumbent,0,1164861,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1164861,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1164861,latent_restless_allocation,46080,recourse,0,observation,"(1, 0)",0.7873124999999997,sampled,True,1080,38655
+True,screen_one_remapping,0,1164861,latent_restless_allocation,46080,recourse,0,observation,"(1, 0)",0.7873124999999997,final,True,1080,38655
+True,reaudit_incumbent,0,1166829,native_repeated_response,46483,challenge,0,observation,,0.4749999999999999,sampled,True,0,39861
+True,reaudit_incumbent,0,1166829,native_repeated_response,46483,challenge,0,observation,,0.4749999999999999,final,True,0,39861
+True,screen_one_remapping,0,1166829,native_repeated_response,47386,challenge,0,observation,"(1, 0)",0.8114583333333333,sampled,True,1032,39861
+True,screen_one_remapping,0,1166829,native_repeated_response,47386,challenge,0,observation,"(1, 0)",0.8114583333333333,final,True,1032,39861
+True,reaudit_incumbent,0,1165822,fuel_cell_hydration,55924,selection,0,objective,,0.6421449940563386,sampled,True,0,49148
+True,reaudit_incumbent,0,1165822,fuel_cell_hydration,55924,selection,0,objective,,0.6421449940563386,final,True,0,49148
+True,screen_one_remapping,0,1165822,fuel_cell_hydration,56760,selection,0,objective,"(1, 2)",0.880893534809347,sampled,True,1056,49148
+True,screen_one_remapping,0,1165822,fuel_cell_hydration,56760,selection,0,objective,"(1, 2)",0.880893534809347,final,True,1056,49148
+True,reaudit_incumbent,0,1165342,fuel_cell_hydration,44352,substitute,0,observation,,0.509502908319326,sampled,True,0,37884
+True,reaudit_incumbent,0,1165342,fuel_cell_hydration,44352,substitute,0,observation,,0.509502908319326,final,True,0,37884
+True,screen_one_remapping,0,1165342,fuel_cell_hydration,45408,substitute,0,observation,,0.509502908319326,sampled,True,1056,37884
+True,screen_one_remapping,0,1165342,fuel_cell_hydration,45408,substitute,0,observation,,0.509502908319326,final,True,1056,37884
+True,reaudit_incumbent,0,1164910,latent_restless_allocation,45945,challenge,0,objective,,0.40622197916666675,sampled,True,0,38655
+True,reaudit_incumbent,0,1164910,latent_restless_allocation,45945,challenge,0,objective,,0.40622197916666675,final,True,0,38655
+True,screen_one_remapping,0,1164910,latent_restless_allocation,47004,challenge,0,objective,"(1, 2)",0.47668229166666665,sampled,True,1059,38655
+True,screen_one_remapping,0,1164910,latent_restless_allocation,47004,challenge,0,objective,"(1, 2)",0.47668229166666665,final,True,1059,38655
+True,reaudit_incumbent,0,1164814,latent_restless_allocation,48465,challenge,0,observation,,0.7736562499999998,sampled,True,0,41535
+True,reaudit_incumbent,0,1164814,latent_restless_allocation,48465,challenge,0,observation,,0.7736562499999998,final,True,0,41535
+True,screen_one_remapping,0,1164814,latent_restless_allocation,49545,challenge,0,observation,,0.7736562499999998,sampled,True,1080,41535
+True,screen_one_remapping,0,1164814,latent_restless_allocation,49545,challenge,0,observation,,0.7736562499999998,final,True,1080,41535
+True,reaudit_incumbent,0,1164862,native_repeated_response,47257,recourse,0,observation,,0.5145833333333333,sampled,True,0,39861
+True,reaudit_incumbent,0,1164862,native_repeated_response,47257,recourse,0,observation,,0.5145833333333333,final,True,0,39861
+True,screen_one_remapping,0,1164862,native_repeated_response,47601,recourse,0,observation,"(1, 0)",0.8708333333333332,sampled,True,1032,39861
+True,screen_one_remapping,0,1164862,native_repeated_response,47601,recourse,0,observation,"(1, 0)",0.8708333333333332,final,True,1032,39861
+True,reaudit_incumbent,0,1165967,fuel_cell_hydration,44748,recourse,0,objective,,0.6517421268971482,sampled,True,0,37884
+True,reaudit_incumbent,0,1165967,fuel_cell_hydration,44748,recourse,0,objective,,0.6517421268971482,final,True,0,37884
+True,screen_one_remapping,0,1165967,fuel_cell_hydration,45672,recourse,0,objective,"(1, 2)",0.8423141138033055,sampled,True,1056,37884
+True,screen_one_remapping,0,1165967,fuel_cell_hydration,45672,recourse,0,objective,"(1, 2)",0.8423141138033055,final,True,1056,37884
+True,reaudit_incumbent,0,1165199,latent_restless_allocation,45765,challenge,0,objective,,0.5876571354166665,sampled,True,0,38655
+True,reaudit_incumbent,0,1165199,latent_restless_allocation,45765,challenge,0,objective,,0.5876571354166665,final,True,0,38655
+True,screen_one_remapping,0,1165199,latent_restless_allocation,46845,challenge,0,objective,"(1, 2)",0.8325364583333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1165199,latent_restless_allocation,46845,challenge,0,objective,"(1, 2)",0.8325364583333332,final,True,1080,38655
+False,reaudit_incumbent,0,1165007,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1165007,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1165007,latent_restless_allocation,46530,recourse,0,observation,"(1, 0)",0.8850833333333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1165007,latent_restless_allocation,46530,recourse,0,observation,"(1, 0)",0.8850833333333332,final,True,1080,38655
+True,reaudit_incumbent,0,1165679,native_repeated_response,48848,challenge,0,objective,,0.6877604166666665,sampled,True,0,42613
+True,reaudit_incumbent,0,1165679,native_repeated_response,48848,challenge,0,objective,,0.6877604166666665,final,True,0,42613
+True,screen_one_remapping,0,1165679,native_repeated_response,49708,challenge,0,objective,"(1, 3)",0.9104166666666665,sampled,True,1032,42613
+True,screen_one_remapping,0,1165679,native_repeated_response,49708,challenge,0,objective,"(1, 3)",0.9104166666666665,final,True,1032,42613
+True,reaudit_incumbent,0,1164912,fuel_cell_hydration,48048,challenge,0,objective,,0.564723938429922,sampled,True,0,40700
+True,reaudit_incumbent,0,1164912,fuel_cell_hydration,48048,challenge,0,objective,,0.564723938429922,final,True,0,40700
+True,screen_one_remapping,0,1164912,fuel_cell_hydration,48884,challenge,0,objective,"(1, 3)",0.7824968540650844,sampled,True,1056,40700
+True,screen_one_remapping,0,1164912,fuel_cell_hydration,48884,challenge,0,objective,"(1, 3)",0.7824968540650844,final,True,1056,40700
+True,reaudit_incumbent,0,1165824,fuel_cell_hydration,44396,substitute,0,observation,,0.5294160244907669,sampled,True,0,37884
+True,reaudit_incumbent,0,1165824,fuel_cell_hydration,44396,substitute,0,observation,,0.5294160244907669,final,True,0,37884
+True,screen_one_remapping,0,1165824,fuel_cell_hydration,45408,substitute,0,observation,"(1, 0)",0.862545949942693,sampled,True,1056,37884
+True,screen_one_remapping,0,1165824,fuel_cell_hydration,45408,substitute,0,observation,"(1, 0)",0.862545949942693,final,True,1056,37884
+True,reaudit_incumbent,0,1165488,latent_restless_allocation,45720,challenge,0,objective,,0.6228348437499999,sampled,True,0,38655
+True,reaudit_incumbent,0,1165488,latent_restless_allocation,45720,challenge,0,objective,,0.6228348437499999,final,True,0,38655
+True,screen_one_remapping,0,1165488,latent_restless_allocation,46620,challenge,0,objective,"(1, 2)",0.7503020833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1165488,latent_restless_allocation,46620,challenge,0,objective,"(1, 2)",0.7503020833333333,final,True,1080,38655
+True,reaudit_incumbent,0,1165824,latent_restless_allocation,45135,challenge,0,observation,,0.5795,sampled,True,0,38655
+True,reaudit_incumbent,0,1165824,latent_restless_allocation,45135,challenge,0,observation,,0.5795,final,True,0,38655
+True,screen_one_remapping,0,1165824,latent_restless_allocation,46215,challenge,0,observation,,0.5795,sampled,True,1080,38655
+True,screen_one_remapping,0,1165824,latent_restless_allocation,46215,challenge,0,observation,,0.5795,final,True,1080,38655
+True,reaudit_incumbent,0,1165009,latent_restless_allocation,45540,challenge,0,objective,,0.41943093750000005,sampled,True,0,38655
+True,reaudit_incumbent,0,1165009,latent_restless_allocation,45540,challenge,0,objective,,0.41943093750000005,final,True,0,38655
+True,screen_one_remapping,1,1165009,latent_restless_allocation,50334,challenge,0,objective,"(1, 3)",0.3716875,sampled,True,1080,38655
+True,screen_one_remapping,1,1165009,latent_restless_allocation,50334,challenge,0,objective,"(1, 3)",0.3716875,final,True,1080,38655
+True,reaudit_incumbent,0,1165009,latent_restless_allocation,45405,challenge,0,observation,,0.4832135416666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165009,latent_restless_allocation,45405,challenge,0,observation,,0.4832135416666666,final,True,0,38655
+True,screen_one_remapping,0,1165009,latent_restless_allocation,46485,challenge,0,observation,,0.4832135416666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165009,latent_restless_allocation,46485,challenge,0,observation,,0.4832135416666666,final,True,1080,38655
+True,reaudit_incumbent,0,1164913,native_repeated_response,55126,selection,0,objective,,0.6796458333333334,sampled,True,0,48117
+True,reaudit_incumbent,0,1164913,native_repeated_response,55126,selection,0,objective,,0.6796458333333334,final,True,0,48117
+True,screen_one_remapping,0,1164913,native_repeated_response,56072,selection,0,objective,"(1, 3)",0.8789479166666666,sampled,True,1032,48117
+True,screen_one_remapping,0,1164913,native_repeated_response,56072,selection,0,objective,"(1, 3)",0.8789479166666666,final,True,1032,48117
+True,reaudit_incumbent,0,1165394,fuel_cell_hydration,45056,recourse,0,observation,,0.5292916407096128,sampled,True,0,37884
+True,reaudit_incumbent,0,1165394,fuel_cell_hydration,45056,recourse,0,observation,,0.5292916407096128,final,True,0,37884
+True,screen_one_remapping,0,1165394,fuel_cell_hydration,46112,recourse,0,observation,,0.5292916407096128,sampled,True,1056,37884
+True,screen_one_remapping,0,1165394,fuel_cell_hydration,46112,recourse,0,observation,,0.5292916407096128,final,True,1056,37884
+True,reaudit_incumbent,0,1166306,latent_restless_allocation,48690,challenge,0,objective,,0.6391520833333332,sampled,True,0,41535
+True,reaudit_incumbent,0,1166306,latent_restless_allocation,48690,challenge,0,objective,,0.6391520833333332,final,True,0,41535
+True,screen_one_remapping,0,1166306,latent_restless_allocation,49500,challenge,0,objective,"(1, 3)",0.8353072916666666,sampled,True,1080,41535
+True,screen_one_remapping,0,1166306,latent_restless_allocation,49500,challenge,0,objective,"(1, 3)",0.8353072916666666,final,True,1080,41535
+True,reaudit_incumbent,0,1165106,latent_restless_allocation,45585,recourse,0,observation,,0.46549999999999986,sampled,True,0,38655
+True,reaudit_incumbent,0,1165106,latent_restless_allocation,45585,recourse,0,observation,,0.46549999999999986,final,True,0,38655
+True,screen_one_remapping,0,1165106,latent_restless_allocation,46665,recourse,0,observation,,0.46549999999999986,sampled,True,1080,38655
+True,screen_one_remapping,0,1165106,latent_restless_allocation,46665,recourse,0,observation,,0.46549999999999986,final,True,1080,38655
+True,reaudit_incumbent,0,1166306,native_repeated_response,45838,challenge,0,objective,,0.6004791666666667,sampled,True,0,39861
+True,reaudit_incumbent,0,1166306,native_repeated_response,45838,challenge,0,objective,,0.6004791666666667,final,True,0,39861
+True,screen_one_remapping,0,1166306,native_repeated_response,46870,challenge,0,objective,"(1, 2)",0.8312499999999999,sampled,True,1032,39861
+True,screen_one_remapping,0,1166306,native_repeated_response,46870,challenge,0,objective,"(1, 2)",0.8312499999999999,final,True,1032,39861
+True,reaudit_incumbent,0,1165635,fuel_cell_hydration,45892,substitute,0,observation,,0.41126927338031893,sampled,True,0,37884
+True,reaudit_incumbent,0,1165635,fuel_cell_hydration,45892,substitute,0,observation,,0.41126927338031893,final,True,0,37884
+True,screen_one_remapping,0,1165635,fuel_cell_hydration,46948,substitute,0,observation,"(1, 0)",0.7836684036130156,sampled,True,1056,37884
+True,screen_one_remapping,0,1165635,fuel_cell_hydration,46948,substitute,0,observation,"(1, 0)",0.7836684036130156,final,True,1056,37884
+True,reaudit_incumbent,0,1164867,latent_restless_allocation,45630,challenge,0,objective,,0.34473520833333327,sampled,True,0,38655
+True,reaudit_incumbent,0,1164867,latent_restless_allocation,45630,challenge,0,objective,,0.34473520833333327,final,True,0,38655
+True,screen_one_remapping,0,1164867,latent_restless_allocation,46689,challenge,0,objective,,0.34473520833333327,sampled,True,1059,38655
+True,screen_one_remapping,0,1164867,latent_restless_allocation,46689,challenge,0,objective,,0.34473520833333327,final,True,1059,38655
+False,reaudit_incumbent,0,1164867,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1164867,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1164867,latent_restless_allocation,47070,recourse,0,observation,"(1, 0)",0.871921875,sampled,True,1080,38655
+True,screen_one_remapping,0,1164867,latent_restless_allocation,47070,recourse,0,observation,"(1, 0)",0.871921875,final,True,1080,38655
+True,reaudit_incumbent,0,1165203,native_repeated_response,50052,challenge,0,objective,,0.6784583333333334,sampled,True,0,42613
+True,reaudit_incumbent,0,1165203,native_repeated_response,50052,challenge,0,objective,,0.6784583333333334,final,True,0,42613
+True,screen_one_remapping,0,1165203,native_repeated_response,50998,challenge,0,objective,"(1, 2)",0.9302083333333333,sampled,True,1032,42613
+True,screen_one_remapping,0,1165203,native_repeated_response,50998,challenge,0,objective,"(1, 2)",0.9302083333333333,final,True,1032,42613
+True,reaudit_incumbent,0,1166308,fuel_cell_hydration,47036,challenge,0,objective,,0.6136276014206253,sampled,True,0,40700
+True,reaudit_incumbent,0,1166308,fuel_cell_hydration,47036,challenge,0,objective,,0.6136276014206253,final,True,0,40700
+True,screen_one_remapping,0,1166308,fuel_cell_hydration,48048,challenge,0,objective,"(1, 3)",0.8416800298568322,sampled,True,1056,40700
+True,screen_one_remapping,0,1166308,fuel_cell_hydration,48048,challenge,0,objective,"(1, 3)",0.8416800298568322,final,True,1056,40700
+True,reaudit_incumbent,0,1165012,fuel_cell_hydration,44176,substitute,0,observation,,0.5095041560876215,sampled,True,0,37884
+True,reaudit_incumbent,0,1165012,fuel_cell_hydration,44176,substitute,0,observation,,0.5095041560876215,final,True,0,37884
+True,screen_one_remapping,0,1165012,fuel_cell_hydration,45232,substitute,0,observation,,0.5095041560876215,sampled,True,1056,37884
+True,screen_one_remapping,0,1165012,fuel_cell_hydration,45232,substitute,0,observation,,0.5095041560876215,final,True,1056,37884
+True,reaudit_incumbent,0,1164868,latent_restless_allocation,45405,challenge,0,objective,,0.6190655208333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164868,latent_restless_allocation,45405,challenge,0,objective,,0.6190655208333333,final,True,0,38655
+True,screen_one_remapping,0,1164868,latent_restless_allocation,46350,challenge,0,objective,"(1, 2)",0.846984375,sampled,True,1080,38655
+True,screen_one_remapping,0,1164868,latent_restless_allocation,46350,challenge,0,objective,"(1, 2)",0.846984375,final,True,1080,38655
+True,reaudit_incumbent,0,1164964,latent_restless_allocation,45495,challenge,0,observation,,0.5531770833333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164964,latent_restless_allocation,45495,challenge,0,observation,,0.5531770833333333,final,True,0,38655
+True,screen_one_remapping,0,1164964,latent_restless_allocation,46575,challenge,0,observation,,0.5531770833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1164964,latent_restless_allocation,46575,challenge,0,observation,,0.5531770833333333,final,True,1080,38655
+True,reaudit_incumbent,0,1165924,native_repeated_response,49923,challenge,0,objective,,0.4841041666666666,sampled,True,0,42613
+True,reaudit_incumbent,0,1165924,native_repeated_response,49923,challenge,0,objective,,0.4841041666666666,final,True,0,42613
+True,screen_one_remapping,0,1165924,native_repeated_response,50783,challenge,0,objective,"(1, 2)",0.6729166666666666,sampled,True,1032,42613
+True,screen_one_remapping,0,1165924,native_repeated_response,50783,challenge,0,objective,"(1, 2)",0.6729166666666666,final,True,1032,42613
+True,reaudit_incumbent,0,1164821,fuel_cell_hydration,44396,recourse,0,objective,,0.4235664002016876,sampled,True,0,37884
+True,reaudit_incumbent,0,1164821,fuel_cell_hydration,44396,recourse,0,objective,,0.4235664002016876,final,True,0,37884
+True,screen_one_remapping,0,1164821,fuel_cell_hydration,45408,recourse,0,objective,"(1, 3)",0.39148675674802647,sampled,True,1056,37884
+True,screen_one_remapping,0,1164821,fuel_cell_hydration,45408,recourse,0,objective,"(1, 3)",0.39148675674802647,final,True,1056,37884
+True,reaudit_incumbent,0,1165541,fuel_cell_hydration,46464,recourse,0,observation,,0.43072896071717554,sampled,True,0,37884
+True,reaudit_incumbent,0,1165541,fuel_cell_hydration,46464,recourse,0,observation,,0.43072896071717554,final,True,0,37884
+True,screen_one_remapping,0,1165541,fuel_cell_hydration,47520,recourse,0,observation,,0.43072896071717554,sampled,True,1056,37884
+True,screen_one_remapping,0,1165541,fuel_cell_hydration,47520,recourse,0,observation,,0.43072896071717554,final,True,1056,37884
+True,reaudit_incumbent,0,1165061,latent_restless_allocation,45765,challenge,0,objective,,0.6152002083333332,sampled,True,0,38655
+True,reaudit_incumbent,0,1165061,latent_restless_allocation,45765,challenge,0,objective,,0.6152002083333332,final,True,0,38655
+True,screen_one_remapping,0,1165061,latent_restless_allocation,46665,challenge,0,objective,"(1, 3)",0.8576788020833334,sampled,True,1080,38655
+True,screen_one_remapping,0,1165061,latent_restless_allocation,46665,challenge,0,objective,"(1, 3)",0.8576788020833334,final,True,1080,38655
+True,reaudit_incumbent,0,1164821,latent_restless_allocation,46395,challenge,0,observation,,0.4807395833333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164821,latent_restless_allocation,46395,challenge,0,observation,,0.4807395833333333,final,True,0,38655
+True,screen_one_remapping,0,1164821,latent_restless_allocation,46620,challenge,0,observation,"(1, 0)",0.7522812499999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1164821,latent_restless_allocation,46620,challenge,0,observation,"(1, 0)",0.7522812499999999,final,True,1080,38655
+True,reaudit_incumbent,0,1165013,native_repeated_response,47343,challenge,0,objective,,0.5713854166666668,sampled,True,0,39861
+True,reaudit_incumbent,0,1165013,native_repeated_response,47343,challenge,0,objective,,0.5713854166666668,final,True,0,39861
+True,screen_one_remapping,0,1165013,native_repeated_response,48203,challenge,0,objective,"(1, 2)",0.7916666666666666,sampled,True,1032,39861
+True,screen_one_remapping,0,1165013,native_repeated_response,48203,challenge,0,objective,"(1, 2)",0.7916666666666666,final,True,1032,39861
+True,reaudit_incumbent,0,1165734,fuel_cell_hydration,47432,challenge,0,objective,,0.5740289198239417,sampled,True,0,40700
+True,reaudit_incumbent,0,1165734,fuel_cell_hydration,47432,challenge,0,objective,,0.5740289198239417,final,True,0,40700
+True,screen_one_remapping,0,1165734,fuel_cell_hydration,48488,challenge,0,objective,"(1, 2)",0.8022734184462753,sampled,True,1056,40700
+True,screen_one_remapping,0,1165734,fuel_cell_hydration,48488,challenge,0,objective,"(1, 2)",0.8022734184462753,final,True,1056,40700
+True,reaudit_incumbent,0,1166022,fuel_cell_hydration,45144,substitute,0,observation,,0.41119702267980646,sampled,True,0,37884
+True,reaudit_incumbent,0,1166022,fuel_cell_hydration,45144,substitute,0,observation,,0.41119702267980646,final,True,0,37884
+True,screen_one_remapping,0,1166022,fuel_cell_hydration,46200,substitute,0,observation,,0.41119702267980646,sampled,True,1056,37884
+True,screen_one_remapping,0,1166022,fuel_cell_hydration,46200,substitute,0,observation,,0.41119702267980646,final,True,1056,37884
+True,reaudit_incumbent,0,1165590,latent_restless_allocation,46125,challenge,0,objective,,0.37952500000000006,sampled,True,0,38655
+True,reaudit_incumbent,0,1165590,latent_restless_allocation,46125,challenge,0,objective,,0.37952500000000006,final,True,0,38655
+True,screen_one_remapping,0,1165590,latent_restless_allocation,47205,challenge,0,objective,"(1, 2)",0.43083588541666656,sampled,True,1080,38655
+True,screen_one_remapping,0,1165590,latent_restless_allocation,47205,challenge,0,objective,"(1, 2)",0.43083588541666656,final,True,1080,38655
+True,reaudit_incumbent,0,1164822,latent_restless_allocation,45630,challenge,0,observation,,0.4680729166666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1164822,latent_restless_allocation,45630,challenge,0,observation,,0.4680729166666666,final,True,0,38655
+True,screen_one_remapping,0,1164822,latent_restless_allocation,46710,challenge,0,observation,,0.4680729166666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1164822,latent_restless_allocation,46710,challenge,0,observation,,0.4680729166666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165831,fuel_cell_hydration,44792,recourse,0,objective,,0.40486096368617325,sampled,True,0,37884
+True,reaudit_incumbent,0,1165831,fuel_cell_hydration,44792,recourse,0,objective,,0.40486096368617325,final,True,0,37884
+True,screen_one_remapping,0,1165831,fuel_cell_hydration,45848,recourse,0,objective,,0.40486096368617325,sampled,True,1056,37884
+True,screen_one_remapping,0,1165831,fuel_cell_hydration,45848,recourse,0,objective,,0.40486096368617325,final,True,1056,37884
+True,reaudit_incumbent,0,1165783,fuel_cell_hydration,45496,recourse,0,observation,,0.4114809217557165,sampled,True,0,37884
+True,reaudit_incumbent,0,1165783,fuel_cell_hydration,45496,recourse,0,observation,,0.4114809217557165,final,True,0,37884
+True,screen_one_remapping,0,1165783,fuel_cell_hydration,46552,recourse,0,observation,,0.4114809217557165,sampled,True,1056,37884
+True,screen_one_remapping,0,1165783,fuel_cell_hydration,46552,recourse,0,observation,,0.4114809217557165,final,True,1056,37884
+True,reaudit_incumbent,0,1165015,latent_restless_allocation,44910,challenge,0,objective,,0.6622232291666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165015,latent_restless_allocation,44910,challenge,0,objective,,0.6622232291666666,final,True,0,38655
+True,screen_one_remapping,0,1165015,latent_restless_allocation,45900,challenge,0,objective,"(3, 1)",0.855130625,sampled,True,1080,38655
+True,screen_one_remapping,0,1165015,latent_restless_allocation,45900,challenge,0,objective,"(3, 1)",0.855130625,final,True,1080,38655
+False,reaudit_incumbent,0,1165399,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1165399,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1165399,latent_restless_allocation,46755,recourse,0,observation,"(1, 0)",0.7710833333333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1165399,latent_restless_allocation,46755,recourse,0,observation,"(1, 0)",0.7710833333333332,final,True,1080,38655
+True,reaudit_incumbent,0,1165592,fuel_cell_hydration,44484,recourse,0,objective,,0.414603085863042,sampled,True,0,37884
+True,reaudit_incumbent,0,1165592,fuel_cell_hydration,44484,recourse,0,objective,,0.414603085863042,final,True,0,37884
+True,screen_one_remapping,0,1165592,fuel_cell_hydration,45519,recourse,0,objective,,0.414603085863042,sampled,True,1035,37884
+True,screen_one_remapping,0,1165592,fuel_cell_hydration,45519,recourse,0,objective,,0.414603085863042,final,True,1035,37884
+True,reaudit_incumbent,0,1165208,latent_restless_allocation,45225,challenge,0,objective,,0.5943843229166667,sampled,True,0,38655
+True,reaudit_incumbent,0,1165208,latent_restless_allocation,45225,challenge,0,objective,,0.5943843229166667,final,True,0,38655
+True,screen_one_remapping,0,1165208,latent_restless_allocation,46305,challenge,0,objective,"(1, 3)",0.8095781249999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1165208,latent_restless_allocation,46305,challenge,0,objective,"(1, 3)",0.8095781249999999,final,True,1080,38655
+True,reaudit_incumbent,0,1164968,latent_restless_allocation,44865,recourse,0,observation,,0.4617395833333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164968,latent_restless_allocation,44865,recourse,0,observation,,0.4617395833333333,final,True,0,38655
+True,screen_one_remapping,0,1164968,latent_restless_allocation,45945,recourse,0,observation,,0.4617395833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1164968,latent_restless_allocation,45945,recourse,0,observation,,0.4617395833333333,final,True,1080,38655
+False,reaudit_incumbent,0,1165929,fuel_cell_hydration,54252,recourse,0,observation,,0.0,sampled,False,0,37884
+False,reaudit_incumbent,0,1165929,fuel_cell_hydration,54252,recourse,0,observation,,0.0,final,False,0,37884
+True,screen_one_remapping,0,1165929,fuel_cell_hydration,45276,recourse,0,observation,"(1, 0)",0.8232741423578496,sampled,True,1056,37884
+True,screen_one_remapping,0,1165929,fuel_cell_hydration,45276,recourse,0,observation,"(1, 0)",0.8232741423578496,final,True,1056,37884
+True,reaudit_incumbent,0,1164873,latent_restless_allocation,45855,challenge,0,objective,,0.3829202604166666,sampled,True,0,38655
+True,reaudit_incumbent,0,1164873,latent_restless_allocation,45855,challenge,0,objective,,0.3829202604166666,final,True,0,38655
+False,screen_one_remapping,0,1164873,latent_restless_allocation,56454,challenge,0,objective,"(1, 3)",0.0,sampled,False,1080,38655
+False,screen_one_remapping,0,1164873,latent_restless_allocation,56454,challenge,0,objective,"(1, 3)",0.0,final,False,1080,38655
+False,reaudit_incumbent,0,1164873,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1164873,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1164873,latent_restless_allocation,46395,recourse,0,observation,"(1, 0)",0.7944374999999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1164873,latent_restless_allocation,46395,recourse,0,observation,"(1, 0)",0.7944374999999999,final,True,1080,38655
+True,reaudit_incumbent,0,1166170,fuel_cell_hydration,45408,recourse,0,observation,,0.4697953139715311,sampled,True,0,37884
+True,reaudit_incumbent,0,1166170,fuel_cell_hydration,45408,recourse,0,observation,,0.4697953139715311,final,True,0,37884
+True,screen_one_remapping,0,1166170,fuel_cell_hydration,45628,recourse,0,observation,"(1, 0)",0.8622266728942596,sampled,True,1056,37884
+True,screen_one_remapping,0,1166170,fuel_cell_hydration,45628,recourse,0,observation,"(1, 0)",0.8622266728942596,final,True,1056,37884
+True,reaudit_incumbent,0,1165546,latent_restless_allocation,45765,challenge,0,objective,,0.6219511458333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165546,latent_restless_allocation,45765,challenge,0,objective,,0.6219511458333333,final,True,0,38655
+True,screen_one_remapping,0,1165546,latent_restless_allocation,46845,challenge,0,objective,"(1, 3)",0.8113593749999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1165546,latent_restless_allocation,46845,challenge,0,objective,"(1, 3)",0.8113593749999999,final,True,1080,38655
+True,reaudit_incumbent,0,1165546,latent_restless_allocation,44955,recourse,0,observation,,0.46164062499999986,sampled,True,0,38655
+True,reaudit_incumbent,0,1165546,latent_restless_allocation,44955,recourse,0,observation,,0.46164062499999986,final,True,0,38655
+True,screen_one_remapping,0,1165546,latent_restless_allocation,46035,recourse,0,observation,,0.46164062499999986,sampled,True,1080,38655
+True,screen_one_remapping,0,1165546,latent_restless_allocation,46035,recourse,0,observation,,0.46164062499999986,final,True,1080,38655
+True,reaudit_incumbent,0,1165211,fuel_cell_hydration,45804,substitute,0,observation,,0.43062200560107144,sampled,True,0,37884
+True,reaudit_incumbent,0,1165211,fuel_cell_hydration,45804,substitute,0,observation,,0.43062200560107144,final,True,0,37884
+True,screen_one_remapping,0,1165211,fuel_cell_hydration,46860,substitute,0,observation,,0.43062200560107144,sampled,True,1056,37884
+True,screen_one_remapping,0,1165211,fuel_cell_hydration,46860,substitute,0,observation,,0.43062200560107144,final,True,1056,37884
+True,reaudit_incumbent,0,1165355,latent_restless_allocation,48915,challenge,0,objective,,0.6636640625,sampled,True,0,41535
+True,reaudit_incumbent,0,1165355,latent_restless_allocation,48915,challenge,0,objective,,0.6636640625,final,True,0,41535
+True,screen_one_remapping,0,1165355,latent_restless_allocation,49635,challenge,0,objective,"(1, 2)",0.8865677083333333,sampled,True,1080,41535
+True,screen_one_remapping,0,1165355,latent_restless_allocation,49635,challenge,0,objective,"(1, 2)",0.8865677083333333,final,True,1080,41535
+True,reaudit_incumbent,0,1165595,latent_restless_allocation,45270,challenge,0,observation,,0.4611458333333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165595,latent_restless_allocation,45270,challenge,0,observation,,0.4611458333333333,final,True,0,38655
+True,screen_one_remapping,0,1165595,latent_restless_allocation,46350,challenge,0,observation,,0.4611458333333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1165595,latent_restless_allocation,46350,challenge,0,observation,,0.4611458333333333,final,True,1080,38655
+True,reaudit_incumbent,0,1166363,native_repeated_response,51643,challenge,0,objective,,0.5911770833333334,sampled,True,0,45365
+True,reaudit_incumbent,0,1166363,native_repeated_response,51643,challenge,0,objective,,0.5911770833333334,final,True,0,45365
+True,screen_one_remapping,0,1166363,native_repeated_response,52675,challenge,0,objective,"(1, 3)",0.8114583333333333,sampled,True,1032,45365
+True,screen_one_remapping,0,1166363,native_repeated_response,52675,challenge,0,objective,"(1, 3)",0.8114583333333333,final,True,1032,45365
+False,reaudit_incumbent,0,1164972,fuel_cell_hydration,54252,recourse,0,observation,,0.0,sampled,False,0,37884
+False,reaudit_incumbent,0,1164972,fuel_cell_hydration,54252,recourse,0,observation,,0.0,final,False,0,37884
+True,screen_one_remapping,0,1164972,fuel_cell_hydration,45628,recourse,0,observation,"(1, 0)",0.823964719906376,sampled,True,1056,37884
+True,screen_one_remapping,0,1164972,fuel_cell_hydration,45628,recourse,0,observation,"(1, 0)",0.823964719906376,final,True,1056,37884
+True,reaudit_incumbent,0,1165164,latent_restless_allocation,47070,challenge,0,objective,,0.39719895833333335,sampled,True,0,38655
+True,reaudit_incumbent,0,1165164,latent_restless_allocation,47070,challenge,0,objective,,0.39719895833333335,final,True,0,38655
+True,screen_one_remapping,1,1165164,latent_restless_allocation,51999,challenge,0,objective,"(1, 3)",0.348828125,sampled,True,1080,38655
+True,screen_one_remapping,1,1165164,latent_restless_allocation,51999,challenge,0,objective,"(1, 3)",0.348828125,final,True,1080,38655
+True,reaudit_incumbent,0,1164876,latent_restless_allocation,45675,challenge,0,observation,,0.4655989583333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164876,latent_restless_allocation,45675,challenge,0,observation,,0.4655989583333333,final,True,0,38655
+True,screen_one_remapping,0,1164876,latent_restless_allocation,46755,challenge,0,observation,,0.4655989583333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1164876,latent_restless_allocation,46755,challenge,0,observation,,0.4655989583333333,final,True,1080,38655
+True,reaudit_incumbent,0,1165261,fuel_cell_hydration,47740,challenge,0,observation,,0.5289480681166566,sampled,True,0,40700
+True,reaudit_incumbent,0,1165261,fuel_cell_hydration,47740,challenge,0,observation,,0.5289480681166566,final,True,0,40700
+True,screen_one_remapping,0,1165261,fuel_cell_hydration,48620,challenge,0,observation,"(1, 0)",0.8231204235459363,sampled,True,1056,40700
+True,screen_one_remapping,0,1165261,fuel_cell_hydration,48620,challenge,0,observation,"(1, 0)",0.8231204235459363,final,True,1056,40700
+True,reaudit_incumbent,0,1165645,latent_restless_allocation,45225,challenge,0,objective,,0.6372382291666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165645,latent_restless_allocation,45225,challenge,0,objective,,0.6372382291666666,final,True,0,38655
+True,screen_one_remapping,0,1165645,latent_restless_allocation,46260,challenge,0,objective,"(1, 2)",0.8532187499999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1165645,latent_restless_allocation,46260,challenge,0,objective,"(1, 2)",0.8532187499999999,final,True,1080,38655
+True,reaudit_incumbent,0,1165069,latent_restless_allocation,45585,recourse,0,observation,,0.4561979166666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165069,latent_restless_allocation,45585,recourse,0,observation,,0.4561979166666666,final,True,0,38655
+True,screen_one_remapping,0,1165069,latent_restless_allocation,46665,recourse,0,observation,,0.4561979166666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165069,latent_restless_allocation,46665,recourse,0,observation,,0.4561979166666666,final,True,1080,38655
+True,reaudit_incumbent,0,1166701,native_repeated_response,46827,challenge,0,objective,,0.6109687500000001,sampled,True,0,39861
+True,reaudit_incumbent,0,1166701,native_repeated_response,46827,challenge,0,objective,,0.6109687500000001,final,True,0,39861
+True,screen_one_remapping,0,1166701,native_repeated_response,47816,challenge,0,objective,"(1, 2)",0.8312499999999999,sampled,True,1032,39861
+True,screen_one_remapping,0,1166701,native_repeated_response,47816,challenge,0,objective,"(1, 2)",0.8312499999999999,final,True,1032,39861
+True,reaudit_incumbent,0,1165022,fuel_cell_hydration,44352,substitute,0,observation,,0.47088476377773025,sampled,True,0,37884
+True,reaudit_incumbent,0,1165022,fuel_cell_hydration,44352,substitute,0,observation,,0.47088476377773025,final,True,0,37884
+True,screen_one_remapping,0,1165022,fuel_cell_hydration,45276,substitute,0,observation,"(1, 2)",0.8430034001134218,sampled,True,1056,37884
+True,screen_one_remapping,0,1165022,fuel_cell_hydration,45276,substitute,0,observation,"(1, 2)",0.8430034001134218,final,True,1056,37884
+True,reaudit_incumbent,0,1165598,latent_restless_allocation,45225,challenge,0,objective,,0.5841322395833333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165598,latent_restless_allocation,45225,challenge,0,objective,,0.5841322395833333,final,True,0,38655
+True,screen_one_remapping,0,1165598,latent_restless_allocation,46215,challenge,0,objective,"(1, 3)",0.83184375,sampled,True,1080,38655
+True,screen_one_remapping,0,1165598,latent_restless_allocation,46215,challenge,0,objective,"(1, 3)",0.83184375,final,True,1080,38655
+True,reaudit_incumbent,0,1165070,latent_restless_allocation,46890,recourse,0,observation,,0.3495208333333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165070,latent_restless_allocation,46890,recourse,0,observation,,0.3495208333333333,final,True,0,38655
+True,screen_one_remapping,0,1165070,latent_restless_allocation,46035,recourse,0,observation,"(1, 0)",0.7934479166666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165070,latent_restless_allocation,46035,recourse,0,observation,"(1, 0)",0.7934479166666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165118,native_repeated_response,47300,challenge,0,objective,,0.6202708333333334,sampled,True,0,39861
+True,reaudit_incumbent,0,1165118,native_repeated_response,47300,challenge,0,objective,,0.6202708333333334,final,True,0,39861
+True,screen_one_remapping,0,1165118,native_repeated_response,48332,challenge,0,objective,,0.6202708333333334,sampled,True,1032,39861
+True,screen_one_remapping,0,1165118,native_repeated_response,48332,challenge,0,objective,,0.6202708333333334,final,True,1032,39861
+True,reaudit_incumbent,0,1165694,native_repeated_response,47257,challenge,0,observation,,0.4354166666666666,sampled,True,0,39861
+True,reaudit_incumbent,0,1165694,native_repeated_response,47257,challenge,0,observation,,0.4354166666666666,final,True,0,39861
+True,screen_one_remapping,0,1165694,native_repeated_response,47257,challenge,0,observation,"(1, 0)",0.8114583333333333,sampled,True,1032,39861
+True,screen_one_remapping,0,1165694,native_repeated_response,47257,challenge,0,observation,"(1, 0)",0.8114583333333333,final,True,1032,39861
+True,reaudit_incumbent,0,1165647,fuel_cell_hydration,45540,recourse,0,observation,,0.45031096768188084,sampled,True,0,37884
+True,reaudit_incumbent,0,1165647,fuel_cell_hydration,45540,recourse,0,observation,,0.45031096768188084,final,True,0,37884
+True,screen_one_remapping,0,1165647,fuel_cell_hydration,46596,recourse,0,observation,,0.45031096768188084,sampled,True,1056,37884
+True,screen_one_remapping,0,1165647,fuel_cell_hydration,46596,recourse,0,observation,,0.45031096768188084,final,True,1056,37884
+True,reaudit_incumbent,0,1165263,latent_restless_allocation,45810,challenge,0,objective,,0.4061289583333334,sampled,True,0,38655
+True,reaudit_incumbent,0,1165263,latent_restless_allocation,45810,challenge,0,objective,,0.4061289583333334,final,True,0,38655
+True,screen_one_remapping,2,1165263,latent_restless_allocation,52878,challenge,1,objective,"(1, 3)",0.44609097222222216,sampled,True,1080,38655
+True,screen_one_remapping,2,1165263,latent_restless_allocation,52878,challenge,1,objective,"(1, 3)",0.44609097222222216,final,True,1080,38655
+False,reaudit_incumbent,0,1165023,latent_restless_allocation,55395,challenge,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1165023,latent_restless_allocation,55395,challenge,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1165023,latent_restless_allocation,46260,challenge,0,observation,"(1, 0)",0.7914687499999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1165023,latent_restless_allocation,46260,challenge,0,observation,"(1, 0)",0.7914687499999999,final,True,1080,38655
+True,reaudit_incumbent,0,1164880,fuel_cell_hydration,45540,recourse,0,observation,,0.5101317086133532,sampled,True,0,37884
+True,reaudit_incumbent,0,1164880,fuel_cell_hydration,45540,recourse,0,observation,,0.5101317086133532,final,True,0,37884
+True,screen_one_remapping,0,1164880,fuel_cell_hydration,45980,recourse,0,observation,"(1, 0)",0.8242323854659537,sampled,True,1056,37884
+True,screen_one_remapping,0,1164880,fuel_cell_hydration,45980,recourse,0,observation,"(1, 0)",0.8242323854659537,final,True,1056,37884
+True,reaudit_incumbent,0,1166176,latent_restless_allocation,46260,challenge,0,objective,,0.3722228645833334,sampled,True,0,38655
+True,reaudit_incumbent,0,1166176,latent_restless_allocation,46260,challenge,0,objective,,0.3722228645833334,final,True,0,38655
+True,screen_one_remapping,0,1166176,latent_restless_allocation,47340,challenge,0,objective,,0.3722228645833334,sampled,True,1080,38655
+True,screen_one_remapping,0,1166176,latent_restless_allocation,47340,challenge,0,objective,,0.3722228645833334,final,True,1080,38655
+True,reaudit_incumbent,0,1166608,latent_restless_allocation,46350,challenge,0,observation,,0.3880156249999999,sampled,True,0,38655
+True,reaudit_incumbent,0,1166608,latent_restless_allocation,46350,challenge,0,observation,,0.3880156249999999,final,True,0,38655
+True,screen_one_remapping,0,1166608,latent_restless_allocation,47430,challenge,0,observation,,0.3880156249999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1166608,latent_restless_allocation,47430,challenge,0,observation,,0.3880156249999999,final,True,1080,38655
+True,reaudit_incumbent,0,1165024,native_repeated_response,51451,challenge,0,objective,,0.890625,sampled,True,0,44657
+True,reaudit_incumbent,0,1165024,native_repeated_response,51451,challenge,0,objective,,0.890625,final,True,0,44657
+True,screen_one_remapping,0,1165024,native_repeated_response,52483,challenge,0,objective,,0.890625,sampled,True,1032,44657
+True,screen_one_remapping,0,1165024,native_repeated_response,52483,challenge,0,objective,,0.890625,final,True,1032,44657
+True,reaudit_incumbent,0,1166081,fuel_cell_hydration,45012,recourse,0,observation,,0.52882495339236,sampled,True,0,37884
+True,reaudit_incumbent,0,1166081,fuel_cell_hydration,45012,recourse,0,observation,,0.52882495339236,final,True,0,37884
+True,screen_one_remapping,0,1166081,fuel_cell_hydration,46068,recourse,0,observation,,0.52882495339236,sampled,True,1056,37884
+True,screen_one_remapping,0,1166081,fuel_cell_hydration,46068,recourse,0,observation,,0.52882495339236,final,True,1056,37884
+True,reaudit_incumbent,0,1165121,latent_restless_allocation,46125,challenge,0,objective,,0.41733796875000007,sampled,True,0,38655
+True,reaudit_incumbent,0,1165121,latent_restless_allocation,46125,challenge,0,objective,,0.41733796875000007,final,True,0,38655
+True,screen_one_remapping,0,1165121,latent_restless_allocation,47115,challenge,0,objective,"(1, 2)",0.3828697916666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165121,latent_restless_allocation,47115,challenge,0,objective,"(1, 2)",0.3828697916666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165361,latent_restless_allocation,45270,recourse,0,observation,,0.4603541666666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165361,latent_restless_allocation,45270,recourse,0,observation,,0.4603541666666666,final,True,0,38655
+True,screen_one_remapping,0,1165361,latent_restless_allocation,46350,recourse,0,observation,,0.4603541666666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165361,latent_restless_allocation,46350,recourse,0,observation,,0.4603541666666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165746,fuel_cell_hydration,44220,recourse,0,objective,,0.6502943471586947,sampled,True,0,37884
+True,reaudit_incumbent,0,1165746,fuel_cell_hydration,44220,recourse,0,objective,,0.6502943471586947,final,True,0,37884
+True,screen_one_remapping,0,1165746,fuel_cell_hydration,45056,recourse,0,objective,"(1, 2)",0.9200325639426823,sampled,True,1056,37884
+True,screen_one_remapping,0,1165746,fuel_cell_hydration,45056,recourse,0,objective,"(1, 2)",0.9200325639426823,final,True,1056,37884
+True,reaudit_incumbent,0,1165314,fuel_cell_hydration,44396,substitute,0,observation,,0.5095688790547449,sampled,True,0,37884
+True,reaudit_incumbent,0,1165314,fuel_cell_hydration,44396,substitute,0,observation,,0.5095688790547449,final,True,0,37884
+True,screen_one_remapping,0,1165314,fuel_cell_hydration,45452,substitute,0,observation,,0.5095688790547449,sampled,True,1056,37884
+True,screen_one_remapping,0,1165314,fuel_cell_hydration,45452,substitute,0,observation,,0.5095688790547449,final,True,1056,37884
+True,reaudit_incumbent,0,1164978,latent_restless_allocation,48825,challenge,0,objective,,0.5949681770833333,sampled,True,0,41535
+True,reaudit_incumbent,0,1164978,latent_restless_allocation,48825,challenge,0,objective,,0.5949681770833333,final,True,0,41535
+True,screen_one_remapping,0,1164978,latent_restless_allocation,49815,challenge,0,objective,"(1, 2)",0.8295677083333333,sampled,True,1080,41535
+True,screen_one_remapping,0,1164978,latent_restless_allocation,49815,challenge,0,objective,"(1, 2)",0.8295677083333333,final,True,1080,41535
+True,reaudit_incumbent,0,1165074,latent_restless_allocation,46440,challenge,0,observation,,0.40572916666666664,sampled,True,0,38655
+True,reaudit_incumbent,0,1165074,latent_restless_allocation,46440,challenge,0,observation,,0.40572916666666664,final,True,0,38655
+True,screen_one_remapping,0,1165074,latent_restless_allocation,47520,challenge,0,observation,,0.40572916666666664,sampled,True,1080,38655
+True,screen_one_remapping,0,1165074,latent_restless_allocation,47520,challenge,0,observation,,0.40572916666666664,final,True,1080,38655
+True,reaudit_incumbent,0,1165315,fuel_cell_hydration,44660,recourse,0,objective,,0.4325339811177293,sampled,True,0,37884
+True,reaudit_incumbent,0,1165315,fuel_cell_hydration,44660,recourse,0,objective,,0.4325339811177293,final,True,0,37884
+True,screen_one_remapping,1,1165315,fuel_cell_hydration,49655,recourse,0,objective,"(1, 2)",0.4309445002335765,sampled,True,1056,37884
+True,screen_one_remapping,1,1165315,fuel_cell_hydration,49655,recourse,0,objective,"(1, 2)",0.4309445002335765,final,True,1056,37884
+True,reaudit_incumbent,0,1165219,fuel_cell_hydration,51568,challenge,0,observation,,0.3718942046574785,sampled,True,0,40700
+True,reaudit_incumbent,0,1165219,fuel_cell_hydration,51568,challenge,0,observation,,0.3718942046574785,final,True,0,40700
+True,screen_one_remapping,0,1165219,fuel_cell_hydration,48620,challenge,0,observation,"(1, 0)",0.8426700549959875,sampled,True,1056,40700
+True,screen_one_remapping,0,1165219,fuel_cell_hydration,48620,challenge,0,observation,"(1, 0)",0.8426700549959875,final,True,1056,40700
+True,reaudit_incumbent,0,1164835,latent_restless_allocation,49095,challenge,0,objective,,0.43465369791666664,sampled,True,0,41535
+True,reaudit_incumbent,0,1164835,latent_restless_allocation,49095,challenge,0,objective,,0.43465369791666664,final,True,0,41535
+True,screen_one_remapping,0,1164835,latent_restless_allocation,50175,challenge,0,objective,"(1, 2)",0.6185885416666665,sampled,True,1080,41535
+True,screen_one_remapping,0,1164835,latent_restless_allocation,50175,challenge,0,objective,"(1, 2)",0.6185885416666665,final,True,1080,41535
+True,reaudit_incumbent,0,1165603,latent_restless_allocation,46395,recourse,0,observation,,0.3683229166666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165603,latent_restless_allocation,46395,recourse,0,observation,,0.3683229166666666,final,True,0,38655
+True,screen_one_remapping,0,1165603,latent_restless_allocation,47475,recourse,0,observation,,0.3683229166666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165603,latent_restless_allocation,47475,recourse,0,observation,,0.3683229166666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165268,fuel_cell_hydration,56144,selection,0,objective,,0.5847305960985841,sampled,True,0,49148
+True,reaudit_incumbent,0,1165268,fuel_cell_hydration,56144,selection,0,objective,,0.5847305960985841,final,True,0,49148
+True,screen_one_remapping,0,1165268,fuel_cell_hydration,56892,selection,0,objective,"(1, 2)",0.8025082260613902,sampled,True,1056,49148
+True,screen_one_remapping,0,1165268,fuel_cell_hydration,56892,selection,0,objective,"(1, 2)",0.8025082260613902,final,True,1056,49148
+True,reaudit_incumbent,0,1165604,fuel_cell_hydration,44088,recourse,0,observation,,0.5281895990405974,sampled,True,0,37884
+True,reaudit_incumbent,0,1165604,fuel_cell_hydration,44088,recourse,0,observation,,0.5281895990405974,final,True,0,37884
+True,screen_one_remapping,0,1165604,fuel_cell_hydration,45144,recourse,0,observation,,0.5281895990405974,sampled,True,1056,37884
+True,screen_one_remapping,0,1165604,fuel_cell_hydration,45144,recourse,0,observation,,0.5281895990405974,final,True,1056,37884
+True,reaudit_incumbent,0,1165028,latent_restless_allocation,44820,challenge,0,objective,,0.6311582291666665,sampled,True,0,38655
+True,reaudit_incumbent,0,1165028,latent_restless_allocation,44820,challenge,0,objective,,0.6311582291666665,final,True,0,38655
+True,screen_one_remapping,0,1165028,latent_restless_allocation,45900,challenge,0,objective,"(1, 2)",0.9085364583333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1165028,latent_restless_allocation,45900,challenge,0,objective,"(1, 2)",0.9085364583333332,final,True,1080,38655
+False,reaudit_incumbent,0,1165316,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1165316,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1165316,latent_restless_allocation,46575,recourse,0,observation,"(1, 0)",0.8536145833333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1165316,latent_restless_allocation,46575,recourse,0,observation,"(1, 0)",0.8536145833333332,final,True,1080,38655
+True,reaudit_incumbent,0,1165893,fuel_cell_hydration,45408,recourse,0,observation,,0.3925383372939279,sampled,True,0,37884
+True,reaudit_incumbent,0,1165893,fuel_cell_hydration,45408,recourse,0,observation,,0.3925383372939279,final,True,0,37884
+True,screen_one_remapping,0,1165893,fuel_cell_hydration,46464,recourse,0,observation,,0.3925383372939279,sampled,True,1056,37884
+True,screen_one_remapping,0,1165893,fuel_cell_hydration,46464,recourse,0,observation,,0.3925383372939279,final,True,1056,37884
+True,reaudit_incumbent,0,1165941,latent_restless_allocation,45270,challenge,0,objective,,0.6415379687499999,sampled,True,0,38655
+True,reaudit_incumbent,0,1165941,latent_restless_allocation,45270,challenge,0,objective,,0.6415379687499999,final,True,0,38655
+True,screen_one_remapping,0,1165941,latent_restless_allocation,46350,challenge,0,objective,"(1, 2)",0.7712812499999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1165941,latent_restless_allocation,46350,challenge,0,objective,"(1, 2)",0.7712812499999999,final,True,1080,38655
+True,reaudit_incumbent,0,1165509,latent_restless_allocation,48150,challenge,0,observation,,0.5652499999999999,sampled,True,0,41535
+True,reaudit_incumbent,0,1165509,latent_restless_allocation,48150,challenge,0,observation,,0.5652499999999999,final,True,0,41535
+True,screen_one_remapping,0,1165509,latent_restless_allocation,48960,challenge,0,observation,"(1, 0)",0.7522812499999999,sampled,True,1080,41535
+True,screen_one_remapping,0,1165509,latent_restless_allocation,48960,challenge,0,observation,"(1, 0)",0.7522812499999999,final,True,1080,41535
+True,reaudit_incumbent,0,1165990,fuel_cell_hydration,44616,substitute,0,observation,,0.47057343557471915,sampled,True,0,37884
+True,reaudit_incumbent,0,1165990,fuel_cell_hydration,44616,substitute,0,observation,,0.47057343557471915,final,True,0,37884
+True,screen_one_remapping,0,1165990,fuel_cell_hydration,45672,substitute,0,observation,,0.47057343557471915,sampled,True,1056,37884
+True,screen_one_remapping,0,1165990,fuel_cell_hydration,45672,substitute,0,observation,,0.47057343557471915,final,True,1056,37884
+True,reaudit_incumbent,0,1164838,latent_restless_allocation,45540,challenge,0,objective,,0.3711996354166667,sampled,True,0,38655
+True,reaudit_incumbent,0,1164838,latent_restless_allocation,45540,challenge,0,objective,,0.3711996354166667,final,True,0,38655
+True,screen_one_remapping,0,1164838,latent_restless_allocation,46599,challenge,0,objective,"(1, 2)",0.40285937499999996,sampled,True,1059,38655
+True,screen_one_remapping,0,1164838,latent_restless_allocation,46599,challenge,0,objective,"(1, 2)",0.40285937499999996,final,True,1059,38655
+False,reaudit_incumbent,0,1164838,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1164838,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1164838,latent_restless_allocation,46665,recourse,0,observation,"(1, 0)",0.7882031249999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1164838,latent_restless_allocation,46665,recourse,0,observation,"(1, 0)",0.7882031249999999,final,True,1080,38655
+True,reaudit_incumbent,0,1166470,native_repeated_response,46182,challenge,0,observation,,0.5541666666666666,sampled,True,0,39861
+True,reaudit_incumbent,0,1166470,native_repeated_response,46182,challenge,0,observation,,0.5541666666666666,final,True,0,39861
+True,screen_one_remapping,0,1166470,native_repeated_response,47085,challenge,0,observation,"(1, 0)",0.8114583333333333,sampled,True,1032,39861
+True,screen_one_remapping,0,1166470,native_repeated_response,47085,challenge,0,observation,"(1, 0)",0.8114583333333333,final,True,1032,39861
+True,reaudit_incumbent,0,1165079,fuel_cell_hydration,44440,substitute,0,observation,,0.5092404010306794,sampled,True,0,37884
+True,reaudit_incumbent,0,1165079,fuel_cell_hydration,44440,substitute,0,observation,,0.5092404010306794,final,True,0,37884
+True,screen_one_remapping,0,1165079,fuel_cell_hydration,45496,substitute,0,observation,,0.5092404010306794,sampled,True,1056,37884
+True,screen_one_remapping,0,1165079,fuel_cell_hydration,45496,substitute,0,observation,,0.5092404010306794,final,True,1056,37884
+True,reaudit_incumbent,0,1164839,latent_restless_allocation,45675,challenge,0,objective,,0.39724546874999994,sampled,True,0,38655
+True,reaudit_incumbent,0,1164839,latent_restless_allocation,45675,challenge,0,objective,,0.39724546874999994,final,True,0,38655
+True,screen_one_remapping,0,1164839,latent_restless_allocation,46620,challenge,0,objective,"(1, 3)",0.4803437499999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1164839,latent_restless_allocation,46620,challenge,0,objective,"(1, 3)",0.4803437499999999,final,True,1080,38655
+True,reaudit_incumbent,0,1164839,latent_restless_allocation,45495,recourse,0,observation,,0.4587708333333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164839,latent_restless_allocation,45495,recourse,0,observation,,0.4587708333333333,final,True,0,38655
+True,screen_one_remapping,0,1164839,latent_restless_allocation,46575,recourse,0,observation,,0.4587708333333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1164839,latent_restless_allocation,46575,recourse,0,observation,,0.4587708333333333,final,True,1080,38655
+True,reaudit_incumbent,0,1166375,native_repeated_response,45666,challenge,0,objective,,0.6400625000000001,sampled,True,0,39861
+True,reaudit_incumbent,0,1166375,native_repeated_response,45666,challenge,0,objective,,0.6400625000000001,final,True,0,39861
+True,screen_one_remapping,0,1166375,native_repeated_response,46655,challenge,0,objective,"(1, 2)",0.8894375,sampled,True,1032,39861
+True,screen_one_remapping,0,1166375,native_repeated_response,46655,challenge,0,objective,"(1, 2)",0.8894375,final,True,1032,39861
+True,reaudit_incumbent,0,1166231,native_repeated_response,47902,recourse,0,observation,,0.4354166666666666,sampled,True,0,39861
+True,reaudit_incumbent,0,1166231,native_repeated_response,47902,recourse,0,observation,,0.4354166666666666,final,True,0,39861
+True,screen_one_remapping,0,1166231,native_repeated_response,46913,recourse,0,observation,"(1, 0)",0.9104166666666665,sampled,True,1032,39861
+True,screen_one_remapping,0,1166231,native_repeated_response,46913,recourse,0,observation,"(1, 0)",0.9104166666666665,final,True,1032,39861
+True,reaudit_incumbent,0,1166040,fuel_cell_hydration,50248,challenge,0,objective,,0.6537872867766705,sampled,True,0,43516
+True,reaudit_incumbent,0,1166040,fuel_cell_hydration,50248,challenge,0,objective,,0.6537872867766705,final,True,0,43516
+True,screen_one_remapping,0,1166040,fuel_cell_hydration,51304,challenge,0,objective,,0.6537872867766705,sampled,True,1056,43516
+True,screen_one_remapping,0,1166040,fuel_cell_hydration,51304,challenge,0,objective,,0.6537872867766705,final,True,1056,43516
+True,reaudit_incumbent,0,1165848,fuel_cell_hydration,44484,substitute,0,observation,,0.5487975456147837,sampled,True,0,37884
+True,reaudit_incumbent,0,1165848,fuel_cell_hydration,44484,substitute,0,observation,,0.5487975456147837,final,True,0,37884
+True,screen_one_remapping,0,1165848,fuel_cell_hydration,45540,substitute,0,observation,,0.5487975456147837,sampled,True,1056,37884
+True,screen_one_remapping,0,1165848,fuel_cell_hydration,45540,substitute,0,observation,,0.5487975456147837,final,True,1056,37884
+True,reaudit_incumbent,0,1164936,latent_restless_allocation,45945,challenge,0,objective,,0.35445588541666667,sampled,True,0,38655
+True,reaudit_incumbent,0,1164936,latent_restless_allocation,45945,challenge,0,objective,,0.35445588541666667,final,True,0,38655
+False,screen_one_remapping,4,1164936,latent_restless_allocation,56391,challenge,0,objective,"(1, 3)",0.0,sampled,False,1080,38655
+False,screen_one_remapping,4,1164936,latent_restless_allocation,56391,challenge,0,objective,"(1, 3)",0.0,final,False,1080,38655
+True,reaudit_incumbent,0,1164888,latent_restless_allocation,44775,challenge,0,observation,,0.5377395833333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1164888,latent_restless_allocation,44775,challenge,0,observation,,0.5377395833333333,final,True,0,38655
+True,screen_one_remapping,0,1164888,latent_restless_allocation,45855,challenge,0,observation,,0.5377395833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1164888,latent_restless_allocation,45855,challenge,0,observation,,0.5377395833333333,final,True,1080,38655
+True,reaudit_incumbent,0,1166040,native_repeated_response,46096,challenge,0,objective,,0.6016666666666667,sampled,True,0,39861
+True,reaudit_incumbent,0,1166040,native_repeated_response,46096,challenge,0,objective,,0.6016666666666667,final,True,0,39861
+True,screen_one_remapping,0,1166040,native_repeated_response,47085,challenge,0,objective,"(1, 3)",0.8114583333333333,sampled,True,1032,39861
+True,screen_one_remapping,0,1166040,native_repeated_response,47085,challenge,0,objective,"(1, 3)",0.8114583333333333,final,True,1032,39861
+True,reaudit_incumbent,0,1165273,fuel_cell_hydration,47168,challenge,0,objective,,0.5852676473826348,sampled,True,0,40700
+True,reaudit_incumbent,0,1165273,fuel_cell_hydration,47168,challenge,0,objective,,0.5852676473826348,final,True,0,40700
+True,screen_one_remapping,0,1165273,fuel_cell_hydration,48180,challenge,0,objective,"(1, 2)",0.8032708056419823,sampled,True,1056,40700
+True,screen_one_remapping,0,1165273,fuel_cell_hydration,48180,challenge,0,objective,"(1, 2)",0.8032708056419823,final,True,1056,40700
+False,reaudit_incumbent,0,1165273,fuel_cell_hydration,54252,substitute,0,observation,,0.0,sampled,False,0,37884
+False,reaudit_incumbent,0,1165273,fuel_cell_hydration,54252,substitute,0,observation,,0.0,final,False,0,37884
+True,screen_one_remapping,0,1165273,fuel_cell_hydration,45188,substitute,0,observation,"(1, 0)",0.823562645988154,sampled,True,1056,37884
+True,screen_one_remapping,0,1165273,fuel_cell_hydration,45188,substitute,0,observation,"(1, 0)",0.823562645988154,final,True,1056,37884
+True,reaudit_incumbent,0,1165465,latent_restless_allocation,45810,challenge,0,objective,,0.29129473958333335,sampled,True,0,38655
+True,reaudit_incumbent,0,1165465,latent_restless_allocation,45810,challenge,0,objective,,0.29129473958333335,final,True,0,38655
+False,screen_one_remapping,4,1165465,latent_restless_allocation,56391,challenge,0,objective,"(1, 3)",0.0,sampled,False,1080,38655
+False,screen_one_remapping,4,1165465,latent_restless_allocation,56391,challenge,0,objective,"(1, 3)",0.0,final,False,1080,38655
+True,reaudit_incumbent,0,1165129,latent_restless_allocation,46755,challenge,0,observation,,0.42472916666666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165129,latent_restless_allocation,46755,challenge,0,observation,,0.42472916666666666,final,True,0,38655
+True,screen_one_remapping,0,1165129,latent_restless_allocation,46620,challenge,0,observation,"(1, 0)",0.7706874999999999,sampled,True,1080,38655
+True,screen_one_remapping,0,1165129,latent_restless_allocation,46620,challenge,0,observation,"(1, 0)",0.7706874999999999,final,True,1080,38655
+True,reaudit_incumbent,0,1164842,latent_restless_allocation,45315,challenge,0,objective,,0.43333755208333335,sampled,True,0,38655
+True,reaudit_incumbent,0,1164842,latent_restless_allocation,45315,challenge,0,objective,,0.43333755208333335,final,True,0,38655
+False,screen_one_remapping,0,1164842,latent_restless_allocation,56454,challenge,0,objective,"(1, 3)",0.0,sampled,False,1080,38655
+False,screen_one_remapping,0,1164842,latent_restless_allocation,56454,challenge,0,objective,"(1, 3)",0.0,final,False,1080,38655
+True,reaudit_incumbent,0,1165274,latent_restless_allocation,46170,recourse,0,observation,,0.5220052083333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165274,latent_restless_allocation,46170,recourse,0,observation,,0.5220052083333333,final,True,0,38655
+True,screen_one_remapping,0,1165274,latent_restless_allocation,46260,recourse,0,observation,"(1, 0)",0.8302604166666665,sampled,True,1080,38655
+True,screen_one_remapping,0,1165274,latent_restless_allocation,46260,recourse,0,observation,"(1, 0)",0.8302604166666665,final,True,1080,38655
+True,reaudit_incumbent,0,1166282,native_repeated_response,46311,challenge,0,objective,,0.6598541666666667,sampled,True,0,39861
+True,reaudit_incumbent,0,1166282,native_repeated_response,46311,challenge,0,objective,,0.6598541666666667,final,True,0,39861
+True,screen_one_remapping,0,1166282,native_repeated_response,47343,challenge,0,objective,"(1, 3)",0.890625,sampled,True,1032,39861
+True,screen_one_remapping,0,1166282,native_repeated_response,47343,challenge,0,objective,"(1, 3)",0.890625,final,True,1032,39861
+True,reaudit_incumbent,0,1165083,fuel_cell_hydration,44440,recourse,0,observation,,0.4697999253475575,sampled,True,0,37884
+True,reaudit_incumbent,0,1165083,fuel_cell_hydration,44440,recourse,0,observation,,0.4697999253475575,final,True,0,37884
+True,screen_one_remapping,0,1165083,fuel_cell_hydration,45496,recourse,0,observation,,0.4697999253475575,sampled,True,1056,37884
+True,screen_one_remapping,0,1165083,fuel_cell_hydration,45496,recourse,0,observation,,0.4697999253475575,final,True,1056,37884
+True,reaudit_incumbent,0,1164987,latent_restless_allocation,46440,challenge,0,objective,,0.5865972916666665,sampled,True,0,38655
+True,reaudit_incumbent,0,1164987,latent_restless_allocation,46440,challenge,0,objective,,0.5865972916666665,final,True,0,38655
+True,screen_one_remapping,0,1164987,latent_restless_allocation,47340,challenge,0,objective,"(1, 2)",0.8108645833333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1164987,latent_restless_allocation,47340,challenge,0,objective,"(1, 2)",0.8108645833333332,final,True,1080,38655
+True,reaudit_incumbent,0,1165995,latent_restless_allocation,45540,recourse,0,observation,,0.4600572916666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1165995,latent_restless_allocation,45540,recourse,0,observation,,0.4600572916666666,final,True,0,38655
+True,screen_one_remapping,0,1165995,latent_restless_allocation,46620,recourse,0,observation,,0.4600572916666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165995,latent_restless_allocation,46620,recourse,0,observation,,0.4600572916666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165227,native_repeated_response,46311,challenge,0,objective,,0.55159375,sampled,True,0,39861
+True,reaudit_incumbent,0,1165227,native_repeated_response,46311,challenge,0,objective,,0.55159375,final,True,0,39861
+True,screen_one_remapping,0,1165227,native_repeated_response,47300,challenge,0,objective,"(1, 2)",0.771875,sampled,True,1032,39861
+True,screen_one_remapping,0,1165227,native_repeated_response,47300,challenge,0,objective,"(1, 2)",0.771875,final,True,1032,39861
+True,reaudit_incumbent,0,1165899,native_repeated_response,46784,challenge,0,observation,,0.4749999999999999,sampled,True,0,39861
+True,reaudit_incumbent,0,1165899,native_repeated_response,46784,challenge,0,observation,,0.4749999999999999,final,True,0,39861
+True,screen_one_remapping,0,1165899,native_repeated_response,47515,challenge,0,observation,"(1, 0)",0.7916666666666666,sampled,True,1032,39861
+True,screen_one_remapping,0,1165899,native_repeated_response,47515,challenge,0,observation,"(1, 0)",0.7916666666666666,final,True,1032,39861
+True,reaudit_incumbent,0,1166140,fuel_cell_hydration,47080,challenge,0,objective,,0.5751082808592539,sampled,True,0,40700
+True,reaudit_incumbent,0,1166140,fuel_cell_hydration,47080,challenge,0,objective,,0.5751082808592539,final,True,0,40700
+True,screen_one_remapping,0,1166140,fuel_cell_hydration,48048,challenge,0,objective,"(1, 2)",0.8222362245567206,sampled,True,1056,40700
+True,screen_one_remapping,0,1166140,fuel_cell_hydration,48048,challenge,0,objective,"(1, 2)",0.8222362245567206,final,True,1056,40700
+True,reaudit_incumbent,0,1165036,fuel_cell_hydration,46112,recourse,0,observation,,0.058776051894534165,sampled,True,0,37884
+True,reaudit_incumbent,0,1165036,fuel_cell_hydration,46112,recourse,0,observation,,0.058776051894534165,final,True,0,37884
+True,screen_one_remapping,0,1165036,fuel_cell_hydration,45320,recourse,0,observation,"(1, 0)",0.41203376598284797,sampled,True,1056,37884
+True,screen_one_remapping,0,1165036,fuel_cell_hydration,45320,recourse,0,observation,"(1, 0)",0.41203376598284797,final,True,1056,37884
+True,reaudit_incumbent,0,1165612,latent_restless_allocation,45045,challenge,0,objective,,0.41845421875,sampled,True,0,38655
+True,reaudit_incumbent,0,1165612,latent_restless_allocation,45045,challenge,0,objective,,0.41845421875,final,True,0,38655
+True,screen_one_remapping,0,1165612,latent_restless_allocation,46125,challenge,0,objective,"(1, 2)",0.42354166666666665,sampled,True,1080,38655
+True,screen_one_remapping,0,1165612,latent_restless_allocation,46125,challenge,0,objective,"(1, 2)",0.42354166666666665,final,True,1080,38655
+True,reaudit_incumbent,0,1165612,latent_restless_allocation,46215,recourse,0,observation,,0.4474895833333333,sampled,True,0,38655
+True,reaudit_incumbent,0,1165612,latent_restless_allocation,46215,recourse,0,observation,,0.4474895833333333,final,True,0,38655
+True,screen_one_remapping,0,1165612,latent_restless_allocation,46305,recourse,0,observation,"(1, 0)",0.8679635416666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1165612,latent_restless_allocation,46305,recourse,0,observation,"(1, 0)",0.8679635416666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165756,native_repeated_response,49794,challenge,0,objective,,0.6028541666666667,sampled,True,0,42613
+True,reaudit_incumbent,0,1165756,native_repeated_response,49794,challenge,0,objective,,0.6028541666666667,final,True,0,42613
+True,screen_one_remapping,0,1165756,native_repeated_response,50826,challenge,0,objective,"(1, 3)",0.7916666666666666,sampled,True,1032,42613
+True,screen_one_remapping,0,1165756,native_repeated_response,50826,challenge,0,objective,"(1, 3)",0.7916666666666666,final,True,1032,42613
+True,reaudit_incumbent,0,1165229,fuel_cell_hydration,45892,recourse,0,observation,,0.41123232839395735,sampled,True,0,37884
+True,reaudit_incumbent,0,1165229,fuel_cell_hydration,45892,recourse,0,observation,,0.41123232839395735,final,True,0,37884
+True,screen_one_remapping,0,1165229,fuel_cell_hydration,46948,recourse,0,observation,,0.41123232839395735,sampled,True,1056,37884
+True,screen_one_remapping,0,1165229,fuel_cell_hydration,46948,recourse,0,observation,,0.41123232839395735,final,True,1056,37884
+True,reaudit_incumbent,0,1165469,latent_restless_allocation,48600,challenge,0,objective,,0.5631026041666666,sampled,True,0,41535
+True,reaudit_incumbent,0,1165469,latent_restless_allocation,48600,challenge,0,objective,,0.5631026041666666,final,True,0,41535
+True,screen_one_remapping,0,1165469,latent_restless_allocation,49635,challenge,0,objective,"(1, 3)",0.767125,sampled,True,1080,41535
+True,screen_one_remapping,0,1165469,latent_restless_allocation,49635,challenge,0,objective,"(1, 3)",0.767125,final,True,1080,41535
+True,reaudit_incumbent,0,1164893,latent_restless_allocation,45675,challenge,0,observation,,0.5612916666666666,sampled,True,0,38655
+True,reaudit_incumbent,0,1164893,latent_restless_allocation,45675,challenge,0,observation,,0.5612916666666666,final,True,0,38655
+True,screen_one_remapping,0,1164893,latent_restless_allocation,46755,challenge,0,observation,,0.5612916666666666,sampled,True,1080,38655
+True,screen_one_remapping,0,1164893,latent_restless_allocation,46755,challenge,0,observation,,0.5612916666666666,final,True,1080,38655
+True,reaudit_incumbent,0,1165229,native_repeated_response,46354,challenge,0,objective,,0.61215625,sampled,True,0,39861
+True,reaudit_incumbent,0,1165229,native_repeated_response,46354,challenge,0,objective,,0.61215625,final,True,0,39861
+True,screen_one_remapping,0,1165229,native_repeated_response,47386,challenge,0,objective,"(1, 3)",0.8114583333333333,sampled,True,1032,39861
+True,screen_one_remapping,0,1165229,native_repeated_response,47386,challenge,0,objective,"(1, 3)",0.8114583333333333,final,True,1032,39861
+True,reaudit_incumbent,0,1165086,fuel_cell_hydration,45276,recourse,0,observation,,0.4895867748233749,sampled,True,0,37884
+True,reaudit_incumbent,0,1165086,fuel_cell_hydration,45276,recourse,0,observation,,0.4895867748233749,final,True,0,37884
+True,screen_one_remapping,0,1165086,fuel_cell_hydration,45628,recourse,0,observation,"(1, 0)",0.8821146718336461,sampled,True,1056,37884
+True,screen_one_remapping,0,1165086,fuel_cell_hydration,45628,recourse,0,observation,"(1, 0)",0.8821146718336461,final,True,1056,37884
+True,reaudit_incumbent,0,1164894,latent_restless_allocation,44550,challenge,0,objective,,0.6564608854166666,sampled,True,0,38655
+True,reaudit_incumbent,0,1164894,latent_restless_allocation,44550,challenge,0,objective,,0.6564608854166666,final,True,0,38655
+True,screen_one_remapping,0,1164894,latent_restless_allocation,45450,challenge,0,objective,"(1, 2)",0.8504132812499999,sampled,True,1080,38655
+True,screen_one_remapping,0,1164894,latent_restless_allocation,45450,challenge,0,objective,"(1, 2)",0.8504132812499999,final,True,1080,38655
+False,reaudit_incumbent,0,1165374,latent_restless_allocation,55395,recourse,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1165374,latent_restless_allocation,55395,recourse,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1165374,latent_restless_allocation,46575,recourse,0,observation,"(1, 0)",0.8453020833333333,sampled,True,1080,38655
+True,screen_one_remapping,0,1165374,latent_restless_allocation,46575,recourse,0,observation,"(1, 0)",0.8453020833333333,final,True,1080,38655
+True,reaudit_incumbent,0,1164894,native_repeated_response,52374,challenge,0,objective,,0.6028541666666667,sampled,True,0,45365
+True,reaudit_incumbent,0,1164894,native_repeated_response,52374,challenge,0,objective,,0.6028541666666667,final,True,0,45365
+True,screen_one_remapping,0,1164894,native_repeated_response,53191,challenge,0,objective,"(1, 3)",0.7916666666666666,sampled,True,1032,45365
+True,screen_one_remapping,0,1164894,native_repeated_response,53191,challenge,0,objective,"(1, 3)",0.7916666666666666,final,True,1032,45365
+True,reaudit_incumbent,0,1165231,fuel_cell_hydration,47212,challenge,0,objective,,0.5864876076024576,sampled,True,0,40700
+True,reaudit_incumbent,0,1165231,fuel_cell_hydration,47212,challenge,0,objective,,0.5864876076024576,final,True,0,40700
+True,screen_one_remapping,0,1165231,fuel_cell_hydration,48224,challenge,0,objective,"(1, 3)",0.7835794117191828,sampled,True,1056,40700
+True,screen_one_remapping,0,1165231,fuel_cell_hydration,48224,challenge,0,objective,"(1, 3)",0.7835794117191828,final,True,1056,40700
+True,reaudit_incumbent,0,1164847,fuel_cell_hydration,45892,substitute,0,observation,,0.43075064022689413,sampled,True,0,37884
+True,reaudit_incumbent,0,1164847,fuel_cell_hydration,45892,substitute,0,observation,,0.43075064022689413,final,True,0,37884
+True,screen_one_remapping,0,1164847,fuel_cell_hydration,46728,substitute,0,observation,"(1, 0)",0.8431672028754451,sampled,True,1056,37884
+True,screen_one_remapping,0,1164847,fuel_cell_hydration,46728,substitute,0,observation,"(1, 0)",0.8431672028754451,final,True,1056,37884
+True,reaudit_incumbent,0,1164991,latent_restless_allocation,45405,challenge,0,objective,,0.4350119270833334,sampled,True,0,38655
+True,reaudit_incumbent,0,1164991,latent_restless_allocation,45405,challenge,0,objective,,0.4350119270833334,final,True,0,38655
+True,screen_one_remapping,0,1164991,latent_restless_allocation,46485,challenge,0,objective,"(1, 3)",0.44739062499999993,sampled,True,1080,38655
+True,screen_one_remapping,0,1164991,latent_restless_allocation,46485,challenge,0,objective,"(1, 3)",0.44739062499999993,final,True,1080,38655
+False,reaudit_incumbent,0,1166095,latent_restless_allocation,55395,challenge,0,observation,,0.0,sampled,False,0,38655
+False,reaudit_incumbent,0,1166095,latent_restless_allocation,55395,challenge,0,observation,,0.0,final,False,0,38655
+True,screen_one_remapping,0,1166095,latent_restless_allocation,46530,challenge,0,observation,"(1, 0)",0.8096770833333332,sampled,True,1080,38655
+True,screen_one_remapping,0,1166095,latent_restless_allocation,46530,challenge,0,observation,"(1, 0)",0.8096770833333332,final,True,1080,38655
+True,reaudit_incumbent,0,1165375,native_repeated_response,46311,challenge,0,objective,,0.7402083333333332,sampled,True,0,39861
+True,reaudit_incumbent,0,1165375,native_repeated_response,46311,challenge,0,objective,,0.7402083333333332,final,True,0,39861
+True,screen_one_remapping,0,1165375,native_repeated_response,47343,challenge,0,objective,,0.7402083333333332,sampled,True,1032,39861
+True,screen_one_remapping,0,1165375,native_repeated_response,47343,challenge,0,objective,,0.7402083333333332,final,True,1032,39861

@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,fish_swim,live_response,0.07421875,stationary,0.03145934289837691,0.14242666900686632,19,256
+initial reward discovered,initial,fish_swim,live_response,0.0,stationary,0.0,0.32598452444737824,0,19
+all draws,active,fish_swim,live_response,0.0,stationary,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,fish_swim,live_response,,stationary,,,0,0
+active at the comparison time,early,fish_swim,live_response,,stationary,,,0,0
+all draws,discovered,fish_swim,live_response,0.07421875,dynamics,0.03145934289837691,0.14242666900686632,19,256
+initial reward discovered,initial,fish_swim,live_response,0.0,dynamics,0.0,0.32598452444737824,0,19
+all draws,active,fish_swim,live_response,0.0,dynamics,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,fish_swim,live_response,,dynamics,,,0,0
+active at the edit,early,fish_swim,live_response,,dynamics,,,0,0
+early alarm while active,after_alarm,fish_swim,live_response,,dynamics,,,0,0
+repair attempted,certified,fish_swim,live_response,,dynamics,,,0,0
+fresh repair proof,repaired_active,fish_swim,live_response,,dynamics,,,0,0
+active at recovery,repaired_active,fish_swim,live_response,,dynamics,,,0,0
+active at recovery,renewed_active,fish_swim,live_response,,dynamics,,,0,0
+all draws,discovered,fish_swim,live_response,0.07421875,objective,0.03145934289837691,0.14242666900686632,19,256
+initial reward discovered,initial,fish_swim,live_response,0.0,objective,0.0,0.32598452444737824,0,19
+all draws,active,fish_swim,live_response,0.0,objective,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,fish_swim,live_response,,objective,,,0,0
+active at the edit,early,fish_swim,live_response,,objective,,,0,0
+early alarm while active,after_alarm,fish_swim,live_response,,objective,,,0,0
+repair attempted,certified,fish_swim,live_response,,objective,,,0,0
+fresh repair proof,repaired_active,fish_swim,live_response,,objective,,,0,0
+active at recovery,repaired_active,fish_swim,live_response,,objective,,,0,0
+active at recovery,renewed_active,fish_swim,live_response,,objective,,,0,0
+all draws,discovered,fish_swim,live_response,0.07421875,observation,0.03145934289837691,0.14242666900686632,19,256
+initial reward discovered,initial,fish_swim,live_response,0.0,observation,0.0,0.32598452444737824,0,19
+all draws,active,fish_swim,live_response,0.0,observation,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,fish_swim,live_response,,observation,,,0,0
+active at the edit,early,fish_swim,live_response,,observation,,,0,0
+early alarm while active,after_alarm,fish_swim,live_response,,observation,,,0,0
+repair attempted,certified,fish_swim,live_response,,observation,,,0,0
+fresh repair proof,repaired_active,fish_swim,live_response,,observation,,,0,0
+active at recovery,repaired_active,fish_swim,live_response,,observation,,,0,0
+active at recovery,renewed_active,fish_swim,live_response,,observation,,,0,0
+all draws,discovered,fish_swim,live_response,0.07421875,actions,0.03145934289837691,0.14242666900686632,19,256
+initial reward discovered,initial,fish_swim,live_response,0.0,actions,0.0,0.32598452444737824,0,19
+all draws,active,fish_swim,live_response,0.0,actions,0.0,0.02885497034687104,0,256
+initial certificate,at_edit,fish_swim,live_response,,actions,,,0,0
+active at the edit,early,fish_swim,live_response,,actions,,,0,0
+early alarm while active,after_alarm,fish_swim,live_response,,actions,,,0,0
+repair attempted,certified,fish_swim,live_response,,actions,,,0,0
+fresh repair proof,repaired_active,fish_swim,live_response,,actions,,,0,0
+active at recovery,repaired_active,fish_swim,live_response,,actions,,,0,0
+active at recovery,renewed_active,fish_swim,live_response,,actions,,,0,0

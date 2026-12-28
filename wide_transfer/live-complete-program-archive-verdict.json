@@ -1,0 +1,1 @@
+{"gates": {"adverse_withdrawal": true, "early_relay": true, "harm": true, "late_near_oracle": false, "native_detection": true, "refusal": true, "scope": true, "stationary_readback": true}, "paired_tail": 0.008333333333333333, "passed": false}

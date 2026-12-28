@@ -1,0 +1,4 @@
+denominator,evidence,family,numerator,raw_gain_upper
+312500000,noiseless masked-condition channel only,interventional_sensor_fusion,69242651,0.2215764832
+32,noiseless nuisance channel only,interventional_sensor_fusion,3,0.09375
+2,both channels with two observationally equivalent laws before payout,interventional_sensor_fusion,1,0.5

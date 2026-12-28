@@ -1,0 +1,5 @@
+audit,draws,early_approvals,early_if_wait_zero,family,final_approvals,fit,law,wait
+7124,1024,240,448,irreversible_perishable_component_dispatch,687,3836,actions,2506.457059679767
+7124,1024,237,443,irreversible_perishable_component_dispatch,665,3836,dynamics,2516.291729323308
+7124,1024,229,452,irreversible_perishable_component_dispatch,688,3836,objective,2541.515988372093
+7124,1024,247,458,irreversible_perishable_component_dispatch,696,3836,observation,2497.977011494253

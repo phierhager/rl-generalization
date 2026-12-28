@@ -1,0 +1,11 @@
+active,arm,before_change,draws,early_alarm,family,identified,partial_live,potential_harm,recertified,regime,released,repair_probes
+1,matched_pulse,1,8,0,job_shop,0.0,0,0,0,stationary,0.34375,0.0
+1,identified_decisions,1,8,0,job_shop,0.0,0,0,0,stationary,0.34375,0.0
+0,matched_pulse,1,8,1,job_shop,0.0,0,0,0,dynamics,0.25,0.0
+0,identified_decisions,1,8,1,job_shop,0.0,0,0,0,dynamics,0.25,0.0
+1,matched_pulse,1,8,0,job_shop,0.0,0,0,0,objective,0.3109375,0.0
+1,identified_decisions,1,8,0,job_shop,0.0,0,0,0,objective,0.3109375,0.0
+0,matched_pulse,1,8,1,job_shop,0.0,0,0,0,observation,0.25,0.0
+0,identified_decisions,1,8,1,job_shop,0.0,0,0,0,observation,0.25,0.0
+0,matched_pulse,1,8,1,job_shop,0.0,0,0,0,actions,0.25,0.0
+0,identified_decisions,1,8,1,job_shop,0.0,0,0,0,actions,0.25,0.0

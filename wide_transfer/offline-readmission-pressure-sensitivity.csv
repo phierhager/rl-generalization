@@ -1,0 +1,9 @@
+checks_per_mode,combined,control,early_detection_actions,episode_length,family,late_detection_actions,law,ordinary,protected_miss_fraction,response,total_budget
+2,0.807,0.78,25,97,stochastic_pulsed_substrate_fermenter,40,aliased,0.00034,0.0005394294243844,0.453,588
+2,0.777,0.385,39,97,stochastic_pulsed_substrate_fermenter,54,misdirected,0.0003,0.001056468736323225,0.763,588
+2,0.807,0.78,25,101,native_negotiation_counteroffer_control,40,aliased,0.00032,0.0005394294243844,0.453,612
+2,0.777,0.385,39,101,native_negotiation_counteroffer_control,54,misdirected,0.00032,0.001056468736323225,0.763,612
+2,0.807,0.78,25,137,irreversible_perishable_component_dispatch,40,aliased,0.00035,0.0005394294243844,0.453,828
+2,0.777,0.385,39,137,irreversible_perishable_component_dispatch,54,misdirected,0.00031,0.001056468736323225,0.763,828
+2,0.807,0.78,25,116,stochastic_streamed_syndrome_reconciliation,40,aliased,0.00032,0.0005394294243844,0.453,702
+2,0.777,0.385,39,116,stochastic_streamed_syndrome_reconciliation,54,misdirected,0.00029,0.001056468736323225,0.763,702

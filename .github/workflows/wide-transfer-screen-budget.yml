@@ -1,0 +1,61 @@
+name: Develop guarded screening budget allocation
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-screen-budget.yml'
+      - 'wide_transfer/screen_budget_development.py'
+      - 'wide_transfer/guarded_screen.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        family: [finger, taxi]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/envelope-requirements.txt
+      - run: python -m pip install -r wide_transfer/envelope-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: transport-panel-shard-${{ matrix.family }}-*
+          github-token: ${{ github.token }}
+          run-id: 47683261000
+          path: results/transport-source-shards
+      - name: Compare adaptive and fixed allocations on disjoint frozen banks
+        env:
+          WIDE_SCREEN_FAMILY: ${{ matrix.family }}
+          WIDE_SCREEN_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.screen_budget_development --family "$WIDE_SCREEN_FAMILY" \
+            --shard "$WIDE_SCREEN_SHARD" --input results/transport-source-shards --output results/wide-screen-budget --adaptive
+          cat results/wide-screen-budget/screen-budget.csv
+          cat results/wide-screen-budget/screen-budget.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-screen-budget-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/wide-screen-budget/
+          if-no-files-found: error

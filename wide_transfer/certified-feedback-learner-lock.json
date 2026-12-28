@@ -1,0 +1,18 @@
+{
+  "developmentCommit": "ec748e5bf2570b29d712149551639a6757667c23",
+  "sources": {
+    ".github/workflows/wide-transfer-certified-feedback-freeze.yml": "7e62b0b874bc626e1e6e0f72ac7cf0918a3a7cf83c39f69b9cea20950b009f14",
+    "WIDE_TRANSFER_CERTIFIED_FEEDBACK_FREEZE.md": "49dbbcbc5d3d35d4ebd95a72f8ef1b5b9094c4506664939248a7b2444f190943",
+    "wide_transfer/certified_feedback_evaluation.py": "50676a983d87870bf777246cf584bd88d3fc4c7c2793cf7845e0b9bb63928b2f",
+    "wide_transfer/certified_marker_memory.py": "fba2ce762056f5621c5bce85d120a1128ce5fb7bfa2163ab7d26d95e762e991d",
+    "wide_transfer/certified_success_memory.py": "11ff799efb8d0abc176706c4bcaf6c52b025127a13dcce4825f42afb5c094f28",
+    "wide_transfer/feedback_distillation_development.py": "c25f6d832cb12237f7487cbcd54d86ff2e61ca9381cb3b5bc7f54070926f5e0f",
+    "wide_transfer/live-response-learner-lock.json": "82d7b2a5c655a6dbf72fb3c04786526ba0dcc3095103479038ec03e032e89b3a",
+    "wide_transfer/live-response-requirements.txt": "6cc6cd836fbe76a072abe207fc20aba083d7ccff621e9da83e173aa5fbe39596",
+    "wide_transfer/live_success_memory_development.py": "fa9d4be92af826a75d3ec7ded160ea68fe17b437aeb5a6dd84633e82d682e285",
+    "wide_transfer/success_reuse_development.py": "34c5e6fda91c57f8716d90a1df7c3f61660e7f463cc47ed96b2e04ec2039a2ae",
+    "wide_transfer/tests/test_success_memory.py": "fecac7ce024f8d0d30f71c786bda4b396e3d70f0fabf0eb2dd1e65c966dc5cf5",
+    "wide_transfer/tracked_feedback_development.py": "1d7db137b8c6cfb9b527162acf4c2fdb05875ec03502577ab6b47780c660b60f",
+    "wide_transfer/verify_certified_feedback.py": "42ca8ac2f9402cbfd21f7d6c5dd52d5edbe944df3bceea62b01e672adc35008d"
+  }
+}

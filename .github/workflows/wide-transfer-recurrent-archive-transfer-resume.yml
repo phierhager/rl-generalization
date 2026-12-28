@@ -1,0 +1,241 @@
+name: Resume incomplete archive qualification shards
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - 'wide_transfer/recurrent-archive-transfer-resume-lock.json'
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  REGISTERED_SHA: b676dc08828f3d54eb2fd355b0105d97ccae222c
+  ORIGINAL_RUN: '48981956895'
+  REGISTERED_LOCK: 793072d70e692b86307e4cc4a1d613af154c43096692d9039f0f7fc0882860c6
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  verify-resumption:
+    runs-on: ubuntu-latest
+    outputs:
+      partitions: ${{ steps.plan.outputs.partitions }}
+      shards: ${{ steps.plan.outputs.shards }}
+      families: ${{ steps.plan.outputs.families }}
+      missing_families: ${{ steps.plan.outputs.missing_families }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          path: workflow
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.REGISTERED_SHA }}
+          persist-credentials: false
+          path: registration
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r registration/wide_transfer/recurrent-replication-native-requirements.txt
+      - name: Verify the original run is terminal and the selected sources are absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL_RUN" > original.json
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL_RUN/artifacts?per_page=100" --slurp > artifacts.json
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from hashlib import sha256
+          from pathlib import Path
+
+          original = json.loads(Path('original.json').read_bytes())
+          pages = json.loads(Path('artifacts.json').read_bytes())
+          artifacts = {row['name'] for page in pages for row in page['artifacts'] if not row['expired']}
+          manifest = Path('workflow/wide_transfer/recurrent-archive-transfer-resume-lock.json')
+          selection = json.loads(manifest.read_bytes())
+          lock = Path('registration/wide_transfer/recurrent-archive-transfer-panel-lock.json')
+          if (original['id'] != int(os.environ['ORIGINAL_RUN']) or original['status'] != 'completed'
+                  or original['head_sha'] != os.environ['REGISTERED_SHA']
+                  or sha256(lock.read_bytes()).hexdigest() != os.environ['REGISTERED_LOCK']):
+              raise ValueError('the original run must be terminal at the sealed registration')
+          sys.path.insert(0, str(Path('registration').resolve()))
+          from wide_transfer.recurrent_archive_transfer_panel import SHARDS
+          prefix = 'recurrent-archive-transfer-shard-'
+          original_names = {f'{prefix}{family}-{index}' for family, count in SHARDS.items() for index in range(count)}
+          selected = {f"{prefix}{row['family']}-{row['shard']}" for row in selection}
+          if selected != original_names - artifacts or len(selected) != len(selection):
+              raise ValueError('resume exactly the missing source shards')
+          PY
+      - id: plan
+        working-directory: registration
+        env:
+          PYTHONPATH: .
+        run: |
+          partitions=$(python ../workflow/wide_transfer/recurrent_archive_transfer_resume.py matrix --source ../workflow/wide_transfer/recurrent-archive-transfer-resume-lock.json)
+          shards=$(python -c 'import json,sys; print(json.dumps(dict(include=json.load(open(sys.argv[1])))))' ../workflow/wide_transfer/recurrent-archive-transfer-resume-lock.json)
+          families=$(python -c 'import json; from wide_transfer.recurrent_archive_transfer_panel import SHARDS; print(json.dumps(dict(family=list(SHARDS))))')
+          missing_families=$(python -c 'import json,sys; print(json.dumps(sorted({row["family"] for row in json.load(open(sys.argv[1]))})))' ../workflow/wide_transfer/recurrent-archive-transfer-resume-lock.json)
+          printf 'partitions=%s\nshards=%s\nfamilies=%s\nmissing_families=%s\n' "$partitions" "$shards" "$families" "$missing_families" >> "$GITHUB_OUTPUT"
+
+  execute-partition:
+    needs: verify-resumption
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verify-resumption.outputs.partitions) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          path: workflow
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.REGISTERED_SHA }}
+          persist-credentials: false
+          path: registration
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - working-directory: registration
+        run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - working-directory: registration
+        env:
+          PYTHONPATH: .
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+          PART: ${{ matrix.part }}
+        run: >-
+          python ../workflow/wide_transfer/recurrent_archive_transfer_resume.py generate
+          --family "$FAMILY" --shard "$SHARD" --part "$PART" --output ../pieces
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recurrent-archive-transfer-resume-${{ matrix.family }}-${{ matrix.shard }}-part-${{ matrix.part }}
+          path: pieces/
+          if-no-files-found: error
+
+  reassemble:
+    needs: [verify-resumption, execute-partition]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      max-parallel: 40
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verify-resumption.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          path: workflow
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.REGISTERED_SHA }}
+          persist-credentials: false
+          path: registration
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - working-directory: registration
+        run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: recurrent-archive-transfer-resume-${{ matrix.family }}-${{ matrix.shard }}-part-*
+          path: pieces/
+      - working-directory: registration
+        env:
+          PYTHONPATH: .
+          FAMILY: ${{ matrix.family }}
+          SHARD: ${{ matrix.shard }}
+        run: >-
+          python ../workflow/wide_transfer/recurrent_archive_transfer_resume.py merge
+          --family "$FAMILY" --shard "$SHARD" --source ../pieces --output ../joined
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recurrent-archive-transfer-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: joined/
+          if-no-files-found: error
+
+  family-report:
+    needs: [verify-resumption, reassemble]
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.verify-resumption.outputs.families) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.REGISTERED_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: recurrent-archive-transfer-shard-${{ matrix.family }}-*
+          path: results/original/
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ env.ORIGINAL_RUN }}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        if: contains(fromJSON(needs.verify-resumption.outputs.missing_families), matrix.family)
+        with:
+          pattern: recurrent-archive-transfer-shard-${{ matrix.family }}-*
+          path: results/resumed/
+      - env:
+          FAMILY: ${{ matrix.family }}
+        run: >-
+          python -m wide_transfer.recurrent_archive_transfer_study
+          --registration wide_transfer.recurrent_archive_transfer_panel family-report
+          --family "$FAMILY" --source results/ --output results/family
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recurrent-archive-transfer-report-family-${{ matrix.family }}
+          path: results/family/
+          if-no-files-found: error
+
+  report:
+    needs: family-report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.REGISTERED_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: >-
+          python -m pip install -r wide_transfer/recurrent-replication-native-requirements.txt
+          -r wide_transfer/recurrent-archive-transfer-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: recurrent-archive-transfer-report-family-*
+          path: results/family/
+      - run: >-
+          python -m wide_transfer.recurrent_archive_transfer_study
+          --registration wide_transfer.recurrent_archive_transfer_panel assemble
+          --source results/family --output results/report
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: recurrent-archive-transfer-report
+          path: results/report/
+          if-no-files-found: error

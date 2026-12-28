@@ -1,0 +1,247 @@
+approved,audit_interactions,audit_losses,both_responses,draw,family,fit_interactions,law,mode,parent,raw_losses,released_gain,shortlist_entries,shortlists,three_responses,unguarded_gain,unguarded_losses
+True,6020,0,False,1166768,native_repeated_response,4554,dynamics,all_commands,True,0,0.2666597222222222,(),0,0,0.2666597222222222,0
+True,5289,0,True,1166768,native_repeated_response,4554,dynamics,all_commands_full_fit,True,0,0.7416597222222222,(),0,19,0.7416597222222222,0
+True,5289,0,True,1166768,native_repeated_response,4559,dynamics,shortlisted,True,0,0.7416597222222222,"(((13, 14), (None, 2)), ((13, 15), (None, 3)))",2,19,0.7416597222222222,0
+True,6923,0,False,1166768,native_repeated_response,4522,misdirected,all_commands,True,0,0.29146527777777775,(),0,0,0.29146527777777775,0
+True,6708,0,False,1166768,native_repeated_response,4522,misdirected,all_commands_full_fit,True,0,0.5141215277777778,(),0,1,0.5141215277777778,0
+True,9932,1,True,1166768,native_repeated_response,4713,misdirected,shortlisted,True,0,0.7664652777777777,"(((2, None), (None, 3)), ((13, 15), (None, 3, 0)), ((13, 14), (None, 2)))",3,23,0.7664652777777777,0
+True,6450,0,False,1166769,native_repeated_response,4551,dynamics,all_commands,True,0,0.4070486111111111,(),0,0,0.4070486111111111,0
+True,6450,0,False,1166769,native_repeated_response,4551,dynamics,all_commands_full_fit,True,0,0.4070486111111111,(),0,0,0.4070486111111111,0
+True,6192,0,True,1166769,native_repeated_response,4597,dynamics,shortlisted,True,0,0.8408159722222223,"(((13, 14), (None, 2)), ((13, 15), (None, 3)))",2,15,0.8507118055555556,0
+True,6407,0,False,1166769,native_repeated_response,4644,misdirected,all_commands,True,0,0.3351230555555555,(),0,0,0.3351230555555555,0
+True,6063,0,True,1166769,native_repeated_response,4644,misdirected,all_commands_full_fit,True,0,0.8101230555555555,(),0,24,0.8101230555555555,0
+True,6063,0,True,1166769,native_repeated_response,4736,misdirected,shortlisted,True,0,0.8101230555555555,"(((13, 15), (None, 3)), ((13, 14), (None, 2)), ((15, None), (None, 0, 2)))",3,24,0.8101230555555555,0
+True,5289,0,False,1166770,native_repeated_response,4637,dynamics,all_commands,True,0,0.3636494444444444,(),0,0,0.3636494444444444,0
+True,5031,0,False,1166770,native_repeated_response,4637,dynamics,all_commands_full_fit,True,0,0.5054897222222221,(),0,1,0.5780591666666667,0
+True,5031,0,False,1166770,native_repeated_response,4698,dynamics,shortlisted,True,0,0.5054897222222221,"(((13, 14), (None, 2)),)",1,1,0.5780591666666667,0
+False,15308,0,False,1166770,native_repeated_response,4578,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,12426,1,False,1166770,native_repeated_response,4578,aliased,all_commands_full_fit,False,0,0.23255208333333333,(),0,3,0.23255208333333333,0
+True,9330,1,True,1166770,native_repeated_response,4661,aliased,shortlisted,False,0,0.4749999999999999,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,20,0.4749999999999999,0
+True,5590,0,False,1166770,native_repeated_response,4588,misdirected,all_commands,True,0,0.3636494444444444,(),0,0,0.3636494444444444,0
+True,5504,0,False,1166770,native_repeated_response,4588,misdirected,all_commands_full_fit,True,0,0.4675556944444444,(),0,0,0.587955,0
+True,5504,0,False,1166770,native_repeated_response,4611,misdirected,shortlisted,True,0,0.4675556944444444,"(((13, 15), (None, 3)),)",1,0,0.587955,0
+True,6106,0,False,1166771,native_repeated_response,4579,dynamics,all_commands,True,0,0.5348420833333333,(),0,1,0.5348420833333333,0
+True,6020,0,True,1166771,native_repeated_response,4579,dynamics,all_commands_full_fit,True,0,0.8366649999999999,(),0,14,0.8366649999999999,0
+True,6106,0,False,1166771,native_repeated_response,4626,dynamics,shortlisted,True,0,0.5348420833333333,"(((13, 15), (None, 3, 0)), ((13, 14), (None, 2, 0)))",2,1,0.5348420833333333,0
+True,5676,0,False,1166771,native_repeated_response,4556,misdirected,all_commands,True,0,0.4503343055555555,(),0,1,0.5707336111111111,0
+True,5676,0,True,1166771,native_repeated_response,4556,misdirected,all_commands_full_fit,True,0,0.7818447222222221,(),0,25,0.7818447222222221,0
+True,5676,0,False,1166771,native_repeated_response,4642,misdirected,shortlisted,True,0,0.4503343055555555,"(((13, 15), (None, 3)), ((13, 14), (None, 2, 3)))",2,1,0.5707336111111111,0
+True,5934,0,False,1166772,native_repeated_response,4610,dynamics,all_commands,True,0,0.6520694444444444,(),0,1,0.6619652777777777,0
+True,5934,0,False,1166772,native_repeated_response,4610,dynamics,all_commands_full_fit,True,0,0.6520694444444444,(),0,1,0.6619652777777777,0
+True,5848,0,True,1166772,native_repeated_response,4683,dynamics,shortlisted,True,0,0.8681284722222221,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,19,0.8879201388888888,0
+True,6579,0,False,1166772,native_repeated_response,4557,aliased,all_commands,False,0,0.23255208333333333,(),0,1,0.23255208333333333,0
+True,6579,0,False,1166772,native_repeated_response,4557,aliased,all_commands_full_fit,False,0,0.23255208333333333,(),0,1,0.23255208333333333,0
+True,5805,0,True,1166772,native_repeated_response,4598,aliased,shortlisted,False,0,0.4749999999999999,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,21,0.4749999999999999,0
+True,7267,0,False,1166772,native_repeated_response,4562,misdirected,all_commands,True,0,0.4070486111111111,(),0,0,0.4380555555555555,0
+True,7353,0,False,1166772,native_repeated_response,4562,misdirected,all_commands_full_fit,True,0,0.48951388888888886,(),0,4,0.6739062499999999,0
+True,7353,0,False,1166772,native_repeated_response,4628,misdirected,shortlisted,True,0,0.48951388888888886,"(((13, 15), (None, 0, 2)), ((13, 14), (None, 2)))",2,0,0.6739062499999999,0
+True,7396,0,False,1166773,native_repeated_response,4607,dynamics,all_commands,True,0,0.41575694444444444,(),0,0,0.43436111111111103,0
+True,6794,0,True,1166773,native_repeated_response,4607,dynamics,all_commands_full_fit,True,0,0.8082916666666667,(),0,13,0.882972222222222,0
+True,7009,0,False,1166773,native_repeated_response,4692,dynamics,shortlisted,True,0,0.551,"(((13, 14), (None, 2, 3)), ((13, 15), (None, 3)))",2,0,0.6256805555555555,0
+False,15308,0,False,1166773,native_repeated_response,4532,aliased,all_commands,False,0,0.0,(),0,0,0.04514611111111106,0
+True,6536,0,False,1166773,native_repeated_response,4532,aliased,all_commands_full_fit,False,0,0.2727502777777777,(),0,37,0.2776981944444444,0
+True,6192,0,True,1166773,native_repeated_response,4691,aliased,shortlisted,False,0,0.5102502777777778,"(((13, 14), (None, 2)), ((13, 15), (None, 3)), ((2, None), (None, 3)))",3,44,0.5201461111111111,0
+True,6837,0,False,1166773,native_repeated_response,4642,misdirected,all_commands,True,0,0.38356250000000003,(),0,0,0.42697222222222214,0
+True,6579,0,True,1166773,native_repeated_response,4642,misdirected,all_commands_full_fit,True,0,0.7596041666666666,(),0,13,0.8887777777777778,0
+True,6579,0,True,1166773,native_repeated_response,4648,misdirected,shortlisted,True,0,0.7596041666666666,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,13,0.8887777777777778,0
+True,5934,0,False,1166774,native_repeated_response,4570,dynamics,all_commands,True,1,0.35974388888888886,(),0,0,0.35974388888888886,1
+True,5891,0,False,1166774,native_repeated_response,4570,dynamics,all_commands_full_fit,True,1,0.6186848611111111,(),0,2,0.6186848611111111,1
+True,5633,0,True,1166774,native_repeated_response,4625,dynamics,shortlisted,True,1,0.8083549999999998,"(((13, 14), (None, 2)), ((13, 15), (None, 3)))",2,22,0.8248480555555555,1
+False,15308,0,False,1166774,native_repeated_response,4397,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+False,15308,0,False,1166774,native_repeated_response,4397,aliased,all_commands_full_fit,False,0,0.0,(),0,0,0.0,0
+False,15308,0,False,1166774,native_repeated_response,4452,aliased,shortlisted,False,0,0.0,"(((13, 14), (None, 2)),)",1,0,0.0,0
+True,5977,0,False,1166774,native_repeated_response,4570,misdirected,all_commands,True,0,0.3792769444444444,(),0,0,0.3792769444444444,0
+True,5719,0,True,1166774,native_repeated_response,4570,misdirected,all_commands_full_fit,True,0,0.6761519444444444,(),0,14,0.8542769444444444,0
+True,5719,0,True,1166774,native_repeated_response,4680,misdirected,shortlisted,True,0,0.6761519444444444,"(((13, 14), (None, 2)), ((13, 15), (None, 3)))",2,14,0.8542769444444444,0
+True,6020,0,False,1166775,native_repeated_response,4577,dynamics,all_commands,True,0,0.3289216666666666,(),0,0,0.3289216666666666,0
+True,5719,0,True,1166775,native_repeated_response,4577,dynamics,all_commands_full_fit,True,0,0.8039216666666666,(),0,22,0.8039216666666666,0
+True,5719,0,True,1166775,native_repeated_response,4677,dynamics,shortlisted,True,0,0.8039216666666666,"(((2, 10), (None, 0, 2)), ((13, 15), (None, 3)), ((13, 14), (None, 2)))",3,22,0.8039216666666666,0
+False,15308,0,False,1166775,native_repeated_response,4432,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,9158,1,True,1166775,native_repeated_response,4432,aliased,all_commands_full_fit,False,0,0.4749999999999999,(),0,24,0.4749999999999999,0
+True,9158,1,True,1166775,native_repeated_response,4510,aliased,shortlisted,False,0,0.4749999999999999,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,24,0.4749999999999999,0
+False,15308,0,False,1166775,native_repeated_response,4507,misdirected,all_commands,False,0,0.0,(),0,0,0.0,0
+True,5418,0,True,1166775,native_repeated_response,4507,misdirected,all_commands_full_fit,False,0,0.4749999999999999,(),0,22,0.4749999999999999,0
+True,5418,0,True,1166775,native_repeated_response,4544,misdirected,shortlisted,False,0,0.4749999999999999,"(((13, 14), (None, 2)), ((13, 15), (None, 3)))",2,22,0.4749999999999999,0
+True,6278,0,False,1166776,native_repeated_response,4560,dynamics,all_commands,True,0,0.552134722222222,(),0,2,0.6160802777777776,0
+True,6235,0,True,1166776,native_repeated_response,4560,dynamics,all_commands_full_fit,True,0,0.7368569444444444,(),0,21,0.8403858333333333,0
+True,6235,0,True,1166776,native_repeated_response,4635,dynamics,shortlisted,True,0,0.7368569444444444,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,21,0.8403858333333333,0
+True,5762,0,False,1166776,native_repeated_response,4633,misdirected,all_commands,True,0,0.4491388888888889,(),0,0,0.4491388888888889,0
+True,5719,0,False,1166776,native_repeated_response,4633,misdirected,all_commands_full_fit,True,0,0.6470555555555556,(),0,0,0.6503541666666667,0
+True,5719,0,False,1166776,native_repeated_response,4693,misdirected,shortlisted,True,0,0.6470555555555556,"(((13, 14), (None, 2)), ((13, 15), (None, 3)), ((2, 15), (None, 0, 2)))",3,0,0.6503541666666667,0
+True,6192,0,False,1166777,native_repeated_response,4592,dynamics,all_commands,True,0,0.3723313888888888,(),0,0,0.38101333333333326,0
+True,5891,0,True,1166777,native_repeated_response,4592,dynamics,all_commands_full_fit,True,0,0.7978522222222221,(),0,21,0.8560133333333333,0
+True,5891,0,True,1166777,native_repeated_response,4665,dynamics,shortlisted,True,0,0.7978522222222221,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,21,0.8560133333333333,0
+False,15308,0,False,1166777,native_repeated_response,4493,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,8256,0,False,1166777,native_repeated_response,4493,aliased,all_commands_full_fit,False,0,0.23255208333333333,(),0,0,0.23255208333333333,0
+True,6063,0,True,1166777,native_repeated_response,4555,aliased,shortlisted,False,0,0.4749999999999999,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,29,0.4749999999999999,0
+True,5504,0,False,1166777,native_repeated_response,4575,misdirected,all_commands,True,0,0.3723313888888888,(),0,0,0.3723313888888888,0
+True,8815,1,True,1166777,native_repeated_response,4575,misdirected,all_commands_full_fit,True,0,0.8473313888888887,(),0,19,0.8473313888888887,0
+True,8815,1,True,1166777,native_repeated_response,4668,misdirected,shortlisted,True,0,0.8473313888888887,"(((13, 15), (None, 3)), ((13, 14), (None, 2)))",2,19,0.8473313888888887,0
+True,6028,0,False,1166768,fuel_cell_hydration,4713,dynamics,all_commands,True,0,0.3346140534994269,(),0,0,0.3346140534994269,0
+True,5544,0,True,1166768,fuel_cell_hydration,4713,dynamics,all_commands_full_fit,True,0,0.7765040856180151,(),0,0,0.8008255736234005,0
+True,5544,0,True,1166768,fuel_cell_hydration,4764,dynamics,shortlisted,True,0,0.7765040856180151,"(((16, 17), (None, 2, 3)), ((16, 18), (None, 3)))",2,0,0.8008255736234005,0
+False,15664,0,False,1166768,fuel_cell_hydration,4563,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,7216,0,False,1166768,fuel_cell_hydration,4563,aliased,all_commands_full_fit,False,0,0.24827792108526112,(),0,0,0.24827792108526112,0
+True,5764,0,True,1166768,fuel_cell_hydration,4656,aliased,shortlisted,False,0,0.46660150228738506,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.46660150228738506,0
+True,6908,0,False,1166768,fuel_cell_hydration,4674,misdirected,all_commands,True,0,0.3486780425732398,(),0,0,0.3486780425732398,0
+True,6204,0,True,1166768,fuel_cell_hydration,4674,misdirected,all_commands_full_fit,True,0,0.8151078756649084,(),0,0,0.8151078756649084,0
+True,6204,0,True,1166768,fuel_cell_hydration,4797,misdirected,shortlisted,True,0,0.8151078756649084,"(((16, 17), (None, 2)), ((16, 18), (None, 3)), ((2, None), (None, 2, 0)))",3,0,0.8151078756649084,0
+True,6204,0,False,1166769,fuel_cell_hydration,4731,dynamics,all_commands,True,0,0.3310446319206179,(),0,0,0.3310446319206179,0
+True,5896,0,True,1166769,fuel_cell_hydration,4731,dynamics,all_commands_full_fit,True,0,0.7878469920339303,(),0,0,0.7975432272421544,0
+True,5896,0,True,1166769,fuel_cell_hydration,4811,dynamics,shortlisted,True,0,0.7878469920339303,"(((16, 17), (None, 2)), ((16, 18), (None, 3)), ((2, None), (None, 2, 3)))",3,0,0.7975432272421544,0
+True,7612,0,False,1166769,fuel_cell_hydration,4593,aliased,all_commands,False,0,0.25835881646863723,(),0,0,0.25835881646863723,0
+True,6072,0,True,1166769,fuel_cell_hydration,4593,aliased,all_commands_full_fit,False,0,0.4667895393623145,(),0,0,0.4667895393623145,0
+True,6072,0,True,1166769,fuel_cell_hydration,4641,aliased,shortlisted,False,0,0.4667895393623145,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.4667895393623145,0
+True,6204,0,False,1166769,fuel_cell_hydration,4712,misdirected,all_commands,True,0,0.4137868552038498,(),0,0,0.4137868552038498,0
+True,6072,0,True,1166769,fuel_cell_hydration,4712,misdirected,all_commands_full_fit,True,0,0.8167687093177016,(),0,0,0.8652961774550182,0
+True,6072,0,True,1166769,fuel_cell_hydration,4834,misdirected,shortlisted,True,0,0.8071050403645775,"(((2, None), (None, 3, 0)), ((16, 17), (None, 2)), ((16, 18), (None, 3)))",3,0,0.8652961774550182,0
+True,5984,0,False,1166770,fuel_cell_hydration,4770,dynamics,all_commands,True,0,0.44337233542219406,(),0,0,0.49659812285789,0
+True,5940,0,True,1166770,fuel_cell_hydration,4770,dynamics,all_commands_full_fit,True,0,0.6044305348250302,(),0,33,0.6772116691218703,0
+True,5940,0,True,1166770,fuel_cell_hydration,4859,dynamics,shortlisted,True,0,0.5798104566128969,"(((2, 16), (None, 3, 2)), ((16, 18), (None, 3, 2)), ((16, 17), (None, 2, 3)))",3,0,0.6768060599861675,0
+False,15664,0,False,1166770,fuel_cell_hydration,4549,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,7876,0,False,1166770,fuel_cell_hydration,4549,aliased,all_commands_full_fit,False,0,0.23774806815191765,(),0,0,0.23774806815191765,0
+True,5500,0,True,1166770,fuel_cell_hydration,4590,aliased,shortlisted,False,0,0.369304333458537,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.46642890847111823,0
+True,6028,0,False,1166770,fuel_cell_hydration,4654,misdirected,all_commands,True,0,0.43343837838077487,(),0,0,0.43343837838077487,0
+True,5940,0,False,1166770,fuel_cell_hydration,4654,misdirected,all_commands_full_fit,True,0,0.6370470732442434,(),0,0,0.6611621496791026,0
+True,5940,0,True,1166770,fuel_cell_hydration,4742,misdirected,shortlisted,True,0,0.8363361580744261,"(((2, 17), (None, 3, 0)), ((16, 17), (None, 2)), ((16, 18), (None, 3)))",3,0,0.8847309599517931,0
+True,6644,0,False,1166771,fuel_cell_hydration,4530,dynamics,all_commands,True,0,0.26384048281744893,(),0,0,0.26384048281744893,0
+True,6072,0,False,1166771,fuel_cell_hydration,4530,dynamics,all_commands_full_fit,True,0,0.48743882729176563,(),0,0,0.48743882729176563,0
+True,5940,0,True,1166771,fuel_cell_hydration,4759,dynamics,shortlisted,True,0,0.7310495721452209,"(((12, 5), (None, 0, 2)), ((16, 18), (None, 3, 2)), ((16, 17), (None, 2)))",3,0,0.7310495721452209,0
+False,15664,0,False,1166771,fuel_cell_hydration,4542,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,5676,0,True,1166771,fuel_cell_hydration,4542,aliased,all_commands_full_fit,False,0,0.46667437146677865,(),0,0,0.46667437146677865,0
+True,5676,0,True,1166771,fuel_cell_hydration,4592,aliased,shortlisted,False,0,0.46667437146677865,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.46667437146677865,0
+True,6820,0,False,1166771,fuel_cell_hydration,4550,misdirected,all_commands,True,0,0.25196642365524463,(),0,0,0.25196642365524463,0
+True,6644,0,False,1166771,fuel_cell_hydration,4550,misdirected,all_commands_full_fit,True,0,0.47983676544333864,(),0,0,0.4895516889840252,0
+True,6336,0,True,1166771,fuel_cell_hydration,4582,misdirected,shortlisted,True,0,0.7086756750781763,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.7183905986188628,0
+True,6424,0,False,1166772,fuel_cell_hydration,4694,dynamics,all_commands,True,0,0.5585876562343969,(),0,0,0.5585876562343969,0
+True,5984,0,True,1166772,fuel_cell_hydration,4694,dynamics,all_commands_full_fit,True,0,0.7970641740170992,(),0,0,0.7970641740170992,0
+True,6776,0,False,1166772,fuel_cell_hydration,4752,dynamics,shortlisted,True,1,0.44884038174865415,"(((16, 18), (None, 3)), ((16, 17), (None, 2, 3)))",2,0,0.54568357741618,1
+False,15664,0,False,1166772,fuel_cell_hydration,4522,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,7436,0,False,1166772,fuel_cell_hydration,4522,aliased,all_commands_full_fit,False,0,0.20966542981132566,(),0,0,0.20966542981132566,0
+True,6204,0,True,1166772,fuel_cell_hydration,4575,aliased,shortlisted,False,0,0.46631917195330647,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.46631917195330647,0
+True,5588,0,False,1166772,fuel_cell_hydration,4733,misdirected,all_commands,True,0,0.40773857123092205,(),0,0,0.40773857123092205,0
+True,5368,0,True,1166772,fuel_cell_hydration,4733,misdirected,all_commands_full_fit,True,0,0.8299157923380261,(),0,0,0.8590230712836928,0
+True,5368,0,True,1166772,fuel_cell_hydration,4779,misdirected,shortlisted,True,0,0.8299157923380261,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.8590230712836928,0
+True,6380,0,False,1166773,fuel_cell_hydration,4684,dynamics,all_commands,True,0,0.3842987287453563,(),0,0,0.3842987287453563,0
+True,6248,0,False,1166773,fuel_cell_hydration,4684,dynamics,all_commands_full_fit,True,0,0.5449719120015868,(),0,0,0.5498634751880086,0
+True,6248,0,True,1166773,fuel_cell_hydration,4755,dynamics,shortlisted,True,0,0.7969420728101553,"(((16, 18), (None, 3)), ((16, 17), (None, 2, 3)))",2,0,0.8260337378450657,0
+False,15664,0,False,1166773,fuel_cell_hydration,4549,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,6908,0,False,1166773,fuel_cell_hydration,4549,aliased,all_commands_full_fit,False,0,0.2530755091750781,(),0,0,0.2530755091750781,0
+True,5368,0,True,1166773,fuel_cell_hydration,4614,aliased,shortlisted,False,0,0.4661655462293108,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.4661655462293108,0
+True,5984,0,False,1166773,fuel_cell_hydration,4671,misdirected,all_commands,True,0,0.40174701717531874,(),0,0,0.40174701717531874,0
+True,5588,0,True,1166773,fuel_cell_hydration,4671,misdirected,all_commands_full_fit,True,0,0.8429358176886409,(),0,0,0.852674764339053,0
+True,5588,0,True,1166773,fuel_cell_hydration,4737,misdirected,shortlisted,True,0,0.8429358176886409,"(((16, 17), (None, 2, 0)), ((16, 18), (None, 3)))",2,0,0.852674764339053,0
+True,5500,0,False,1166774,fuel_cell_hydration,4687,dynamics,all_commands,True,0,0.37716057679718284,(),0,0,0.37716057679718284,0
+True,5456,0,True,1166774,fuel_cell_hydration,4687,dynamics,all_commands_full_fit,True,0,0.8428191425013783,(),0,0,0.8428191425013783,0
+True,5456,0,True,1166774,fuel_cell_hydration,4776,dynamics,shortlisted,True,0,0.8428191425013783,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.8428191425013783,0
+True,5676,0,False,1166774,fuel_cell_hydration,4716,misdirected,all_commands,True,0,0.3715770141969062,(),0,0,0.37330192218763214,0
+True,5544,0,True,1166774,fuel_cell_hydration,4716,misdirected,all_commands_full_fit,True,0,0.8279761015202479,(),0,0,0.8393886260499809,0
+True,5544,0,True,1166774,fuel_cell_hydration,4758,misdirected,shortlisted,True,0,0.8279761015202479,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.8393886260499809,0
+True,7348,0,False,1166775,fuel_cell_hydration,4539,dynamics,all_commands,True,0,0.26407103712875474,(),0,0,0.29469681378192697,0
+True,6952,0,False,1166775,fuel_cell_hydration,4539,dynamics,all_commands_full_fit,True,0,0.4689779903912941,(),0,0,0.5239159959263936,0
+True,6908,0,True,1166775,fuel_cell_hydration,4621,dynamics,shortlisted,True,0,0.6825177273121348,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.7617185832319749,0
+False,15664,0,False,1166775,fuel_cell_hydration,4535,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,7788,0,False,1166775,fuel_cell_hydration,4535,aliased,all_commands_full_fit,False,0,0.21910549488482,(),0,0,0.21910549488482,0
+True,5896,0,True,1166775,fuel_cell_hydration,4654,aliased,shortlisted,False,0,0.4662641579278714,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.4662641579278714,0
+True,5544,0,False,1166775,fuel_cell_hydration,4584,misdirected,all_commands,True,0,0.2947781547868861,(),0,0,0.2947781547868861,0
+True,5236,0,True,1166775,fuel_cell_hydration,4584,misdirected,all_commands_full_fit,True,0,0.7611599694828657,(),0,0,0.7611599694828657,0
+True,5236,0,True,1166775,fuel_cell_hydration,4668,misdirected,shortlisted,True,0,0.7611599694828657,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.7611599694828657,0
+True,6556,0,False,1166776,fuel_cell_hydration,4552,dynamics,all_commands,True,0,0.2946116254283085,(),0,0,0.2946116254283085,0
+True,6380,0,False,1166776,fuel_cell_hydration,4552,dynamics,all_commands_full_fit,True,0,0.5322079353677377,(),0,0,0.5322079353677377,0
+True,6336,0,True,1166776,fuel_cell_hydration,4615,dynamics,shortlisted,True,0,0.7612027988963354,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.7612027988963354,0
+False,15664,0,False,1166776,fuel_cell_hydration,4585,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,6160,0,True,1166776,fuel_cell_hydration,4585,aliased,all_commands_full_fit,False,0,0.466449593331824,(),0,0,0.466449593331824,0
+True,6160,0,True,1166776,fuel_cell_hydration,4638,aliased,shortlisted,False,0,0.466449593331824,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.466449593331824,0
+True,8316,0,False,1166776,fuel_cell_hydration,4582,misdirected,all_commands,True,0,0.23943570707541428,(),0,0,0.29465784013470736,0
+True,7612,0,True,1166776,fuel_cell_hydration,4582,misdirected,all_commands_full_fit,True,0,0.6186978241021455,(),0,0,0.7613703018498944,0
+True,7612,0,True,1166776,fuel_cell_hydration,4646,misdirected,shortlisted,True,0,0.6186978241021455,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.7613703018498944,0
+True,6072,0,False,1166777,fuel_cell_hydration,4700,dynamics,all_commands,True,0,0.37497317907004746,(),0,0,0.4334584315007713,0
+True,5984,0,False,1166777,fuel_cell_hydration,4700,dynamics,all_commands_full_fit,True,0,0.5203648060289524,(),0,0,0.6515338279581314,0
+True,5984,0,True,1166777,fuel_cell_hydration,4779,dynamics,shortlisted,True,0,0.6614288441019622,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.8850807701364354,0
+True,7480,0,False,1166777,fuel_cell_hydration,4552,aliased,all_commands,False,0,0.24355254058158268,(),0,0,0.24355254058158268,0
+True,7480,0,False,1166777,fuel_cell_hydration,4552,aliased,all_commands_full_fit,False,0,0.24355254058158268,(),0,0,0.24355254058158268,0
+True,5808,0,True,1166777,fuel_cell_hydration,4612,aliased,shortlisted,False,0,0.466749401387899,"(((16, 18), (None, 3)), ((16, 17), (None, 2)))",2,0,0.466749401387899,0
+True,6556,0,False,1166777,fuel_cell_hydration,4688,misdirected,all_commands,True,0,0.30472766518498223,(),0,0,0.37380685272305786,0
+True,6468,0,False,1166777,fuel_cell_hydration,4688,misdirected,all_commands_full_fit,True,0,0.3533653401398116,(),0,0,0.6365240828581337,0
+True,10778,1,True,1166777,fuel_cell_hydration,4774,misdirected,shortlisted,True,0,0.6834007648599479,"(((16, 17), (None, 2)), ((16, 18), (None, 3)))",2,0,0.8398577191726674,0
+True,7425,0,False,1166768,latent_restless_allocation,4787,dynamics,all_commands,True,0,0.35017852361111107,(),0,0,0.3890513097222221,0
+True,7425,0,True,1166768,latent_restless_allocation,4787,dynamics,all_commands_full_fit,True,0,0.764319148611111,(),0,17,0.8505270041666666,0
+True,7425,0,True,1166768,latent_restless_allocation,4899,dynamics,shortlisted,True,0,0.764319148611111,"(((19, 21), (None, 3, 2)), ((19, 20), (None, 2)), ((2, None), (None, 0)))",3,17,0.8505270041666666,0
+False,16020,0,False,1166768,latent_restless_allocation,4663,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,8550,0,False,1166768,latent_restless_allocation,4663,aliased,all_commands_full_fit,False,0,0.2549826388888889,(),0,2,0.2549826388888889,0
+True,5400,0,True,1166768,latent_restless_allocation,4912,aliased,shortlisted,False,0,0.42881944444444436,"(((19, 20), (None, 2)), ((19, 21), (None, 3)), ((12, 5), (None, 3)))",3,7,0.45454861111111117,0
+True,5985,0,False,1166768,latent_restless_allocation,4812,misdirected,all_commands,True,0,0.6480895777777778,(),0,0,0.6480895777777778,0
+True,5985,0,False,1166768,latent_restless_allocation,4812,misdirected,all_commands_full_fit,True,0,0.6480895777777778,(),0,0,0.6480895777777778,0
+True,5985,0,False,1166768,latent_restless_allocation,4860,misdirected,shortlisted,True,0,0.6480895777777778,"(((19, 20), (None, 2, 3)), ((19, 21), (None, 3, 0)))",2,0,0.6480895777777778,0
+True,5715,0,False,1166769,latent_restless_allocation,4815,dynamics,all_commands,True,0,0.5801446805555556,(),0,23,0.5801446805555556,0
+True,5670,0,True,1166769,latent_restless_allocation,4815,dynamics,all_commands_full_fit,True,0,0.7134085694444444,(),0,18,0.7965335694444445,0
+True,5715,0,False,1166769,latent_restless_allocation,4940,dynamics,shortlisted,True,0,0.5801446805555556,"(((19, 21), (None, 3, 2)), ((19, 20), (None, 2)), ((2, None), (None, 3)))",3,23,0.5801446805555556,0
+False,16020,0,False,1166769,latent_restless_allocation,4665,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,6210,0,True,1166769,latent_restless_allocation,4665,aliased,all_commands_full_fit,False,0,0.45883680555555545,(),0,14,0.45883680555555545,0
+True,6210,0,True,1166769,latent_restless_allocation,4898,aliased,shortlisted,False,0,0.45883680555555545,"(((19, 21), (None, 3)), ((19, 20), (None, 2)), ((12, 5), (None, 3)))",3,14,0.45883680555555545,0
+True,6435,0,False,1166769,latent_restless_allocation,4787,misdirected,all_commands,True,0,0.2877959027777777,(),0,0,0.2877959027777777,0
+True,6435,0,False,1166769,latent_restless_allocation,4787,misdirected,all_commands_full_fit,True,0,0.3376049305555555,(),0,0,0.4901656944444444,0
+True,6255,0,True,1166769,latent_restless_allocation,4912,misdirected,shortlisted,True,0,0.5419538888888888,"(((2, 20), (None, 0, 3)), ((19, 21), (None, 3)), ((19, 20), (None, 2, 3)))",3,4,0.7312941666666665,0
+True,6075,0,False,1166770,latent_restless_allocation,4802,dynamics,all_commands,True,0,0.35263445833333334,(),0,0,0.35263445833333334,0
+True,5850,0,False,1166770,latent_restless_allocation,4802,dynamics,all_commands_full_fit,True,0,0.5627559861111111,(),0,27,0.5627559861111111,0
+True,5850,0,False,1166770,latent_restless_allocation,4888,dynamics,shortlisted,True,0,0.5627559861111111,"(((19, 20), (None, 2, 0)), ((2, None), (None, 2)))",2,2,0.5627559861111111,0
+True,5985,0,False,1166770,latent_restless_allocation,4772,misdirected,all_commands,True,0,0.36201425694444445,(),0,0,0.36201425694444445,0
+True,5535,0,False,1166770,latent_restless_allocation,4772,misdirected,all_commands_full_fit,True,0,0.5972052291666666,(),0,4,0.5972052291666666,0
+True,5265,0,True,1166770,latent_restless_allocation,4934,misdirected,shortlisted,True,0,0.8261288402777778,"(((19, 21), (None, 3)), ((19, 20), (None, 2, 3)), ((2, None), (None, 2)))",3,18,0.8261288402777778,0
+True,6525,0,False,1166771,latent_restless_allocation,4794,dynamics,all_commands,True,0,0.2878612152777777,(),0,0,0.2878612152777777,0
+True,6525,0,False,1166771,latent_restless_allocation,4794,dynamics,all_commands_full_fit,True,0,0.3449271875,(),0,0,0.4727483680555556,0
+True,6525,0,False,1166771,latent_restless_allocation,4812,dynamics,shortlisted,True,0,0.3449271875,"(((19, 21), (None, 3, 2)),)",1,0,0.4727483680555556,0
+True,6390,0,False,1166771,latent_restless_allocation,4752,misdirected,all_commands,True,0,0.33257906111111113,(),0,0,0.33257906111111113,0
+True,5895,0,False,1166771,latent_restless_allocation,4752,misdirected,all_commands_full_fit,True,0,0.5631519777777777,(),0,1,0.5631519777777777,0
+True,5895,0,True,1166771,latent_restless_allocation,4846,misdirected,shortlisted,True,0,0.7846537138888889,"(((19, 20), (None, 2)), ((19, 21), (None, 3)))",2,13,0.7846537138888889,0
+True,6840,0,False,1166772,latent_restless_allocation,4799,dynamics,all_commands,True,0,0.33206442499999994,(),0,0,0.33206442499999994,0
+True,6300,0,True,1166772,latent_restless_allocation,4799,dynamics,all_commands_full_fit,True,0,0.7303717166666667,(),0,9,0.7900765777777777,0
+True,6705,0,False,1166772,latent_restless_allocation,4887,dynamics,shortlisted,True,0,0.5987571333333334,"(((19, 21), (None, 3)), ((19, 20), (None, 2, 3)))",2,3,0.5987571333333334,0
+False,16020,0,False,1166772,latent_restless_allocation,4719,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+False,16020,0,False,1166772,latent_restless_allocation,4719,aliased,all_commands_full_fit,False,0,0.0,(),0,0,0.0,0
+True,6660,0,True,1166772,latent_restless_allocation,4810,aliased,shortlisted,False,0,0.42959554166666664,"(((19, 21), (None, 3)), ((19, 20), (None, 2)))",2,41,0.4787448472222222,0
+True,6165,0,False,1166772,latent_restless_allocation,4751,misdirected,all_commands,True,0,0.5961072402777778,(),0,0,0.5961072402777778,0
+True,6165,0,False,1166772,latent_restless_allocation,4751,misdirected,all_commands_full_fit,True,0,0.5961072402777778,(),0,0,0.5961072402777778,0
+True,6165,0,False,1166772,latent_restless_allocation,4787,misdirected,shortlisted,True,0,0.5961072402777778,"(((19, 21), (None, 3)),)",1,0,0.5961072402777778,0
+True,6120,0,False,1166773,latent_restless_allocation,4753,dynamics,all_commands,True,0,0.39173490138888883,(),0,0,0.39173490138888883,0
+True,5805,0,True,1166773,latent_restless_allocation,4753,dynamics,all_commands_full_fit,True,0,0.8502418458333332,(),0,11,0.8502418458333332,0
+True,5805,0,True,1166773,latent_restless_allocation,4827,dynamics,shortlisted,True,0,0.8502418458333332,"(((19, 20), (None, 2)), ((19, 21), (None, 3, 0)))",2,11,0.8502418458333332,0
+True,6480,0,False,1166773,latent_restless_allocation,4757,misdirected,all_commands,True,0,0.3953620277777777,(),0,0,0.3953620277777777,0
+True,6030,0,True,1166773,latent_restless_allocation,4757,misdirected,all_commands_full_fit,True,0,0.8570026527777778,(),0,18,0.8570026527777778,0
+True,6030,0,True,1166773,latent_restless_allocation,4773,misdirected,shortlisted,True,0,0.8184089027777777,"(((19, 21), (None, 3, 0)), ((19, 20), (None, 2, 3)))",2,16,0.8570026527777778,0
+True,6795,0,False,1166774,latent_restless_allocation,4774,dynamics,all_commands,True,0,0.32616247083333333,(),0,4,0.32616247083333333,0
+True,6075,0,True,1166774,latent_restless_allocation,4774,dynamics,all_commands_full_fit,True,0,0.7838447624999999,(),0,16,0.7838447624999999,0
+True,6075,0,True,1166774,latent_restless_allocation,4844,dynamics,shortlisted,True,0,0.7838447624999999,"(((19, 20), (None, 2, 0)), ((19, 21), (None, 3)))",2,16,0.7838447624999999,0
+False,16020,0,False,1166774,latent_restless_allocation,4722,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,8415,0,False,1166774,latent_restless_allocation,4722,aliased,all_commands_full_fit,False,0,0.23024305555555555,(),0,2,0.23024305555555555,0
+True,6165,0,True,1166774,latent_restless_allocation,4758,aliased,shortlisted,False,0,0.4258506944444444,"(((19, 20), (None, 2)), ((19, 21), (None, 3)))",2,15,0.4553732638888888,0
+True,6525,0,False,1166774,latent_restless_allocation,4741,misdirected,all_commands,True,0,0.34829485833333335,(),0,0,0.34829485833333335,0
+True,6705,0,False,1166774,latent_restless_allocation,4741,misdirected,all_commands_full_fit,True,0,0.34829485833333335,(),0,0,0.34829485833333335,0
+True,5805,0,True,1166774,latent_restless_allocation,4904,misdirected,shortlisted,True,0,0.8010292333333333,"(((2, None), (None, 2, 3)), ((19, 20), (None, 2)), ((19, 21), (None, 3, 0)))",3,31,0.8076264555555556,0
+True,7290,0,False,1166775,latent_restless_allocation,4902,dynamics,all_commands,True,0,0.2985526736111111,(),0,0,0.3133964236111111,0
+True,7290,0,False,1166775,latent_restless_allocation,4902,dynamics,all_commands_full_fit,True,0,0.2985526736111111,(),0,0,0.3133964236111111,0
+True,7290,0,False,1166775,latent_restless_allocation,4924,dynamics,shortlisted,True,0,0.2985526736111111,"(((20, 19), (None, 0, 2)),)",1,0,0.3133964236111111,0
+False,16020,0,False,1166775,latent_restless_allocation,4668,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,9537,1,True,1166775,latent_restless_allocation,4668,aliased,all_commands_full_fit,False,0,0.4593315972222223,(),0,18,0.4593315972222223,0
+True,14442,1,False,1166775,latent_restless_allocation,4683,aliased,shortlisted,False,0,0.20830729166666662,"(((19, 21), (None, 3)),)",1,2,0.20830729166666662,0
+True,6255,0,False,1166775,latent_restless_allocation,4794,misdirected,all_commands,True,0,0.3569764861111111,(),0,0,0.3569764861111111,0
+True,6075,0,False,1166775,latent_restless_allocation,4794,misdirected,all_commands_full_fit,True,0,0.594476486111111,(),0,3,0.594476486111111,0
+True,6030,0,True,1166775,latent_restless_allocation,4845,misdirected,shortlisted,True,0,0.7853011388888889,"(((19, 21), (None, 3)), ((19, 20), (None, 2)))",2,20,0.8153185,0
+True,6210,0,False,1166776,latent_restless_allocation,4805,dynamics,all_commands,True,0,0.2762078819444444,(),0,0,0.2762078819444444,0
+True,5760,0,True,1166776,latent_restless_allocation,4805,dynamics,all_commands_full_fit,True,0,0.7190464236111112,(),0,14,0.7378485069444444,0
+True,5760,0,True,1166776,latent_restless_allocation,4860,dynamics,shortlisted,True,0,0.7190464236111112,"(((19, 20), (None, 2)), ((19, 21), (None, 3, 0)))",2,14,0.7378485069444444,0
+False,16020,0,False,1166776,latent_restless_allocation,4614,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,8865,0,False,1166776,latent_restless_allocation,4614,aliased,all_commands_full_fit,False,0,0.19791666666666666,(),0,4,0.19791666666666666,0
+True,5310,0,True,1166776,latent_restless_allocation,4728,aliased,shortlisted,False,0,0.4375607638888889,"(((19, 20), (None, 2)), ((19, 21), (None, 3)))",2,9,0.4618055555555556,0
+True,6030,0,False,1166776,latent_restless_allocation,4778,misdirected,all_commands,True,0,0.5667349819444444,(),0,32,0.5667349819444444,0
+True,5940,0,True,1166776,latent_restless_allocation,4778,misdirected,all_commands_full_fit,True,1,0.7754216138888889,(),0,37,0.7754216138888889,1
+True,6165,0,False,1166776,latent_restless_allocation,4878,misdirected,shortlisted,True,0,0.33517248194444443,"(((2, None), (None, 2, 0)), ((19, 21), (None, 3, 0)))",2,0,0.33517248194444443,0
+True,5940,0,False,1166777,latent_restless_allocation,4844,dynamics,all_commands,True,0,0.31251437499999996,(),0,0,0.31251437499999996,0
+True,5850,0,False,1166777,latent_restless_allocation,4844,dynamics,all_commands_full_fit,True,0,0.4433043055555555,(),0,0,0.5673320833333333,0
+True,5850,0,False,1166777,latent_restless_allocation,4878,dynamics,shortlisted,True,0,0.4433043055555555,"(((19, 20), (None, 2, 0)), ((2, 21), (None, 3)))",2,0,0.5673320833333333,0
+False,16020,0,False,1166777,latent_restless_allocation,4690,aliased,all_commands,False,0,0.0,(),0,0,0.0,0
+True,5940,0,True,1166777,latent_restless_allocation,4690,aliased,all_commands_full_fit,False,0,0.4583420138888888,(),0,17,0.4583420138888888,0
+True,5940,0,True,1166777,latent_restless_allocation,4775,aliased,shortlisted,False,0,0.4583420138888888,"(((19, 20), (None, 2)), ((19, 21), (None, 3)))",2,17,0.4583420138888888,0
+True,6750,0,False,1166777,latent_restless_allocation,4834,misdirected,all_commands,True,0,0.4335404166666667,(),0,1,0.5252945833333332,0
+True,6750,0,False,1166777,latent_restless_allocation,4834,misdirected,all_commands_full_fit,True,0,0.4335404166666667,(),0,1,0.5252945833333332,0
+True,6750,0,False,1166777,latent_restless_allocation,4947,misdirected,shortlisted,True,0,0.4335404166666667,"(((2, None), (None, 0, 3)), ((19, 21), (None, 3)), ((19, 20), (None, 2)))",3,1,0.5252945833333332,0

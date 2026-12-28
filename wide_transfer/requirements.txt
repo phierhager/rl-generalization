@@ -1,0 +1,4 @@
+-r ../confirmatory/requirements-core.txt
+gymnasium==1.2.3
+minigrid==3.0.0
+open_spiel==1.6.10

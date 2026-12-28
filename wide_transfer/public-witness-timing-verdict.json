@@ -1,0 +1,1 @@
+{"early_joint_80": [], "early_joint_90": [], "early_lift": ["asynchronous_frame_quorum", "coupled_grid_dispatch", "stochastic_syndrome_assembly"], "gates": {"adverse_safety": true, "early_lift_in_multiple_families": true, "joint_early_80": false, "joint_late_80": true, "refusal": true, "stationary_safety_and_gain": true}, "passed": false}

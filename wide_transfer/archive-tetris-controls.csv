@@ -1,0 +1,3 @@
+archived_certificate,archived_offer,certified_goal_view,control_pass,draws,envelope_alarms,exposed,family,harm_upper,initial_goal_view,latent_certificate,latent_decoded,latent_guard_alarms,latent_probes,latent_unreachable,potential_harm,proposed_goal_view,qualified,regime,earliest,exploratory_breaches,latest,mean_time,simultaneous_probe_loss_lower
+0,0,0,True,256,0,0,tetris,0.026984945289176453,0,0,,,,,0,0,False,unspecified,,0,,,0.0
+0,0,0,True,256,256,0,tetris,0.026984945289176453,0,0,,,,,0,0,False,misdeclared,6,256,9,7.27734375,0.9856936372709606

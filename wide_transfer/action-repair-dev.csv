@@ -1,0 +1,17 @@
+approved,arm,draws,family,gain,harmful,interactions,regime,remapped
+0,retain,16,pendulum,0,0,3853.75,actions,0
+5,remap,16,pendulum,0.3072916666666667,0,3616.25,actions,12
+1,retain,16,pendulum,0.018229166666666668,0,3925.5,objective,0
+1,remap,16,pendulum,0.046875,0,3899.625,objective,2
+16,retain,16,pendulum,1.0,0,361.4375,observation,0
+15,remap,16,pendulum,0.9375,0,2755.0625,observation,1
+16,retain,16,pendulum,1.0,0,453.75,dynamics,0
+15,remap,16,pendulum,0.9375,0,2827.4375,dynamics,1
+0,retain,13,goofspiel,0,0,284.61538461538464,actions,0
+11,remap,13,goofspiel,0.667652859960552,0,1452.923076923077,actions,12
+0,retain,13,goofspiel,0,0,493.0769230769231,objective,0
+0,remap,13,goofspiel,0,0,1773.076923076923,objective,0
+0,retain,13,goofspiel,0,0,262,observation,0
+0,remap,13,goofspiel,0,0,1542,observation,0
+13,retain,13,goofspiel,0.620587529016249,0,220.84615384615384,dynamics,0
+13,remap,13,goofspiel,0.620587529016249,0,1500.8461538461538,dynamics,0

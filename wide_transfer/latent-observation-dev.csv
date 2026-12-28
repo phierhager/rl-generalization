@@ -1,0 +1,7 @@
+admitted,alarms,arm,audit,draws,family,initial_decode,inventory,mean_probes,probe_decode,released,structure,value
+0,31.666666666666668,previous_controller,10.916666666666666,12,cube,0.0,12,0.0,0.0,0.25,12,0.29296875
+12,0.0,revealing_actions,13.75,12,cube,0.0,12,1.9869791666666667,30.833333333333332,1.0,12,1.0
+0,0.0,unique_completion,4000.0,12,cube,0.0,12,0.0,0.0,0.25,12,0.25
+12,0.0,previous_controller,14.083333333333334,12,sliding_tiles,0.0,12,0.0,0.0,0.419921875,12,0.419921875
+12,0.0,revealing_actions,12.5,12,sliding_tiles,32.0,12,0.0,0.0,0.994140625,12,0.994140625
+12,0.0,unique_completion,12.5,12,sliding_tiles,32.0,12,0.0,0.0,0.994140625,12,0.994140625

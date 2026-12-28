@@ -1,0 +1,60 @@
+name: Recover the randomized motion transfer report
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths: ['.github/workflows/wide-transfer-randomized-motion-transfer-report-recovery.yml']
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 938b55e3685948f1c3ccb526f5dd2ae75065cdbe
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/guarded-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/guarded-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          repository: phierhager/rl-generalization
+          run-id: 49438661079
+          pattern: randomized-motion-transfer-external-source-*
+          path: results/sources/
+      - name: Reassemble the original 180 signed source shards
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from unittest.mock import patch
+          from wide_transfer import randomized_motion_transfer_external as design
+
+          evaluator = design.study
+          with evaluator.registration(design), patch.object(evaluator.live, 'REFUSAL', design.REFUSAL):
+              assert evaluator.harness.seal() == 'c018f5a95643b1d37cc73348d689bbf8cf3ec23fbfee224c202bd221fb6c5633'
+              assert evaluator.harness.SHARDS == 6 and len(design.matrix()) == 180
+              evaluator.harness.assemble(Path('results/sources'), Path('results/report'))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: randomized-motion-transfer-external-recovered-report
+          path: results/report/
+          if-no-files-found: error

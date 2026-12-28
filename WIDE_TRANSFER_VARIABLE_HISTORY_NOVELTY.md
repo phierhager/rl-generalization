@@ -1,0 +1,7 @@
+# Family correction for the variable-history panel
+
+The registration described all four tasks as unseen. OpenSpiel Pig was already qualified in the checked completion panel. The new implementation changes its decision timing, payout and edit laws while retaining OpenSpiel roll, bust and hold transitions. Its five ordinary cells are a replication of the native family. [Earlier Pig qualification](RESULTS.md#complete-held-out-pig-qualification) · [Current registered panel](WIDE_TRANSFER_VARIABLE_HISTORY_EXTERNAL.md)
+
+Retain the running workflow, every paired row, and all preregistered gates. Keep the Pig cells in the panel result and exclude them from the first-assessment ledger. The osmotic plant, switching beacon and interval-coloring process remain first assessments of those particular simulators. The plant uses continuous gradient regulation in a domain related to earlier membrane sensing. The beacon tests within-episode state changes in a domain related to earlier persistent-source experiments. [Earlier membrane sensing](WIDE_TRANSFER_TIMED_READOUT_EXTERNAL_PANEL.md) · [Earlier persistent source](WIDE_TRANSFER_PUBLIC_HISTORY_REUSE_EXTERNAL_RESULTS.md)
+
+Evaluate a separate native companion after completing and authenticating this run. Preserve the frozen learner, scorer, live clocks and harm threshold. Register fresh draws and a different native mechanism after checking prior qualification and development records. Record its gates and results independently of the current panel. [Learner freeze](WIDE_TRANSFER_VARIABLE_HISTORY_FREEZE.md)

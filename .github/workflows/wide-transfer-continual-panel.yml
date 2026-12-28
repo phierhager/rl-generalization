@@ -1,0 +1,108 @@
+name: Continual improvement external panel
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-continual-panel.yml'
+      - 'wide_transfer/continual-panel-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  MUJOCO_GL: disable
+  SDL_VIDEODRIVER: dummy
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [point_mass, babyai, connect_four]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/continual-requirements.txt
+      - run: python -m pip install -r wide_transfer/continual-requirements.txt
+      - run: python -m unittest discover -s wide_transfer/tests -q
+      - name: Verify native adapters on an unregistered draw
+        env:
+          WIDE_CONTINUAL_FAMILY: ${{ matrix.family }}
+        run: python -m wide_transfer.continual_study smoke --family "$WIDE_CONTINUAL_FAMILY" --output results/continual-smoke
+
+  held-out:
+    needs: adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        family: [point_mass, babyai, connect_four]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/continual-requirements.txt
+      - run: python -m pip install -r wide_transfer/continual-requirements.txt
+      - name: Run registered continual-learning draws
+        env:
+          WIDE_CONTINUAL_FAMILY: ${{ matrix.family }}
+          WIDE_CONTINUAL_SHARD: ${{ matrix.shard }}
+        run: |
+          python -m wide_transfer.continual_study generate --family "$WIDE_CONTINUAL_FAMILY" \
+            --shard "$WIDE_CONTINUAL_SHARD" --output results/continual-panel-shard
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: continual-panel-shard-${{ matrix.family }}-${{ matrix.shard }}
+          path: results/continual-panel-shard/
+          if-no-files-found: error
+
+  report:
+    needs: held-out
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: confirmatory/requirements-core.txt
+      - run: python -m pip install -r confirmatory/requirements-core.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: continual-panel-shard-*
+          path: results/continual-panel-shards
+      - name: Verify the registered panel and matched controls
+        run: |
+          python -m wide_transfer.continual_study summarize --input results/continual-panel-shards \
+            --output results/continual-panel
+          cat results/continual-panel/cells.csv
+          cat results/continual-panel/verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: continual-registered-report
+          path: |
+            results/continual-panel/
+            wide_transfer/continual-panel-lock.json
+          if-no-files-found: error

@@ -1,0 +1,14 @@
+# Qualify the frozen portfolio on four new mechanisms
+
+The hosted source freeze reproduced 25 disclosed histories before these mechanisms were selected. The study uses its four frozen arms, interaction budgets, safety checks, active monitoring, repair routines, seed namespace and gain thresholds. Law-aware reference witnesses assess available headroom with the same public information interface. The learner receives its own observations and chosen actions, the corresponding outcomes, and the authenticated protected-reset interface. [Prospective comparison](WIDE_TRANSFER_DELAYED_JOINT_REPLY_FREEZE.md) · [Authenticated source freeze](https://github.com/phierhager/rl-generalization/actions/runs/49450620550/artifacts/16837916997)
+
+| New family | Mechanism | Nominated edit |
+| --- | --- | --- |
+| Native Banqi capture trade | Native legal exchanges with binding piece removal and opponent replies. The witnessed choice depends on public material and the arrangement of visible high-mobility pieces. | Changed objective |
+| Stochastic chirped Duffing servo | A cubic restoring force with a queued drive, random disturbances and targets that change at irregular intervals. The commanded action changes downstream motion only after a delay. | Changed dynamics |
+| Delayed latent transfer assays | The two readouts can overlap and report through a shared alphabet. Each assay modifies a hidden register, so the chosen write history changes the eventual commitment. | Recoded observations |
+| Irreversible network capacity investment | Five irrevocable investment choices alter shared directed links. Terminal credits require recomputing joint throughput or resilience to a link failure. | Remapped commands |
+
+Each protected family has the five ordinary laws and two adverse laws. The panel includes unspecified and misdeclared protection for the latent transfer task as separate refusal controls. Each condition uses 512 matched draws, with a separate registered engineering draw. Edits can arrive at arbitrary times relative to resets, observation events, assay calendars and native decisions. The inherited early, sampled late, final, and cumulative clocks record the timing of first learning, invalidation, and recertification.
+
+The feasibility checks established public-information witness gains from 98.82% to 99.45% over the twenty ordinary laws. Each adverse law exposed a delayed raw failure through its documented pressure mode, with the retreat floor intact. These checks preceded the first learner evaluation. The primary assessment records route-specific initial deployment, late activity, repairs, exposure, loss and paired gain lifts. All gain and safety gates are inherited from the freeze. [Task definitions](wide_transfer/delayed_joint_reply_external_tasks.py) · [Witness checks](wide_transfer/delayed-joint-reply-external-headroom.csv) · [Hosted assessment workflow](.github/workflows/wide-transfer-delayed-joint-reply-external.yml)

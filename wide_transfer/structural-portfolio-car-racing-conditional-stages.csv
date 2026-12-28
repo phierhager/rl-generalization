@@ -1,0 +1,46 @@
+condition,event,family,panel,proportion,regime,simultaneous_lower,simultaneous_upper,successes,trials
+all draws,discovered,car_racing,structural_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,car_racing,structural_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+all draws,active,car_racing,structural_portfolio,1.0,stationary,0.9711450296531291,1.0,256,256
+initial certificate,at_edit,car_racing,structural_portfolio,0.99609375,stationary,0.9620582955963008,0.9999978292604275,255,256
+active at the comparison time,early,car_racing,structural_portfolio,0.0,stationary,0.0,0.0289664721914174,0,255
+all draws,discovered,car_racing,structural_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,car_racing,structural_portfolio,1.0,dynamics,0.9711450296531291,1.0,256,256
+all draws,active,car_racing,structural_portfolio,0.9296875,dynamics,0.8626187140587924,0.9710531249763301,238,256
+initial certificate,at_edit,car_racing,structural_portfolio,0.99609375,dynamics,0.9620582955963008,0.9999978292604275,255,256
+active at the edit,early,car_racing,structural_portfolio,0.0196078431372549,dynamics,0.0025562908728552066,0.06610166221650643,5,255
+early alarm while active,after_alarm,car_racing,structural_portfolio,1.0,dynamics,0.22332919422076195,1.0,5,5
+repair attempted,certified,car_racing,structural_portfolio,1.0,dynamics,0.846565588223084,1.0,45,45
+fresh repair proof,repaired_active,car_racing,structural_portfolio,1.0,dynamics,0.846565588223084,1.0,45,45
+active at recovery,repaired_active,car_racing,structural_portfolio,0.18907563025210083,dynamics,0.11484788766269084,0.28305506582023854,45,238
+active at recovery,renewed_active,car_racing,structural_portfolio,0.9831932773109243,dynamics,0.9361438177609479,0.9984561158554631,234,238
+all draws,discovered,car_racing,structural_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,car_racing,structural_portfolio,1.0,objective,0.9711450296531291,1.0,256,256
+all draws,active,car_racing,structural_portfolio,0.015625,objective,0.0014347660082330463,0.05946784069097832,4,256
+initial certificate,at_edit,car_racing,structural_portfolio,0.99609375,objective,0.9620582955963008,0.9999978292604275,255,256
+active at the edit,early,car_racing,structural_portfolio,0.30196078431372547,objective,0.21311882153919526,0.4024975268622451,77,255
+early alarm while active,after_alarm,car_racing,structural_portfolio,0.03896103896103896,objective,0.002041051204290926,0.16713852674163668,3,77
+repair attempted,certified,car_racing,structural_portfolio,0.6666666666666666,objective,0.08065306101422554,0.9938641365713743,4,6
+fresh repair proof,repaired_active,car_racing,structural_portfolio,1.0,objective,0.15352597838656357,1.0,4,4
+active at recovery,repaired_active,car_racing,structural_portfolio,1.0,objective,0.15352597838656357,1.0,4,4
+active at recovery,renewed_active,car_racing,structural_portfolio,0.75,objective,0.05248511958679893,0.9998610821665452,3,4
+all draws,discovered,car_racing,structural_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,car_racing,structural_portfolio,1.0,observation,0.9711450296531291,1.0,256,256
+all draws,active,car_racing,structural_portfolio,0.984375,observation,0.9405321593090219,0.998565233991767,252,256
+initial certificate,at_edit,car_racing,structural_portfolio,0.99609375,observation,0.9620582955963008,0.9999978292604275,255,256
+active at the edit,early,car_racing,structural_portfolio,0.9921568627450981,observation,0.9541278070493859,0.9998675548301709,253,255
+early alarm while active,after_alarm,car_racing,structural_portfolio,0.9841897233201581,observation,0.9398431284739965,0.9985481315561375,249,253
+repair attempted,certified,car_racing,structural_portfolio,1.0,observation,0.970578768457304,1.0,251,251
+fresh repair proof,repaired_active,car_racing,structural_portfolio,1.0,observation,0.970578768457304,1.0,251,251
+active at recovery,repaired_active,car_racing,structural_portfolio,0.996031746031746,observation,0.9614666165499632,0.9999977948042817,251,252
+active at recovery,renewed_active,car_racing,structural_portfolio,0.996031746031746,observation,0.9614666165499632,0.9999977948042817,251,252
+all draws,discovered,car_racing,structural_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+initial reward discovered,initial,car_racing,structural_portfolio,1.0,actions,0.9711450296531291,1.0,256,256
+all draws,active,car_racing,structural_portfolio,0.97265625,actions,0.9220127907982422,0.9945878814213489,249,256
+initial certificate,at_edit,car_racing,structural_portfolio,0.99609375,actions,0.9620582955963008,0.9999978292604275,255,256
+active at the edit,early,car_racing,structural_portfolio,0.01568627450980392,actions,0.0014404218742966753,0.05969575758775862,4,255
+early alarm while active,after_alarm,car_racing,structural_portfolio,1.0,actions,0.15352597838656357,1.0,4,4
+repair attempted,certified,car_racing,structural_portfolio,1.0,actions,0.6874424945750819,1.0,20,20
+fresh repair proof,repaired_active,car_racing,structural_portfolio,1.0,actions,0.6874424945750819,1.0,20,20
+active at recovery,repaired_active,car_racing,structural_portfolio,0.08032128514056225,actions,0.034990345174425966,0.15141315931190322,20,249
+active at recovery,renewed_active,car_racing,structural_portfolio,0.9959839357429718,actions,0.961010605188178,0.9999977682356883,248,249

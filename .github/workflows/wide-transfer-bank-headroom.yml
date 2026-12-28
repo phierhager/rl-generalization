@@ -1,0 +1,77 @@
+name: Measure hindsight gain in sealed candidate banks
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths:
+      - '.github/workflows/wide-transfer-bank-headroom.yml'
+      - 'wide_transfer/bank_headroom_study.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  SDL_VIDEODRIVER: dummy
+  JAX_PLATFORMS: cpu
+  XLA_FLAGS: --xla_cpu_multi_thread_eigen=false
+  MUJOCO_GL: disable
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - family: continuous_lander
+            run: 47734524522
+            pattern: 'replanning-shard-continuous_lander-{3,11,19,27,35,43,51,59}'
+          - family: hungarian_rings
+            run: 47734524522
+            pattern: 'replanning-shard-hungarian_rings-{3,11,19,27,35,43,51,59}'
+          - family: inventory_lost_sales
+            run: 47740983999
+            pattern: 'inventory-shard-{3,11,19,27}'
+          - family: job_shop
+            run: 47727788412
+            pattern: 'resource-shard-job_shop-{3,11,19,27}'
+          - family: boxoban
+            run: 47719927860
+            pattern: 'archive-recovery-boxoban-{3,11,19,27,35,43,51,59}'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            wide_transfer/stochastic-requirements.txt
+            wide_transfer/replanning-requirements.txt
+      - run: python -m pip install -r wide_transfer/stochastic-requirements.txt -r wide_transfer/replanning-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          pattern: ${{ matrix.pattern }}
+          path: results/sealed-banks
+      - name: Restore recorded candidates and replay them on common independent resets
+        env:
+          WIDE_BANK_FAMILY: ${{ matrix.family }}
+        run: |
+          python -m wide_transfer.bank_headroom_study --family "$WIDE_BANK_FAMILY" \
+            --input results/sealed-banks --output results/wide-bank-headroom
+          cat results/wide-bank-headroom/bank-headroom.csv >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: wide-bank-headroom-${{ matrix.family }}
+          path: results/wide-bank-headroom/
+          if-no-files-found: error

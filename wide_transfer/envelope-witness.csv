@@ -1,0 +1,11 @@
+draws,family,regime,success,value
+32,doorkey,observation,32,1.0
+32,doorkey,objective,32,1.0
+32,ball_in_cup,stationary,30,0.953125
+32,ball_in_cup,actions,31,0.9765625
+32,doorkey,dynamics,32,1.0
+32,doorkey,actions,32,1.0
+32,ball_in_cup,dynamics,22,0.765625
+32,ball_in_cup,objective,30,0.953125
+32,ball_in_cup,observation,30,0.953125
+32,doorkey,stationary,32,1.0

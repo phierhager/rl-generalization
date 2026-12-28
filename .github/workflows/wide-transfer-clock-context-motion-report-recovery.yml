@@ -1,0 +1,61 @@
+name: Recover the verified clock and context report
+
+on:
+  push:
+    branches: [codex/online-generalization-study]
+    paths: ['.github/workflows/wide-transfer-clock-context-motion-report-recovery.yml']
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  PYGAME_HIDE_SUPPORT_PROMPT: '1'
+  SDL_VIDEODRIVER: dummy
+  SDL_AUDIODRIVER: dummy
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: 15e155dfd729642191c7de4614e7529b00402a66
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: wide_transfer/guarded-native-requirements.txt
+      - run: python -m pip install -r wide_transfer/guarded-native-requirements.txt
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          github-token: ${{ github.token }}
+          repository: phierhager/rl-generalization
+          run-id: 49420430286
+          pattern: clock-context-motion-source-*
+          path: results/sources/
+      - name: Reassemble all 84 original shards
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from unittest.mock import patch
+
+          from wide_transfer import clock_context_motion_study as study
+
+          with study.registration():
+              assert study.harness.seal() == '10408e9c20177c7c9e99782167d5c4d23f293c3bd3cb60e0cdf57d6aa74a64b7'
+              assert study.SHARDS == 4 and study.harness.SHARDS == 8 and len(study.matrix()) == 84
+              with patch.object(study.harness, 'SHARDS', study.SHARDS):
+                  study.harness.assemble(Path('results/sources'), Path('results/report'))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: clock-context-motion-report
+          path: results/report/
+          if-no-files-found: error

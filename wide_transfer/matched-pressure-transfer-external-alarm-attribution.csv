@@ -1,0 +1,17 @@
+arm,draws,family,first_check_observed,law,median_first_check,timely,timely_circuit,timely_other,timely_when_other_missed
+paired_common_probe_sequence,1024,continuous_brusselator_feedback,798,aliased,2392.5,821,617,204,103
+spread_common_probe_sequence,1024,continuous_brusselator_feedback,879,aliased,1356,847,673,174,129
+paired_common_probe_sequence,1024,continuous_brusselator_feedback,865,misdirected,2535,776,636,140,125
+spread_common_probe_sequence,1024,continuous_brusselator_feedback,943,misdirected,1423,779,671,108,128
+paired_common_probe_sequence,1024,irreversible_weighted_word_rewriting,0,aliased,,0,0,0,0
+spread_common_probe_sequence,1024,irreversible_weighted_word_rewriting,0,aliased,,0,0,0,0
+paired_common_probe_sequence,1024,irreversible_weighted_word_rewriting,0,misdirected,,0,0,0,0
+spread_common_probe_sequence,1024,irreversible_weighted_word_rewriting,0,misdirected,,0,0,0,0
+paired_common_probe_sequence,1024,native_quoridor_pawn_and_barrier_tempo,1,aliased,25166,1,0,1,0
+spread_common_probe_sequence,1024,native_quoridor_pawn_and_barrier_tempo,1,aliased,22113,1,0,1,0
+paired_common_probe_sequence,1024,native_quoridor_pawn_and_barrier_tempo,2,misdirected,13311.5,0,0,0,0
+spread_common_probe_sequence,1024,native_quoridor_pawn_and_barrier_tempo,2,misdirected,11759.5,0,0,0,0
+paired_common_probe_sequence,1024,stochastic_censored_latent_probability_forecast,0,aliased,,0,0,0,0
+spread_common_probe_sequence,1024,stochastic_censored_latent_probability_forecast,0,aliased,,0,0,0,0
+paired_common_probe_sequence,1024,stochastic_censored_latent_probability_forecast,3,misdirected,27674,0,0,0,0
+spread_common_probe_sequence,1024,stochastic_censored_latent_probability_forecast,3,misdirected,24616,0,0,0,0
