@@ -3,3 +3,4 @@ scipy
 cvxpy
 matplotlib
 pytest
+gymnasium==1.4.0

@@ -3,3 +3,4 @@
 set -euo pipefail
 python3 paper/experiments.py
 cd paper && latexmk -pdf -interaction=nonstopmode main.tex
+python3 frozenlake_experiment.py
