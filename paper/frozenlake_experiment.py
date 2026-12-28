@@ -221,7 +221,8 @@ def estimated_study(panels=60, Ns=(32, 128, 512, 2048), etas=(.8,)):
             vals = np.array(vals)
             rows.append(dict(N=N, eta=eta, exact_bound=exact[eta], median_estimated=float(np.median(vals)),
                              q10=float(np.quantile(vals, .1)), median_fraction_retained=float(np.median(vals) / exact[eta]),
-                             valid_coverage=float(np.mean(vals <= exact[eta] + 1e-6)), panels=panels))
+                             valid_coverage=float(np.mean(vals <= exact[eta] + 1e-6)), panels=panels,
+                             calibration_steps_per_world=int(N * PROBE_COST.sum()), calibration_steps_total=int(M * N * PROBE_COST.sum())))
     write('fl_estimated_bound.csv', rows); return rows
 
 
@@ -231,7 +232,7 @@ def deploy_nonadaptive(design, env_seed, runs):
     eta, n, (outs, rel) = design; index = {x: i for i, x in enumerate(outs)}; rng = np.random.default_rng(env_seed)
     res = []
     for w in range(M):
-        env = HazardEnv(w, int(rng.integers(1 << 31))); g = h = spent = 0
+        env = HazardEnv(w, int(rng.integers(1 << 31))); g = h = e = spent = 0
         for _ in range(runs):
             x = []
             for k in range(M):
@@ -241,8 +242,8 @@ def deploy_nonadaptive(design, env_seed, runs):
                 x.append(cnt)
             p = rel[index[tuple(x)]]; pol = int(rng.choice(M + 1, p=p / p.sum()))
             if pol:
-                _, rew, fell = run_route(env, pol - 1, False); g += rew; h += fell
-        res.append((g / runs, h / runs, spent / runs, runs, int(h)))
+                _, rew, fell = run_route(env, pol - 1, False); g += rew; h += fell; e += 1
+        res.append((g / runs, h / runs, spent / runs, runs, int(h), int(e)))
     return res
 
 
@@ -275,20 +276,6 @@ def threshold_grid(rhos=(.04, .05, .07, .10), etas=(.5, .6, .7, .8, .9), budget_
             rows.append(dict(rho=rho, eta=eta, joint_bound=b, joint_ceil=np.ceil(b - 1e-9), exact_adaptive_budget=need,
                              strongest_pair=max(bound(info, cost, eta, rho, worlds=p) for p in itertools.combinations(range(M), 2))))
     write('fl_threshold_grid.csv', rows); return rows
-
-
-def fresh_evaluation(budget_list=(9, 15, 21, 27, 36), runs=300):
-    rho = CONFIG['rho']; gain, harm, expo, G = bank_arrays(); s = probe_laws(); rows = []
-    for b in budget_list:
-        eta_opt, n, rel = nonadaptive_best(rho, b)
-        if n is None:
-            rows.append(dict(budget=b, design='none', eta_predicted=0.)); continue
-        res = deploy_nonadaptive((eta_opt, n, rel), CONFIG['seeds']['env'] + b, runs)
-        harms = [r[4] for r in res]; hh = [wilson(r[4], r[3]) for r in res]
-        rows.append(dict(budget=b, design=str(n), eta_predicted=eta_opt, spend_mean=float(np.mean([r[2] for r in res])),
-                         gain_worst_world=min(r[0] for r in res) / G.max(), harm_worst_world=max(r[1] for r in res),
-                         harm_worst_wilson_hi=max(h[1] for h in hh), predicted_harm_worst=float(0.), runs_per_world=runs))
-    write('fl_fresh_eval.csv', rows); return rows
 
 
 # ---------------------------------------------------------------- adaptive learner (posterior-threshold, info-per-cost probing)
@@ -347,14 +334,101 @@ def adaptive_best(budget, rho=None, mode='ig'):
     for t in np.concatenate([np.linspace(.001, .3, 60)]):
         q, _ = adaptive_exact_eval(budget, t, mode)
         eta = min(q[w] @ gain[w] / G[w] for w in range(M)); hv = max(q[w] @ harm[w] for w in range(M))
-        if hv <= rho and eta > best[0]: best = (eta, t)
+        hc = max(q[w] @ (harm[w] - rho * expo[w]) for w in range(M))
+        # both harm constraints of the theorem: unconditional q.h <= rho AND conditional q.(h - rho e) <= 0
+        if hv <= rho + 1e-12 and hc <= 1e-12 and eta > best[0]: best = (eta, t)
     return best
+
+
+# ---------------------------------------------------------------- exact adaptive optimum: export and execute
+def exact_adaptive_policy(budget, rho=None, tolerance=1e-8):
+    """Re-run the certified column-generation solver but keep every deterministic decision rule and the optimal
+    mixture weights, so that the optimal protocol can be executed in the environment.  Each rule is either
+    ('fixed', policy) or ('tree', action) with action[state] < P meaning 'release policy action[state]' and
+    action[state] = P + k meaning 'run probe k'.  Returns (eta, weights, rules, histories, release_by_rule)."""
+    from scipy.special import logsumexp  # noqa: F401  (imported for parity with the solver module)
+    from wide_transfer.adaptive_probe_columns import ProtectedHistories
+    from wide_transfer.decision_separation import Alternatives
+    from wide_transfer.protected_decision_frontier import Probe
+    rho = rho or CONFIG['rho']; gain, harm, expo, G = bank_arrays(); s = probe_laws()
+    alt = Alternatives(gain, harm, expo, G)
+    probes = tuple(Probe(int(PROBE_COST[k]), np.column_stack((s[:, k], 1 - s[:, k]))) for k in range(M))
+    worlds, P = gain.shape
+    rows, limits = alt.constraints(rho, conditional=True); law = np.arange(len(rows)) % worlds
+    target = np.r_[np.zeros(len(rows) - worlds), alt.oracle_gain]
+    blocked = alt.excluded_releases(rho, conditional=True).any(axis=0)
+    H = ProtectedHistories(probes, worlds, int(budget))
+    rules, releases, columns = [], [], []
+    for pol in np.flatnonzero(~blocked):
+        r = np.zeros((worlds, P)); r[:, pol] = 1.; rules.append(('fixed', int(pol))); releases.append(r)
+        columns.append(rows[:, pol])
+    upper = 1.
+    for _ in range(250):
+        res = linprog(np.r_[np.zeros(len(columns)), -1.], A_ub=np.column_stack((*columns, target)), b_ub=limits,
+                      A_eq=[np.r_[np.ones(len(columns)), 0.]], b_eq=[1.], bounds=(0., 1.), method='highs',
+                      options={'dual_feasibility_tolerance': 1e-9, 'primal_feasibility_tolerance': 1e-9})
+        lower = float(res.x[-1])
+        if upper - lower <= tolerance: break
+        dual = np.maximum(-res.ineqlin.marginals, 0.); by_world = np.zeros((worlds, P))
+        np.add.at(by_world, law, -rows * dual[:, None])
+        value, release, action = _best_rule_with_actions(H, by_world, blocked)
+        if dual @ target > 0.: upper = min(upper, float((dual @ limits + value) / (dual @ target)))
+        rules.append(('tree', action)); releases.append(release); columns.append(np.sum(rows * release[law], axis=1))
+    wts = np.maximum(res.x[:-1], 0.); wts /= wts.sum()
+    return lower, wts, rules, H, releases
+
+
+def _best_rule_with_actions(H, reward, blocked):
+    """Identical to ProtectedHistories.best_rule but also returns the per-state action array."""
+    P = reward.shape[1]; terminal = H.density @ reward; terminal[:, blocked] = -np.inf
+    value = np.zeros(len(terminal)); action = np.zeros(len(terminal), dtype=int)
+    for states in reversed(H.states):
+        query = []
+        for span in H.spans:
+            child = H.children[states, span]
+            est = (value[child] * H.predictive[states, span]).sum(axis=1)
+            query.append(np.where(child[:, 0] < 0, -np.inf, est))
+        opts = np.column_stack((terminal[states], *query)); value[states] = opts.max(1); action[states] = opts.argmax(1)
+    reach = np.zeros(len(action)); reach[0] = 1.; release = np.zeros_like(reward)
+    for states in H.states:
+        done = states[action[states] < P]
+        np.add.at(release.T, action[done], reach[done, None] * H.density[done])
+        for k, span in enumerate(H.spans):
+            ch = states[action[states] == P + k]
+            np.add.at(reach, H.children[ch, span].ravel(), (reach[ch, None] * H.predictive[ch, span]).ravel())
+    return float(value[0]), release, action
+
+
+def exact_policy_release(wts, releases):
+    """Exact per-world release distribution of the exported mixture (checked against the constraints)."""
+    return sum(w * r for w, r in zip(wts, releases)) / sum(wts)
+
+
+def deploy_exact_adaptive(budget, env_seed, runs):
+    eta, wts, rules, H, releases = exact_adaptive_policy(budget); rng = np.random.default_rng(env_seed); res = []
+    P = M + 1
+    for w in range(M):
+        env = HazardEnv(w, int(rng.integers(1 << 31))); g = h = e = spent_tot = 0
+        for _ in range(runs):
+            kind, rule = rules[int(rng.choice(len(wts), p=wts))]  # world-independent randomisation (A3)
+            if kind == 'fixed': pol = rule; spent = 0
+            else:
+                st, spent = 0, 0
+                while rule[st] >= P:
+                    k = int(rule[st] - P); steps, _, fell = run_route(env, k, True); spent += steps
+                    st = int(H.children[st, H.spans[k].start + (0 if fell else 1)])  # column 0 = fall, 1 = no fall
+                pol = int(rule[st])
+            spent_tot += spent
+            if pol:
+                _, rew, fell = run_route(env, pol - 1, False); g += rew; h += fell; e += 1
+        res.append((g / runs, h / runs, spent_tot / runs, runs, int(h), int(e)))
+    return eta, res
 
 
 def deploy_adaptive(budget, t, env_seed, runs, mode='ig'):
     s = probe_laws(); rng = np.random.default_rng(env_seed); res = []
     for w in range(M):
-        env = HazardEnv(w, int(rng.integers(1 << 31))); g = h = spent_tot = 0
+        env = HazardEnv(w, int(rng.integers(1 << 31))); g = h = e = spent_tot = 0
         for _ in range(runs):
             n = [0] * M; x = [0] * M; spent = 0
             while True:
@@ -364,52 +438,82 @@ def deploy_adaptive(budget, t, env_seed, runs, mode='ig'):
                 else: break
             spent_tot += spent
             if act == 'release':
-                _, rew, fell = run_route(env, arg - 1, False); g += rew; h += fell
-        res.append((g / runs, h / runs, spent_tot / runs, runs, int(h)))
+                _, rew, fell = run_route(env, arg - 1, False); g += rew; h += fell; e += 1
+        res.append((g / runs, h / runs, spent_tot / runs, runs, int(h), int(e)))
     return res
 
 
+def exact_release_metrics(q):
+    gain, harm, expo, G = bank_arrays(); rho = CONFIG['rho']
+    eta = min(q[w] @ gain[w] / G[w] for w in range(M))
+    unc = max(q[w] @ harm[w] for w in range(M))
+    cond = max((q[w] @ harm[w]) / max(q[w] @ expo[w], 1e-15) for w in range(M))
+    return eta, unc, cond
+
+
 def fresh_comparison(budget_list=(9, 15, 18, 21, 27, 36), runs=2000):
+    """Every learner: exact predicted worst-world gain / unconditional harm / conditional harm, then fresh rollouts
+    (2,000 episodes per world, seeds disjoint from design) with exposure counts and Wilson intervals."""
     rho = CONFIG['rho']; gain, harm, expo, G = bank_arrays(); rows = []
     for b in budget_list:
-        for name in ('nonadaptive', 'adaptive_ig', 'adaptive_dd'):
-            if name == 'nonadaptive':
+        for name in ('exact_adaptive', 'nonadaptive', 'adaptive_ig', 'adaptive_dd'):
+            seed = CONFIG['seeds']['env'] + {'exact_adaptive': 3000, 'nonadaptive': 0, 'adaptive_ig': 1000, 'adaptive_dd': 2000}[name] + b
+            if name == 'exact_adaptive':
+                eta_opt, wts, rules, H, rel = exact_adaptive_policy(b)
+                q = exact_policy_release(wts, rel); _, res = deploy_exact_adaptive(b, seed, runs)
+                design = f'mixture of {int((wts > 1e-9).sum())} decision rules'
+            elif name == 'nonadaptive':
                 eta_opt, n, rel = nonadaptive_best(rho, b)
                 if n is None: continue
-                res = deploy_nonadaptive((eta_opt, n, rel), CONFIG['seeds']['env'] + b, runs); design = str(n)
+                outs, R = rel; s_ = probe_laws()
+                like = np.array([[np.prod([binom.pmf(x[k], n[k], s_[w, k]) for k in range(M)]) for x in outs] for w in range(M)])
+                q = like @ (R / R.sum(1, keepdims=True)); res = deploy_nonadaptive((eta_opt, n, rel), seed, runs); design = str(n)
             else:
                 mode = name.split('_')[1]; eta_opt, t = adaptive_best(b, rho, mode)
-                if t is None: continue
-                res = deploy_adaptive(b, t, CONFIG['seeds']['env'] + 1000 + b, runs, mode); design = f'posterior threshold {t:.3f}'
-            hh = [wilson(r[4], r[3]) for r in res]
-            rows.append(dict(budget=b, learner=name, design=design, eta_predicted_exact=eta_opt,
+                if t is None:
+                    rows.append(dict(budget=b, learner=name, design='no threshold satisfies both harm constraints',
+                                     eta_exact=0., harm_exact=0., cond_harm_exact=0.)); continue
+                q, _ = adaptive_exact_eval(b, t, mode); res = deploy_adaptive(b, t, seed, runs, mode)
+                design = f'posterior threshold {t:.3f}'
+            e_eta, e_unc, e_cond = exact_release_metrics(q)
+            hh = [wilson(r[4], r[3]) for r in res]; ch = [wilson(r[4], r[5]) if r[5] else (0., 1.) for r in res]
+            rows.append(dict(budget=b, learner=name, design=design, eta_exact=e_eta, harm_exact=e_unc, cond_harm_exact=e_cond,
                              gain_worst_fresh=min(r[0] for r in res) / G.max(), harm_worst_fresh=max(r[1] for r in res),
-                             harm_wilson_hi=max(v[1] for v in hh), harm_wilson_lo=max(v[0] for v in hh),
-                             mean_spend=float(np.mean([r[2] for r in res])), runs_per_world=runs,
-                             exceeds_rho=bool(max(r[1] for r in res) > rho)))
-    write('fl_fresh_comparison.csv', rows); return rows
+                             harm_wilson_lo=max(v[0] for v in hh), harm_wilson_hi=max(v[1] for v in hh),
+                             cond_harm_worst_fresh=max(r[4] / r[5] if r[5] else 0. for r in res),
+                             cond_harm_wilson_lo=max(v[0] for v in ch), cond_harm_wilson_hi=max(v[1] for v in ch),
+                             min_exposures=min(r[5] for r in res), mean_spend=float(np.mean([r[2] for r in res])),
+                             runs_per_world=runs, fresh_exceeds_rho=bool(max(r[1] for r in res) > rho or
+                                                                       max(r[4] / r[5] if r[5] else 0. for r in res) > rho)))
+    keys = list(max(rows, key=len)); write('fl_fresh_comparison.csv', [{k: r.get(k, '') for k in keys} for r in rows]); return rows
 
 
 def figures():
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8, 'legend.fontsize': 6.5, 'xtick.labelsize': 7, 'ytick.labelsize': 7})
     rd = lambda n: list(csv.DictReader(open(os.path.join(OUT, n))))
     cur, fr = rd('fl_bound_curve.csv'), rd('fl_frontiers.csv')
-    fig, ax = plt.subplots(figsize=(3.4, 2.5))
-    ax.plot([float(r['joint']) for r in cur], [float(r['eta']) for r in cur], 'k-', label='joint bound (Thm 1)')
+    fig, ax = plt.subplots(figsize=(3.3, 3.3))
+    ax.plot([float(r['joint']) for r in cur], [float(r['eta']) for r in cur], 'k-', lw=1.5, label='joint bound (Thm 1)')
+    ax.plot([float(r['joint_ceil']) for r in cur], [float(r['eta']) for r in cur], color='0.5', lw=1, ls='-.', label='joint bound, rounded up')
     ax.plot([float(r['strongest_pair']) for r in cur], [float(r['eta']) for r in cur], 'k:', label='strongest pairwise bound')
-    ax.step([float(r['budget']) for r in fr], [float(r['adaptive_exact']) for r in fr], 'o-', ms=3, label='exact adaptive optimum')
-    ax.step([float(r['budget']) for r in fr], [float(r['nonadaptive_exact']) for r in fr], 's--', ms=3, label='best nonadaptive design')
+    ax.step([float(r['budget']) for r in fr], [float(r['adaptive_exact']) for r in fr], '-', where='post', color='C0', label='exact adaptive optimum')
+    ax.step([float(r['budget']) for r in fr], [float(r['nonadaptive_exact']) for r in fr], '--', where='post', color='C2', label='best nonadaptive design')
     try:
-        fe = rd('fl_fresh_comparison.csv')
-        for nm, mk, col in (('nonadaptive', 'x', 'g'), ('adaptive_ig', '+', 'm'), ('adaptive_dd', '^', 'r')):
+        fe = [r for r in rd('fl_fresh_comparison.csv') if r.get('gain_worst_fresh')]
+        for nm, mk, col, lab in (('exact_adaptive', 'o', 'C0', 'exact adaptive, rollouts'), ('nonadaptive', 's', 'C2', 'nonadaptive, rollouts'),
+                                 ('adaptive_ig', '+', 'C4', 'info-gain heuristic, rollouts'), ('adaptive_dd', 'x', 'C3', 'decision-directed heuristic, rollouts')):
             rr = [r for r in fe if r['learner'] == nm]
-            ax.plot([float(r['budget']) for r in rr], [float(r['gain_worst_fresh']) for r in rr], mk, color=col, ms=3.5, label=f'{nm} learner (env rollouts)')
+            if rr: ax.plot([float(r['budget']) for r in rr], [float(r['gain_worst_fresh']) for r in rr], mk, color=col, ms=4, mfc='none', label=lab)
     except FileNotFoundError: pass
-    ax.set_xlabel('protected-evidence budget (environment steps)'); ax.set_ylabel('worst-world oracle-gain fraction $\\eta$ (harm ≤ 5%)')
-    ax.legend(fontsize=5.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_frozenlake.pdf'))
-    est = rd('fl_estimated_bound.csv'); fig, ax = plt.subplots(figsize=(3.2, 2.3))
-    ax.semilogx([int(r['N']) for r in est], [float(r['median_fraction_retained']) for r in est], 'o-')
-    ax.axhline(1, color='gray', lw=.5); ax.set_xlabel('labelled resets per world and probe $N$'); ax.set_ylabel('median estimated / known-law bound')
+    ax.set_xlim(0, 40); ax.set_ylim(0, 1.02)
+    ax.set_xlabel('protected-evidence budget (env. steps)'); ax.set_ylabel('worst-world gain fraction $\\eta$')
+    ax.legend(loc='upper center', bbox_to_anchor=(.45, -.2), ncol=2, frameon=False, fontsize=6.3); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_frozenlake.pdf'))
+    est = rd('fl_estimated_bound.csv'); fig, ax = plt.subplots(figsize=(3.2, 2.1))
+    ax.semilogx([int(r['N']) for r in est], [float(r['median_fraction_retained']) for r in est], 'o-', label='median')
+    ax.semilogx([int(r['N']) for r in est], [float(r['q10']) / float(r['exact_bound']) for r in est], 's--', ms=3, label='10% quantile')
+    ax.axhline(1, color='gray', lw=.5); ax.set_ylim(0, 1.05); ax.legend()
+    ax.set_xlabel('calibration resets per world and probe $N$'); ax.set_ylabel('estimated / known-law bound')
     fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_frozenlake_estimated.pdf'))
 
 
@@ -418,4 +522,5 @@ if __name__ == '__main__':
     gain, harm, expo, G = bank_arrays(); print(gain.round(3), G)
     cost = PROBE_COST.astype(float); info = true_info(); rho = CONFIG['rho']
     print('bound .8', bound(info, cost, .8, rho))
-    headline(); estimated_study(); threshold_grid(); fresh_comparison(); figures()
+    if '--fresh-only' not in sys.argv: headline(); estimated_study(); threshold_grid()
+    fresh_comparison(); figures()
