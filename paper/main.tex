@@ -1,82 +1,218 @@
-% DRAFT. Swap to the official icml2027 style file when released:
-%   \usepackage{icml2027}  (anonymous submission; 8 pages main text)
-\documentclass[10pt]{article}
-\usepackage[margin=0.9in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,graphicx}
-\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}\newtheorem{definition}{Definition}
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 \DeclareMathOperator{\KL}{KL}
-\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
-\usepackage{xcolor}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\bank}{\Pi}
+\newcommand{\Wset}{\mathcal{W}}
 
-\title{When Can Reinforcement Learning Generalize? Decision-Specific Identifiability and the Limits of Reliable Policy Improvement}
-\author{Anonymous Authors}
-\date{}
+\icmltitlerunning{Decision-Specific Identifiability and the Evidence Needed for Reliable Policy Release}
+
 \begin{document}
-\maketitle
+\twocolumn[
+\icmltitle{When Can a Policy Be Released? Joint Evidence Lower Bounds\\ for Reliable Improvement Across Indistinguishable Environments}
+\icmlsetsymbol{equal}{*}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.com}
+\icmlkeywords{reinforcement learning, offline RL, safe policy improvement, lower bounds, identifiability}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
-Offline and online RL generalization is usually analysed through coverage of the environment. We argue the relevant question is narrower: does the available evidence \emph{identify the consequences of a particular decision}? We formalise decision-specific identifiability and a \emph{reliable improvement frontier}: the best gain achievable while keeping harm below a stated limit in every environment compatible with the evidence. We show (i) complete marginal action coverage can fail to identify sequential consequences, (ii) unsupported actions can be reliably improved when shared structure identifies their effect, and (iii) a joint evidence-cost lower bound shows that pairwise distinguishability does not suffice: a bank of environments in which every pair shares a winning policy can still require strictly more protected evidence than any single pair. Controlled experiments (0/2,048 harmful deployments under the stated structural model; $\sim$92\% lower frontier-prediction error than legacy predictors) agree with the theory, and a model-misspecified control family shows the predicted failure.
+Before an offline or protected-query learner may release a new policy, its evidence must rule out every environment in which the policy would cause harm. When several candidate environments are mutually hard to distinguish, how much evidence is necessary? We study release from a finite policy bank across a finite set of candidate environments (``worlds'') under a gain, harm and conditional-harm guarantee in every world. Our main result (Theorem~\ref{thm:joint}) is a convex-program lower bound on the protected evidence charge needed by any adaptive protocol; it couples the \emph{release distributions of all worlds at once} through a KL chain-rule argument. This joint view has consequences that bounds restricted to fewer worlds cannot give: on a bank where every $m{-}1$ worlds share a policy that is safe and optimal for all of them, any bound over $m{-}1$ worlds is zero, yet the joint bound is strictly positive, available in closed form, and vanishes exactly at a sharp threshold $m=1/\rho$. We characterize three regimes (free release, evidence-limited release, impossible release), show that exact aliasing makes release impossible at any budget, and compare the bound with exact adaptive optima: it is within a factor of about two on the three-world bank and a factor of $1.6$--$2.5$ (in probe counts) on archived sequential benchmarks. Controlled offline experiments agree qualitatively with the theory, including a documented failure outside the assumed model class. We claim a lower bound and its consequences, not a general-purpose generalizing algorithm.
 \end{abstract}
 
 \section{Introduction}
-Claim: generalisation is possible exactly when evidence identifies the consequences of the decision to be made, not the whole environment. Contributions:
-\begin{enumerate}
-\item A decision-specific identifiability framework and reliable improvement frontier (\S\ref{sec:framework}).
-\item Information-theoretic lower bounds and counterexamples showing conventional coverage is insufficient (\S\ref{sec:theory}).
-\item Controlled and external experiments showing when the theory predicts success and failure (\S\ref{sec:exp}).
-\end{enumerate}
-\paragraph{Scope.} We do \emph{not} claim a universal generalising algorithm. Results hold under the structural model stated in each experiment.
+\label{sec:intro}
+Generalization in reinforcement learning is usually discussed in terms of \emph{coverage}: whether the data visit the states and actions that a new policy will visit. Coverage is neither necessary nor sufficient for \emph{reliably improving} on a baseline. It is not sufficient because identical action frequencies can be generated in worlds where a candidate gains $0.30$ or loses $0.05$ (\cref{sec:exp}); it is not necessary because structural knowledge can identify the consequences of actions that never appear in the log. What matters is whether the evidence determines the consequences of the \emph{particular decision} being made.
 
-\section{Related work}
-\todo{Must precisely separate from: robust baseline-relative policy improvement (Petrik, Chow \& Ghavamzadeh, NeurIPS 2016); pessimism/coverage in offline RL (Jin et al.; Rashidinejad et al.; Xie et al.); SPIBB; pure exploration with multiple correct answers (Degenne \& Koolen, NeurIPS 2019); partial identification / OPE under confounding (sensitivity analysis); Lattimore--Szepesv\'ari lower-bound techniques. State what is new: the \emph{joint} multi-policy charge bound and the decision-specific frontier.}
+\textbf{Research question.} \emph{How much protected evidence must any learner collect before it can reliably release a policy when the candidate worlds cannot yet be told apart, and how does this depend on the way the worlds share good policies?}
 
-\section{Framework}\label{sec:framework}
-Let $\mathcal W$ be a set of environments (worlds), $\pi_0$ a baseline, and $E$ the evidence (log or protected queries). $\mathcal W(E)$ is the set of worlds compatible with $E$.
-\begin{definition}[Decision-identifiability]
-Decision $d$ (a policy change) is \emph{identified at tolerance $\delta$} by $E$ if $\sup_{w\in\mathcal W(E)} \Pr_w[\text{harm}\mid d]\le\delta$ and $\inf_{w\in\mathcal W(E)} \mathbb E_w[\text{gain}(d)]>0$.
+\textbf{One-sentence contribution.} We give a convex lower bound on this evidence (Theorem~\ref{thm:joint}) that couples the release distributions of all candidate worlds, and show that it is positive and quantitatively sharp on instances where every proper subset of worlds shares a good policy, so that no bound over fewer worlds is informative.
+
+\paragraph{A concrete counterexample (Figure~\ref{fig:idea}).}
+Three worlds, three specialist policies; specialist $k$ earns $+1$ in the two worlds $\neq k$ and $-1$ (harm) in world $k$. Any two worlds share a policy that wins in both. Yet no single policy is safe in all three: with a harm limit $\rho=0.05$ and no further evidence, any randomized release that is shared by all worlds has gain $0$ (\cref{prop:common}). Pairwise comparisons of worlds therefore say ``no evidence needed'' while the true answer is: a positive amount, $50.3$ interaction-units for $80\%$ of the oracle gain in our fixture, and no amount if two worlds are exactly aliased.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.62,every node/.style={font=\scriptsize}]
+\foreach \i/\x/\y in {1/0/2,2/-2/-1,3/2/-1}{
+  \node[draw,circle,inner sep=1pt] (w\i) at (\x,\y) {$w_\i$};}
+\draw (w1) -- node[above left,sloped] {$\pi_3$ wins} (w2);
+\draw (w1) -- node[above right,sloped] {$\pi_2$ wins} (w3);
+\draw (w2) -- node[below] {$\pi_1$ wins} (w3);
+\node at (0,.2) {\parbox{2.2cm}{\centering no common\\ policy}};
+\node[align=left] at (6.6,.6) {Each pair shares\\ a winning policy.\\[2pt] All three do not.\\[2pt] Joint evidence\\ charge $>0$.};
+\end{tikzpicture}
+\caption{The central phenomenon. Edge labels: a policy safe and gainful in both endpoints. Pairwise (edge-wise) analysis requires no evidence; the joint program of Theorem~\ref{thm:joint} requires strictly positive evidence.}
+\label{fig:idea}
+\end{figure}
+
+\paragraph{Contributions.}
+(i) A formalization of reliable release with explicit separation of unconditional harm, conditional harm and statistical confidence (\cref{sec:setup}). (ii) The joint protected-evidence bound (Theorem~\ref{thm:joint}), with complete proof under stated assumptions (Appendix~\ref{app:proofs}), and a regime theorem (Theorem~\ref{thm:regimes}) describing when evidence is unnecessary, limited, or useless. (iii) A separation family with closed-form bound (Theorem~\ref{thm:sep}), numerically verified with two independent conic solvers. (iv) Exact adaptive/nonadaptive optima that quantify the gap between bound and achievable evidence, and controlled offline RL experiments, including negative results (\cref{sec:exp}).
+We do \emph{not} claim a new proof technique, a tight characterization of sample complexity, or a universally generalizing algorithm.
+
+\section{Related work and what is new}
+\label{sec:related}
+\textbf{Safe policy improvement} (SPI) certifies improvement over a baseline using high-confidence bounds \citep{thomas2015high}, a baseline-anchored uncertainty set \citep{petrik2016safe}, or by copying the baseline where data are scarce \citep{laroche2019safe}; confounding-robust variants use sensitivity sets \citep{kallus2018confounding,tan2006distributional,rosenbaum2002observational}. These are \emph{achievability} results (sufficient evidence) for one baseline. \textbf{Pessimism} \citep{jin2021pessimism,rashidinejad2021bridging,xie2021bellman} gives suboptimality upper bounds under single-policy coverage and minimax lower bounds over MDP classes. We instead give an \emph{instance-dependent necessary-evidence} bound over an explicit finite set of worlds and bank.
+\textbf{Sequential testing.} Our proof uses the change-of-measure/data-processing argument of \citet{kaufmann2016complexity} that underlies characteristic-time bounds for best-arm identification \citep{chernoff1959sequential,garivier2016optimal} and, with several correct answers, \citet{degenne2019pure}. Their lower bounds are asymptotic ($\delta\to 0$) and, for multiple answers, are a maximum over one answer $i$ and its alternative set $\neg i$ of worlds where $i$ is wrong. \textbf{Partial identification} \citep{manski2003partial} characterizes what no amount of data can reveal (our aliasing regime) but not how much costly evidence resolves the rest.
+
+\begin{table}[t]
+\caption{Closest prior results (details: Appendix~\ref{app:related}).}
+\label{tab:related}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{p{1.55cm}p{2.0cm}p{3.5cm}}
+\toprule
+Work & Establishes & Why it does not imply ours \\
+\midrule
+SPI / pessimism & Upper bounds (sufficiency) vs.\ one baseline/comparator & No converse for a world set; no joint coupling \\
+D--K '19 & Asymptotic per-answer lower bound, $\max_i\inf_{\lambda\in\neg i}$ & Non-asymptotic, graded gain/harm, all-world coupling: finite-budget bound with randomized release \\
+Aliasing/partial ident. & What data can never reveal & No finite-evidence trade-off \\
+\textbf{Ours} & Joint convex bound; regimes; separation with closed form & Necessary only; relaxation (gap quantified) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What is new.} The inequality $\KL(q_i\Vert q_j)\le\sum_a n_{ia}\KL(P_{ia}\Vert P_{ja})$ is not new in itself. What is new is (a) the formulation of \emph{graded} reliable release (gain fraction, harm and conditional harm, randomized release) as a finite, non-asymptotic condition on the release laws, (b) imposing it \emph{for all ordered pairs simultaneously} within one convex program, and (c) the proof that this coupling matters: families where all sub-collections of $m{-}1$ worlds have bound zero but the joint bound is positive, with an explicit closed form and sharp threshold, plus quantified tightness against exact adaptive optima. We have not found prior work stating a bound of this kind (our search was not systematic).
+
+\section{Problem formulation}
+\label{sec:setup}
+\textbf{Worlds, bank, outcomes.} A finite set of worlds $\Wset=\{1,\dots,m\}$ and a finite policy bank $\bank=\{0,1,\dots,K\}$ with a retreat policy $0$. For $w\in\Wset$, $\pi\in\bank$: expected gain $g_w(\pi)\in\mathbb{R}$, harm probability $h_w(\pi)\in[0,1]$, and exposure probability $e_w(\pi)\in[0,1]$ with $h_w\le e_w$, where \emph{exposure} is the probability that deployment reaches a decision at which harm is possible. Retreat has $g=h=e=0$. The oracle gain is $G_w=\max_\pi g_w(\pi)>0$.
+
+\textbf{Release rules and reliability.} A release rule outputs a random policy $\hat\pi\in\bank$ whose law, when the true world is $w$, is $q_w\in\Delta(\bank)$ (randomness: evidence and internal). 
+\begin{definition}[$(\eta,\rho)$-reliable release]
+$\{q_w\}$ is $(\eta,\rho)$-reliable if for every $w\in\Wset$:
+\[
+q_w^\top g_w\ge\eta G_w,\quad q_w^\top h_w\le\rho,\quad q_w^\top (h_w-\rho\,e_w)\le 0.
+\]
 \end{definition}
-\begin{definition}[Reliable improvement frontier]
-$F_\delta(E)=\sup_{\pi}\inf_{w\in\mathcal W(E)}\mathbb E_w[G_w(\pi)]$ subject to $\Pr_w[\text{harm}]\le\delta$ for all $w\in\mathcal W(E)$ (randomised $\pi$ allowed).
-\end{definition}
-\todo{Align exactly with the repository definitions in PRINCIPLE.md and RESULTS.md (conditional vs.\ unconditional harm); state the relation to Petrik et al.'s baseline-relative objective.}
+The second constraint bounds \emph{unconditional} harm; the third bounds harm \emph{conditional on exposure} ($\E h\le\rho\,\E e$). Both are properties of the law over evidence and release randomness in each world; $\rho$ is a harm tolerance, \emph{not} a confidence level. A guarantee that holds with probability $1-\alpha$ over the data about a fixed dataset-dependent statement is a different object; it implies a reliable release with $\rho$ inflated by $\alpha$ times the worst per-deployment harm.
 
-\section{Theory}\label{sec:theory}
-\begin{proposition}[Aliasing]
-If worlds $w,w'$ induce identical evidence distributions and no policy is safe and gainful in both, then $F_\delta\le\delta$-level gain in each: no reliable improvement exists at any finite budget.
+\textbf{Reliable frontier.} For $S\subseteq\Wset$ let $\eta^\star(S,\rho)$ be the largest $\eta$ for which a \emph{common} release $q$ (same law in all $w\in S$) is $(\eta,\rho)$-reliable on $S$, i.e.\ the value of a linear program. For evidence that leaves a set $S$ of worlds compatible, $\eta^\star(S,\rho)$ is the \emph{reliable improvement frontier}: the best oracle-gain fraction any rule can promise without further evidence.
+
+\textbf{Protected evidence.} Queries $a\in\mathcal A$ have cost $c_a>0$ and outcome laws $P_{wa}$; each query is an independent reset. A protocol chooses queries adaptively from the history, stops at a stopping time $\tau$, and releases $\hat\pi$ using possibly randomized rules that do \emph{not} depend on $w$. Let $n_{wa}=\E_w[N_a(\tau)]$. The \emph{charge} is $\sum_a c_a n_{wa}$.
+\begin{assumption}[Protocol]\label{ass:protocol}
+(A1) common initial evidence law in all worlds; (A2) independent resets: given the history and $a$, the outcome has law $P_{wa}$; (A3) selection, stopping and release kernels are identical across worlds; (A4) $\sum_a c_an_{wa}\le B$ for every $w$ (a hard budget implies this).
+\end{assumption}
+
+\section{Main results}
+\label{sec:theory}
+\begin{theorem}[Joint protected-evidence bound]\label{thm:joint}
+Under Assumption~\ref{ass:protocol}, any protocol whose release laws $\{q_w\}$ are $(\eta,\rho)$-reliable satisfies, for all $i\ne j$,
+\begin{equation}\label{eq:kl}
+\KL(q_i\Vert q_j)\le \sum_{a} n_{ia}\,\KL(P_{ia}\Vert P_{ja}),\quad \sum_a c_a n_{ia}\le B.
+\end{equation}
+Hence $B\ge B^\star(\eta,\rho)$, the optimal value of the convex program minimizing $B$ over $(q,n,B)$ subject to the reliability constraints, \eqref{eq:kl}, and $n\ge0$.
+\end{theorem}
+\emph{Proof sketch.} Under world $i$ the log-likelihood ratio of the history against world $j$ is a sum of per-query terms with conditional mean $\KL(P_{iA_t}\Vert P_{jA_t})$. Wald's identity (valid since $\E\tau\le B/c_{\min}$ and the terms are integrable) gives that the history divergence equals $\sum_an_{ia}\KL(P_{ia}\Vert P_{ja})$; data processing through the world-independent release map then yields \eqref{eq:kl}. The full proof (Appendix~\ref{app:proofs}) uses the log-likelihood-ratio martingale with Wald's identity (integrability from $c_a\ge c_{\min}>0$), then data processing through the release map. Different starting evidence $L_i,L_j$ add $\KL(L_i\Vert L_j)$ to the right side; without \textbf{A3} the claim fails (a $w$-dependent release rule can leak the world for free). \Cref{thm:joint} is a \emph{necessary} condition: it is a relaxation (it does not require the $q_i$ to be implementable), and we quantify its gap numerically in \cref{sec:exp}.
+
+\begin{proposition}[Common release]\label{prop:common}
+$B^\star=0$ iff $\eta\le\eta^\star(\Wset,\rho)$. If $P_{ia}=P_{ja}$ for all $a$ (aliased) then any reliable release has $q_i=q_j$; so reliability on $\{i,j\}$ forces $\eta\le\eta^\star(\{i,j\},\rho)$ at \emph{every} budget.
 \end{proposition}
 
-\begin{theorem}[Joint protected-evidence charge bound]\label{thm:joint}
-Let worlds $i=1..m$ have release distributions $q_i$ over a policy bank (including retreat) with gains $g_i$, harms $h_i$, exposures $e_i$. Suppose reliable release requires $q_i^\top g_i\ge\eta G_i$, $q_i^\top h_i\le\rho$, $q_i^\top(h_i-\rho e_i)\le 0$. Let protected query $a$ have cost $c_a$ and outcome law $P_{ia}$ in world $i$ (common starting evidence), and $n_{ia}$ the expected uses in world $i$ under any adaptive rule with $\sum_a c_a n_{ia}\le B$. Then for all $i\neq j$
-\[
-\KL(q_i\Vert q_j)\le\sum_a n_{ia}\KL(P_{ia}\Vert P_{ja}).
-\]
-Hence $B\ge B^\star$, where $B^\star$ is the optimum of the convex program minimising $B$ over $\{q_i\}$ and $n_{ia}\ge0$ subject to these constraints.
+\begin{theorem}[Three regimes]\label{thm:regimes}
+Partition $\Wset$ into classes of mutually aliased worlds and let $\eta_\infty(\rho)=\min_{C}\eta^\star(C,\rho)$. (a) If $\eta\le\eta^\star(\Wset,\rho)$, no evidence is needed. (b) If $\eta>\eta_\infty(\rho)$, no budget suffices. (c) Suppose non-aliased classes are separated by some query and non-retreat policies have exposure $\ge e_{\min}>0$ in every world. For every $\eta<\sup_{\rho'<\rho}\eta_\infty(\rho')$ there is a finite $B$ and a protocol achieving $(\eta,\rho)$-reliability.
 \end{theorem}
-\begin{proof}[Proof sketch]
-The final release is a randomised function of the public history, with identical conditional rules across worlds. By the chain rule for KL divergence the history divergence equals $\sum_a\mathbb E_i[N_a]\KL(P_{ia}\Vert P_{ja})$ (Wald-type identity for adaptive sampling); data processing through the release map gives the claim. \todo{Write full proof with stopping-time integrability; independently verify (see paper/verify\_three\_specialists.py).}
-\end{proof}
-\textbf{Consequence (pairwise distinguishability is insufficient).} In the three-specialist bank every pair shares a winning specialist, yet at 80\% (90\%) of oracle gain the joint bound is 50.3 (56.6) interaction-charge units while the strongest pair-only bound is 0; with exactly aliased evidence the target is unattainable. In the one-candidate bank with two disjoint failure modes the joint bound is exactly twice the strongest pair bound (163.2 vs.\ 81.6 at 80\%). Where a shared policy earns 92\% in every world the bound is 0: environments need not be identified when a common policy suffices.
+Part (c) is an achievability statement via class-separating tests; it holds only for $B$ large and gives no tight rate; Theorem~\ref{thm:joint} is the only quantitative converse. Thus ``generalization is possible exactly when the evidence identifies the consequences of the decision'' becomes: \emph{release at level $\eta$ is free if a common good policy exists, impossible beyond $\eta_\infty$, and in between costs at least $B^\star$}.
 
-\section{Experiments}\label{sec:exp}
-\paragraph{Offline, controlled.} Table~\ref{tab:offline}. Numbers from RESULTS.md (offline) \todo{re-run from frozen protocol and cite hashes}.
-\begin{table}[h]\centering\small
-\begin{tabular}{lrr}\toprule
-Family & Branching & Damped control\\\midrule
-Reliable unsupported-action mass (5\% harm, positive gain), best comparator & 9.91\% & 11.64\%\\
-Same, identified structural planner & 25.66\% & 100.00\%\\\bottomrule
-\end{tabular}\caption{Harmful deployments of the planner: 0/2,048; simultaneous upper harm bound per family 0.89\%. Conditional on the identified affine class; outside it, 16/16 deployments were harmful per family.}\label{tab:offline}
+\begin{theorem}[Separation]\label{thm:sep}
+Take $m$ worlds and the bank with retreat and specialists $1,\dots,m$, specialist $k$ having $g_k(k)=-1$, $h_k(k)=e_k(k)=1$ and $g_w(k)=+1$, $h_w(k)=0$, $e_w(k)=1$ for $w\ne k$ ($G_w=1$). Probe $k$ is Bernoulli with success $p_1$ in world $k$ and $p_0$ elsewhere ($p_1\neq p_0$), cost $\kappa$. Then: (i) every subset of $m-1$ worlds has a common release with gain $1$ and harm $0$, so $B^\star(S)=0$; (ii) if $m\rho<1$, no common release has positive gain, so $B^\star>0$ for every $\eta\in(0,1]$, and aliasing makes release impossible; (iii) for $3\le m<1/\rho$ and $\eta\le 1-2\rho$,
+\[
+B^\star(\eta)=\frac{\kappa}{\KL(p_1\Vert p_0)}\cdot\frac{\eta}{1-2\rho}\frac{1-m\rho}{m-1}\ln\frac{1-\rho}{(m-1)\rho},
+\]
+valid when $2\,\KL(p_1\Vert p_0)\ge\KL(p_0\Vert p_1)$; (iv) for $m\ge 1/\rho$ the uniform release over specialists is reliable at level $1-2/m$ and $B^\star=0$.
+\end{theorem}
+Appendix~\ref{app:sep} proves (i)--(iv) (the information-cost step via an explicit dual certificate). For the fixture $\rho=.05$, $p_1=.15$, $p_0=.5$, $\kappa=16$, $m=3$: $B^\star=50.32$ at $\eta=.8$ and $56.61$ at $.9$; any two worlds: $0$.
+
+\paragraph{Assumptions and why they matter.} (A1,A3): leaking information through the protocol breaks \eqref{eq:kl}. (A2): with state-carrying queries the divergence is not a sum of per-query terms. Full support of $P_{ia}$ relative to $P_{ja}$: if disjoint, one query identifies the world and the bound is vacuous. Expected (not high-probability) harm: a high-probability version needs a separate argument. $m\rho<1$ in \cref{thm:sep}: beyond it a uniform mixture is reliable and evidence is not needed---the threshold is tight.
+
+\section{Experiments}
+\label{sec:exp}
+All theory-side numbers are generated by \texttt{paper/experiments.py} (frozen constants, no randomness) and verified with two solvers (Clarabel, SCS) and the closed form. Offline-RL numbers come from the registered workflows cited in the supplementary material; we separate development from held-out evidence below.
+
+\textbf{RQ1: does coupling matter?} \Cref{fig:joint}(a): on the three-world bank, pairwise bounds are $0$ and the joint bound is $50.3/56.6$ at $80\%/90\%$ gain; with exactly aliased evidence release is infeasible; with a shared $0.92$-gain policy the bound is $0$ (table in appendix).
+
+\textbf{RQ2: scaling.} \Cref{fig:joint}(b): bound vs.\ number of worlds $m$ matches the closed form to $<10^{-4}$ relative error ($m=3..19$), and falls to $0$ at $m=1/\rho=20$; any $m{-}1$ subset has bound $0$. Cost scaling is exactly linear in $\kappa$ (appendix).
+
+\textbf{RQ3: tightness.} \Cref{fig:tight}: exact optima via the repository's certified adaptive solver (gap $\le10^{-8}$) need $8$ ($\eta{=}.8$) and $9$ ($\eta{=}.9$) unit probes on the three-world bank, against bounds $3.1$ and $3.5$ probes (ceiling $4$): within a factor of about two. The best nonadaptive uniform design needs $9$ and $12$ probe uses (exact LP over all release rules), so adaptivity helps by $\approx25$--$30\%$ and the bound allows it. On archived sequential branching banks (Table~\ref{tab:branch}) the ratio of exact adaptive probes to the (rounded-up) bound is $1.6$--$2.5$: the relaxation is informative but not tight.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.32\textwidth]{gen/fig_joint_vs_pairwise.pdf}\hfill
+\includegraphics[width=.32\textwidth]{gen/fig_scaling.pdf}\hfill
+\includegraphics[width=.32\textwidth]{gen/fig_bound_vs_achievable.pdf}
+\caption{(a) Joint vs.\ strongest pairwise bound (three-specialist bank). (b) Bound vs.\ number of worlds $m$ ($\eta=.8$); the dashed line is the closed form of Theorem~\ref{thm:sep}; subsets of $m{-}1$ worlds give $0$. (c) Necessary budget (Theorem~\ref{thm:joint}) vs.\ exact optimum over all adaptive protocols and a nonadaptive uniform design; $x$-axis in probe uses, three-world bank. Deterministic computations; no sampling error.}
+\label{fig:joint}\label{fig:tight}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\columnwidth]{gen/fig_tradeoff.pdf}
+\caption{Worst-world gain fraction vs.\ worst-world harm probability for the posterior-threshold protocol on the three-world bank (exact enumeration; curves sweep the release threshold $t$; dotted: $\rho=.05$).}
+\label{fig:tradeoff}
+\end{figure}
+
+\begin{table}[t]
+\caption{Bound vs.\ exact adaptive optimum on archived single-shift branching banks (unit-cost probes, $\rho=.05$). Probes needed for target oracle fraction.}
+\label{tab:branch}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Horizon / target & Thm.~1 bound & Exact adaptive & Ratio\\
+\midrule
+12 / 80\% & 1.23 (2) & 4 & 2.0\\
+24 / 80\% & 2.00 (2) & 5 & 2.5\\
+12 / 90\% & 8.30 (9) & 15 & 1.7\\
+24 / 90\% & 9.59 (10) & 16 & 1.6\\
+\bottomrule
+\end{tabular}
 \end{table}
-\paragraph{Error budget.} Paired error budget: Brier 0.1972, frontier error 0.0013, vs.\ 0.3554--0.4180 and 0.0160 for coverage, disagreement, joint-margin predictors ($\approx92\%$ reduction).
-\paragraph{External check and negative result.} On Minari Inverted Pendulum the rare-action frontier is zero and disagreement beats our native blend on Brier; we report this as a limitation.
-\paragraph{Online breadth (appendix only).} The ledger (411 families, 2,055 first-assessment conditions, 328 joint 80\% gain/safety passes at both late clocks) comes from an evolving program with different learner versions; it is \emph{not} evidence for a single universal algorithm. \todo{Decisive frozen comparison with matched evidence budgets and strong baselines (pessimistic offline RL, SPIBB, robust baseline-relative improvement).}
 
-\section{Limitations}
-Structural-model dependence of the 100\% result; weak external offline benefit; lower bounds assume known probe laws and common-support queries.
+\textbf{RQ5: empirical gain--harm trade-off vs.\ evidence.} \Cref{fig:tradeoff}: an explicit protocol (uniform probing, release the specialist with smallest posterior harm probability if below a threshold $t$, else retreat), evaluated by exact enumeration, traces gain--harm curves that improve with the number of probe uses; at $\rho=.05$ worst-world gain is $0.34/0.70/0.79/0.92$ at $6/9/12/18$ probe uses (compare: Theorem~\ref{thm:joint} needs $\ge 3.1$ at $\eta=.8$ and exact adaptive $8$). A Monte-Carlo cross-check ($2\times10^5$ draws, $n{=}4,t{=}.2$) gives harm $0.0547$ (Wilson 95\% CI $[0.0537,0.0557]$) vs.\ exact $0.0552$.
 
-\section*{AI disclosure}
-\todo{ICML 2027 requires disclosure of substantive AI assistance (math reasoning, experimental design, code). Document role of AI agents in this repository and independently verify all claims.}
+\textbf{RQ4: do structural identification predictions hold in controlled offline RL?} (Development $\to$ held-out sequence in the repository; confidence intervals are Clopper--Pearson/simultaneous bounds from the registered reports.) Two loggers with identical action frequencies at every time step yield identical logs in worlds where the candidate gains $0.30$ or loses $0.05$: an exact aliasing example (Theorem~\ref{thm:regimes}b). With complete trajectories, the audit has $90\%$ power at $825$ logged episodes at $10\%$ candidate share and $8{,}301$ at $1\%$ share. Under an \emph{identified structural model}, a planner built after earlier registered criteria fell short, evaluated on $1{,}024$ fresh held-out draws per family, extended the reliable unsupported-action mass from $9.91\%$ to $25.66\%$ (branching) and $11.64\%$ to $100\%$ (damped control), with $0/1{,}024$ harmful deployments in each and a simultaneous upper harm bound of $0.89\%$. \emph{Outside the assumed model class}, all $16/16$ deployments per family were harmful. 
+\textbf{Negative and inconclusive results.} The earlier registered confirmatory study missed both prespecified scientific criteria (e.g.\ continuous control: $5/187$ harmful at the best point estimate, upper harm bound $9.47\%$); on Minari Inverted Pendulum the observed rare-action frontier is zero and disagreement attains lower Brier error than our native blend ($0.1415$ vs.\ $0.1503$). The planner is therefore a post-hoc design validated on fresh draws, conditional on its structural class.
 
-\bibliographystyle{plain}
-% \bibliography{refs}
+\section{Discussion and limitations}
+\label{sec:disc}
+\textbf{What has been established.} (1) A non-asymptotic joint lower bound on protected evidence, with complete proof under stated assumptions. (2) A separation: positive evidence is necessary where every proper sub-collection of worlds shares a good policy, with sharp threshold $m=1/\rho$. (3) Quantified looseness: a factor $\approx2$ on small banks. \textbf{What has not.} The bound is a relaxation, not a sample complexity; achievability (Theorem~\ref{thm:regimes}c) is qualitative. Probe laws are assumed known and are common-support; real learners must estimate them, which requires an additional upper bound on divergences. Worlds, banks and costs are finite and given. The offline experiments are controlled and conditional on structural assumptions; they illustrate, not validate, the theory on external benchmarks. The online ledger of the underlying research program (hundreds of families, evolving learners) is deliberately \emph{not} used as evidence for a single algorithm. \textbf{When the result ceases to hold:} if the protocol may use world-dependent randomization (A3), if resets are not independent (A2), or if worlds outside $\Wset$ are possible.
+
+\section*{Impact Statement}
+This paper provides theory on how much evidence is necessary before an automated decision-maker can safely change its behavior. It could support more conservative deployment practices; the bound is necessary, not sufficient, and must not be read as a safety certificate.
+
+\section*{AI Disclosure Statement}
+Generative AI systems (coding/research agents) were used substantially for code generation, experiment orchestration, mathematical drafting, literature synthesis and manuscript drafting. All theorems were re-derived and checked by the authors; the main numerical claims were reproduced with independent solvers (Appendix~\ref{app:verify}). Authors are responsible for all content.
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendix}
 \end{document}
