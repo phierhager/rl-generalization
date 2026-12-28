@@ -26,11 +26,11 @@
 \newcommand{\bank}{\Pi}
 \newcommand{\Wset}{\mathcal{W}}
 
-\icmltitlerunning{Decision-Specific Identifiability and the Evidence Needed for Reliable Policy Release}
+\icmltitlerunning{Joint Information Bounds for Reliable Policy Improvement}
 
 \begin{document}
 \twocolumn[
-\icmltitle{When Can a Policy Be Released? Joint Evidence Lower Bounds\\ for Reliable Improvement Across Indistinguishable Environments}
+\icmltitle{Joint Information Bounds for\\ Reliable Policy Improvement}
 \icmlsetsymbol{equal}{*}
 \begin{icmlauthorlist}
 \icmlauthor{Anonymous Authors}{anon}
@@ -43,7 +43,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Before an offline or protected-query learner may release a new policy, its evidence must rule out every environment in which the policy would cause harm. When several candidate environments are mutually hard to distinguish, how much evidence is necessary? We study release from a finite policy bank across a finite set of candidate environments (``worlds'') under a gain, harm and conditional-harm guarantee in every world. Our main result (Theorem~\ref{thm:joint}) is a convex-program lower bound on the protected evidence charge needed by any adaptive protocol; it couples the \emph{release distributions of all worlds at once} through a KL chain-rule argument. This joint view has consequences that bounds restricted to fewer worlds cannot give: on a bank where every $m{-}1$ worlds share a policy that is safe and optimal for all of them, any bound over $m{-}1$ worlds is zero, yet the joint bound is strictly positive, available in closed form, and, for moderate gain targets, vanishes at $m=1/\rho$ within that family. We characterize three regimes (free release, evidence-limited release, impossible release), show that exact aliasing makes release impossible at any budget, and compare the bound with exact adaptive optima: it is within a factor of about two on the three-world bank and a factor of $1.6$--$2.5$ (in probe counts) on archived sequential benchmarks. Controlled offline experiments agree qualitatively with the theory, including a documented failure outside the assumed model class. We claim a lower bound and its consequences, not a general-purpose generalizing algorithm.
+Before an offline or protected-query learner may release a new policy, its evidence must keep the harm of the released policy within a tolerance in every environment it cannot rule out. When several candidate environments are mutually hard to distinguish, how much evidence is necessary? We study release from a finite policy bank across a finite set of candidate environments (``worlds'') under a gain, harm and conditional-harm guarantee in every world. Our main result (Theorem~\ref{thm:joint}) is a convex-program lower bound on the protected evidence charge needed by any adaptive protocol; it couples the \emph{release distributions of all worlds at once} through a KL chain-rule argument. This joint view has consequences that bounds restricted to fewer worlds cannot give: on a bank where every $m{-}1$ worlds share a policy that is safe and optimal for all of them, any bound over $m{-}1$ worlds is zero, yet the joint bound is strictly positive, available in closed form, and, for moderate gain targets, vanishes at $m=1/\rho$ within that family. We characterize three regimes (free release, evidence-limited release, impossible release), show that exact aliasing makes release impossible at any budget, and compare the bound with exact adaptive optima: it is within a factor of about two on the three-world bank and a factor of $1.6$--$2.5$ (in probe counts) on archived sequential benchmarks. Controlled offline experiments agree qualitatively with the theory, including a documented failure outside the assumed model class. We claim a lower bound and its consequences, not a general-purpose generalizing algorithm.
 \end{abstract}
 
 \section{Introduction}
@@ -55,7 +55,7 @@ Generalization in reinforcement learning is usually discussed in terms of \emph{
 \textbf{One-sentence contribution.} We give a convex lower bound on this evidence (Theorem~\ref{thm:joint}) that couples the release distributions of all candidate worlds, and show that it is positive on instances where every proper subset of worlds shares a good policy, so that no bound over fewer worlds is informative.
 
 \paragraph{A concrete counterexample (Figure~\ref{fig:idea}).}
-Three worlds, three specialist policies; specialist $k$ earns $+1$ in the two worlds $\neq k$ and $-1$ (harm) in world $k$. Any two worlds share a policy that wins in both. Yet no single policy is safe in all three: with a harm limit $\rho=0.05$ and no further evidence, any randomized release that is shared by all worlds has gain $0$ (\cref{thm:sep}(ii)). Pairwise comparisons of worlds therefore say ``no evidence needed'' while the true answer is: a positive amount, $50.3$ interaction-units for $80\%$ of the oracle gain in our fixture, and no amount if two worlds are exactly aliased.
+Three worlds, three specialist policies; specialist $k$ earns $+1$ in the two worlds $\neq k$ and $-1$ (harm) in world $k$. Any two worlds share a policy that wins in both. Yet no single policy is safe in all three: with a harm limit $\rho=0.05$ and no further evidence, any randomized release that is shared by all worlds has gain $0$ (\cref{thm:sep}(ii)). Pairwise comparisons of worlds therefore say ``no evidence needed'' while the true answer is: a positive amount, $50.3$ interaction-units for $80\%$ of the oracle gain in our fixture, and no amount at all if aliased worlds admit no common release meeting the gain and harm constraints (as here, where all three worlds aliased would be infeasible; two aliased worlds would not be, since they share a winning specialist).
 
 \begin{figure}[t]
 \centering
@@ -155,7 +155,7 @@ Appendix~\ref{app:sep} proves (i)--(iv) (the information-cost step via an explic
 \label{sec:exp}
 All theory-side numbers are generated by \texttt{paper/experiments.py} (frozen constants, no randomness) and verified with two solvers (Clarabel, SCS) and the closed form. Offline-RL numbers come from registered workflow reports included in the anonymized supplementary material (the bound is not recomputed on those instances); we separate development from held-out evidence below.
 
-\textbf{RQ1: does coupling matter?} \Cref{fig:joint}(a): on the three-world bank, pairwise bounds are $0$ and the joint bound is $50.3/56.6$ at $80\%/90\%$ gain; with exactly aliased evidence release is infeasible; with a shared $0.92$-gain policy the bound is $0$ (table in appendix).
+\textbf{RQ1: does coupling matter?} \Cref{fig:joint}(a): on the three-world bank, pairwise bounds are $0$ and the joint bound is $50.3/56.6$ at $80\%/90\%$ gain; with all three worlds exactly aliased release is infeasible (two aliased worlds would not be: they share a winning specialist); with a shared $0.92$-gain policy the bound is $0$ (table in appendix).
 
 \textbf{RQ2: scaling.} \Cref{fig:joint}(b): bound vs.\ number of worlds $m$ matches the closed form to $<10^{-4}$ relative error ($m=3..19$), and falls to $0$ at $m=1/\rho=20$; any $m{-}1$ subset has bound $0$. Cost scaling is exactly linear in $\kappa$ (appendix).
 
