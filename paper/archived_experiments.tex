@@ -1,0 +1,28 @@
+\section{Additional validation of the expected-charge bound}\label{app:originalexperiments}
+The following are the original expected-charge results. The stronger hard-budget follow-up is reported in Section~\ref{sec:exp}. Figure~\ref{fig:joint} shows that all proper-subset bounds are zero, while the joint expected charge is $50.3/56.6$ at $80\%/90\%$ gain in the three-world bank ($\kappa=16$). The closed form matches conic values across $m=3,\ldots,19$ to relative error below $10^{-4}$. It vanishes at $m=20$ at $\rho=.05,\eta=.8$; the exact common-release regime is given by Theorem~\ref{thm:sep}. The original uniform fixed schedule needs $9,12$ unit probes at these two targets, versus $8,9$ adaptive. The exact conditional-harm tradeoff for this simple posterior-threshold protocol is shown in Figure~\ref{fig:tradeoff}. At $\rho=.05$ it attains gain $.34/.70/.79/.92$ at $6/9/12/18$ probe uses. A Monte Carlo cross-check ($200{,}000$ draws, $n=4,t=.2$) finds unconditional harm $.0547$ (Wilson 95\% CI $[.0537,.0557]$) versus exact $.0552$.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\includegraphics[width=.32\textwidth]{gen/fig_joint_vs_pairwise.pdf}\hfill
+\includegraphics[width=.32\textwidth]{gen/fig_scaling.pdf}\hfill
+\includegraphics[width=.32\textwidth]{gen/fig_bound_vs_achievable.pdf}
+\captionof{figure}{Original expected-charge relaxation: joint vs. restricted-world bounds (left), world-count scaling (center), and budget vs. achievable frontier (right). Deterministic calculations.}
+\label{fig:joint}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\includegraphics[width=.46\textwidth]{gen/fig_tradeoff.pdf}
+\captionof{figure}{Exact worst-world gain versus conditional harm for uniform probing and posterior-threshold release. The vertical line is $\rho=.05$.}
+\label{fig:tradeoff}
+\end{minipage}\end{center}
+
+\paragraph{FrozenLake: matched budget and fresh deployments.}
+At 9/15/18/21/27 environment steps, optimal deterministic fixed allocations achieve $.08/.40/.65/.91/.95$ gain; randomized fixed schedules achieve $.24/.56/.81/.92/.98$; adaptive optimum achieves $.24/.60/.91/.98/.99$. The boundary designs are tuned to conditional harm $.05$ in most cells. In the first rollout study ($2{,}000$ fresh episodes per world, arm, budget), estimates exceed $.05$ in one of six budgets for adaptive and four of six for fixed allocation, with largest estimate $.060$ from 144 exposures; individual Wilson intervals include $.05$ in those boundary cases (largest lower end $.047$). Point designs alone cannot certify high-confidence compliance. The 96,000-deployment margin follow-up and all its intervals are in Appendix~\ref{app:margin}. Previous heuristic threshold selection on unconditional harm alone hid conditional-harm rates of $8\%$ and $28\%$ at 18 steps. Enforcing both constraints, the decision-directed learner has no feasible threshold below 36 steps, and the information-gain learner reaches at most $.07$ gain through 27 steps. All cells and seeds are retained.
+
+\begin{center}\begin{minipage}{\textwidth}\centering
+\includegraphics[width=.60\textwidth]{gen/fig_frozenlake.pdf}\hfill
+\includegraphics[width=.35\textwidth]{gen/fig_frozenlake_estimated.pdf}
+\captionof{figure}{FrozenLake ($\rho=.05$). Left: original expected-charge bounds, exact model frontiers, and boundary rollouts. Right: conservative calibrated expected-charge bound relative to the known-law value.}
+\label{fig:fl}
+\end{minipage}\end{center}
+
+The estimated-law bound never exceeds the known-law bound across 60 panels for each calibration size. Calibration costs $14N$ steps per world ($1{,}344$--$86{,}016$ steps total). These estimates do not certify every possible unknown world, and the new stronger profiles have not been generalized to calibration uncertainty. The original offline studies (Appendix~\ref{app:offline}) are not independent quantitative tests of either converse.

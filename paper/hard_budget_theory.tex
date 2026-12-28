@@ -1,0 +1,83 @@
+\section{Hard-budget information profiles}
+\label{sec:hard}
+The preceding KL program prices \emph{expected} charge. A hard cap is strictly stronger: rare histories cannot license arbitrarily many probes. We now assume a pathwise integer budget $B$, positive integer costs, and finite full-support probe outcomes (the earlier results do not need this extra hard-budget assumption). We build a reusable description of the information supplied by the probes, independent of the policy bank.
+
+For $v\in\Delta(\Wset)$, define the weighted geometric affinity and its probe information
+\[
+ A_v(q)=\sum_{\pi}\prod_{w:v_w>0}q_w(\pi)^{v_w},
+ \quad I_v(a)=-\ln A_v(P_{\cdot a}).
+\]
+Here the sum for $P_{\cdot a}$ is over outcomes, not policies. Let $K_v(B)$ be the maximum of $\sum_a n_a I_v(a)$ over nonnegative \emph{integer} counts with $\sum_a c_a n_a\le B$; this is a one-dimensional unbounded-knapsack recurrence. For a nonnegative vector $x$ indexed by worlds and a retreat penalty $r\ge0$, define a second, selective overlap functional
+\[
+ F_{v,r}(x)=\min\left\{r\sum_w v_w x_w,\;
+                    \min_{w:v_w>0}v_w x_w\right\}.
+\]
+It is the unnormalized Bayes loss for either excluding one hypothesis (wrong if that hypothesis is true) or abstaining at penalty $r$. Its optimal transcript value obeys the recursion
+\begin{align}
+ V_{v,r,b}(x)=\min\bigg\{&F_{v,r}(x),\notag\\
+ &\min_{a:c_a\le b}\sum_y V_{v,r,b-c_a}
+             (x\odot P_{\cdot a}(y))\bigg\} ,
+ \label{eq:profiledp}
+\end{align}
+with $V_{v,r,0}=F_{v,r}$; the empty query minimum is $+\infty$. Write $R_B(v,r)=V_{v,r,B}(\mathbf 1)$.
+
+\begin{theorem}[Hard-budget profile converse]\label{thm:profiles}
+Under the hard-budget protocol assumptions, for every $v,r$ the release laws obey
+\begin{align}
+ A_v(q)&\ge \exp[-K_v(B)],\label{eq:geom}\\
+ \sum_\pi F_{v,r}(q_{\cdot}(\pi))&\ge R_B(v,r).\label{eq:overlap}
+\end{align}
+Both right sides are the \emph{exact minimum transcript} values of their respective functionals over adaptive querying. The first is obtained by a fixed schedule. Intersecting these inequalities with the reliable-release constraints gives necessary conditions for any learner. The second yields a linear program for any finite profile grid.
+\end{theorem}
+
+\emph{Why this improves the converse.} Both functionals are concave and positively homogeneous, so discarding evidence or mapping a transcript to a release cannot decrease their summed values. Affinity multiplies along a fixed schedule; induction on the remaining budget shows that adaptation cannot reduce it below the knapsack value. Capped overlap has the exact dynamic program~\eqref{eq:profiledp}. The LP for~\eqref{eq:overlap} adds one $z_\pi$ per profile and policy: $z_\pi\le r\sum_w v_w q_w(\pi)$, $z_\pi\le v_wq_w(\pi)$ for $w$ in the support, and $\sum_\pi z_\pi\ge R_B(v,r)$. See Appendix~\ref{app:hardproofs}. All profiles are computed from probe laws and costs alone, then reused for different risk targets and banks; a finite grid is generally a relaxation, not an implementability certificate.
+
+\paragraph{History-free closed form.}
+On the symmetric specialist family of Theorem~\ref{thm:sep}, put $t=\min(\rho,1/m,(1-\eta)/2)$, $c=\eta/(1-2t)$, $d=ct$, $s=c(1-t)/(m-1)$. For $0<\eta<1,\rho>0$, the uniform-prior geometric constraint gives
+\begin{equation}\label{eq:geomclosed}
+ \frac{B}{\kappa}\ \ge\
+ \frac{-\ln[1-c+m(d\,s^{m-1})^{1/m}]}{
+ -\ln[p_1^{1/m}p_0^{1-1/m}+
+           (1-p_1)^{1/m}(1-p_0)^{1-1/m}]} .
+\end{equation}
+The expression is zero in the common-release regime. It is the exact relaxation using this one profile. Its computation does not enumerate histories. It can be intersected with Theorem~\ref{thm:joint}; neither converse is asserted to dominate the other universally. At $\eta=.8,.9$ in the three-world fixture it requires at least $5,6$ unit probes after rounding, versus $4,4$ for the original KL relaxation.
+
+\subsection{Two sharp hard-budget results}
+\label{sec:sharp}
+For specialists with equal probe cost, write $T$ for the maximum number of probes. Let
+\[
+\begin{aligned}
+ \ell&=\min\{p_1/p_0,(1-p_1)/(1-p_0)\},\\
+ u&=\max\{p_1/p_0,(1-p_1)/(1-p_0)\}.
+\end{aligned}
+\]
+Thus $0<\ell<1<u$. Let $\eta_T^H(\rho)$ denote the exact optimal worst-world gain fraction under the hard budget.
+
+\begin{theorem}[Exact onset of positive gain]\label{thm:onset}
+For $0<\rho<1/m$, define
+\[
+\begin{aligned}
+ T_0=\min\big\{T\in\mathbb Z_{\ge0}:\;&
+ \max\{(m-1)\ell^{-T},\\
+ &u^T+m-2\}\ge (1-\rho)/\rho\big\}.
+\end{aligned}
+\]
+Then $\eta_T^H(\rho)>0$ if and only if $T\ge T_0$. Consequently the smallest hard budget for gain $\eta>0$ tends to $\kappa T_0$ as $\eta\downarrow0$, whereas the smallest expected charge tends to zero. At fixed probe laws $T_0=\Theta(\log(1/\rho))$ as $\rho\downarrow0$. At $\rho\ge1/m$ positive gain is free; at $\rho=0$ it is impossible at finite budget.
+\end{theorem}
+
+This is a qualitative failure of an expected-charge bound as a proxy for a pathwise cap: even vanishingly rare release cannot overcome a hard minimum evidence requirement. At the headline fixture, $T_0=2$; the exact optimal gain is zero at one probe and positive at two. The proof identifies the lowest attainable posterior of any world and constructs a matching policy by releasing on one extremal history, symmetrized across worlds.
+
+\begin{theorem}[Exact selective frontier]\label{thm:exactprofile}
+Let $v=\mathbf 1/m$, $R_T(r)=R_T(v,r)$ for unit costs. On the symmetric specialist family, for every $T\ge0$ and $0\le\rho\le1$,
+\begin{equation}\label{eq:exactprofile}
+ \eta_T^H(\rho)=\inf_{\mu\ge0}\left[
+ (1+\mu\rho)-(2+\mu)
+ R_T\!\left(\frac{1+\mu\rho}{2+\mu}\right)\right].
+\end{equation}
+The full continuum of capped-overlap constraints is therefore sufficient for the optimal gain in this family. At most two optimizers of the scalar Bayes problem, mixed and randomly relabeled, attain the frontier.
+\end{theorem}
+
+\emph{Proof idea.} Symmetrization makes exposure $C$ and wrong-specialist probability $D$ identical across worlds. Gain becomes $C-2D$ and risk becomes $D\le\rho C$. At a fixed transcript the best specialist excludes the least likely world; it is compared to retreat with cost $r$. Thus $R_T(r)=\min[r(1-C)+D]$. Lagrangian duality for the finite convex hull of protocol moments gives~\eqref{eq:exactprofile}; primal mixtures provide matching upper-budget witnesses.
+
+\paragraph{Computational consequence.}
+The scalar dynamic program admits an exact permutation quotient. For Bernoulli probes, the posterior is determined by the multiset of nonzero $(\text{successes},\text{failures})$ count pairs, with unqueried worlds represented by their multiplicity. Distinct actions correspond to distinct pairs, including the zero pair. At depth $t$, for $m\ge t$, the state count is the coefficient of $z^t$ in $\prod_{j=1}^t(1-z^j)^{-(j+1)}$; it is independent of $m$. At fixed $T$, the quotient and action-orbit count do not grow with the number of worlds once $m\ge T+1$, unlike labelled count histories. The scalar recursion recovers the full constrained optimum without a world-by-policy mixture LP. Proofs and a rate corollary (consistent with the classical channel-exclusion exponent of \citealp{ji2026exclusion}) are in Appendix~\ref{app:hardproofs}.

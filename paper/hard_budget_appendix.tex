@@ -1,0 +1,129 @@
+\section{Hard-budget profiles: proofs and exact witnesses}\label{app:hardproofs}
+
+\paragraph{Data processing for homogeneous concave functions.}
+Let $F:\mathbb R^m_+\to\mathbb R_+$ be concave and positively homogeneous. Then $F(x+y)\ge F(x)+F(y)$. If a world-independent kernel $K(k\mid h)$ maps a finite transcript $h$ to a release $k$, and $L(h)=(P_w(h))_w$, then
+\[
+ \sum_k F(q_{\cdot}(k))=
+ \sum_k F\left(\sum_h K(k\mid h)L(h)\right)
+ \ge \sum_{h,k}K(k\mid h)F(L(h))=\sum_hF(L(h)).
+\]
+Weighted geometric mean and the capped minimum of linear forms are examples. A common starting evidence law and random seed may be conditioned on and included in the transcript. The same inequality then holds by integration. Because all costs are positive, the finite observation, query and release alphabets give finitely many deterministic query and decision trees at a fixed hard budget; randomization is a mixture over them. Thus the proof for finite transcripts also covers the possible common initial randomness and randomized selection, stopping and release. A pathwise budget is essential, not merely an expected bound under the actual worlds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:profiles}]
+For a node with likelihood multiplier vector $x$ and remaining budget $b$, the geometric terminal functional is $f_v(x)=\prod_w x_w^{v_w}$. At a query $a$,
+$\sum_y f_v(x\odot P_{\cdot a}(y))=f_v(x)\exp[-I_v(a)]$.
+By induction the minimum possible descendant sum is $f_v(x)\exp[-K_v(b)]$, since
+$K_v(b)=\max\{0,\max_{a:c_a\le b}[I_v(a)+K_v(b-c_a)]\}$, with $K_v(0)=0$.
+This is achieved by choosing a maximizing sequence without adapting to the observations. The same induction for $F_{v,r}$ gives exactly~\eqref{eq:profiledp}: the subtree may choose a new action after each outcome. Taking the root $x=\mathbf1$ and applying the data-processing argument proves both inequalities. The LP representation of the capped inequality follows because the minimum of linear forms is concave, and the region where the sum of those minima is at least a constant is exactly the projection of the auxiliary-variable constraints in the text.
+
+For the geometric constraint one can also introduce a virtual release distribution $z$. With the usual conventions on zero masses,
+\[
+ -\ln A_v(q)=\inf_{z\in\Delta(\bank)}\sum_w v_w\KL(z\Vert q_w),
+\]
+since the normalized geometric mean minimizes the right side (subtract the log normalizer to obtain a KL to that mean). If supports have empty intersection both sides are infinite. Thus \eqref{eq:geom} is a convex relative-entropy constraint with an extra simplex variable, and can be evaluated by a conic solver without root-of-product numerical issues. The uniform geometric constraint is the inexpensive member of the hierarchy and is not guaranteed to be as strong as each capped profile.
+\end{proof}
+
+\paragraph{Proof of the geometric closed form \eqref{eq:geomclosed}.}
+Simultaneously averaging a feasible release law over world-specialist permutations preserves reliability and cannot decrease its concave, uniform-prior affinity. The symmetrized law is
+$q_i=(1-c,d\text{ at }i,s\text{ elsewhere})$, with $d=c\theta$, $s=c(1-\theta)/(m-1)$ and $c(1-2\theta)\ge\eta$, $\theta\le\rho$. Its affinity is
+$1-c+c\,a(\theta)$ with $a(\theta)=m[\theta((1-\theta)/(m-1))^{m-1}]^{1/m}$.
+If $1/m$ is feasible the maximum is one. Otherwise every feasible $\theta$ is below $1/m$, so for fixed $\theta$ the maximum has $c=\eta/(1-2\theta)$. The function $g(\theta)=1-a(\theta)$ is convex (weighted geometric mean of nonnegative affine functions is concave), nonnegative, and vanishes at $1/m$. For $0<\theta<1/m$,
+$g'(\theta)\le -g(\theta)/(1/m-\theta)$ by convexity. Hence
+\[
+ \frac{d}{d\theta}\frac{g(\theta)}{1-2\theta}
+ \le \frac{g(\theta)}{(1-2\theta)^2}
+       \left[2-\frac{1-2\theta}{1/m-\theta}\right]<0
+\]
+whenever $g(\theta)>0$, because $m\ge3$. The maximal allowable $\theta$ is $t$ in the theorem. Uniform-prior probe affinities are identical, so $K_v(B)=\lfloor B/\kappa\rfloor I_v(a)$ for a common positive charge $\kappa$, proving \eqref{eq:geomclosed} (round the ratio up for the integer probe requirement).
+
+\begin{proof}[Proof of Theorem~\ref{thm:onset}]
+Under a uniform prior let $L_i$ be the likelihood of an observed query sequence in world $i$ relative to the reference where every query has Bernoulli mean $p_0$. Querying world $i$ multiplies $L_i$ by either $p_1/p_0$ or $(1-p_1)/(1-p_0)$; all other relative likelihoods remain unchanged. Given a transcript, its posterior for world $i$ is $1/(1+\sum_{j\ne i} L_j/L_i)$. A common initial seed supplies no information. For at most $T$ queries with $t$ directed to $i$, and $n_j$ to the others,
+\[
+ \sum_{j\ne i}L_j/L_i
+ \le \ell^{-t}\sum_{j\ne i}u^{n_j}
+ \le \ell^{-t}\big[u^{T-t}+m-2\big].
+\]
+The second inequality follows by combining counts using $u^a+u^b\le1+u^{a+b}$ for $u\ge1$. The last expression, as a function of $t\in[0,T]$, is a sum of exponentials, hence convex and maximized at an endpoint. This proves that the smallest attainable posterior of any world is exactly
+\[
+ b_T=\frac{1}{1+\max\{(m-1)\ell^{-T},u^T+m-2\}}.
+\]
+Both endpoints are attainable: probe $i$ repeatedly and observe only outcomes with ratio $\ell$, or probe a single other world repeatedly and observe only ratio-$u$ outcomes. Each sequence has positive probability under full support.
+
+For every released specialist its conditional probability of being wrong, under the uniform prior given the transcript, is at least $b_T$. Thus $D\ge b_TC$ for the average wrong-release and exposure probabilities; world-wise reliability would imply $D\le\rho C$, and positive gain requires $C>0$. This gives the necessary threshold. Conversely, use an endpoint probe sequence attaining $b_T$ and release the corresponding specialist only on that endpoint history, retreat otherwise. Randomly permute the world/probe/specialist labels before the experiment. This makes the exposure and harm identical in every world and gives $D=b_TC$ with $C>0$, so if $b_T\le\rho<1/m$ it has positive gain $C(1-2b_T)$. No evidence is needed for common uniform release if $\rho\ge1/m$; full support makes $b_T>0$ at any finite $T$, ruling out zero harm with positive gain.
+
+For $0<\rho<1/m$, the threshold can equivalently be written
+\[
+ \min\left\{
+ \left\lceil\frac{\ln[(1-\rho)/(\rho(m-1))]}{-\ln\ell}\right\rceil,\ 
+ \left\lceil\frac{\ln[(1-\rho)/\rho-m+2]}{\ln u}\right\rceil
+ \right\}.
+\]
+It scales logarithmically in $1/\rho$. The constructed protocol has some positive gain $\eta_0$, so for all $0<\eta\le\eta_0$ its hard budget is already optimal. Mixing that protocol with immediate retreat with probability tending to one reduces both expected charge and gain linearly, while preserving the conditional-harm ratio. This proves the claimed discontinuity between the hard and expected budgets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exactprofile}]
+For any protocol on the symmetric family, average over uniform permutations of all world, probe and specialist labels. If the original is reliable, its symmetrization is reliable, and its common per-world gain is no smaller than the original worst-world gain. Conversely a symmetrized protocol with exposure $C$ and wrong-specialist probability $D$ has gain $C-2D$ in every world, unconditional harm $D$, exposure $C$, and conditional constraint $D\le\rho C$ (which implies unconditional harm).
+The attainable pairs $(C,D)$ under the uniform world prior form the convex hull of finitely many deterministic protocol moments, since the finite hard query tree permits finitely many actions and outcomes. This hull contains $(0,0)$ and is compact. It is unchanged in terms of these two moments by symmetrization. For each $r\ge0$, the minimum of $r(1-C)+D$ over this hull is exactly $R_T(r)$: after every query history, minimization over terminal decisions chooses either retreat at penalty $r$, or the least-posterior specialist when its penalty is smaller. This is precisely the terminal loss in~\eqref{eq:profiledp}. The optimal reliable gain is the linear program maximizing $C-2D$ over the hull intersected with $D-\rho C\le0$. Linear programming duality gives
+\[
+ \eta_T^H=\inf_{\mu\ge0}\max_{(C,D)}
+ [(1+\mu\rho)C-(2+\mu)D].
+\]
+Rearrangement yields~\eqref{eq:exactprofile}. At an optimal dual multiplier, the supporting face has feasible extreme-point moments or a mixture of two straddling the active constraint (a face in two dimensions); it suffices to mix at most two optimizing deterministic protocols, then permute labels independently of the world. The same conclusion follows from the LP over mixture weights with one risk inequality and normalization. This proves a matching achievable frontier, not merely a converse.
+
+For sufficiency of the continuum of profile constraints, suppose reliable release laws satisfy all uniform-prior capped constraints at budget $T$. Define their average $C=\frac1m\sum_w\sum_{k\ge1} q_w(k)$ and $D=\frac1m\sum_w q_w(w)$. For any $r$, the summed capped overlap is at most $r(1-C)+D$: use the cap on the retreat column and the $k$th world's value on column $k$. Thus $R_T(r)\le r(1-C)+D$. Inserting $r=(1+\mu\rho)/(2+\mu)$ and $D\le\rho C$ shows every dual upper bound is at least the requested $\eta$. By equality of the primal and dual, that gain is attainable by a reliable protocol (not necessarily with those exact release laws).
+
+For the permutation quotient, under the reference Bernoulli-$p_0$ law the relative likelihood of world $i$ is $(p_1/p_0)^{s_i}[(1-p_1)/(1-p_0)]^{f_i}$. Its posterior is that likelihood divided by the sum of all relative likelihoods. The multiset of nonzero pairs $(s_i,f_i)$ and the number $m$ therefore suffice. A query orbit corresponds to a distinct pair, which changes by $(1,0)$ or $(0,1)$, with predictive probability $p_0+(p_1-p_0)\Pr(i\mid H)$. Maximization/minimization over all distinct pairs reproduces the full recursion; the scalar DP can also propagate $(C,D)$ moments for each optimizer, allowing primal mixtures and dual upper bounds. Padding to exactly $T$ probes causes no loss because extra observations may be ignored. An integer multiset of positive-total pairs of weight $j$ has $j+1$ possible types; its generating function is $\prod_{j=1}^t(1-z^j)^{-(j+1)}$ when $m\ge t$. Every state has at most $t+1$ distinct action pairs (including at most one zero-count orbit). This explains why implementation with implicit zero multiplicity scales with $T$, not with $m$ above $T+1$. The DP state count still grows quickly with $T$; it is not a general polynomial-in-budget solver.
+\end{proof}
+
+\paragraph{A matching high-gain rate (connection to channel exclusion).}
+Write $C_{\rm Ch}=-\log\min_{\lambda\in[0,1]}
+[p_1^\lambda p_0^{1-\lambda}+(1-p_1)^\lambda(1-p_0)^{1-\lambda}]$ for the binary Chernoff information. For fixed $m$ and $\rho>0$,
+\[
+ \lim_{T\to\infty}-T^{-1}\log(1-\eta_T^H(\rho))=C_{\rm Ch}.
+\]
+This is a specialized consequence of the known classical channel-exclusion exponent \citep{ji2026exclusion}; we include a direct proof to connect it to reliable gain and retreat. Choose a specialist index uniformly, query it $T$ times, and use the likelihood-ratio test between $p_1$ and $p_0$: if the observations favor $p_0$ release that specialist, else release a uniformly chosen other specialist. With binary test errors $\alpha_T,\beta_T$, every world's harm is $(\alpha_T+\beta_T)/m$. Exposure is one, and $\alpha_T+\beta_T\le e^{-T C_{\rm Ch}}$ by the geometric-mean Chernoff bound. The harm cap is met for large $T$ and the gain deficit is at most $2e^{-T C_{\rm Ch}}/m$.
+
+For the converse, extend a possibly stopped protocol to $T$ queries without changing its release, and take a reference law $Q$ under which every query has the same Bernoulli parameter $p_*$ at the Chernoff tilt satisfying $\KL(p_*\Vert p_1)=\KL(p_*\Vert p_0)=C_{\rm Ch}$. The log likelihood ratio from $Q$ to each true world has predictable mean $T C_{\rm Ch}$, regardless of the adaptive query choices. Each increment has conditional range length at most $L=\max_{p=p_0,p_1}|\operatorname{logit}(p_*)-\operatorname{logit}(p)|$. Conditional Hoeffding and a union bound show that with $Q$-probability at least $1-\delta$, all $m$ log likelihood ratios are at most $s=T C_{\rm Ch}+L\sqrt{(T/2)\log(m/\delta)}$. For each world $w$, let $r_w,d_w$ respectively denote retreat and wrong-specialist probabilities. On this common event, each actual world assigns at least $e^{-s}$ times the reference mass to the relevant release events. Summing over worlds,
+\[
+ m(1-\eta_T^H)\ \ge\ \sum_w(r_w+2d_w)\
+ \ge\ 2(1-\delta)e^{-s}.
+\]
+The first inequality holds for an optimal worst-world protocol, since every world's deficit is at most $1-\eta_T^H$; the second holds because every reference transcript either retreats (counted $m$ times) or selects a specialist (counted twice). Taking any fixed $\delta\in(0,1)$ proves the converse exponent. This rate concerns $\eta\uparrow1$ at fixed positive $\rho$; it does not assert tightness of a finite profile grid.
+
+\section{Complete hard-budget experiment grid}\label{app:hardgrid}
+The evaluated grid uses all previously reported (gain, risk) targets, not a held-out benchmark. Exact adaptive frontiers were recomputed at all integer budgets $0$--$27$ and all four FrozenLake risks using the original certified column solver. The capped-profile LP uses auxiliary variables, a conservative numerical slack on each transcript constraint and a dual residual check. Geometric integer thresholds use the uniform-prior conic formulation with numerical tolerance; solver results are numerical checks, not interval-arithmetic certificates. The three-world specialist quotient is cross-checked against the original adaptive solver; separate tests exhaustively enumerate small histories and compare directly against the compressed recursion. See the accompanying scripts and CSVs for every budget-level gain, profile-grid size and state count.
+\begin{center}\begin{minipage}{\textwidth}\centering
+\captionof{table}{All 20 FrozenLake targets: minimum required environment steps from each relaxation and the achievable adaptive optimum. KL is rounded up; geometric uses integer knapsack. The overlap column uses a single uniform uncapped profile, and the next two columns add caps and prior weights.}
+\label{tab:hardfl}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$\rho$ & $\eta$ & KL & Geometric & Overlap & Uniform caps & Weighted caps & Exact\\
+\midrule
+0.04 & 0.5 & 6 & 9 & 6 & 18 & 18 & 20\\
+0.04 & 0.6 & 8 & 12 & 9 & 18 & 20 & 21\\
+0.04 & 0.7 & 9 & 15 & 9 & 20 & 21 & 24\\
+0.04 & 0.8 & 10 & 15 & 14 & 21 & 24 & 24\\
+0.04 & 0.9 & 11 & 18 & 20 & 24 & 24 & 26\\
+\midrule
+0.05 & 0.5 & 4 & 6 & 6 & 12 & 12 & 15\\
+0.05 & 0.6 & 5 & 9 & 6 & 14 & 15 & 16\\
+0.05 & 0.7 & 6 & 9 & 9 & 15 & 15 & 18\\
+0.05 & 0.8 & 7 & 12 & 12 & 15 & 18 & 18\\
+0.05 & 0.9 & 8 & 12 & 15 & 15 & 18 & 18\\
+\midrule
+0.07 & 0.5 & 2 & 3 & 6 & 8 & 9 & 9\\
+0.07 & 0.6 & 3 & 6 & 6 & 9 & 9 & 10\\
+0.07 & 0.7 & 3 & 6 & 6 & 9 & 9 & 12\\
+0.07 & 0.8 & 4 & 6 & 8 & 9 & 10 & 12\\
+0.07 & 0.9 & 4 & 6 & 9 & 9 & 10 & 12\\
+\midrule
+0.10 & 0.5 & 1 & 3 & 3 & 3 & 6 & 6\\
+0.10 & 0.6 & 1 & 3 & 3 & 3 & 6 & 6\\
+0.10 & 0.7 & 1 & 3 & 3 & 3 & 6 & 6\\
+0.10 & 0.8 & 1 & 3 & 3 & 6 & 6 & 6\\
+0.10 & 0.9 & 1 & 3 & 6 & 6 & 6 & 6\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+The scalar specialist recursion enumerates exact permutation orbits, with a primal mixture of at most two policies for the reported frontier and the corresponding scalar dual upper bound. We compare all rows available in the pre-existing specialist frontier. The $m=1000$ case represents multiplicities rather than explicitly storing $1000$ coordinates. For the branching experiment, both horizon banks are reconstructed from the original frozen formulas; the exact optimal threshold is checked against the archive. The scripts save both the exact achievable lower and numerical dual upper values for every budget, not just the headline targets.
