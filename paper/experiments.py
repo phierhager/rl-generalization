@@ -52,13 +52,9 @@ def lower_bound(gain, harm, expo, succ, eta, worlds=None, cost=COST, solver='CLA
 
 
 def closed_form(m, eta):
-    """Closed form for the symmetric m-specialist bank (m>=3, 3<=m<20): see Appendix B."""
-    c = eta / (1 - 2 * RHO)
-    if m >= 20:
-        return 0.
-    s = (1 - RHO) * c / (m - 1)
-    info = c * (s / c - RHO) * np.log(s / (RHO * c))
-    return COST * info / kl(P_KK, P_OTHER)
+    """Closed form for all gain targets and both information-cost regimes."""
+    from specialist_formula import specialist_bound
+    return specialist_bound(m, eta, RHO, P_KK, P_OTHER, COST)
 
 
 def write(name, rows):
@@ -195,9 +191,9 @@ def fig_tradeoff():
     fig, ax = plt.subplots(figsize=(2.9, 2.2))
     for n in sorted({int(r['n']) for r in rows}):
         rr = [r for r in rows if int(r['n']) == n]
-        ax.plot([float(r['harm_worst']) for r in rr], [float(r['gain_worst']) for r in rr], label=f'{3 * n} probe uses')
+        ax.plot([float(r['cond_harm_worst']) for r in rr], [float(r['gain_worst']) for r in rr], label=f'{3 * n} probe uses')
     ax.axvline(RHO, color='k', ls=':', lw=.8); ax.set_xlim(0, .3)
-    ax.set_xlabel('worst-world harm probability'); ax.set_ylabel('worst-world gain fraction $\\eta$'); ax.legend(fontsize=6.5)
+    ax.set_xlabel('worst-world conditional harm'); ax.set_ylabel('worst-world gain fraction $\\eta$'); ax.legend(fontsize=7.5)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_tradeoff.pdf'))
 
 
@@ -208,23 +204,23 @@ def figures():
     rd = lambda n: list(csv.DictReader(open(os.path.join(OUT, n))))
     jp = rd('joint_vs_pairwise.csv')
     fig, ax = plt.subplots(figsize=(2.4, 2.0)); x = np.arange(2)
-    ax.bar(x - .18, [float(r['strongest_pair']) for r in jp], .36, label='strongest pairwise bound')
-    ax.bar(x + .18, [float(r['joint']) for r in jp], .36, label='joint bound (Thm 1)')
-    ax.set_xticks(x, ['80% gain', '90% gain']); ax.set_ylabel('required protected charge (interactions)')
-    ax.legend(fontsize=6.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_joint_vs_pairwise.pdf'))
+    ax.bar(x - .18, [float(r['strongest_pair']) for r in jp], .36, label='Pairwise bound')
+    ax.bar(x + .18, [float(r['joint']) for r in jp], .36, label='Joint bound')
+    ax.set_xticks(x, ['80% gain', '90% gain']); ax.set_ylabel('Required evidence charge')
+    ax.legend(fontsize=7.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_joint_vs_pairwise.pdf'))
     sc = [r for r in rd('scaling_worlds.csv') if float(r['eta']) == .8]
     fig, ax = plt.subplots(figsize=(2.4, 2.0)); ms = [int(r['m']) for r in sc]
-    ax.plot(ms, [float(r['joint']) for r in sc], 'o-', ms=3, label='joint (all $m$ worlds)')
-    ax.plot(ms, [float(r['all_but_one_subset']) for r in sc], 's-', ms=3, label='any $m{-}1$ worlds')
+    ax.plot(ms, [float(r['joint']) for r in sc], 'o-', ms=3, label='Joint')
+    ax.plot(ms, [float(r['all_but_one_subset']) for r in sc], 's-', ms=3, label='Any $m{-}1$ worlds')
     ax.plot(ms, [float(r['closed_form']) for r in sc], 'k--', lw=.8, label='closed form')
     ax.axvline(20, color='gray', lw=.5); ax.set_xlabel('number of worlds $m$'); ax.set_ylabel('lower bound (80% gain)')
-    ax.legend(fontsize=6.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_scaling.pdf'))
+    ax.legend(fontsize=7.5); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_scaling.pdf'))
     lb, na, ad = rd('lower_bound_curve.csv'), rd('achievable_nonadaptive.csv'), rd('achievable_adaptive.csv')
     fig, ax = plt.subplots(figsize=(2.4, 2.0))
-    ax.plot([float(r['lower_bound']) / COST for r in lb], [float(r['eta']) for r in lb], label='Thm 1 necessary budget')
-    ax.plot([int(r['probes']) for r in ad], [float(r['eta_lower']) for r in ad], 'o-', ms=3, label='exact optimum, all adaptive protocols')
-    ax.plot([float(r['budget']) / COST for r in na], [float(r['eta_achievable_nonadaptive']) for r in na], 's-', ms=3, label='exact optimum, nonadaptive uniform')
-    ax.set_xlim(0, 30); ax.set_xlabel('probe uses (charge / 16)'); ax.set_ylabel('best oracle-gain fraction $\\eta$ at 5% harm'); ax.legend(fontsize=6.5)
+    ax.plot([float(r['lower_bound']) / COST for r in lb], [float(r['eta']) for r in lb], label='Joint lower bound')
+    ax.plot([int(r['probes']) for r in ad], [float(r['eta_lower']) for r in ad], 'o-', ms=3, label='Adaptive optimum')
+    ax.plot([float(r['budget']) / COST for r in na], [float(r['eta_achievable_nonadaptive']) for r in na], 's-', ms=3, label='Uniform design')
+    ax.set_xlim(0, 30); ax.set_xlabel('probe uses (charge / 16)'); ax.set_ylabel('Oracle-gain fraction $\\eta$ at 5% harm'); ax.legend(fontsize=7.5)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_bound_vs_achievable.pdf'))
 
 

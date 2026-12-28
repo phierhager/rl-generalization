@@ -93,8 +93,13 @@ def history_frontier(alternatives, likelihood, risk=.05, *, conditional=True):
     return float(answer.x[-1]), answer.x[:-1].reshape(histories, policies)
 
 
-def fixed_schedule_frontier(alternatives, likelihoods, risk=.05, *, conditional=True):
-    """Allow a lottery over protected probe schedules chosen before the first observation."""
+def fixed_schedule_frontier(alternatives, likelihoods, risk=.05, *, conditional=True, return_design=False):
+    """Allow a lottery over protected probe schedules chosen before the first observation.
+
+    With return_design=True, also return schedule probabilities and the conditional
+    release table for each schedule. A zero-weight schedule has an arbitrary
+    normalized retreat row: it will never be sampled.
+    """
     worlds, policies = alternatives.gain.shape
     tables = tuple(probability_matrix(law, worlds) for law in likelihoods)
     if not tables:
@@ -121,7 +126,28 @@ def fixed_schedule_frontier(alternatives, likelihoods, risk=.05, *, conditional=
         return None
     if not answer.success:
         raise ValueError(f"could not solve the randomized fixed probe frontier: {answer.message}")
-    return float(answer.x[-1])
+    value = float(answer.x[-1])
+    if not return_design:
+        return value
+    mass = np.maximum(answer.x[histories * policies:-1], 0.)
+    if not np.isclose(mass.sum(), 1., atol=1e-8, rtol=0.):
+        raise ValueError("schedule lottery is not normalized")
+    mass /= mass.sum()
+    joint_release = np.maximum(answer.x[:histories * policies].reshape(histories, policies), 0.)
+    rules = []
+    at = 0
+    for j, table in enumerate(tables):
+        rows_j = joint_release[at:at + table.shape[1]].copy()
+        at += table.shape[1]
+        if mass[j] <= 0.:
+            rows_j[:] = 0.; rows_j[:, 0] = 1.
+        else:
+            totals_j = rows_j.sum(axis=1, keepdims=True)
+            if np.any(totals_j <= 0.) or not np.allclose(totals_j, mass[j], rtol=1e-6, atol=1e-8):
+                raise ValueError("schedule release table violates mass conservation")
+            rows_j /= totals_j
+        rules.append(rows_j)
+    return value, mass, tuple(rules)
 
 
 def pair_separation(alternatives, target, risk=.05, *, conditional=True):

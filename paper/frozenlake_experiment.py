@@ -137,7 +137,11 @@ def bound(info, cost, eta, rho, worlds=None, solver='CLARABEL'):
             if i != j and np.all(np.isfinite(info[i, j])):
                 cons.append(cp.sum(cp.kl_div(q[i], q[j]) + q[j] - q[i]) <= n[i] @ info[i, j])
     prob = cp.Problem(cp.Minimize(B), cons); prob.solve(solver=solver)
-    return np.inf if prob.status not in ('optimal', 'optimal_inaccurate') else max(0., float(B.value))
+    if prob.status == 'infeasible':
+        return np.inf
+    if prob.status not in ('optimal', 'optimal_inaccurate') or B.value is None:
+        raise RuntimeError(f'joint bound solver failed: {prob.status}')
+    return max(0., float(B.value))
 
 
 def true_info():
@@ -162,10 +166,10 @@ def exact_adaptive(rho, budgets):
 
 
 def nonadaptive_best(rho, budget):
-    """Best nonadaptive design: allocation (n_k) with sum cost_k n_k <= budget, optimal release rule by exact LP."""
+    """Best deterministic allocation and its optimal release rule (not a lottery over allocations)."""
     gain, harm, expo, G = bank_arrays(); s = probe_laws(); best = (0., None, None)
     for n in itertools.product(*(range(budget // int(c) + 1) for c in PROBE_COST)):
-        if sum(int(c) * k for c, k in zip(PROBE_COST, n)) > budget or sum(n) == 0 or max(n) > 12: continue
+        if not 0 <= budget - int(PROBE_COST @ n) < min(PROBE_COST) or sum(n) == 0: continue
         eta, r = nonadaptive_lp(n, gain, harm, expo, G, s, rho)
         if eta > best[0] + 1e-12: best = (eta, n, r)
     return best
@@ -367,6 +371,8 @@ def exact_adaptive_policy(budget, rho=None, tolerance=1e-8):
         res = linprog(np.r_[np.zeros(len(columns)), -1.], A_ub=np.column_stack((*columns, target)), b_ub=limits,
                       A_eq=[np.r_[np.ones(len(columns)), 0.]], b_eq=[1.], bounds=(0., 1.), method='highs',
                       options={'dual_feasibility_tolerance': 1e-9, 'primal_feasibility_tolerance': 1e-9})
+        if not res.success:
+            raise RuntimeError(f'exported-policy LP failed: {res.message}')
         lower = float(res.x[-1])
         if upper - lower <= tolerance: break
         dual = np.maximum(-res.ineqlin.marginals, 0.); by_world = np.zeros((worlds, P))
@@ -374,7 +380,17 @@ def exact_adaptive_policy(budget, rho=None, tolerance=1e-8):
         value, release, action = _best_rule_with_actions(H, by_world, blocked)
         if dual @ target > 0.: upper = min(upper, float((dual @ limits + value) / (dual @ target)))
         rules.append(('tree', action)); releases.append(release); columns.append(np.sum(rows * release[law], axis=1))
+    else:
+        raise RuntimeError('exported-policy solver did not close the duality gap')
     wts = np.maximum(res.x[:-1], 0.); wts /= wts.sum()
+    if len(wts) != len(releases):
+        raise RuntimeError('policy export has inconsistent rule and weight counts')
+    q = exact_policy_release(wts, releases)
+    if (not np.allclose(q.sum(axis=1), 1., atol=1e-8, rtol=0.)
+            or np.any(np.sum(q * harm, axis=1) > rho + 1e-8)
+            or np.any(np.sum(q * (harm - rho * expo), axis=1) > 1e-8)
+            or np.any(np.sum(q * gain, axis=1) < lower * G - 1e-8)):
+        raise RuntimeError('exported protocol does not reproduce the certified constraints')
     return lower, wts, rules, H, releases
 
 
@@ -404,8 +420,9 @@ def exact_policy_release(wts, releases):
     return sum(w * r for w, r in zip(wts, releases)) / sum(wts)
 
 
-def deploy_exact_adaptive(budget, env_seed, runs):
-    eta, wts, rules, H, releases = exact_adaptive_policy(budget); rng = np.random.default_rng(env_seed); res = []
+def deploy_exact_adaptive(budget, env_seed, runs, design_rho=None, design=None):
+    eta, wts, rules, H, releases = design if design is not None else exact_adaptive_policy(budget, design_rho)
+    rng = np.random.default_rng(env_seed); res = []
     P = M + 1
     for w in range(M):
         env = HazardEnv(w, int(rng.integers(1 << 31))); g = h = e = spent_tot = 0
@@ -417,6 +434,8 @@ def deploy_exact_adaptive(budget, env_seed, runs):
                 while rule[st] >= P:
                     k = int(rule[st] - P); steps, _, fell = run_route(env, k, True); spent += steps
                     st = int(H.children[st, H.spans[k].start + (0 if fell else 1)])  # column 0 = fall, 1 = no fall
+                    if st < 0 or spent > budget:
+                        raise RuntimeError('exported policy exceeded its hard budget')
                 pol = int(rule[st])
             spent_tot += spent
             if pol:
@@ -490,25 +509,29 @@ def fresh_comparison(budget_list=(9, 15, 18, 21, 27, 36), runs=2000):
 
 def figures():
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8, 'legend.fontsize': 6.5, 'xtick.labelsize': 7, 'ytick.labelsize': 7})
+    plt.rcParams.update({'font.size': 8, 'axes.labelsize': 8, 'legend.fontsize': 7.5, 'xtick.labelsize': 7, 'ytick.labelsize': 7})
     rd = lambda n: list(csv.DictReader(open(os.path.join(OUT, n))))
     cur, fr = rd('fl_bound_curve.csv'), rd('fl_frontiers.csv')
     fig, ax = plt.subplots(figsize=(3.3, 3.3))
-    ax.plot([float(r['joint']) for r in cur], [float(r['eta']) for r in cur], 'k-', lw=1.5, label='joint bound (Thm 1)')
-    ax.plot([float(r['joint_ceil']) for r in cur], [float(r['eta']) for r in cur], color='0.5', lw=1, ls='-.', label='joint bound, rounded up')
-    ax.plot([float(r['strongest_pair']) for r in cur], [float(r['eta']) for r in cur], 'k:', label='strongest pairwise bound')
-    ax.step([float(r['budget']) for r in fr], [float(r['adaptive_exact']) for r in fr], '-', where='post', color='C0', label='exact adaptive optimum')
-    ax.step([float(r['budget']) for r in fr], [float(r['nonadaptive_exact']) for r in fr], '--', where='post', color='C2', label='best nonadaptive design')
+    ax.plot([float(r['joint']) for r in cur], [float(r['eta']) for r in cur], 'k-', lw=1.5, label='Joint bound')
+    ax.plot([float(r['joint_ceil']) for r in cur], [float(r['eta']) for r in cur], color='0.5', lw=1, ls='-.', label='Integer ceiling')
+    ax.plot([float(r['strongest_pair']) for r in cur], [float(r['eta']) for r in cur], 'k:', label='Pairwise bound')
+    ax.step([float(r['budget']) for r in fr], [float(r['adaptive_exact']) for r in fr], '-', where='post', color='C0', label='Adaptive optimum')
+    ax.step([float(r['budget']) for r in fr], [float(r['nonadaptive_exact']) for r in fr], '--', where='post', color='C2', label='Fixed allocation')
+    try:
+        mix = rd('fl_randomized_fixed.csv')
+        ax.step([float(r['budget']) for r in mix], [float(r['randomized_fixed']) for r in mix], '--', where='post', color='C1', label='Schedule lottery')
+    except FileNotFoundError: pass
     try:
         fe = [r for r in rd('fl_fresh_comparison.csv') if r.get('gain_worst_fresh')]
-        for nm, mk, col, lab in (('exact_adaptive', 'o', 'C0', 'exact adaptive, rollouts'), ('nonadaptive', 's', 'C2', 'nonadaptive, rollouts'),
-                                 ('adaptive_ig', '+', 'C4', 'info-gain heuristic, rollouts'), ('adaptive_dd', 'x', 'C3', 'decision-directed heuristic, rollouts')):
+        for nm, mk, col, lab in (('exact_adaptive', 'o', 'C0', 'Adaptive rollouts'), ('nonadaptive', 's', 'C2', 'Allocation rollouts'),
+                                 ('adaptive_ig', '+', 'C4', 'Info-gain rollouts'), ('adaptive_dd', 'x', 'C3', 'Decision-directed rollouts')):
             rr = [r for r in fe if r['learner'] == nm]
             if rr: ax.plot([float(r['budget']) for r in rr], [float(r['gain_worst_fresh']) for r in rr], mk, color=col, ms=4, mfc='none', label=lab)
     except FileNotFoundError: pass
     ax.set_xlim(0, 40); ax.set_ylim(0, 1.02)
     ax.set_xlabel('protected-evidence budget (env. steps)'); ax.set_ylabel('worst-world gain fraction $\\eta$')
-    ax.legend(loc='upper center', bbox_to_anchor=(.45, -.2), ncol=2, frameon=False, fontsize=6.3); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_frozenlake.pdf'))
+    ax.legend(loc='upper center', bbox_to_anchor=(.45, -.2), ncol=2, frameon=False, fontsize=7.3); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'fig_frozenlake.pdf'))
     est = rd('fl_estimated_bound.csv'); fig, ax = plt.subplots(figsize=(3.2, 2.1))
     ax.semilogx([int(r['N']) for r in est], [float(r['median_fraction_retained']) for r in est], 'o-', label='median')
     ax.semilogx([int(r['N']) for r in est], [float(r['q10']) / float(r['exact_bound']) for r in est], 's--', ms=3, label='10% quantile')
